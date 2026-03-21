@@ -1,0 +1,48 @@
+% ============================================================
+% beamerouterthemeGoforth.sty
+% Outer theme for the Goforth Beamer theme
+% Clean, minimal, friendly
+% ============================================================
+
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{beamerouterthemeGoforth}[2026/01/01 Goforth Outer Theme]
+
+% ===== FRAME TITLE - Gold bar, clean =====
+\setbeamertemplate{frametitle}{%
+    \nointerlineskip%
+    \begin{beamercolorbox}[wd=\paperwidth, ht=2.8ex, dp=1.2ex, leftskip=1em]{frametitle}%
+        \usebeamerfont{frametitle}\insertframetitle%
+        \ifx\insertframesubtitle\empty\else%
+            \hspace{0.75em}{\normalsize\textcolor{SandiesGray}{// \insertframesubtitle}}%
+        \fi%
+    \end{beamercolorbox}%
+}
+
+% ===== FOOTER - Just "Ms. G" and page number, super casual =====
+\setbeamertemplate{footline}{%
+    \leavevmode%
+    \hbox{%
+        \begin{beamercolorbox}[wd=\paperwidth, ht=2.5ex, dp=1ex]{author in head/foot}%
+            \hspace{1em}%
+            \usebeamerfont{author in head/foot}%
+            \textcolor{SandiesGray}{Ms. G}%
+            \hfill%
+            \textcolor{SandiesGold}{\insertframenumber}%
+            \textcolor{SandiesGray}{\,/\,\inserttotalframenumber}%
+            \hspace{1em}%
+        \end{beamercolorbox}%
+    }%
+    \vskip0pt%
+}
+
+% ===== NO HEADER =====
+\setbeamertemplate{headline}{}
+
+% ===== NO NAVIGATION SYMBOLS =====
+\setbeamertemplate{navigation symbols}{}
+
+% ===== NO SIDEBAR =====
+\setbeamertemplate{sidebar right}{}
+\setbeamertemplate{sidebar left}{}
+
+\endinput

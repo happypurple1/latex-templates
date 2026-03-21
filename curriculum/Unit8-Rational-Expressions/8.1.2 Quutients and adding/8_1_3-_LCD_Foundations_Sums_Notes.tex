@@ -1,0 +1,212 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.6in]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{array}
+\usepackage{colortbl}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{tcolorbox}
+\usepackage{multicol}
+
+% Define colors
+\definecolor{lightgreen}{RGB}{226,239,217}
+\definecolor{lightgray}{RGB}{217,217,217}
+\definecolor{lightyellow}{RGB}{255,242,204}
+\definecolor{lightblue}{RGB}{222,234,246}
+\definecolor{lightpurple}{RGB}{228,223,236}
+
+% Remove paragraph indent
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+\begin{document}
+
+% ===== HEADER =====
+{\Large \textbf{8.1.3 -- LCD Foundations + Sums of Rational Expressions}} \hfill \textbf{Notes}\\
+On-Level Algebra 2
+
+\vspace{0.08in}
+
+\begin{tabular}{|p{4.2in}|p{2.5in}|}
+\hline
+\cellcolor{lightgreen} \textbf{I can} find the LCD of rational expressions and add rational expressions by rewriting with common denominators. & 
+Name: \underline{\hspace{1.5in}} \\
+& Period: \underline{\hspace{0.5in}} \\
+\hline
+\end{tabular}
+
+\vspace{0.03in}
+
+\textbf{TEKS 2A.7F:} \textit{Determine the sum of rational expressions with integral exponents of degree one and degree two}
+
+\vspace{0.1in}
+
+% ===== WHY LCD? =====
+\colorbox{lightgray}{\parbox{\textwidth}{\textbf{Why Do We Need a Common Denominator?}}}
+
+\vspace{0.08in}
+
+You can't add fractions with different denominators directly. You need the \textbf{same denominator} first.
+
+\vspace{0.06in}
+
+\textbf{Think about it:} $\dfrac{1}{2} + \dfrac{1}{3} \neq \dfrac{2}{5}$ \quad (You can't just add tops and bottoms!)
+
+\vspace{0.06in}
+
+\textbf{Correct:} $\dfrac{1}{2} + \dfrac{1}{3} = \dfrac{3}{6} + \dfrac{2}{6} = \dfrac{5}{6}$ \quad (Same denominator $\rightarrow$ add numerators)
+
+\vspace{0.1in}
+
+% ===== FINDING LCD =====
+\colorbox{lightgray}{\parbox{\textwidth}{\textbf{Finding the LCD (Least Common Denominator)}}}
+
+\vspace{0.08in}
+
+\begin{tcolorbox}[colback=lightblue!30, colframe=blue!50!black, title=\textbf{LCD = Smallest expression that contains ALL factors}]
+\begin{enumerate}[itemsep=2pt, topsep=2pt]
+\item \textbf{Factor} each denominator completely
+\item \textbf{List} each unique factor
+\item \textbf{Use} the highest power of each factor that appears
+\end{enumerate}
+\end{tcolorbox}
+
+\vspace{0.08in}
+
+\textbf{Example:} Find LCD of $\dfrac{5}{12}$ and $\dfrac{7}{18}$
+
+\begin{itemize}[itemsep=0pt, topsep=0pt]
+\item $12 = 2^2 \cdot 3$
+\item $18 = 2 \cdot 3^2$
+\item LCD $= 2^2 \cdot 3^2 = 4 \cdot 9 = 36$ \quad (highest power of each prime)
+\end{itemize}
+
+\vspace{0.1in}
+
+% ===== THE PROCESS =====
+\colorbox{lightgray}{\parbox{\textwidth}{\textbf{The Process: Adding Rational Expressions}}}
+
+\vspace{0.08in}
+
+\begin{tcolorbox}[colback=lightyellow!50, colframe=orange!50!black, title=\textbf{Steps to Add Rational Expressions}]
+\begin{enumerate}[itemsep=2pt, topsep=2pt]
+\item \textbf{FACTOR} all denominators completely
+\item \textbf{FIND LCD} -- include each factor the maximum number of times it appears
+\item \textbf{REWRITE} each fraction with the LCD (multiply top and bottom by what's missing)
+\item \textbf{ADD} the numerators (keep the LCD as denominator)
+\item \textbf{SIMPLIFY} if possible (factor and cancel)
+\end{enumerate}
+\end{tcolorbox}
+
+\vspace{0.1in}
+
+% ===== EXAMPLE 1 =====
+\colorbox{lightgray}{\parbox{\textwidth}{\textbf{Example 1: Numerical Review}}}
+
+\vspace{0.08in}
+
+Add: $\dfrac{2}{9} + \dfrac{5}{6}$
+
+\vspace{0.08in}
+
+\textbf{Step 1: Factor denominators:} $9 = 3^2$ \quad and \quad $6 = 2 \cdot 3$
+
+\textbf{Step 2: Find LCD:} $\text{LCD} = 2 \cdot 3^2 = 18$
+
+\textbf{Step 3: Rewrite with LCD:}
+$$\dfrac{2}{9} \cdot \dfrac{2}{2} + \dfrac{5}{6} \cdot \dfrac{3}{3} = \dfrac{4}{18} + \dfrac{15}{18}$$
+
+\textbf{Step 4: Add numerators:} $= \dfrac{4 + 15}{18} = \dfrac{19}{18}$
+
+\vspace{0.1in}
+
+\colorbox{lightyellow}{\parbox{\textwidth}{\textbf{You Try \#1:} Add: $\dfrac{3}{8} + \dfrac{1}{6}$ \hfill Answer: \underline{\hspace{1.2in}}}}
+
+\vspace{0.15in}
+
+% ===== EXAMPLE 2 =====
+\colorbox{lightgray}{\parbox{\textwidth}{\textbf{Example 2: Monomial Denominators}}}
+
+\vspace{0.08in}
+
+Add: $\dfrac{3}{x} + \dfrac{5}{x^2}$
+
+\vspace{0.08in}
+
+\textbf{Step 1: Factor:} $x = x$ \quad and \quad $x^2 = x \cdot x$
+
+\textbf{Step 2: Find LCD:} $\text{LCD} = x^2$ \quad (highest power of $x$)
+
+\textbf{Step 3: Rewrite:}
+$$\dfrac{3}{x} \cdot \dfrac{x}{x} + \dfrac{5}{x^2} = \dfrac{3x}{x^2} + \dfrac{5}{x^2}$$
+
+\textbf{Step 4: Add:} $= \dfrac{3x + 5}{x^2}$, \quad $x \neq 0$
+
+\vspace{0.1in}
+
+\colorbox{lightyellow}{\parbox{\textwidth}{\textbf{You Try \#2:} Add: $\dfrac{2}{x^2} + \dfrac{4}{x}$ \hfill Answer: \underline{\hspace{1.2in}}, $x \neq$ \underline{\hspace{0.3in}}}}
+
+\vspace{0.15in}
+
+% ===== EXAMPLE 3 =====
+\colorbox{lightgray}{\parbox{\textwidth}{\textbf{Example 3: Linear Denominators (Different Binomials)}}}
+
+\vspace{0.08in}
+
+Add: $\dfrac{3}{x+2} + \dfrac{5}{x-1}$
+
+\vspace{0.08in}
+
+\textbf{Step 1: Factor:} Already factored! $(x+2)$ and $(x-1)$ share no common factors.
+
+\textbf{Step 2: Find LCD:} $\text{LCD} = (x+2)(x-1)$
+
+\textbf{Step 3: Rewrite:}
+$$\dfrac{3}{x+2} \cdot \dfrac{(x-1)}{(x-1)} + \dfrac{5}{x-1} \cdot \dfrac{(x+2)}{(x+2)} = \dfrac{3(x-1)}{(x+2)(x-1)} + \dfrac{5(x+2)}{(x+2)(x-1)}$$
+
+\textbf{Step 4: Add numerators:}
+$$= \dfrac{3(x-1) + 5(x+2)}{(x+2)(x-1)} = \dfrac{3x - 3 + 5x + 10}{(x+2)(x-1)} = \dfrac{8x + 7}{(x+2)(x-1)}$$
+
+\textbf{Answer:} $\dfrac{8x + 7}{(x+2)(x-1)}$, \quad $x \neq -2, 1$
+
+\vspace{0.1in}
+
+\colorbox{lightyellow}{\parbox{\textwidth}{\textbf{You Try \#3:} Add: $\dfrac{2}{x+3} + \dfrac{4}{x-2}$ \hfill Answer: \underline{\hspace{1.5in}}, $x \neq$ \underline{\hspace{0.5in}}}}
+
+\vspace{0.15in}
+
+% ===== EXAMPLE 4 =====
+\colorbox{lightgray}{\parbox{\textwidth}{\textbf{Example 4: One Denominator is a Factor of the Other}}}
+
+\vspace{0.08in}
+
+Add: $\dfrac{x}{x+3} + \dfrac{2}{x^2+3x}$
+
+\vspace{0.08in}
+
+\textbf{Step 1: Factor:} $x^2 + 3x = x(x+3)$
+
+\textbf{Step 2: Find LCD:} $\text{LCD} = x(x+3)$ \quad (The bigger one already contains both factors!)
+
+\textbf{Step 3: Rewrite:}
+$$\dfrac{x}{x+3} \cdot \dfrac{x}{x} + \dfrac{2}{x(x+3)} = \dfrac{x \cdot x}{x(x+3)} + \dfrac{2}{x(x+3)} = \dfrac{x^2}{x(x+3)} + \dfrac{2}{x(x+3)}$$
+
+\textbf{Step 4: Add:}
+$$= \dfrac{x^2 + 2}{x(x+3)}$$
+
+\textbf{Answer:} $\dfrac{x^2 + 2}{x(x+3)}$, \quad $x \neq 0, -3$
+
+\vspace{0.15in}
+
+% ===== KEY TAKEAWAYS =====
+\begin{tcolorbox}[colback=lightgreen!50, colframe=green!50!black, title=\textbf{Key Takeaways}]
+\begin{itemize}[itemsep=2pt, topsep=2pt]
+\item \textbf{You MUST have a common denominator} to add fractions
+\item \textbf{LCD} = each factor to its highest power
+\item \textbf{Multiply top AND bottom} by what's missing from the LCD
+\item \textbf{Add numerators only} -- keep the denominator the same
+\item \textbf{Check if you can simplify} at the end (factor and cancel)
+\end{itemize}
+\end{tcolorbox}
+
+\end{document}

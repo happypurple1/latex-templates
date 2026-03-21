@@ -1,0 +1,189 @@
+\documentclass[10pt]{article}
+\usepackage[left=0.65in,right=0.35in,top=0.3in,bottom=0.3in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{array}
+\usepackage{multicol}
+
+\setlength{\parindent}{0pt}
+
+\newcommand{\cuberoot}[1]{\sqrt[3]{#1}}
+
+\begin{document}
+
+\begin{flushleft}
+\textbf{Unit 6: Cubic \& Cube Root Functions} \hfill Name: \underline{\hspace{2in}}
+
+\textbf{Introduction to Transformations --- Desmos Exploration} \hfill Period: \underline{\hspace{0.8in}}
+\end{flushleft}
+\vspace{-0.15in}
+\hrule
+\vspace{0.1in}
+
+\begin{tcolorbox}[colback=blue!8,colframe=blue!60!black,boxsep=3pt,left=4pt,right=4pt,top=3pt,bottom=3pt]
+\textbf{Transformation Forms:}
+\vspace{0.05in}
+
+\hspace{0.2in} \textbf{Cubic:} $f(x) = a(x - h)^3 + k$ \hfill \textbf{Cube Root:} $f(x) = a\cuberoot{x - h} + k$
+
+\vspace{0.03in}
+\small
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{|c|l|l|}
+\hline
+\textbf{Parameter} & \textbf{What it does} & \textbf{How to remember} \\
+\hline
+$h$ & Horizontal shift & \textit{Opposite of what you see: $(x - 3)$ shifts RIGHT 3} \\
+\hline
+$k$ & Vertical shift & \textit{Same as what you see: $+ 2$ shifts UP 2} \\
+\hline
+$a$ & Stretch/compress \& reflection & $|a| > 1$: steeper \quad $|a| < 1$: flatter \quad $a < 0$: flipped \\
+\hline
+\end{tabular}
+\end{tcolorbox}
+
+\vspace{0.08in}
+
+%% PART 1: TRANSLATIONS %%
+\begin{tcolorbox}[colback=green!8,colframe=green!50!black,title=\textbf{Part 1: Translations (Shifts Only)},boxsep=1pt,left=3pt,right=3pt,top=1pt,bottom=1pt]
+\small In Desmos, type: \texttt{y = x\^{}3} \quad Then add: \texttt{y = (x - 2)\^{}3 + 3}
+\end{tcolorbox}
+
+\vspace{0.03in}
+
+\noindent
+\begin{minipage}[t]{0.52\textwidth}
+\textbf{Example 1:} $f(x) = (x - 2)^3 + 3$
+
+\vspace{0.05in}
+Identify parameters: \hfill $h = $ \underline{\hspace{0.5in}} \hfill $k = $ \underline{\hspace{0.5in}}
+
+\vspace{0.08in}
+\textbf{Transformations in words:}
+
+\vspace{0.03in}
+Horizontal: \underline{\hspace{1.7in}}
+
+\vspace{0.05in}
+Vertical: \underline{\hspace{1.7in}}
+
+\vspace{0.08in}
+\textbf{Center point:} $(0, 0)$ on $y = x^3$ moves to: $(\quad\quad , \quad\quad)$
+
+\vspace{0.08in}
+\textbf{Desmos check:} Does your center match? \underline{\hspace{0.4in}}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.44\textwidth}
+\textbf{Sketch what you see in Desmos:}
+
+\vspace{0.03in}
+\begin{tikzpicture}[scale=0.28]
+\draw[gray!40, thin] (-2,-2) grid (6,8);
+\draw[thick, ->] (-2,0) -- (6.5,0) node[right] {\small$x$};
+\draw[thick, ->] (0,-2) -- (0,8.5) node[above] {\small$y$};
+\foreach \x in {-1,1,2,3,4,5}
+    \draw (\x,0.12) -- (\x,-0.12) node[below, font=\scriptsize] {\x};
+\foreach \y in {-1,1,2,3,4,5,6,7}
+    \draw (0.12,\y) -- (-0.12,\y) node[left, font=\scriptsize] {\y};
+% Light parent function for reference
+\draw[gray!50, dashed, thick, domain=-1.3:1.3, samples=30] plot (\x, {\x*\x*\x});
+\end{tikzpicture}
+
+\small\textit{Dashed = parent $y = x^3$}
+\end{minipage}
+
+\vspace{0.1in}
+\hrule
+\vspace{0.1in}
+
+%% PART 2: DILATIONS & REFLECTIONS %%
+\begin{tcolorbox}[colback=orange!10,colframe=orange!60!black,title=\textbf{Part 2: Dilations \& Reflections},boxsep=1pt,left=3pt,right=3pt,top=1pt,bottom=1pt]
+\small In Desmos, type: y = cbrt x \quad Then add: {y = -2 cbrt x}
+\end{tcolorbox}
+
+\vspace{0.03in}
+
+\noindent
+\begin{minipage}[t]{0.52\textwidth}
+\textbf{Example 2:} $g(x) = -2\cuberoot{x}$
+
+\vspace{0.05in}
+Identify the parameter: \hfill $a = $ \underline{\hspace{0.6in}}
+
+\vspace{0.08in}
+\textbf{What does the negative do?}
+
+\vspace{0.03in}
+\underline{\hspace{2.4in}}
+
+\vspace{0.08in}
+\textbf{What does the 2 do?}
+
+\vspace{0.03in}
+\underline{\hspace{2.4in}}
+
+\vspace{0.08in}
+\textbf{Point check:} The parent has point $(1, 1)$.
+
+On $g(x)$, this becomes: $(1, \quad\quad)$ \hfill \textit{(multiply $y$ by $a$)}
+
+\vspace{0.08in}
+\textbf{Desmos check:} At $x = 1$, does $y$ match? \underline{\hspace{0.4in}}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.44\textwidth}
+\textbf{Sketch what you see in Desmos:}
+
+\vspace{0.03in}
+\begin{tikzpicture}[scale=0.28]
+\draw[gray!40, thin] (-8,-5) grid (8,5);
+\draw[thick, ->] (-8,0) -- (8.5,0) node[right] {\small$x$};
+\draw[thick, ->] (0,-5) -- (0,5.5) node[above] {\small$y$};
+\foreach \x in {-6,-4,-2,2,4,6}
+    \draw (\x,0.12) -- (\x,-0.12) node[below, font=\scriptsize] {\x};
+\foreach \y in {-4,-2,2,4}
+    \draw (0.12,\y) -- (-0.12,\y) node[left, font=\scriptsize] {\y};
+% Light parent function for reference
+\draw[gray!50, dashed, thick, domain=0:8, samples=30] plot (\x, {(\x)^(0.333)});
+\draw[gray!50, dashed, thick, domain=-8:0, samples=30] plot (\x, {-(-\x)^(0.333)});
+\end{tikzpicture}
+
+\small\textit{Dashed = parent $y = \cuberoot{x}$}
+\end{minipage}
+
+\vspace{0.1in}
+\hrule
+\vspace{0.08in}
+
+%% QUICK PRACTICE %%
+\begin{tcolorbox}[colback=yellow!12,colframe=yellow!60!black,boxsep=1pt,left=3pt,right=3pt,top=1pt,bottom=1pt]
+\textbf{Quick Practice:} Identify the transformations. Use Desmos to verify!
+\end{tcolorbox}
+
+\vspace{0.05in}
+
+\small
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|p{2in}|p{1.8in}|p{2.2in}|}
+\hline
+\textbf{Function} & \textbf{Parameters} & \textbf{Transformations} \\
+\hline
+$f(x) = (x + 4)^3 - 1$ & $h = $ \hspace{0.35in} $k = $ & \\
+\hline
+$g(x) = -\cuberoot{x - 5}$ & $a = $ \hspace{0.35in} $h = $ & \\
+\hline
+$h(x) = \frac{1}{2}x^3$ & $a = $ & \\
+\hline
+\end{tabular}
+
+\vspace{0.1in}
+
+\normalsize
+\textbf{Reflection:} In your own words, what's the difference between what $a$ does vs. what $h$ and $k$ do?
+
+\vspace{0.25in}
+
+\end{document}

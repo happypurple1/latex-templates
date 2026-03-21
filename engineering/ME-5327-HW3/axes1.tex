@@ -1,0 +1,55 @@
+
+\begin{tikzpicture}[scale=3, line cap=round, line join=round, >=Stealth]
+
+% Axes
+\draw[->] (0,0,0) -- (1.2,0,0) node[anchor=north east]{$x$};
+\draw[->] (0,0,0) -- (-1.2,0,0) node[anchor=north]{$-x$};
+\draw[->] (0,0,0) -- (0,1.2,0) node[anchor=north west]{$y$};
+\draw[->] (0,0,0) -- (0,-1,0) node[anchor=south west]{$-y$};
+\draw[->] (0,0,0) -- (0,0,1.5) node[anchor=south]{$z$};
+\draw[->] (0,0,0) -- (0,0,-1.5) node[anchor=south east]{$-z$};
+
+% Points (xy-plane)
+\coordinate (O) at (0,0,0);
+\coordinate (A) at (0.9,0,0);   % +x foot
+\coordinate (Aneg) at (-0.9,0,0); % <<< NEW  (-x foot)
+\coordinate (c) at (0,0.6,0);    % +y point
+\coordinate (B) at (0.9,0.6,0);  % r in QI
+\coordinate (C) at (-0.9,0.6,0); % r in QII (negative x, positive y)
+
+% Vectors
+\draw[thick,->,blue]  (O) -- (B) node[anchor=west]{$r_{xy}$};
+\draw[thick,->,blue]  (O) -- (C) node[anchor=north east]{$r_{xy}$};
+
+% Dashed legs for B (to +x)
+\draw[dashed] (B) -- (A);
+
+% Dashed legs for C (to +y and -x)
+\draw[dashed] (C) -- (c);
+\draw[dashed] (C) -- (Aneg);     % <<< NEW
+
+% Angle phi: from +x to r (B)
+\pic [draw,-, "$\phi$", angle eccentricity=.3, angle radius=10,
+     pic text options={xshift=15pt,yshift=5pt}] {angle = A--O--B};
+
+
+% Angle phi: from +y to r (C)  % <<< NEW
+\pic [draw,-,"$\phi$", angle eccentricity=1.5, angle radius=10]
+  {angle = c--O--C};
+
+% Component labels for B (relative to +x)
+\node[below] at ($(A)!0.5!(O)$) {$\cos\phi$};
+\node[left ] at ($(B)!0.5!(A)$) {$\sin\phi$};
+
+% Component labels for C (relative to +y, pointing into -x)  % <<< NEW
+\node[left] at ($(c)!0.3!(O)$) {$\cos\phi$};
+\node[above] at ($(C)!0.5!(c)$) {$-\sin\phi$}; 
+% z-axis
+\draw[<->] (0,0,-1.5) -- (0,0,1.5) node[pos=1,above] {$z$};
+
+% Circular arrow at the positive z end
+\draw[->,thick]
+  (0,0,1.5) ++(0.25,0,0) arc[start angle=0,end angle=300,radius=0.2];
+
+
+\end{tikzpicture}

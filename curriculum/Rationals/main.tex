@@ -1,0 +1,184 @@
+
+\documentclass[10pt]{article}
+\usepackage[margin=0.5in, bottom=0.35in, top=0.45in]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{array}
+\usepackage{colortbl}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{tabularx}
+
+\tcbuselibrary{skins}
+
+% Colors
+\definecolor{navy}{RGB}{26,35,126}
+\definecolor{dgreen}{RGB}{46,125,50}
+\definecolor{lgreen}{RGB}{237,247,237}
+\definecolor{lblue}{RGB}{227,242,253}
+\definecolor{lorange}{RGB}{255,243,224}
+\definecolor{dorange}{RGB}{230,81,0}
+\definecolor{mblue}{RGB}{21,101,192}
+\definecolor{g75}{gray}{0.75}
+\definecolor{g50}{gray}{0.5}
+\definecolor{g95}{gray}{0.95}
+
+\tcbset{
+  desmos/.style={colback=lgreen, colframe=dgreen, boxrule=0.8pt, left=5pt, right=5pt, top=2pt, bottom=2pt},
+  refbox/.style={colback=g95, colframe=g50, boxrule=0.6pt, left=5pt, right=5pt, top=2pt, bottom=2pt},
+  partbox/.style={colback=navy!10, colframe=navy, boxrule=0.8pt, left=5pt, right=5pt, top=2pt, bottom=2pt},
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\cfoot{\scriptsize\color{g75} Page \thepage}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+
+% Work box
+\newcommand{\work}[1][1.1in]{%
+  \vspace{1pt}%
+  \begin{tcolorbox}[colback=white, colframe=g75, boxrule=0.4pt, left=5pt, top=1pt, bottom=1pt]
+    {\scriptsize\itshape\color{g50} Work:}\vspace{#1}
+  \end{tcolorbox}\vspace{1pt}%
+}
+
+% Sketch + answer side by side
+\newcommand{\sketchans}{%
+  \vspace{1pt}%
+  {\small
+  \begin{tabular}{|p{0.46\textwidth}|p{0.45\textwidth}|}
+    \hline
+    {\scriptsize\itshape\color{g50} Sketch from Desmos:} & VA: $x =$ \rule{0.6in}{0.4pt} \\[4pt]
+    & HA: $y =$ \rule{0.6in}{0.4pt} \\[4pt]
+    & Domain: \rule{1in}{0.4pt} \\[4pt]
+    \rule{0pt}{0.45in} & Desmos confirm?\ \ $\square$ Yes\ \ $\square$ No \\
+    \hline
+  \end{tabular}}%
+  \vspace{2pt}%
+}
+
+\begin{document}
+
+% ===== HEADER =====
+{\small
+\begin{tabularx}{\textwidth}{Xr}
+  {\large\bfseries Unit 8: Desmos Graphing Check} & Name: \rule{2in}{0.4pt} \\[1pt]
+  {\scriptsize\bfseries\color{g50} TEKS: 2A.6I* \,|\, 2A.6K \,|\, 2A.2A* \,|\, 2A.6J} & Date: \rule{0.7in}{0.4pt} \ Pd: \rule{0.4in}{0.4pt}
+\end{tabularx}}
+
+\vspace{1pt}
+{\color{navy}\hrule height 1.5pt}
+\vspace{3pt}
+
+% Quick ref
+\begin{tcolorbox}[refbox]
+  \small\textbf{How to check solutions:} Graph each side as $y_1$ and $y_2$. Solutions = intersection $x$-values. Intersection at an excluded value = extraneous!
+\end{tcolorbox}
+
+\vspace{2pt}
+
+\begin{tcolorbox}[partbox]
+  \small\textbf{Part A: Check Your Solutions by Graphing}
+\end{tcolorbox}
+
+\vspace{3pt}
+
+% --- Problem 1 ---
+\textbf{1.\ \ Solve:}\quad $\displaystyle\frac{5}{x+2} = \frac{3}{x-4}$
+
+\work[0.95in]
+
+\textbf{My solution:} $x =$ \rule{0.7in}{0.4pt}
+
+\begin{tcolorbox}[desmos]
+  \small Type \texttt{y = 5/(x+2)} and \texttt{y = 3/(x-4)}.\quad Intersection at $x =$ \rule{0.5in}{0.4pt} \hfill Match?\ $\square$ Yes\ $\square$ No
+\end{tcolorbox}
+
+\vspace{4pt}
+
+% --- Problem 2 ---
+\textbf{2.\ \ Solve:}\quad $\displaystyle\frac{x}{x-3} + \frac{2}{x+1} = \frac{10}{x^2 - 2x - 3}$ \hfill {\small\itshape\color{g50} Hint: Factor the right denominator!}
+
+\work[1.2in]
+
+\textbf{My solution:} $x =$ \rule{0.7in}{0.4pt} \hspace{0.8cm} Excluded values: $x \neq$ \rule{0.7in}{0.4pt}
+
+\begin{tcolorbox}[desmos]
+  \small Type \texttt{y = x/(x-3) + 2/(x+1)} and \texttt{y = 10/(x\^{}2 - 2x - 3)}.\quad Intersection at $x =$ \rule{0.5in}{0.4pt} \hfill Extraneous?\ $\square$ Yes\ $\square$ No
+\end{tcolorbox}
+
+\vspace{4pt}
+
+% --- Problem 3 ---
+\textbf{3.\ \ Solve:}\quad $\displaystyle\frac{x^2-4}{x-2} = x+6$ \hfill {\small\itshape\color{g50} Hint: Factor the left numerator!}
+
+\work[0.95in]
+
+\textbf{My solution:} $x =$ \rule{0.7in}{0.4pt} \hspace{0.8cm} Excluded values: $x \neq$ \rule{0.7in}{0.4pt}
+
+\begin{tcolorbox}[desmos]
+  \small Type \texttt{y = (x\^{}2-4)/(x-2)} and \texttt{y = x+6}.\quad Intersection at $x =$ \rule{0.5in}{0.4pt} \hfill Hole?\ $\square$ Yes\ $\square$ No \hfill Valid?\ $\square$ Yes\ $\square$ Extraneous
+\end{tcolorbox}
+
+% ===== PAGE 2 =====
+\newpage
+
+% Asymptote reference
+{\small
+\begin{tabularx}{\textwidth}{|>{\columncolor{lblue}}X|>{\columncolor{lorange}}X|}
+  \hline
+  \textbf{\color{mblue} Vertical Asymptote} & \textbf{\color{dorange} Horizontal Asymptote} \\
+  Set denominator $= 0$ and solve. & $n < d \to y = 0$ \quad $n = d \to y = \frac{\text{lead}}{\text{lead}}$ \\
+  {\small\itshape If factor cancels $\to$ hole, not VA} & $n > d \to$ no HA \\
+  \hline
+\end{tabularx}}
+
+\vspace{4pt}
+
+\begin{tcolorbox}[partbox]
+  \small\textbf{Part B: Verify Asymptotes by Graphing}
+\end{tcolorbox}
+
+\vspace{3pt}
+
+% --- Problem 4 ---
+\textbf{4.\ \ Find all asymptotes:}\quad $\displaystyle f(x) = \frac{3}{x-5}$
+
+\work[0.5in]
+
+\sketchans
+
+\vspace{4pt}
+
+% --- Problem 5 ---
+\textbf{5.\ \ Find all asymptotes:}\quad $\displaystyle f(x) = \frac{2x+1}{x-3}$
+
+\work[0.5in]
+
+\sketchans
+
+\vspace{4pt}
+
+% --- Problem 6 ---
+\textbf{6.\ \ Find all asymptotes:}\quad $\displaystyle f(x) = \frac{x+1}{x^2-4}$ \hfill {\small\itshape\color{g50} Hint: Factor the denominator!}
+
+\work[0.55in]
+
+\sketchans
+
+\vspace{4pt}
+
+% --- Problem 7 ---
+\textbf{7.\ \ Hole or asymptote?}\quad $\displaystyle f(x) = \frac{x^2-1}{x^2+3x+2}$ \hfill {\small\bfseries Factor both!}
+
+\work[0.45in]
+
+\textbf{Hole:} $x =$ \rule{0.4in}{0.4pt}\ \ $y =$ \rule{0.4in}{0.4pt} \hspace{0.3cm}
+\textbf{VA:} $x =$ \rule{0.4in}{0.4pt} \hspace{0.3cm}
+\textbf{HA:} $y =$ \rule{0.4in}{0.4pt} \hspace{0.3cm}
+Desmos confirm?\ \ $\square$ Yes\ \ $\square$ No
+
+\end{document}

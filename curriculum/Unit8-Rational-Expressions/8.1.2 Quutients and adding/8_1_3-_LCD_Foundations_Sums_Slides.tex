@@ -1,0 +1,259 @@
+\documentclass[handout]{beamer}
+\usetheme{Madrid}
+\usecolortheme{seahorse}
+\usepackage{amsmath, amssymb}
+\usepackage{array}
+
+% Remove navigation symbols
+\setbeamertemplate{navigation symbols}{}
+
+% Custom colors
+\definecolor{lightgreen}{RGB}{226,239,217}
+\definecolor{lightyellow}{RGB}{255,242,204}
+\definecolor{lightblue}{RGB}{222,234,246}
+
+\title{8.1.3 -- LCD Foundations + Sums}
+\subtitle{On-Level Algebra 2}
+\author{}
+\date{}
+
+\begin{document}
+
+% ===== SLIDE 1: TITLE =====
+\begin{frame}
+\titlepage
+\end{frame}
+
+% ===== SLIDE 2: OBJECTIVE =====
+\begin{frame}{Today's Objective}
+
+\begin{alertblock}{I Can Statement}
+\textbf{I can} find the LCD of rational expressions and add rational expressions by rewriting with common denominators.
+\end{alertblock}
+
+\vspace{0.3in}
+
+\textbf{TEKS 2A.7F:} Determine the sum of rational expressions with integral exponents of degree one and degree two
+
+\end{frame}
+
+% ===== SLIDE 3: WHY LCD? =====
+\begin{frame}{Why Do We Need a Common Denominator?}
+
+\textbf{You can't add fractions with different denominators!}
+
+\vspace{0.2in}
+
+\begin{alertblock}{WRONG}
+$\dfrac{1}{2} + \dfrac{1}{3} = \dfrac{2}{5}$ \quad \textcolor{red}{\textbf{NO!}}
+
+You can't just add tops and bottoms!
+\end{alertblock}
+
+\vspace{0.2in}
+
+\begin{block}{CORRECT}
+$\dfrac{1}{2} + \dfrac{1}{3} = \dfrac{3}{6} + \dfrac{2}{6} = \dfrac{5}{6}$ \quad \textcolor{green}{\checkmark}
+
+Same denominator $\rightarrow$ add numerators
+\end{block}
+
+\end{frame}
+
+% ===== SLIDE 4: FINDING LCD =====
+\begin{frame}{Finding the LCD}
+
+\begin{block}{LCD = Least Common Denominator}
+The \textbf{smallest} expression that contains ALL factors from each denominator.
+\end{block}
+
+\vspace{0.2in}
+
+\textbf{Steps:}
+\begin{enumerate}
+\item \textbf{Factor} each denominator completely
+\item \textbf{List} each unique factor
+\item \textbf{Use} the highest power of each factor
+\end{enumerate}
+
+\vspace{0.2in}
+
+\textbf{Example:} LCD of $\dfrac{5}{12}$ and $\dfrac{7}{18}$
+\begin{itemize}
+\item $12 = 2^2 \cdot 3$
+\item $18 = 2 \cdot 3^2$
+\item LCD $= 2^2 \cdot 3^2 = 36$
+\end{itemize}
+
+\end{frame}
+
+% ===== SLIDE 5: THE PROCESS =====
+\begin{frame}{The Process: Adding Rational Expressions}
+
+\begin{block}{Steps}
+\begin{enumerate}
+\item \textbf{FACTOR} all denominators completely
+\item \textbf{FIND LCD} -- each factor to highest power
+\item \textbf{REWRITE} each fraction with LCD
+\item \textbf{ADD} the numerators (keep LCD as denominator)
+\item \textbf{SIMPLIFY} if possible
+\end{enumerate}
+\end{block}
+
+\vspace{0.2in}
+
+\begin{alertblock}{Key Idea}
+Multiply top AND bottom by what's \textbf{missing} from the LCD!
+\end{alertblock}
+
+\end{frame}
+
+% ===== SLIDE 6: EXAMPLE 1 =====
+\begin{frame}{Example 1: Numerical Review}
+
+\textbf{Add:} $\dfrac{2}{9} + \dfrac{5}{6}$
+
+\vspace{0.15in}
+
+\textbf{Step 1: Factor:} $9 = 3^2$ \quad $6 = 2 \cdot 3$
+
+\textbf{Step 2: LCD:} $= 2 \cdot 3^2 = 18$
+
+\textbf{Step 3: Rewrite:}
+$$\dfrac{2}{9} \cdot \dfrac{2}{2} + \dfrac{5}{6} \cdot \dfrac{3}{3} = \dfrac{4}{18} + \dfrac{15}{18}$$
+
+\textbf{Step 4: Add:}
+$$= \dfrac{4 + 15}{18} = \dfrac{19}{18}$$
+
+\end{frame}
+
+% ===== SLIDE 7: EXAMPLE 2 =====
+\begin{frame}{Example 2: Monomial Denominators}
+
+\textbf{Add:} $\dfrac{3}{x} + \dfrac{5}{x^2}$
+
+\vspace{0.15in}
+
+\textbf{Step 1: Factor:} $x$ and $x^2$
+
+\textbf{Step 2: LCD:} $= x^2$ (highest power)
+
+\textbf{Step 3: Rewrite:}
+$$\dfrac{3}{x} \cdot \dfrac{x}{x} + \dfrac{5}{x^2} = \dfrac{3x}{x^2} + \dfrac{5}{x^2}$$
+
+\textbf{Step 4: Add:}
+$$= \dfrac{3x + 5}{x^2}, \quad x \neq 0$$
+
+\end{frame}
+
+% ===== SLIDE 8: EXAMPLE 3 =====
+\begin{frame}{Example 3: Different Linear Denominators}
+
+\textbf{Add:} $\dfrac{3}{x+2} + \dfrac{5}{x-1}$
+
+\vspace{0.1in}
+
+\textbf{Step 1: Factor:} Already factored! No common factors.
+
+\textbf{Step 2: LCD:} $= (x+2)(x-1)$
+
+\textbf{Step 3: Rewrite:}
+$$\dfrac{3(x-1)}{(x+2)(x-1)} + \dfrac{5(x+2)}{(x+2)(x-1)}$$
+
+\textbf{Step 4: Add numerators:}
+$$= \dfrac{3(x-1) + 5(x+2)}{(x+2)(x-1)} = \dfrac{3x - 3 + 5x + 10}{(x+2)(x-1)}$$
+
+$$= \dfrac{8x + 7}{(x+2)(x-1)}, \quad x \neq -2, 1$$
+
+\end{frame}
+
+% ===== SLIDE 9: EXAMPLE 4 =====
+\begin{frame}{Example 4: One Contains the Other}
+
+\textbf{Add:} $\dfrac{x}{x+3} + \dfrac{2}{x^2+3x}$
+
+\vspace{0.1in}
+
+\textbf{Step 1: Factor:} $x^2 + 3x = x(x+3)$
+
+\textbf{Step 2: LCD:} $= x(x+3)$ \quad (bigger one has both factors!)
+
+\textbf{Step 3: Rewrite:}
+$$\dfrac{x}{x+3} \cdot \dfrac{x}{x} + \dfrac{2}{x(x+3)} = \dfrac{x^2}{x(x+3)} + \dfrac{2}{x(x+3)}$$
+
+\textbf{Step 4: Add:}
+$$= \dfrac{x^2 + 2}{x(x+3)}, \quad x \neq 0, -3$$
+
+\end{frame}
+
+% ===== SLIDE 10: COMMON MISTAKES =====
+\begin{frame}{Common Mistakes to Avoid}
+
+\begin{alertblock}{Mistake \#1: Adding Tops AND Bottoms}
+$\dfrac{2}{x+1} + \dfrac{3}{x+2} \neq \dfrac{5}{2x+3}$ \quad \textcolor{red}{\textbf{NO!}}
+
+You need a common denominator first!
+\end{alertblock}
+
+\vspace{0.2in}
+
+\begin{alertblock}{Mistake \#2: Forgetting to Distribute}
+$3(x-1) = 3x - 3$ \quad not \quad $3x - 1$
+
+When you multiply the numerator, distribute to ALL terms!
+\end{alertblock}
+
+\end{frame}
+
+% ===== SLIDE 11: KEY TAKEAWAYS =====
+\begin{frame}{Key Takeaways}
+
+\begin{block}{Remember These!}
+\begin{enumerate}
+\item \textbf{Must have common denominator} to add
+\item \textbf{LCD} = each factor to its highest power
+\item \textbf{Multiply top AND bottom} by what's missing
+\item \textbf{Add numerators only} -- denominator stays the same
+\item \textbf{Simplify} at the end if possible
+\end{enumerate}
+\end{block}
+
+\end{frame}
+
+% ===== SLIDE 12: PRACTICE =====
+\begin{frame}{Practice}
+
+\textbf{Add and state excluded values:}
+
+\vspace{0.2in}
+
+1. $\dfrac{4}{x} + \dfrac{3}{x^2}$
+
+\vspace{0.3in}
+
+2. $\dfrac{2}{x+1} + \dfrac{3}{x-2}$
+
+\vspace{0.3in}
+
+3. $\dfrac{3}{x+4} + \dfrac{2}{x^2+4x}$
+
+\end{frame}
+
+% ===== SLIDE 13: ANSWERS =====
+\begin{frame}{Answers}
+
+1. $\dfrac{4}{x} + \dfrac{3}{x^2} = \dfrac{4x + 3}{x^2}$, \quad $x \neq 0$
+
+\vspace{0.25in}
+
+2. $\dfrac{2}{x+1} + \dfrac{3}{x-2} = \dfrac{2(x-2) + 3(x+1)}{(x+1)(x-2)} = \dfrac{5x - 1}{(x+1)(x-2)}$
+
+$x \neq -1, 2$
+
+\vspace{0.25in}
+
+3. $\dfrac{3}{x+4} + \dfrac{2}{x(x+4)} = \dfrac{3x + 2}{x(x+4)}$, \quad $x \neq 0, -4$
+
+\end{frame}
+
+\end{document}

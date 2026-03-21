@@ -1,0 +1,396 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.5in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{array}
+\usepackage{multicol}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[table]{xcolor}
+
+% Colors
+\definecolor{keyconcept}{RGB}{226,239,218}
+\definecolor{tip}{RGB}{252,228,214}
+\definecolor{cuberootblue}{RGB}{189,215,238}
+\definecolor{cubicgreen}{RGB}{198,239,206}
+\definecolor{spiralgray}{RGB}{240,240,240}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+
+\setlength{\parindent}{0pt}
+
+\newcommand{\cuberoot}[1]{\sqrt[3]{#1}}
+
+\begin{document}
+
+\begin{flushleft}
+\textbf{Unit 6.4: Cubic \& Cube Root Functions} \hfill Name: \underline{\hspace{2in}}
+
+\textbf{Day 1: Parent Functions \& Shapes} \hfill Period: \underline{\hspace{0.8in}}
+\end{flushleft}
+
+\vspace{-0.1in}
+
+%=======================================================
+% SPIRAL REVIEW SECTION
+%=======================================================
+\begin{tcolorbox}[colback=spiralgray, colframe=gray, title=\textbf{Spiral Review: SAT \& TSI Prep}, fonttitle=\bfseries\small]
+\begin{enumerate}[label=\textbf{\arabic*}.]
+    \begin{minipage}{0.32\textwidth}
+        \item \textbf{Factoring:} \\
+        Factor the trinomial completely:
+        \\[0.1in]
+        $x^2 - 2x - 24$
+        \vspace{0.4in}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.32\textwidth}
+        \item \textbf{Absolute Value:} \\
+        Solve for $x$:
+        \\[0.1in]
+        $|2x - 4| = 10$
+        \vspace{0.4in}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.32\textwidth}
+        \item \textbf{Statistics:} \\
+        The set $\{5, 9, 11, x\}$ has a \textbf{mean} of 10. What is the value of $x$?
+        \\[0.1in]
+        \vspace{0.4in}
+    \end{minipage}
+\end{enumerate}
+\end{tcolorbox}
+
+\vspace{0.1in}
+
+\textbf{Part 1: Parent Functions - Complete the tables and sketch the graphs.}
+
+\vspace{0.05in}
+
+\noindent
+\begin{minipage}{0.48\textwidth}
+\textbf{1.} $f(x) = \cuberoot{x}$
+
+\vspace{0.05in}
+\begin{minipage}{0.32\textwidth}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|c|c|}
+\hline
+\rowcolor{cuberootblue!30} $x$ & $y$ \\
+\hline
+$-8$ & \\
+\hline
+$-1$ & \\
+\hline
+$0$ & \\
+\hline
+$1$ & \\
+\hline
+$8$ & \\
+\hline
+\end{tabular}
+\end{minipage}
+\hfill
+\begin{minipage}{0.65\textwidth}
+\begin{tikzpicture}[scale=0.26]
+\draw[gray!50, thin] (-10,-5) grid (10,5);
+\draw[thick, ->] (-10,0) -- (10.5,0) node[right] {\tiny$x$};
+\draw[thick, ->] (0,-5) -- (0,5.5) node[above] {\tiny$y$};
+\foreach \x in {-8,-4,4,8}
+    \draw (\x,0.15) -- (\x,-0.15) node[below, font=\tiny] {\x};
+\foreach \y in {-4,-2,2,4}
+    \draw (0.15,\y) -- (-0.15,\y) node[left, font=\tiny] {\y};
+\end{tikzpicture}
+\end{minipage}
+\end{minipage}
+\hfill
+\begin{minipage}{0.48\textwidth}
+\textbf{2.} $f(x) = x^3$
+
+\vspace{0.05in}
+\begin{minipage}{0.32\textwidth}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|c|c|}
+\hline
+\rowcolor{cubicgreen!30} $x$ & $y$ \\
+\hline
+$-2$ & \\
+\hline
+$-1$ & \\
+\hline
+$0$ & \\
+\hline
+$1$ & \\
+\hline
+$2$ & \\
+\hline
+\end{tabular}
+\end{minipage}
+\hfill
+\begin{minipage}{0.65\textwidth}
+\begin{tikzpicture}[scale=0.26]
+\draw[gray!50, thin] (-5,-10) grid (5,10);
+\draw[thick, ->] (-5,0) -- (5.5,0) node[right] {\tiny$x$};
+\draw[thick, ->] (0,-10) -- (0,10.5) node[above] {\tiny$y$};
+\foreach \x in {-4,-2,2,4}
+    \draw (\x,0.15) -- (\x,-0.15) node[below, font=\tiny] {\x};
+\foreach \y in {-8,-4,4,8}
+    \draw (0.15,\y) -- (-0.15,\y) node[left, font=\tiny] {\y};
+\end{tikzpicture}
+\end{minipage}
+\end{minipage}
+
+\vspace{0.08in}
+
+\begin{tcolorbox}[colback=tip,colframe=orange!70!black,boxsep=1pt,left=3pt,right=3pt,top=2pt,bottom=2pt]
+\small\textbf{Intercept Reminder:} \quad To find the $x$-intercept, set $y = 0$ and solve. \quad To find the $y$-intercept, set $x = 0$ and solve.
+\end{tcolorbox}
+
+\vspace{0.05in}
+
+\textbf{Part 2: Identify the key features of each parent function.}
+
+\vspace{0.05in}
+
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|p{1.1in}|p{2.4in}|p{2.4in}|}
+\hline
+& \textbf{3.} $f(x) = \cuberoot{x}$ (Cube Root) & \textbf{4.} $f(x) = x^3$ (Cubic) \\
+\hline
+\textbf{Domain} & & \\
+\hline
+\textbf{Range} & & \\
+\hline
+\textbf{Intercept(s)} & & \\
+\hline
+\textbf{End Behavior} & As $x \to \infty, y \to$ \underline{\hspace{0.5in}} & As $x \to \infty, y \to$ \underline{\hspace{0.5in}} \\
+\hline
+\end{tabular}
+
+\vspace{0.1in}
+\newpage
+\textbf{Part 3: Which function is it? Write C (Cubic) or CR (Cube Root).}
+
+\vspace{0.08in}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.27]
+
+%% ROW 1 %%
+
+%% Graph 5 - Cube root (wide, increasing)
+\begin{scope}[shift={(0,0)}]
+\draw[gray!50, thin] (-6,-3) grid (6,3);
+\draw[thick, ->] (-6,0) -- (6.5,0);
+\draw[thick, ->] (0,-3) -- (0,3.5);
+\draw[blue, very thick, samples=100, domain=-6:6] plot (\x, {(\x/abs(\x))*abs(\x)^(1/3)});
+\node[font=\small\bfseries] at (0,-4.5) {5. \underline{\hspace{0.35in}}};
+\end{scope}
+
+%% Graph 6 - Cubic (tall, increasing)
+\begin{scope}[shift={(14,0)}]
+\draw[gray!50, thin] (-3,-6) grid (3,6);
+\draw[thick, ->] (-3,0) -- (3.5,0);
+\draw[thick, ->] (0,-6) -- (0,6.5);
+\draw[green!50!black, very thick, domain=-1.8:1.8, samples=50] plot (\x, {(\x)^3});
+\node[font=\small\bfseries] at (0,-7.5) {6. \underline{\hspace{0.35in}}};
+\end{scope}
+
+%% Graph 7 - Reflected Cubic (tall, decreasing)
+\begin{scope}[shift={(28,0)}]
+\draw[gray!50, thin] (-3,-6) grid (3,6);
+\draw[thick, ->] (-3,0) -- (3.5,0);
+\draw[thick, ->] (0,-6) -- (0,6.5);
+\draw[purple, very thick, domain=-1.8:1.8, samples=50] plot (\x, {-(\x)^3});
+\node[font=\small\bfseries] at (0,-7.5) {7. \underline{\hspace{0.35in}}};
+\end{scope}
+
+%% Graph 8 - Cube root (wide, increasing) - slightly different style
+\begin{scope}[shift={(42,0)}]
+\draw[gray!50, thin] (-6,-3) grid (6,3);
+\draw[thick, ->] (-6,0) -- (6.5,0);
+\draw[thick, ->] (0,-3) -- (0,3.5);
+\draw[orange!80!black, very thick] (-6,-1.8) .. controls (-4,-1.6) and (-2,-1.3) .. (-1,-1)
+    .. controls (-0.3,-0.4) .. (0,0)
+    .. controls (0.3,0.4) .. (1,1)
+    .. controls (2,1.3) and (4,1.6) .. (6,1.8);
+\node[font=\small\bfseries] at (0,-4.5) {8. \underline{\hspace{0.35in}}};
+\end{scope}
+
+\end{tikzpicture}
+\end{center}
+
+\vspace{0.1in}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.25]
+
+%% ROW 2 %%
+
+%% Graph 9 - Cubic (tall, increasing) - different color
+\begin{scope}[shift={(0,0)}]
+\draw[gray!50, thin] (-3,-6) grid (3,6);
+\draw[thick, ->] (-3,0) -- (3.5,0);
+\draw[thick, ->] (0,-6) -- (0,6.5);
+\draw[red!70!black, very thick, domain=-1.8:1.8, samples=50] plot (\x, {(\x)^3});
+\node[font=\small\bfseries] at (0,-7.5) {9. \underline{\hspace{0.35in}}};
+\end{scope}
+
+%% Graph 10 - Reflected Cube root (wide, decreasing)
+\begin{scope}[shift={(14,0)}]
+\draw[gray!50, thin] (-6,-3) grid (6,3);
+\draw[thick, ->] (-6,0) -- (6.5,0);
+\draw[thick, ->] (0,-3) -- (0,3.5);
+\draw[teal, very thick] (-6,1.8) .. controls (-4,1.6) and (-2,1.3) .. (-1,1)
+    .. controls (-0.3,0.4) .. (0,0)
+    .. controls (0.3,-0.4) .. (1,-1)
+    .. controls (2,-1.3) and (4,-1.6) .. (6,-1.8);
+\node[font=\small\bfseries] at (0,-4.5) {10. \underline{\hspace{0.35in}}};
+\end{scope}
+
+%% Graph 11 - Cube root (wide)
+\begin{scope}[shift={(28,0)}]
+\draw[gray!50, thin] (-6,-3) grid (6,3);
+\draw[thick, ->] (-6,0) -- (6.5,0);
+\draw[thick, ->] (0,-3) -- (0,3.5);
+\draw[violet, very thick] (-6,-1.8) .. controls (-4,-1.6) and (-2,-1.3) .. (-1,-1)
+    .. controls (-0.3,-0.4) .. (0,0)
+    .. controls (0.3,0.4) .. (1,1)
+    .. controls (2,1.3) and (4,1.6) .. (6,1.8);
+\node[font=\small\bfseries] at (0,-4.5) {11. \underline{\hspace{0.35in}}};
+\end{scope}
+
+%% Graph 12 - Reflected Cubic (tall, decreasing)
+\begin{scope}[shift={(42,0)}]
+\draw[gray!50, thin] (-3,-6) grid (3,6);
+\draw[thick, ->] (-3,0) -- (3.5,0);
+\draw[thick, ->] (0,-6) -- (0,6.5);
+\draw[cyan!70!black, very thick, domain=-1.8:1.8, samples=50] plot (\x, {-(\x)^3});
+\node[font=\small\bfseries] at (0,-7.5) {12. \underline{\hspace{0.35in}}};
+\end{scope}
+
+\end{tikzpicture}
+\end{center}
+
+\vspace{0.01in}
+
+\textbf{Part 4: The Big Distinction} --- Fill in the blanks.
+
+\vspace{0.05in}
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|c|c|c|}
+\hline
+& \textbf{Cube Root} $\cuberoot{x}$ & \textbf{Cubic} $x^3$ \\
+\hline
+\textbf{13.} When $x$ gets BIG... & $y$ grows \textbf{slowly} (Wide) & $y$ grows \textbf{fast} (Tall) \\
+\hline
+\textbf{14.} Shape & \underline{\hspace{0.7in}} ``S'' & \underline{\hspace{0.7in}} ``S'' \\
+\hline
+\end{tabular}
+\end{center}
+
+\vspace{0.1in}
+
+%=======================================================
+% IDENTIFY SECTION
+%=======================================================
+\textbf{Part 5: Match the Equation to the Graph. Find the intercepts.}
+
+\vspace{0.05in}
+\textit{Look at the shape (Tall vs Wide) AND the "Center Point" to match them!}
+
+\vspace{0.1in}
+
+% Equation Bank
+\begin{center}
+\begin{tabular}{cccc}
+\textbf{A)} $y = (x+1)^3 + 2$\hspace{.5in} & 
+\textbf{B)} $y = \cuberoot{x-2} - 1$ & 
+\hspace{.5in}\textbf{C)} $y = -x^3$ & 
+\hspace{.5in}\textbf{D)} $y = -\cuberoot{x}$\hspace{.5in}
+\end{tabular}
+\end{center}
+
+\vspace{0.1in}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.28]
+
+%% Graph 15 - Shifted cube root (wide) - center at (2, -1)
+\begin{scope}[shift={(0,0)}]
+\draw[gray!50, thin] (-6,-5) grid (10,3);
+\draw[thick, ->] (-6,0) -- (10.5,0);
+\draw[thick, ->] (0,-5) -- (0,3.5);
+\draw[blue, very thick] (-6,-3) .. controls (-4,-2.8) and (-1,-2.4) .. (1,-2)
+    .. controls (1.7,-1.4) .. (2,-1)
+    .. controls (2.3,-0.6) .. (3,0)
+    .. controls (5,0.4) and (8,0.8) .. (10,1);
+\fill[red] (2,-1) circle (5pt);
+\node[font=\small\bfseries] at (2,-6.5) {15. \underline{\hspace{0.4in}}};
+\end{scope}
+
+%% Graph 16 - Shifted cubic (tall) - inflection at (-1, 2)
+\begin{scope}[shift={(18,0)}]
+\draw[gray!50, thin] (-5,-6) grid (3,10);
+\draw[thick, ->] (-5,0) -- (3.5,0);
+\draw[thick, ->] (0,-6) -- (0,10.5);
+\draw[green!50!black, very thick] (-3,-6) .. controls (-2.8,-4) and (-2.4,-1) .. (-2,1)
+    .. controls (-1.4,1.7) .. (-1,2)
+    .. controls (-0.6,2.3) .. (0,3)
+    .. controls (0.4,5) and (0.8,8) .. (1,10);
+\fill[red] (-1,2) circle (5pt);
+\node[font=\small\bfseries] at (-1,-7.5) {16. \underline{\hspace{0.4in}}};
+\end{scope}
+
+%% Graph 17 - Reflected cube root (decreasing, wide)
+\begin{scope}[shift={(32,0)}]
+\draw[gray!50, thin] (-8,-4) grid (8,4);
+\draw[thick, ->] (-8,0) -- (8.5,0);
+\draw[thick, ->] (0,-4) -- (0,4.5);
+\draw[purple, very thick] (-8,2) .. controls (-6,1.8) and (-3,1.4) .. (-1,1)
+    .. controls (-0.3,0.4) .. (0,0)
+    .. controls (0.3,-0.4) .. (1,-1)
+    .. controls (3,-1.4) and (6,-1.8) .. (8,-2);
+\fill[red] (0,0) circle (5pt);
+\node[font=\small\bfseries] at (0,-5.5) {17. \underline{\hspace{0.4in}}};
+\end{scope}
+
+%% Graph 18 - Reflected cubic (decreasing, tall)
+\begin{scope}[shift={(50,0)}]
+\draw[gray!50, thin] (-4,-8) grid (4,8);
+\draw[thick, ->] (-4,0) -- (4.5,0);
+\draw[thick, ->] (0,-8) -- (0,8.5);
+\draw[blue, very thick] (-2,8) .. controls (-1.8,6) and (-1.4,3) .. (-1,1)
+    .. controls (-0.4,0.3) .. (0,0)
+    .. controls (0.4,-0.3) .. (1,-1)
+    .. controls (1.4,-3) and (1.8,-6) .. (2,-8);
+\fill[red] (0,0) circle (5pt);
+\node[font=\small\bfseries] at (0,-9.5) {18. \underline{\hspace{0.4in}}};
+\end{scope}
+
+\end{tikzpicture}
+\end{center}
+
+\vspace{0.1in}
+
+\textbf{Find the $x$- and $y$-intercepts for each equation above:}
+
+\vspace{0.05in}
+
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+& \textbf{A)} $y = (x+1)^3 + 2$ & \textbf{B)} $y = \cuberoot{x-2} - 1$ & \textbf{C)} $y = -x^3$ & \textbf{D)} $y = -\cuberoot{x}$ \\
+\hline
+$x$-int & & & & \\
+\hline
+$y$-int & & & & \\
+\hline
+\end{tabular}
+
+\end{document}

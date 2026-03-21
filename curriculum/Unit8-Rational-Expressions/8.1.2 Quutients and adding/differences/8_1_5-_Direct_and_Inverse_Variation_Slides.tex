@@ -1,0 +1,294 @@
+\documentclass[handout]{beamer}
+\usetheme{Madrid}
+\usecolortheme{seahorse}
+\usepackage{amsmath, amssymb}
+\usepackage{array}
+
+% Remove navigation symbols
+\setbeamertemplate{navigation symbols}{}
+
+% Custom colors
+\definecolor{lightgreen}{RGB}{226,239,217}
+\definecolor{lightyellow}{RGB}{255,242,204}
+\definecolor{lightblue}{RGB}{222,234,246}
+
+\title{8.1.5 -- Direct \& Inverse Variation}
+\subtitle{On-Level Algebra 2}
+\author{}
+\date{}
+
+\begin{document}
+
+% ===== SLIDE 1: TITLE =====
+\begin{frame}
+\titlepage
+\end{frame}
+
+% ===== SLIDE 2: OBJECTIVE =====
+\begin{frame}{Today's Objective}
+
+\begin{alertblock}{I Can Statement}
+\textbf{I can} distinguish between direct and inverse variation, write equations, and solve variation problems.
+\end{alertblock}
+
+\vspace{0.3in}
+
+\textbf{TEKS 2A.6L:} Formulate and solve equations involving inverse variation
+
+\end{frame}
+
+% ===== SLIDE 3: TWO TYPES =====
+\begin{frame}{Two Types of Variation}
+
+\begin{columns}
+\begin{column}{0.48\textwidth}
+\begin{block}{\textbf{DIRECT Variation}}
+$$y = kx$$
+As $x$ increases, $y$ increases
+
+``$y$ varies directly with $x$''
+
+\textbf{Example:} Pay = rate $\times$ hours
+\end{block}
+\end{column}
+
+\begin{column}{0.48\textwidth}
+\begin{block}{\textbf{INVERSE Variation}}
+$$y = \frac{k}{x}$$
+As $x$ increases, $y$ decreases
+
+``$y$ varies inversely with $x$''
+
+\textbf{Example:} Time = distance $\div$ speed
+\end{block}
+\end{column}
+\end{columns}
+
+\vspace{0.2in}
+
+\begin{alertblock}{$k$ = Constant of Variation}
+Find $k$ first, then write the equation!
+\end{alertblock}
+
+\end{frame}
+
+% ===== SLIDE 4: HOW TO TELL THEM APART =====
+\begin{frame}{How to Tell Them Apart}
+
+\begin{block}{Listen for Key Words}
+\begin{tabular}{|l|c|c|}
+\hline
+\textbf{If you hear...} & \textbf{Type} & \textbf{Equation} \\
+\hline
+``varies directly'' & Direct & $y = kx$ \\
+\hline
+``varies inversely'' & Inverse & $y = \dfrac{k}{x}$ \\[0.1in]
+\hline
+\end{tabular}
+\end{block}
+
+\vspace{0.2in}
+
+\begin{block}{Look at the Pattern}
+\begin{tabular}{|l|c|}
+\hline
+\textbf{Pattern} & \textbf{Type} \\
+\hline
+$x$ goes up, $y$ goes up & Direct \\
+\hline
+$x$ goes up, $y$ goes down & Inverse \\
+\hline
+\end{tabular}
+\end{block}
+
+\end{frame}
+
+% ===== SLIDE 5: DIRECT VARIATION EXAMPLE =====
+\begin{frame}{Example 1: Direct Variation}
+
+\textbf{If $y$ varies directly with $x$, and $y = 12$ when $x = 4$, find $y$ when $x = 7$.}
+
+\vspace{0.15in}
+
+\textbf{Step 1: Find $k$}
+$$y = kx \quad \Rightarrow \quad 12 = k(4) \quad \Rightarrow \quad k = 3$$
+
+\vspace{0.1in}
+
+\textbf{Step 2: Write the equation}
+$$y = 3x$$
+
+\vspace{0.1in}
+
+\textbf{Step 3: Find $y$ when $x = 7$}
+$$y = 3(7) = 21$$
+
+\vspace{0.1in}
+
+\textbf{Answer:} $y = 21$
+
+\end{frame}
+
+% ===== SLIDE 6: INVERSE VARIATION EXAMPLE =====
+\begin{frame}{Example 2: Inverse Variation}
+
+\textbf{If $y$ varies inversely with $x$, and $y = 6$ when $x = 4$, find $y$ when $x = 8$.}
+
+\vspace{0.15in}
+
+\textbf{Step 1: Find $k$}
+$$y = \frac{k}{x} \quad \Rightarrow \quad 6 = \frac{k}{4} \quad \Rightarrow \quad k = 24$$
+
+\vspace{0.1in}
+
+\textbf{Step 2: Write the equation}
+$$y = \frac{24}{x}$$
+
+\vspace{0.1in}
+
+\textbf{Step 3: Find $y$ when $x = 8$}
+$$y = \frac{24}{8} = 3$$
+
+\vspace{0.1in}
+
+\textbf{Check:} $x$ doubled (4 to 8), $y$ halved (6 to 3). Inverse! $\checkmark$
+
+\end{frame}
+
+% ===== SLIDE 7: WORD PROBLEM =====
+\begin{frame}{Example 3: Word Problem}
+
+\textbf{The time $t$ to drive a fixed distance varies inversely with speed $s$. If it takes 4 hours at 60 mph, how long at 80 mph?}
+
+\vspace{0.15in}
+
+\textbf{Step 1: Identify type} -- ``varies inversely'' $\Rightarrow$ $t = \dfrac{k}{s}$
+
+\vspace{0.1in}
+
+\textbf{Step 2: Find $k$}
+$$4 = \frac{k}{60} \quad \Rightarrow \quad k = 240$$
+
+\vspace{0.1in}
+
+\textbf{Step 3: Solve}
+$$t = \frac{240}{80} = 3 \text{ hours}$$
+
+\vspace{0.1in}
+
+\textbf{Check:} Faster speed $\rightarrow$ less time. Makes sense! $\checkmark$
+
+\end{frame}
+
+% ===== SLIDE 8: CONSTANT CHECK =====
+\begin{frame}{Quick Check: Ratio vs. Product}
+
+\begin{block}{Direct Variation: $\dfrac{y}{x} = k$ (constant ratio)}
+\begin{tabular}{|c|c|c|}
+\hline
+$x$ & $y$ & $\dfrac{y}{x}$ \\
+\hline
+2 & 6 & 3 \\
+4 & 12 & 3 \\
+5 & 15 & 3 \\
+\hline
+\end{tabular}
+\quad Same ratio = Direct!
+\end{block}
+
+\vspace{0.15in}
+
+\begin{block}{Inverse Variation: $xy = k$ (constant product)}
+\begin{tabular}{|c|c|c|}
+\hline
+$x$ & $y$ & $xy$ \\
+\hline
+2 & 12 & 24 \\
+4 & 6 & 24 \\
+8 & 3 & 24 \\
+\hline
+\end{tabular}
+\quad Same product = Inverse!
+\end{block}
+
+\end{frame}
+
+% ===== SLIDE 9: REAL WORLD EXAMPLES =====
+\begin{frame}{Real-World Examples}
+
+\begin{block}{Direct Variation}
+\begin{itemize}
+\item Hours worked and pay earned
+\item Distance traveled and gas used
+\item Number of items and total cost
+\end{itemize}
+\end{block}
+
+\vspace{0.2in}
+
+\begin{block}{Inverse Variation}
+\begin{itemize}
+\item Speed and travel time (fixed distance)
+\item Number of workers and time to finish
+\item Number of people and cost per person (splitting a bill)
+\end{itemize}
+\end{block}
+
+\end{frame}
+
+% ===== SLIDE 10: KEY TAKEAWAYS =====
+\begin{frame}{Key Takeaways}
+
+\begin{block}{Remember These!}
+\begin{enumerate}
+\item \textbf{Direct:} $y = kx$ (ratio is constant)
+\item \textbf{Inverse:} $y = \dfrac{k}{x}$ (product is constant)
+\item \textbf{Find $k$ first} using given values
+\item \textbf{Write the equation} before solving
+\item \textbf{Check your answer} -- does the pattern match?
+\end{enumerate}
+\end{block}
+
+\end{frame}
+
+% ===== SLIDE 11: PRACTICE =====
+\begin{frame}{Practice}
+
+\textbf{Solve:}
+
+\vspace{0.15in}
+
+1. If $y$ varies directly with $x$, and $y = 20$ when $x = 5$, find $y$ when $x = 8$.
+
+\vspace{0.25in}
+
+2. If $y$ varies inversely with $x$, and $y = 10$ when $x = 3$, find $y$ when $x = 6$.
+
+\vspace{0.25in}
+
+3. The time to paint a house varies inversely with the number of painters. If 4 painters take 6 days, how long will 8 painters take?
+
+\end{frame}
+
+% ===== SLIDE 12: ANSWERS =====
+\begin{frame}{Answers}
+
+1. Direct: $y = kx$, so $20 = 5k$, $k = 4$
+
+$y = 4x$, so when $x = 8$: $y = 32$
+
+\vspace{0.2in}
+
+2. Inverse: $y = \dfrac{k}{x}$, so $10 = \dfrac{k}{3}$, $k = 30$
+
+$y = \dfrac{30}{x}$, so when $x = 6$: $y = 5$
+
+\vspace{0.2in}
+
+3. Inverse: $t = \dfrac{k}{p}$, so $6 = \dfrac{k}{4}$, $k = 24$
+
+$t = \dfrac{24}{p}$, so when $p = 8$: $t = 3$ days
+
+\end{frame}
+
+\end{document}

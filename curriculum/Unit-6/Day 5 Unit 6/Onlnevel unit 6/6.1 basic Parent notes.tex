@@ -1,0 +1,198 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.6in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{array}
+\usepackage{fancyhdr}
+
+\definecolor{keyconcept}{RGB}{226,239,218}
+\definecolor{tip}{RGB}{252,228,214}
+\definecolor{challenge}{RGB}{250,242,250}
+\definecolor{cuberootblue}{RGB}{189,215,238}
+\definecolor{cubicgreen}{RGB}{198,239,206}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+
+\setlength{\parindent}{0pt}
+
+\newcommand{\cuberoot}[1]{\sqrt[3]{#1}}
+
+\begin{document}
+
+\begin{flushleft}
+\textbf{Unit 6: Cubic \& Cube Root Functions} \hfill Name: \underline{\hspace{2in}}
+\end{flushleft}
+
+\begin{center}
+\textbf{\Large Day 5: Parent Functions}
+\end{center}
+
+\vspace{-0.1in}
+
+\begin{tcolorbox}[colback=tip,colframe=red!50!black,boxsep=2pt,left=3pt,right=3pt,top=2pt,bottom=2pt]
+\small\textbf{Strategic X-Values:} Use \textbf{perfect cubes} (0, 1, 8) and their cube roots (0, 1, 2) — all integer points!
+\end{tcolorbox}
+
+\vspace{0.1in}
+
+%% SIDE BY SIDE PARENT FUNCTIONS %%
+\begin{minipage}{0.48\textwidth}
+\begin{tcolorbox}[colback=cuberootblue,colframe=blue!50!black,title=\small Cube Root: $f(x) = \cuberoot{x}$,boxsep=2pt,left=3pt,right=3pt]
+
+\vspace{0.05in}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|c|c|}
+\hline
+$x$ & $y$ \\
+\hline
+$-8$ & \\
+\hline
+$-1$ & \\
+\hline
+$0$ & \\
+\hline
+$1$ & \\
+\hline
+$8$ & \\
+\hline
+\end{tabular}
+
+\vspace{0.1in}
+\begin{center}
+\begin{tikzpicture}[scale=0.28]
+\draw[gray!50, thin] (-10,-4) grid (10,4);
+\draw[thick, ->] (-10,0) -- (10.5,0) node[right] {\tiny$x$};
+\draw[thick, ->] (0,-4) -- (0,4.5) node[above] {\tiny$y$};
+\foreach \x in {-8,-4,4,8}
+    \draw (\x,0.15) -- (\x,-0.15) node[below, font=\tiny] {\x};
+\foreach \y in {-2,2}
+    \draw (0.15,\y) -- (-0.15,\y) node[left, font=\tiny] {\y};
+\end{tikzpicture}
+\end{center}
+
+\small $x$: 1, 8 $\to$ $y$: 1, 2 \hfill \textbf{WIDE ``S''}
+\end{tcolorbox}
+\end{minipage}
+\hfill
+\begin{minipage}{0.48\textwidth}
+\begin{tcolorbox}[colback=cubicgreen,colframe=green!50!black,title=\small Cubic: $f(x) = x^3$,boxsep=2pt,left=3pt,right=3pt]
+
+\vspace{0.05in}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|c|c|}
+\hline
+$x$ & $y$ \\
+\hline
+$-2$ & \\
+\hline
+$-1$ & \\
+\hline
+$0$ & \\
+\hline
+$1$ & \\
+\hline
+$2$ & \\
+\hline
+\end{tabular}
+
+\vspace{0.1in}
+\begin{center}
+\begin{tikzpicture}[scale=0.28]
+\draw[gray!50, thin] (-4,-10) grid (4,10);
+\draw[thick, ->] (-4,0) -- (4.5,0) node[right] {\tiny$x$};
+\draw[thick, ->] (0,-10) -- (0,10.5) node[above] {\tiny$y$};
+\foreach \x in {-2,2}
+    \draw (\x,0.15) -- (\x,-0.15) node[below, font=\tiny] {\x};
+\foreach \y in {-8,-4,4,8}
+    \draw (0.15,\y) -- (-0.15,\y) node[left, font=\tiny] {\y};
+\end{tikzpicture}
+\end{center}
+
+\small $x$: 1, 2 $\to$ $y$: 1, 8 \hfill \textbf{TALL ``S''}
+\end{tcolorbox}
+\end{minipage}
+
+\vspace{0.15in}
+
+%% KEY FEATURES TABLE %%
+\begin{tcolorbox}[colback=keyconcept,colframe=green!50!black,title=Key Features,boxsep=2pt,left=3pt,right=3pt]
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{|p{1.1in}|p{2.3in}|p{2.3in}|}
+\hline
+\textbf{Feature} & \textbf{Cube Root:} $f(x) = \cuberoot{x}$ & \textbf{Cubic:} $f(x) = x^3$ \\
+\hline
+\textbf{Domain} & & \\
+\hline
+\textbf{Range} & & \\
+\hline
+\textbf{Intercept(s)} & & \\
+\hline
+\textbf{Symmetry} & & \\
+\hline
+\textbf{Max / Min} & & \\
+\hline
+\end{tabular}
+\end{tcolorbox}
+
+\vspace{0.15in}
+
+%% THE BIG DISTINCTION %%
+\begin{tcolorbox}[colback=tip,colframe=red!50!black,title=THE BIG DISTINCTION: How to Tell Them Apart,boxsep=2pt,left=3pt,right=3pt]
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|c|c|c|}
+\hline
+& \textbf{Cube Root} $\cuberoot{x}$ & \textbf{Cubic} $x^3$ \\
+\hline
+\textbf{Pattern} & $x$: 1, 8 $\longrightarrow$ $y$: 1, 2 & $x$: 1, 2 $\longrightarrow$ $y$: 1, 8 \\
+\hline
+\textbf{Near origin} & Steep (changes fast) & Flat (changes slow) \\
+\hline
+\textbf{Far from origin} & Flat (levels off) & Steep (shoots up/down) \\
+\hline
+\textbf{Personality} & \textit{Laid-back}---starts strong, then chills & \textit{Greedy}---starts slow, then explodes \\
+\hline
+\end{tabular}
+\end{center}
+
+\vspace{0.1in}
+\textbf{Memory trick:} The \textbf{8 is always with the cubing}.
+\begin{itemize}
+    \item Cube root: 8 goes IN, 2 comes OUT---because $\cuberoot{8} = 2$
+    \item Cubic: 2 goes IN, 8 comes OUT---because $2^3 = 8$
+\end{itemize}
+\end{tcolorbox}
+
+\vspace{0.1in}
+
+\begin{tcolorbox}[colback=challenge,colframe=purple!50!black,title=\small Extension (Advanced): Odd Functions\, Concavity\, and More,boxsep=2pt,left=3pt,right=3pt]
+\small
+
+\textbf{Odd Function Property:} Both parent functions are \textbf{odd}, meaning $f(-x) = -f(x)$.
+
+\textit{Check it:} If $f(x) = x^3$, then $f(-2) = (-2)^3 = -8$ and $-f(2) = -(2^3) = -8$ \checkmark
+
+\vspace{0.08in}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|p{1.2in}|p{2.2in}|p{2.2in}|}
+\hline
+& \textbf{Cube Root} $\cuberoot{x}$ & \textbf{Cubic} $x^3$ \\
+\hline
+\textbf{End Behavior} & As $x \to -\infty$, $f(x) \to$ \underline{\hspace{0.35in}} & As $x \to -\infty$, $f(x) \to$ \underline{\hspace{0.35in}} \\
+& As $x \to \infty$, $f(x) \to$ \underline{\hspace{0.35in}} & As $x \to \infty$, $f(x) \to$ \underline{\hspace{0.35in}} \\
+\hline
+\textbf{Inc / Dec} & & \\
+\hline
+\textbf{Concavity} & Left of 0: \underline{\hspace{0.5in}} (up/down) & Left of 0: \underline{\hspace{0.5in}} (up/down) \\
+& Right of 0: \underline{\hspace{0.5in}} (up/down) & Right of 0: \underline{\hspace{0.5in}} (up/down) \\
+\hline
+\textbf{Key Point} & Center (Inflection) Point: \underline{\hspace{0.4in}} & Inflection Point: \underline{\hspace{0.4in}} \\
+\hline
+\end{tabular}
+\end{tcolorbox}
+
+\end{document}

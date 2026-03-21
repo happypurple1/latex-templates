@@ -1,0 +1,756 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{array}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{tcolorbox}
+\usepackage{tabularx}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5em}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{TSIA2 Math Prep Packet}
+\rhead{Name:\ \underline{\hspace{2.4in}}}
+\cfoot{\thepage}
+
+\newcommand{\DayTitle}[1]{\vspace{0.2em}\hrule\vspace{0.5em}{\Large \textbf{#1}}\vspace{0.2em}\hrule\vspace{0.6em}}
+\newcommand{\SectionTitle}[1]{{\large \textbf{#1}}\vspace{0.3em}}
+\newcommand{\workspace}[1]{\vspace{#1}}
+\newcommand{\answerline}{\underline{\hspace{1.5in}}}
+\newcommand{\calcnote}{\hfill{\footnotesize\textit{(basic calc OK)}}}
+
+% Boxed note environment
+\newtcolorbox{notebox}{
+  colback=white,
+  colframe=black,
+  boxrule=0.8pt,
+  left=6pt, right=6pt, top=4pt, bottom=4pt
+}
+
+\begin{document}
+
+% ===================== COVER PAGE =====================
+\thispagestyle{empty}
+\begin{center}
+{\Huge \textbf{TSIA2 Math Prep Packet}}\\[0.3em]
+{\Large 5-Day Intensive Review}\\[1.5em]
+\end{center}
+
+\begin{tabularx}{\textwidth}{X X}
+\textbf{Student Name:} \underline{\hspace{2in}} & \textbf{Teacher:} \underline{\hspace{2in}} \\[1em]
+\textbf{Class/Period:} \underline{\hspace{2in}} & \textbf{Dates:} \underline{\hspace{2in}} \\
+\end{tabularx}
+
+\vspace{1em}
+\begin{notebox}
+\textbf{What is the TSIA2?}\\[0.3em]
+The Texas Success Initiative Assessment 2.0 is a test you \textbf{must pass} to take college-level math courses. It tests four areas:
+\begin{enumerate}[label=\arabic*., leftmargin=1.5em, itemsep=0.2em]
+\item \textbf{Quantitative Reasoning} --- fractions, percents, proportions, expressions
+\item \textbf{Algebraic Reasoning} --- solving equations, factoring, functions, systems, exponentials
+\item \textbf{Geometric \& Spatial Reasoning} --- area, volume, Pythagorean theorem, basic trig
+\item \textbf{Probabilistic \& Statistical Reasoning} --- mean, median, probability, reading graphs
+\end{enumerate}
+\end{notebox}
+
+\vspace{0.8em}
+\begin{notebox}
+\textbf{Calculator Policy:} You may use a \textbf{basic calculator} (add, subtract, multiply, divide) on some questions. No graphing calculators. Not every question allows a calculator.\\[0.4em]
+\textbf{Important:} On the real TSI, once you submit an answer, \textbf{you cannot go back and change it}. There is no time limit, so take your time on each question.\\[0.4em]
+\textbf{Directions:} Show your work where instructed. Write clearly. If you get stuck on a \textit{practice} problem, circle it and move on---but remember, on test day you must answer each question before moving forward.
+\end{notebox}
+
+\vspace{1em}
+\textbf{Daily Score Tracker:}\\[0.3em]
+\begin{tabular}{|l|c|c|c|}
+\hline
+& \textbf{Warm-Up} & \textbf{Practice} & \textbf{Exit Ticket} \\
+\hline
+Day 1: Number Sense + Equations & \hspace{0.6in}/5 & \hspace{0.6in}/9 & \hspace{0.6in}/2 \\
+\hline
+Day 2: Factoring + Systems & \hspace{0.6in}/5 & \hspace{0.6in}/9 & \hspace{0.6in}/2 \\
+\hline
+Day 3: Functions + Exponentials & \hspace{0.6in}/5 & \hspace{0.6in}/9 & \hspace{0.6in}/3 \\
+\hline
+Day 4: Geometry, Trig + Data & \hspace{0.6in}/5 & \hspace{0.6in}/10 & \hspace{0.6in}/3 \\
+\hline
+Day 5: Mixed Practice (Mock TSI) & \multicolumn{3}{c|}{\hspace{1in}/20} \\
+\hline
+\end{tabular}
+
+\newpage
+
+% ===================== DAY 1 =====================
+\DayTitle{Day 1 --- Number Sense + Linear Equations}
+
+\SectionTitle{A) Warm-Up \textnormal{\textit{(answers only --- 5 minutes)}}}
+
+\begin{enumerate}[label=\arabic*), itemsep=0.6em]
+\item $\dfrac{3}{4}+\dfrac{1}{8}=$ \answerline
+\item $18\%$ of $50=$ \answerline
+\item Simplify: $3(2x-5)+4=$ \answerline
+\item Solve: $x-7=19 \qquad x=$ \answerline
+\item $2^3+4(6-2)=$ \answerline
+\end{enumerate}
+
+\vspace{0.8em}
+\SectionTitle{B) Mini-Lesson Notes \textnormal{\textit{(copy these --- follow along with teacher)}}}
+
+\begin{notebox}
+\textbf{Rule 1: Fractions}\\
+To add/subtract fractions $\rightarrow$ get a \textbf{common denominator}, then add/subtract numerators.\\
+Example: $\dfrac{3}{4}+\dfrac{1}{8}=\dfrac{6}{8}+\dfrac{1}{8}=\dfrac{7}{8}$
+
+\vspace{0.5em}
+\textbf{Rule 2: Percents}\\
+``of'' means \textbf{multiply}. Convert percent to decimal first: $p\%=\dfrac{p}{100}$\\
+Example: $25\%$ of $\$130 = 0.25 \times 130 = \$32.50$
+
+\vspace{0.5em}
+\textbf{Rule 3: Distribute}\\
+$a(b+c)=ab+ac$ \qquad Always distribute \textbf{before} combining like terms.\\
+Example: $3(2x-5)+4=6x-15+4=6x-11$
+
+\vspace{0.5em}
+\textbf{Rule 4: Solving Equations}\\
+Undo operations in \textbf{reverse order}: addition/subtraction first, then multiplication/division.\\
+Example: $2x+9=31 \;\longrightarrow\; 2x=22 \;\longrightarrow\; x=11$
+
+\vspace{0.5em}
+\textbf{Rule 5: Proportions}\\
+If $\dfrac{a}{b}=\dfrac{c}{d}$, then cross-multiply: $ad=bc$\\
+Example: $\dfrac{3\text{ cups}}{8\text{ muffins}}=\dfrac{x}{24\text{ muffins}} \;\longrightarrow\; 8x=72 \;\longrightarrow\; x=9$ cups
+\end{notebox}
+
+\newpage
+
+\SectionTitle{C) Guided Practice \textnormal{\textit{(show ALL work --- 12 minutes)}}}
+
+\begin{enumerate}[label=\arabic*), start=6, itemsep=0em]
+
+\item Solve: $5x=45$ \calcnote
+
+\workspace{1.2in}
+
+\item Solve: $2x+9=31$
+
+\workspace{1.2in}
+
+\item Solve: $4(x-3)=28$
+
+\workspace{1.4in}
+
+\item Simplify: $6a-3(2a-5)$
+
+\workspace{1.2in}
+
+\item Convert $0.35$ to a percent: \answerline
+
+\workspace{0.4in}
+
+\item A shirt costs $\$40$ and is $25\%$ off. What is the sale price? \calcnote
+
+\workspace{1.2in}
+
+\item A recipe uses 3 cups of flour for 8 muffins. How many cups for 24 muffins?
+
+\workspace{1.2in}
+
+\item Manuel deposits $25\%$ of $\$130$ into savings. How much does he deposit? \calcnote
+
+\workspace{1.2in}
+
+\end{enumerate}
+
+\vspace{0.8em}
+\SectionTitle{D) Exit Ticket \textnormal{\textit{(turn in --- 5 minutes)}}}
+
+\begin{enumerate}[label=\arabic*), start=15, itemsep=0em]
+
+\item Solve: $3x-6=15$
+
+\workspace{1.3in}
+
+\item $15\%$ of $80=$ \answerline
+
+\end{enumerate}
+
+\newpage
+
+% ===================== DAY 2 =====================
+\DayTitle{Day 2 --- Factoring + Systems of Equations}
+
+\SectionTitle{A) Warm-Up \textnormal{\textit{(answers only --- 5 minutes)}}}
+
+\begin{enumerate}[label=\arabic*), itemsep=0.6em]
+\item Combine like terms: $7x+3x-2=$ \answerline
+\item Distribute: $5(2y-1)=$ \answerline
+\item Solve: $x+12=5 \qquad x=$ \answerline
+\item Factor out the GCF: $6x+18=$ \answerline
+\item Solve: $3x=27 \qquad x=$ \answerline
+\end{enumerate}
+
+\vspace{0.5em}
+\SectionTitle{B) Mini-Lesson Notes \textnormal{\textit{(copy these --- follow along with teacher)}}}
+
+\begin{notebox}
+\textbf{Factoring GCF:}\\
+Find the biggest number (and variable) that divides every term. Pull it out.\\
+Example: $12y-8=4(3y-2)$
+
+\vspace{0.5em}
+\textbf{Factoring Trinomials ($a=1$):}\\
+To factor $x^2+bx+c$: find two numbers that \textbf{multiply to $c$} AND \textbf{add to $b$}.\\[0.3em]
+\begin{tabular}{ll}
+Example 1: & $x^2+7x+10 \longrightarrow$ need: multiply to $10$, add to $7$ $\longrightarrow$ $5$ and $2$\\
+& Answer: $(x+5)(x+2)$ \\[0.3em]
+Example 2: & $x^2-5x+6 \longrightarrow$ need: multiply to $6$, add to $-5$ $\longrightarrow$ $-2$ and $-3$\\
+& Answer: $(x-2)(x-3)$ \\[0.3em]
+Example 3: & $x^2+x-12 \longrightarrow$ need: multiply to $-12$, add to $1$ $\longrightarrow$ $4$ and $-3$\\
+& Answer: $(x+4)(x-3)$
+\end{tabular}
+
+\vspace{0.5em}
+\textbf{Systems of Equations (Substitution):}\\
+Two equations, two unknowns. If one variable is already solved, \textbf{plug it in} to the other equation.\\[0.3em]
+Example: $y=2x$ and $x+y=9$\\
+Substitute: $x+2x=9 \;\longrightarrow\; 3x=9 \;\longrightarrow\; x=3$, so $y=2(3)=6$.\\
+Solution: $(3,\;6)$
+\end{notebox}
+
+\newpage
+
+\SectionTitle{C) Guided Practice \textnormal{\textit{(show ALL work --- 12 minutes)}}}
+
+\begin{enumerate}[label=\arabic*), start=6, itemsep=0em]
+
+\item Factor: $x^2+9x+20$
+
+\workspace{1.2in}
+
+\item Factor: $x^2-8x+15$
+
+\workspace{1.2in}
+
+\item Factor: $x^2+x-12$
+
+\workspace{1.2in}
+
+\item Factor: $x^2+6x+9$
+
+\workspace{1.2in}
+
+\item Simplify: $4x-2(3x-5)$
+
+\workspace{1.2in}
+
+\item Solve: $7+3x=34$
+
+\workspace{1.2in}
+
+\item Solve the system: $y=3x$ \;\;and\;\; $x+y=16$
+
+\workspace{1.4in}
+
+\item Solve the system: $y=x+2$ \;\;and\;\; $2x+y=11$
+
+\workspace{1.4in}
+
+\end{enumerate}
+
+\vspace{0.5em}
+\SectionTitle{D) Exit Ticket \textnormal{\textit{(turn in --- 5 minutes)}}}
+
+\begin{enumerate}[label=\arabic*), start=15, itemsep=0em]
+
+\item Factor: $x^2-9x+20$
+
+\workspace{1.3in}
+
+\item Solve: $5(x-2)=35$
+
+\workspace{1.3in}
+
+\end{enumerate}
+
+\newpage
+
+% ===================== DAY 3 =====================
+\DayTitle{Day 3 --- Functions, Slope, Word Problems + Exponentials}
+
+\SectionTitle{A) Warm-Up \textnormal{\textit{(answers only --- 5 minutes)}}}
+
+\begin{enumerate}[label=\arabic*), itemsep=0.6em]
+\item Solve: $\dfrac{x}{4}=6 \qquad x=$ \answerline
+\item Solve: $2(x+3)=22 \qquad x=$ \answerline
+\item If $f(x)=3x-1$, find $f(4)=$ \answerline
+\item $y=-2x+7$: slope $m=$ \answerline \quad $y$-intercept $b=$ \answerline
+\item Slope from $(0,3)$ to $(2,7)$: $m=$ \answerline
+\end{enumerate}
+
+\vspace{0.3em}
+\SectionTitle{B) Mini-Lesson Notes \textnormal{\textit{(copy these --- follow along with teacher)}}}
+
+\begin{notebox}
+\textbf{Slope:} $m=\dfrac{y_2-y_1}{x_2-x_1}=\dfrac{\text{rise}}{\text{run}}$\\[0.3em]
+Example: $(2,5)$ to $(6,13)$: $m=\dfrac{13-5}{6-2}=\dfrac{8}{4}=2$
+
+\vspace{0.4em}
+\textbf{Slope-Intercept Form:} $y=mx+b$ \quad ($m=$ slope, $b=$ $y$-intercept)\\
+Example: slope $=2$, passes through $(0,1)$ $\longrightarrow$ $y=2x+1$
+
+\vspace{0.4em}
+\textbf{Function Notation:} $f(x)$ just means ``the output when the input is $x$''\\
+Example: $f(x)=x^2-4x \longrightarrow f(6)=36-24=12$
+
+\vspace{0.4em}
+\textbf{Word Problem Key Words:}\\
+\begin{tabular}{ll}
+``starts at \rule{0.5cm}{0.15mm}'' or ``flat fee'' & $\longrightarrow$ this is $b$ (the $y$-intercept)\\
+``per \rule{0.5cm}{0.15mm}'' or ``each'' or ``rate'' & $\longrightarrow$ this is $m$ (the slope)\\
+\end{tabular}\\
+Example: ``\$15 sign-up $+$ \$10 per month'' $\longrightarrow$ $C(m)=10m+15$
+
+\vspace{0.4em}
+\textbf{Exponential Growth:}\\
+Starts at $A$, \textbf{doubles} every $T$ years $\longrightarrow$ Population $= A \cdot 2^{t/T}$\\
+Example: 100 bacteria, doubles every 9 years $\longrightarrow$ $P(t)=100 \cdot 2^{t/9}$
+\end{notebox}
+
+\newpage
+
+\SectionTitle{C) Guided Practice \textnormal{\textit{(show ALL work --- 12 minutes)}}}
+
+\begin{enumerate}[label=\arabic*), start=6, itemsep=0em]
+
+\item Write the equation of a line with slope $5$ and $y$-intercept $-1$.
+
+\workspace{0.8in}
+
+\item A gym charges $\$15$ sign-up $+$ $\$10$/month. Write $C(m)$. Find $C(6)$. \calcnote
+
+\workspace{1.3in}
+
+\item A taxi charges $\$4$ plus $\$2$ per mile. Write $C(x)$. Find the cost for 9 miles. \calcnote
+
+\workspace{1.3in}
+
+\item Translate and solve: ``Three more than twice a number is 21.''
+
+\workspace{1.3in}
+
+\item A line passes through $(0,-3)$ with slope $4$. Write the equation.
+
+\workspace{1in}
+
+\item A line passes through $(2,5)$ and $(6,13)$. Find the slope, then write $y=mx+b$.
+
+\workspace{1.5in}
+
+\item A population of 100 doubles every 9 years.\\
+(a) Write the expression for the population after $t$ years.\\[0.3em]
+(b) What is the population after 18 years? \calcnote
+
+\workspace{1.5in}
+
+\item If $f(x)=x^2-4x$, find $f(6)$.
+
+\workspace{1.2in}
+
+\end{enumerate}
+
+\vspace{0.5em}
+\SectionTitle{D) Exit Ticket \textnormal{\textit{(turn in --- 5 minutes)}}}
+
+\begin{enumerate}[label=\arabic*), start=15, itemsep=0em]
+
+\item If $f(x)=2x^2$, find $f(3)=$ \answerline
+
+\workspace{0.8in}
+
+\item A phone plan costs $\$30$ plus $\$0.05$ per text.\\
+Write $C(t)=$ \answerline \qquad Find $C(200)=$ \answerline
+
+\workspace{1in}
+
+\item A bacteria colony starts at 500 and doubles every 4 hours.\\
+Expression: \answerline \quad After 12 hours: \answerline
+
+\workspace{1in}
+
+\end{enumerate}
+
+\newpage
+
+% ===================== DAY 4 =====================
+\DayTitle{Day 4 --- Geometry, Trig + Data}
+
+\SectionTitle{A) Warm-Up \textnormal{\textit{(answers only --- 5 minutes)}}}
+
+\begin{enumerate}[label=\arabic*), itemsep=0.6em]
+\item Area of a rectangle: $8\times 5=$ \answerline
+\item Pythagorean theorem: legs $6$ and $8$ $\rightarrow$ hypotenuse $=$ \answerline
+\item Mean of $4,\; 6,\; 10$: \answerline
+\item Median of $3,\; 9,\; 9,\; 12,\; 20$: \answerline
+\item Probability of rolling an even number on a fair die: \answerline
+\end{enumerate}
+
+\vspace{0.3em}
+\SectionTitle{B) Mini-Lesson Notes \textnormal{\textit{(copy these --- follow along with teacher)}}}
+
+\begin{notebox}
+\textbf{Area Formulas:}\\
+Rectangle: $A=l\times w$ \qquad Triangle: $A=\dfrac{1}{2}bh$ \qquad Circle: $A=\pi r^2$\\[0.2em]
+\textbf{Volume:} Rectangular prism: $V=l\times w\times h$ \qquad Cylinder: $V=\pi r^2 h$
+
+\vspace{0.4em}
+\textbf{Pythagorean Theorem:} $a^2+b^2=c^2$ \quad ($c$ is always the \textbf{hypotenuse}---the longest side)\\
+Common triples: $3$-$4$-$5$, \;\; $5$-$12$-$13$, \;\; $6$-$8$-$10$, \;\; $8$-$15$-$17$
+
+\vspace{0.4em}
+\textbf{SOH CAH TOA} (right triangles only):\\[0.3em]
+\begin{minipage}{0.55\textwidth}
+$\sin(A)=\dfrac{\text{Opposite}}{\text{Hypotenuse}}$\\[0.5em]
+$\cos(A)=\dfrac{\text{Adjacent}}{\text{Hypotenuse}}$\\[0.5em]
+$\tan(A)=\dfrac{\text{Opposite}}{\text{Adjacent}}$
+\end{minipage}
+\begin{minipage}{0.4\textwidth}
+\begin{tikzpicture}[scale=0.9]
+\draw[thick] (0,0) -- (3,0) -- (3,2) -- cycle;
+\draw (0.45,0) arc[start angle=0,end angle=33.69,radius=0.45];
+\node at (0.7,0.2) {\small $A$};
+\node at (1.5,-0.3) {\small Adjacent};
+\node at (3.55,1) {\small Opp};
+\node at (1.2,1.3) {\small Hypotenuse};
+\draw (2.75,0) -- (2.75,0.25) -- (3,0.25);
+\end{tikzpicture}
+\end{minipage}
+
+\vspace{0.4em}
+\textbf{Data:}\\
+Mean $=\dfrac{\text{sum of all values}}{\text{number of values}}$ \qquad Median $=$ middle value (put in order first!)
+
+\vspace{0.3em}
+\textbf{Probability:} $P(\text{event})=\dfrac{\text{number of favorable outcomes}}{\text{total number of outcomes}}$
+
+\vspace{0.3em}
+\textbf{Reading Graphs:} Read axis labels and scales carefully. Watch for ``in hundreds'' or ``in thousands.''
+\end{notebox}
+
+\newpage
+
+\SectionTitle{C) Guided Practice \textnormal{\textit{(show ALL work --- 12 minutes)}}}
+
+\begin{enumerate}[label=\arabic*), start=6, itemsep=0em]
+
+\item A triangle has base $10$ and height $7$. Area $=$ \answerline
+
+\workspace{1in}
+
+\item A rectangular prism is $4\times 3\times 9$. Volume $=$ \answerline
+
+\workspace{0.8in}
+
+\item A right triangle has hypotenuse $13$ and one leg $5$. Find the other leg.
+
+\workspace{1.3in}
+
+\item \textbf{Use the bar graph below.}
+
+\begin{tikzpicture}[scale=0.8]
+\begin{axis}[
+    ybar,
+    bar width=20pt,
+    ylabel={Customers (in hundreds)},
+    symbolic x coords={Mon,Tue,Wed,Thu},
+    xtick=data,
+    ymin=0, ymax=5.5,
+    ytick={0,1,2,3,4,5},
+    nodes near coords,
+    every node near coord/.append style={font=\small},
+    width=8cm, height=5.5cm,
+    title={\textbf{Customers at a Store}},
+    enlarge x limits=0.25,
+]
+\addplot coordinates {(Mon,2) (Tue,3.5) (Wed,2.5) (Thu,4)};
+\end{axis}
+\end{tikzpicture}
+
+\begin{enumerate}[label=(\alph*)]
+\item How many customers shopped on Tuesday? \answerline
+\item If Friday had a $\dfrac{1}{5}$ increase over Thursday, how many customers on Friday? \calcnote
+\end{enumerate}
+
+\workspace{1.2in}
+
+\item \textbf{Use the dot plot below.}
+
+\begin{tikzpicture}[scale=0.7]
+\draw[->] (-0.3,0) -- (5.5,0);
+\foreach \x in {0,1,2,3,4} {
+  \draw (\x,-0.1) -- (\x,0.1);
+  \node[below] at (\x,-0.15) {\x};
+}
+\node[below] at (2.5,-0.6) {\textbf{Number of Pets}};
+% 0 pets: 3 dots
+\foreach \y in {1,2,3} { \fill (0, \y*0.35) circle (4pt); }
+% 1 pet: 5 dots
+\foreach \y in {1,2,3,4,5} { \fill (1, \y*0.35) circle (4pt); }
+% 2 pets: 8 dots
+\foreach \y in {1,2,3,4,5,6,7,8} { \fill (2, \y*0.35) circle (4pt); }
+% 3 pets: 3 dots
+\foreach \y in {1,2,3} { \fill (3, \y*0.35) circle (4pt); }
+% 4 pets: 1 dot
+\foreach \y in {1} { \fill (4, \y*0.35) circle (4pt); }
+\end{tikzpicture}
+
+20 families are represented. What fraction have \textbf{more than 2} pets? \answerline
+
+\workspace{0.8in}
+
+\item In a right triangle, the side opposite angle $A$ is $3$ and the hypotenuse is $5$. Find $\sin(A)$.
+
+\workspace{0.9in}
+
+\item In a right triangle, $\cos(A)=\dfrac{5}{8}$ and the hypotenuse is $8$. What is the length of the side adjacent to $A$?
+
+\workspace{1in}
+
+\item Data set: $2,\; 5,\; 5,\; 8,\; 10$. \quad Mean $=$ \answerline \calcnote
+
+\workspace{0.8in}
+
+\item A bag has 3 red, 2 blue, and 5 green marbles. $P(\text{red})=$ \answerline
+
+\workspace{0.6in}
+
+\item You flip a coin twice. $P(\text{two heads})=$ \answerline
+
+\end{enumerate}
+
+\newpage
+
+\SectionTitle{D) Exit Ticket \textnormal{\textit{(turn in --- 5 minutes)}}}
+
+\begin{enumerate}[label=\arabic*), start=16, itemsep=0em]
+
+\item Circle with radius $4$: Area $=$ \answerline
+
+\workspace{1in}
+
+\item If $18$ out of $60$ students prefer pizza, what percent is that? \calcnote
+
+\workspace{1in}
+
+\item A right triangle has legs $a$ and $b$ and hypotenuse $c=10$. If $\cos(B)=\dfrac{3}{5}$, find side $a$ (adjacent to angle $B$).
+
+\workspace{1.2in}
+
+\end{enumerate}
+
+\newpage
+
+% ===================== DAY 5 =====================
+\DayTitle{Day 5 --- Mixed Practice + Test Strategy}
+
+\SectionTitle{Test-Taking Tips for the TSIA2}
+
+\begin{notebox}
+\begin{enumerate}[label=\textbf{\arabic*.}, itemsep=0.3em]
+\item \textbf{Don't panic.} You don't need 100\%. You need to pass.
+\item \textbf{You CANNOT go back.} Once you submit an answer, it's locked in. Take your time on each question before you click.
+\item \textbf{Plug in answer choices.} If you're stuck solving, try each answer choice in the equation and see which one works.
+\item \textbf{Eliminate wrong answers.} Cross out answers that are obviously too big, too small, or negative when they shouldn't be. Then guess from what's left.
+\item \textbf{Use your calculator wisely.} Double-check arithmetic. The calculator icon tells you when you can use it.
+\item \textbf{Read word problems twice.} Underline what they're asking for. Don't rush---there is \textbf{no time limit} on the real TSI.
+\item \textbf{Never leave a question blank.} Since you can't come back, always pick something. Eliminate what you can and guess.
+\end{enumerate}
+\end{notebox}
+
+\vspace{0.5em}
+\SectionTitle{Practice Set --- Mini Mock TSI \textnormal{\textit{(20 questions --- mixed --- answers only unless noted)}}}
+
+\textbf{Directions:} Answer all 20 questions. Write answers in the blanks. Use your notes from this week if you need to.
+
+\begin{enumerate}[label=\arabic*), itemsep=0.8em]
+
+\item $\dfrac{5}{6}-\dfrac{1}{3}=$ \answerline
+
+\item $0.2$ as a percent $=$ \answerline
+
+\item Solve: $3x+8=29 \qquad x=$ \answerline
+
+\item Simplify: $2(4x-3)-5x=$ \answerline
+
+\item Factor GCF: $12y-8=$ \answerline
+
+\item Factor: $x^2-9x+20=$ \answerline
+
+\item Factor: $x^2+2x-15=$ \answerline
+
+\item Solve: $5(x+1)=40 \qquad x=$ \answerline
+
+\item A jacket is $\$60$ and is $30\%$ off. Sale price $=$ \answerline \calcnote
+
+\item A store raises a $\$50$ item by $10\%$. New price $=$ \answerline \calcnote
+
+\item Line: slope $-3$, $y$-intercept $2$ $\rightarrow$ equation: \answerline
+
+\item If $f(x)=2x^2$, find $f(3)=$ \answerline
+
+\item Mean of $6,\;6,\;9,\;11=$ \answerline
+
+\item Median of $1,\;4,\;4,\;8,\;20,\;25=$ \answerline
+
+\item Pythagorean: legs $9$ and $12$ $\rightarrow$ hypotenuse $=$ \answerline
+
+\item Area of a circle with $r=5$: \answerline
+
+\item A car travels $180$ miles in $3$ hours. Rate $=$ \answerline
+
+\item A plan costs $\$25$ plus $\$0.10$ per minute.\\
+$C(m)=$ \answerline \qquad $C(80)=$ \answerline
+
+\item Solve: $\dfrac{x}{5}-2=6 \qquad x=$ \answerline
+
+\item Solve the system: $y=2x$ and $x+y=12$\\
+$x=$ \answerline \qquad $y=$ \answerline
+
+\end{enumerate}
+
+\vspace{0.5em}
+\textbf{BONUS (if time):} A population starts at $200$ and doubles every $5$ years. Write the expression for the population after $t$ years, then find the population after $15$ years.
+
+\workspace{1.5in}
+
+\newpage
+
+% ===================== ANSWER KEY =====================
+\DayTitle{Teacher Answer Key --- KEEP THIS PAGE}
+
+\begin{multicols}{2}
+
+\SectionTitle{Day 1}
+\begin{enumerate}[label=\arabic*), nosep]
+\item $\frac{7}{8}$
+\item $9$
+\item $6x-11$
+\item $x=26$
+\item $24$
+\item $x=9$
+\item $x=11$
+\item $x=10$
+\item $15$
+\item $35\%$
+\item $\$30$
+\item $9$ cups
+\item $\$32.50$
+\item[---] \textit{(Activity: see separate key)}
+\item $x=7$
+\item $12$
+\end{enumerate}
+
+\vspace{0.5em}
+\SectionTitle{Day 2}
+\begin{enumerate}[label=\arabic*), nosep]
+\item $10x-2$
+\item $10y-5$
+\item $x=-7$
+\item $6(x+3)$
+\item $x=9$
+\item $(x+5)(x+4)$
+\item $(x-3)(x-5)$
+\item $(x+4)(x-3)$
+\item $(x+3)^2$
+\item $10-2x$
+\item $x=9$
+\item $x=4,\; y=12$
+\item $x=3,\; y=5$
+\item[---] \textit{(Activity: see separate key)}
+\item $(x-5)(x-4)$
+\item $x=9$
+\end{enumerate}
+
+\columnbreak
+
+\SectionTitle{Day 3}
+\begin{enumerate}[label=\arabic*), nosep]
+\item $x=24$
+\item $x=8$
+\item $11$
+\item $m=-2,\; b=7$
+\item $m=2$
+\item $y=5x-1$
+\item $C(m)=10m+15$; $C(6)=75$
+\item $C(x)=2x+4$; $C(9)=22$
+\item $2x+3=21 \rightarrow x=9$
+\item $y=4x-3$
+\item $m=2$; $y=2x+1$
+\item $P(t)=100\cdot 2^{t/9}$; $P(18)=400$
+\item $f(6)=12$
+\item[---] \textit{(Activity: see separate key)}
+\item $f(3)=18$
+\item $C(t)=0.05t+30$; $C(200)=40$
+\item $P(t)=500\cdot 2^{t/4}$; $P(12)=4000$
+\end{enumerate}
+
+\vspace{0.5em}
+\SectionTitle{Day 4}
+\begin{enumerate}[label=\arabic*), nosep]
+\item $40$
+\item $10$
+\item $\frac{20}{3}\approx 6.67$
+\item $9$
+\item $\frac{1}{2}$
+\item $35$
+\item $108$
+\item $12$
+\item (a) $350$ \quad (b) $480$
+\item $\frac{4}{20}=\frac{1}{5}$
+\item $\sin(A)=\frac{3}{5}$
+\item Adjacent $=5$
+\item $6$
+\item $\frac{3}{10}$
+\item $\frac{1}{4}$
+\item $16\pi \approx 50.27$
+\item $30\%$
+\item Adjacent $=6$
+\end{enumerate}
+
+\end{multicols}
+
+\SectionTitle{Day 5 (Mixed Practice)}
+\begin{multicols}{2}
+\begin{enumerate}[label=\arabic*), nosep]
+\item $\frac{1}{2}$
+\item $20\%$
+\item $x=7$
+\item $3x-6$
+\item $4(3y-2)$
+\item $(x-5)(x-4)$
+\item $(x+5)(x-3)$
+\item $x=7$
+\item $\$42$
+\item $\$55$
+\item $y=-3x+2$
+\item $18$
+\item $8$
+\item $6$
+\item $15$
+\item $25\pi \approx 78.54$
+\item $60$ mph
+\item $C(m)=0.10m+25$; $C(80)=33$
+\item $x=40$
+\item $x=4,\; y=8$
+\end{enumerate}
+Bonus: $P(t)=200\cdot 2^{t/5}$; $P(15)=1600$
+\end{multicols}
+
+\end{document}

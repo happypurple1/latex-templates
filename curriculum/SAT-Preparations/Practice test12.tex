@@ -1,0 +1,483 @@
+\documentclass[12pt]{article}
+\usepackage[letterpaper, margin=0.55in, top=0.55in, bottom=0.45in]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{tcolorbox}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{multicol}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{colortbl}
+\renewcommand{\familydefault}{\sfdefault}
+
+\tcbset{
+  modulebox/.style={colback=gray!8, colframe=black, left=4pt, right=4pt, top=3pt, bottom=3pt, boxrule=1.2pt, sharp corners},
+  refbox/.style={colback=white, colframe=gray!60, left=3pt, right=3pt, top=2pt, bottom=2pt, boxrule=0.4pt},
+  directbox/.style={colback=white, colframe=black, left=3pt, right=3pt, top=2pt, bottom=2pt, boxrule=0.6pt},
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textbf{SAT Math Module 1 Practice}}
+\fancyhead[R]{\small\textbf{22 Questions \textbullet\ 35 Minutes}}
+\cfoot{\footnotesize Page \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\newcommand{\namedate}{%
+  \noindent Name: \underline{\hspace{3.2in}} \hfill Date: \underline{\hspace{1in}} \; Period: \underline{\hspace{0.4in}}
+  \vspace{0.12cm}
+}
+
+\newcommand{\workspace}[1][0.55in]{%
+  \par\vspace{#1}
+  \par\noindent\textcolor{gray!30}{\dotfill}
+  \vspace{0.04cm}
+}
+
+\newcommand{\workspacens}[1][0.55in]{%
+  \par\vspace{#1}
+}
+
+\newcommand{\choices}[4]{%
+  \par\vspace{0.04cm}
+  \begin{tabular}{@{\hspace{0.15in}}l@{\hspace{0.3in}}l}
+  \textbf{A)} #1 & \textbf{B)} #2 \\[2pt]
+  \textbf{C)} #3 & \textbf{D)} #4
+  \end{tabular}
+  \par\vspace{0.04cm}
+}
+
+% Stacked choices for narrow columns
+\newcommand{\choicesstack}[4]{%
+  \par\vspace{0.04cm}
+  \hspace{0.15in}\textbf{A)} #1 \quad \textbf{B)} #2\\[1pt]
+  \hspace{0.15in}\textbf{C)} #3 \quad \textbf{D)} #4
+  \par\vspace{0.04cm}
+}
+
+\newcommand{\prob}[2]{\par\vspace{0.08cm}\noindent\textbf{#1.}\;\; #2}
+
+\newcommand{\sprtag}{\par\hspace{0.15in}{\scriptsize\textit{[Student-Produced Response]}}}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\columnsep}{0.3in}
+\setlength{\columnseprule}{0.4pt}
+
+\begin{document}
+
+% ============================================================
+%  HEADER
+% ============================================================
+\begin{tcolorbox}[modulebox]
+\begin{center}
+{\large\bfseries SAT Math --- Module 1 Practice Test}\\[2pt]
+{\small 22 Questions \;\textbullet\; 35 Minutes \;\textbullet\; Calculator (Desmos) Allowed \;\textbullet\; No penalty for guessing}
+\end{center}
+\end{tcolorbox}
+\vspace{0.04cm}
+\namedate
+
+\begin{tcolorbox}[refbox]
+{\scriptsize\textbf{REFERENCE:} $A_{\text{circle}} = \pi r^2$ \;\textbullet\; $C = 2\pi r$ \;\textbullet\; $A_{\text{rect}} = \ell w$ \;\textbullet\; $A_{\triangle} = \tfrac{1}{2}bh$ \;\textbullet\; $c^2 = a^2 + b^2$ \;\textbullet\; $V_{\text{box}} = \ell wh$ \;\textbullet\; $V_{\text{cyl}} = \pi r^2 h$ \;\textbullet\; $V_{\text{sphere}} = \tfrac{4}{3}\pi r^3$ \;\textbullet\; Angles in $\triangle = 180^\circ$}
+\end{tcolorbox}
+
+\vspace{0.08cm}
+
+% ============================================================
+%  TWO-COLUMN QUESTIONS
+% ============================================================
+\begin{multicols}{2}
+
+\prob{1}{$(p + 3) + 8 = 10$
+
+What value of $p$ is the solution to the given equation?}
+
+\choices{$-1$}{$5$}{$15$}{$21$}
+\workspace[0.4in]
+
+\prob{2}{A total of 80 students were surveyed about their favorite season.
+
+\smallskip
+{\small
+\begin{tabular}{|l|c|}
+\hline
+\textbf{Season} & \textbf{Students} \\
+\hline
+Spring & 12 \\
+\hline
+Summer & 35 \\
+\hline
+Fall & 21 \\
+\hline
+Winter & 12 \\
+\hline
+\textbf{Total} & \textbf{80} \\
+\hline
+\end{tabular}}
+
+\smallskip
+If one student is selected at random, what is the probability of selecting a student who chose fall?}
+
+\choicesstack{$\frac{4}{80}$}{$\frac{12}{80}$}{$\frac{21}{80}$}{$\frac{35}{80}$}
+\workspace[0.3in]
+
+\prob{3}{$s = 40 + 3t$
+
+The equation gives the speed $s$, in miles per hour, of a car $t$ seconds after it began to accelerate. What is the speed, in miles per hour, 5 seconds after it began to accelerate?}
+
+\choices{$40$}{$43$}{$45$}{$55$}
+\workspace[0.4in]
+
+\prob{4}{The function $f$ is defined by $f(x) = 3x^2 - 5x + 12$. What is the value of $f(3)$?}
+\sprtag
+\workspace[0.5in]
+
+\prob{5}{Mariana harvested 640 tomatoes and gave 15\% of them to her neighbor. How many tomatoes did she give away?}
+\sprtag
+\workspace[0.4in]
+
+\prob{6}{Two lines intersect at a point. The measure of angle 1 is $63^\circ$. What is the measure of the vertical angle (angle 2)?}
+
+\choices{$27^\circ$}{$63^\circ$}{$117^\circ$}{$126^\circ$}
+\workspace[0.3in]
+
+\prob{7}{On the first day of a fundraiser, a club collected \$90. Each day after that, the club collected \$15 more. How much total money had the club collected 4 days after the first day?}
+
+\choices{\$60}{\$150}{\$225}{\$330}
+\workspace[0.4in]
+
+\prob{8}{$3x = 18$
+
+$3x + 5y = 63$
+
+The solution to the given system of equations is $(x,\, y)$. What is the value of $y$?}
+
+\choices{$-3$}{$3$}{$6$}{$9$}
+\workspace[0.4in]
+
+% ---- MEDIUM ZONE ----
+
+\prob{9}{The table shows results of a survey of 120 employees.
+
+\smallskip
+{\small
+\begin{tabular}{|l|c|c|c|}
+\hline
+ & \textbf{Full} & \textbf{Part} & \textbf{Tot} \\
+\hline
+\textbf{In-office} & 42 & 18 & 60 \\
+\hline
+\textbf{Remote} & 36 & 24 & 60 \\
+\hline
+\textbf{Total} & 78 & 42 & 120 \\
+\hline
+\end{tabular}}
+
+\smallskip
+What is the probability of selecting an employee who works part-time \textbf{and} is remote?}
+
+\choicesstack{$\frac{24}{60}$}{$\frac{24}{120}$}{$\frac{42}{120}$}{$\frac{60}{120}$}
+\workspace[0.3in]
+
+\prob{10}{A gym charges a one-time fee of \$50 and \$35 per month. A member has paid \$435 total. Which equation finds $m$, the number of months?}
+
+\choicesstack{$50m + 35 = 435$}{$35m + 50 = 435$}{$85m = 435$}{$\frac{435}{85} = m$}
+\workspace[0.35in]
+
+\prob{11}{The number of bacteria in a dish doubles every 3 hours. At the start, there are 500 bacteria. Which equation gives the number $y$ after $t$ hours?}
+
+\choicesstack{$y = 500(2)^{3t}$}{$y = 500(2)^{t/3}$}{$y = 2(500)^t$}{$y = 500 + 2t$}
+\workspace[0.35in]
+
+\prob{12}{The scatterplot shows hours studied vs.\ test score for 8 students with a line of best fit.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.40]
+  \begin{axis}[
+    xlabel={\scriptsize Hours},
+    ylabel={\scriptsize Score},
+    xmin=0, xmax=10,
+    ymin=50, ymax=100,
+    xtick={0,2,4,6,8,10},
+    ytick={50,60,70,80,90,100},
+    grid=major,
+    grid style={gray!25},
+    width=7.5cm,
+    height=5.5cm,
+    axis lines=left,
+    tick label style={font=\tiny},
+    label style={font=\scriptsize},
+  ]
+  \addplot[only marks, mark=*, mark size=2pt, black] coordinates {
+    (1,58) (2,62) (3,68) (4,70) (5,76) (6,80) (7,85) (8,90)
+  };
+  \addplot[thick, black, domain=0:9] {4.5*x + 53};
+  \end{axis}
+\end{tikzpicture}
+\end{center}
+\vspace{-0.15cm}
+
+Which is closest to the slope of the line of best fit?}
+
+\choices{$3.5$}{$4.5$}{$10$}{$53$}
+\workspace[0.2in]
+
+\prob{13}{$7 = 2m(n + p)$
+
+The given equation relates the positive numbers $m$, $n$, and $p$. Which equation correctly gives $m$ in terms of $n$ and $p$?}
+
+\choicesstack{$m = \dfrac{7}{2(n + p)}$}{$m = 2(n + p)$}{$m = 2(n+p) - 7$}{$m = 2 - n - p - 7$}
+\workspace[0.35in]
+
+\prob{14}{A right circular cylinder has a base diameter of 22 centimeters and a height of 6 centimeters. What is the volume, in cubic centimeters, of the cylinder?}
+
+\choicesstack{$132\pi$}{$264\pi$}{$726\pi$}{$2{,}904\pi$}
+\workspace[0.35in]
+
+\prob{15}{A town had 12,000 people in 2010. Each year, the population increased by 3\%. Which equation gives the population $p$ after $t$ years?}
+
+\choicesstack{$p = 12{,}000(0.97)^t$}{$p = 12{,}000(1.03)^t$}{$p = 1.03(12{,}000)^t$}{$p = 12{,}000 + 0.03t$}
+\workspace[0.3in]
+
+% ---- HARD ZONE ----
+
+\prob{16}{The relationship between $x$ and $y$ is linear. For every increase in $x$ by 1, $y$ increases by 6. When $x = 2$, $y = 17$. Which equation represents this?}
+
+\choicesstack{$y = 2x + 17$}{$y = 6x + 2$}{$y = 6x + 5$}{$y = 17x + 6$}
+\workspace[0.4in]
+
+\prob{17}{$h(x) = 5x + 30$. The graph of $y = h(x)$ has an $x$-intercept at $(a,\, 0)$ and a $y$-intercept at $(0,\, b)$. What is $a + b$?}
+
+\choices{$24$}{$25$}{$30$}{$35$}
+\workspace[0.45in]
+
+\prob{18}{$y < 4x + 5$
+
+For which table are \textbf{all} values of $x$ and $y$ solutions to the inequality?}
+
+{\small
+\begin{tabular}{@{}c@{}}
+\textbf{A)} \begin{tabular}[t]{|c|c|}\hline $x$ & $y$ \\\hline 1 & 8 \\\hline 2 & 12 \\\hline 3 & 16 \\\hline\end{tabular}
+\quad
+\textbf{B)} \begin{tabular}[t]{|c|c|}\hline $x$ & $y$ \\\hline 1 & 9 \\\hline 2 & 13 \\\hline 3 & 17 \\\hline\end{tabular}
+\\[6pt]
+\textbf{C)} \begin{tabular}[t]{|c|c|}\hline $x$ & $y$ \\\hline 1 & 8 \\\hline 2 & 13 \\\hline 3 & 16 \\\hline\end{tabular}
+\quad
+\textbf{D)} \begin{tabular}[t]{|c|c|}\hline $x$ & $y$ \\\hline 1 & 10 \\\hline 2 & 14 \\\hline 3 & 18 \\\hline\end{tabular}
+\end{tabular}}
+\workspace[0.25in]
+
+\prob{19}{$y = 3x + 2$
+
+$4y = 20 - 12x$
+
+The solution to the given system is $(x,\, y)$. What is $x - y$?}
+\sprtag
+\workspace[0.5in]
+
+\prob{20}{A gymnasium floor has an area of 800 sq ft. A scale model has each side at $\frac{1}{20}$ the actual length. What is the area, in sq ft, of the model?}
+
+\choices{$2$}{$4$}{$40$}{$160$}
+\workspace[0.4in]
+
+\prob{21}{{\small\begin{tabular}{|c|c|}
+\hline
+$x$ & $g(x)$ \\
+\hline
+0 & 2.40 \\
+\hline
+3 & 3.24 \\
+\hline
+6 & 4.37 \\
+\hline
+\end{tabular}}
+
+\smallskip
+The table shows an exponential relationship. Which function best represents it?}
+
+\choicesstack{$g(x) = 1.35(2.40)^x$}{$g(x) = 2.40(0.90)^x$}{$g(x) = 2.40(1.35)^x$}{$g(x) = 2.40(1.105)^x$}
+\workspace[0.3in]
+
+\prob{22}{The result of increasing a quantity $x$ by 400\% is 240. What is the value of $x$?}
+
+\choices{$48$}{$60$}{$192$}{$960$}
+\workspacens[0.3in]
+
+\end{multicols}
+
+% ============================================================
+%  ANSWER KEY (NEW PAGE)
+% ============================================================
+\newpage
+\begin{center}
+{\Large\bfseries ANSWER KEY --- MODULE 1 PRACTICE TEST}\\[3pt]
+{\small\itshape Teacher Copy --- Post Online, Do Not Print for Students}
+\end{center}
+\vspace{0.08cm}
+\noindent\rule{\linewidth}{0.8pt}
+
+\begin{multicols}{2}
+{\small
+
+\textbf{EASY ZONE (Q1--8):} Need 6+ right.
+
+\begin{enumerate}[leftmargin=0.3in, itemsep=1pt]
+\item \textbf{A) $-1$} --- $p+11=10$, $p = -1$.
+
+\item \textbf{C) $\frac{21}{80}$} --- Fall = 21 out of 80. \textit{Trap: B reads wrong row.}
+
+\item \textbf{D) 55} --- $40 + 3(5) = 55$. \textit{Trap: 43 uses $t=1$.}
+
+\item \textbf{24} --- $3(9) - 5(3) + 12 = 24$.
+
+\item \textbf{96} --- $640 \times 0.15 = 96$.
+
+\item \textbf{B) $63^\circ$} --- Vertical angles are equal. \textit{Trap: C ($117^\circ$) is supplementary.}
+
+\item \textbf{B) \$150} --- $90 + 4(15) = 150$. \textit{``After the first day'' = 4 more days.}
+
+\item \textbf{D) 9} --- $x = 6$, then $18 + 5y = 63$, $y = 9$. \textit{Trap: stopping at $x=6$.}
+\end{enumerate}
+
+\vspace{0.06cm}
+\noindent\rule{\linewidth}{0.4pt}
+\vspace{0.06cm}
+
+\textbf{MEDIUM ZONE (Q9--15):} Need 4+ right.
+
+\begin{enumerate}[leftmargin=0.3in, itemsep=1pt, start=9]
+\item \textbf{B) $\frac{24}{120}$} --- Part-time AND remote = 24 out of 120 total. \textit{Trap: A uses 60.}
+
+\item \textbf{B) $35m + 50 = 435$} --- Monthly $\times$ months + one-time fee. \textit{Trap: A reverses.}
+
+\item \textbf{B) $y = 500(2)^{t/3}$} --- Doubles every 3 hrs $\to$ exponent is $t/3$. \textit{Trap: A doubles every hour.}
+
+\item \textbf{B) 4.5} --- $(89-53)/(8-0) = 4.5$. \textit{Trap: D (53) is y-intercept.}
+
+\item \textbf{A) $m = \frac{7}{2(n+p)}$} --- Divide both sides by $2(n+p)$. \textit{Cheat \#4: $n=1$, $p=2$: $7=6m$, $m=7/6$. A: $7/6$ \checkmark}
+
+\item \textbf{C) $726\pi$} --- Diameter $= 22$, so $r = 11$. $V = \pi(11)^2(6) = 726\pi$. \textit{Trap: A uses diameter as radius ($\pi \cdot 22 \cdot 6$). D uses $d^2$ instead of $r^2$.}
+
+\item \textbf{B) $p = 12{,}000(1.03)^t$} --- Growth $= 1.03$. Starting value in front. \textit{Trap: A is decay.}
+\end{enumerate}
+
+\vspace{0.06cm}
+\noindent\rule{\linewidth}{0.4pt}
+\vspace{0.06cm}
+
+\textbf{HARD ZONE (Q16--22):} Need 2--3 right for 530+.
+
+\begin{enumerate}[leftmargin=0.3in, itemsep=1pt, start=16]
+\item \textbf{C) $y = 6x + 5$} --- Slope 6, $17 = 6(2) + b$, $b = 5$.
+
+\item \textbf{A) 24} --- $x$-int: $a = -6$. $y$-int: $b = 30$. $a+b = 24$.
+
+\item \textbf{A)} --- Check $y < 4x+5$: A gives $8<9$, $12<13$, $16<17$ --- all strict. B/C/D fail on equality.
+
+\item \textbf{$-3$} --- Sub: $12x + 8 = 20-12x$, $x = 1/2$, $y = 3.5$. $x - y = -3$.
+
+\item \textbf{A) 2} --- Area scales by $(1/20)^2 = 1/400$. $800/400 = 2$. \textit{Trap: C divides by 20 (linear, not area).}
+
+\item \textbf{D) $g(x) = 2.40(1.105)^x$} --- $g(0)=2.40$ eliminates A. Check D: $2.40(1.105)^3 = 3.24$ \checkmark.
+
+\item \textbf{A) 48} --- Increase BY 400\% $\to$ new $= 5x$. $5x = 240$, $x = 48$. \textit{Trap: B uses $4x = 240$.}
+\end{enumerate}
+}
+\end{multicols}
+
+\vspace{0.1cm}
+\noindent\rule{\linewidth}{0.8pt}
+\vspace{0.06cm}
+
+\begin{center}
+{\normalsize\bfseries QUICK-SCORE TABLE}
+\end{center}
+
+{\small
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|c|}
+\hline
+\textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} & \textbf{6} & \textbf{7} & \textbf{8} & \textbf{9} & \textbf{10} & \textbf{11} \\
+\hline
+A & C & D & 24 & 96 & B & B & D & B & B & B \\
+\hline
+\hline
+\textbf{12} & \textbf{13} & \textbf{14} & \textbf{15} & \textbf{16} & \textbf{17} & \textbf{18} & \textbf{19} & \textbf{20} & \textbf{21} & \textbf{22} \\
+\hline
+B & A & C & B & C & A & A & $-3$ & A & D & A \\
+\hline
+\end{tabular}
+\end{center}
+}
+
+\begin{tcolorbox}[refbox]
+{\small\textbf{530+ TARGET:} Easy (Q1--8): 6+ correct \;\textbullet\; Medium (Q9--15): 4+ correct \;\textbullet\; Hard (Q16--22): 2--3 correct \;\textbullet\; \textbf{Total: 12--15 correct routes to harder M2 with strong foundation.}}
+\end{tcolorbox}
+
+% ============================================================
+%  PACING GUIDE
+% ============================================================
+\newpage
+\begin{center}
+{\Large\bfseries TEACHER PACING GUIDE}\\[3pt]
+{\small\itshape Friday Practice Test Walkthrough ($\sim$50 minutes)}
+\end{center}
+\vspace{0.08cm}
+\noindent\rule{\linewidth}{0.8pt}
+\vspace{0.08cm}
+
+\begin{multicols}{2}
+{\small
+
+\textbf{OPTION A: Full Simulation}
+
+\textbf{0--2 min:} Set the stage. ``22 questions, 35 minutes. Desmos is open. No talking. When you finish, flip your paper over.''
+
+\textbf{2--37 min:} Students work independently. Timer on board. Walk the room silently. Note who finishes early (they rushed) and who's stuck on Q3 at minute 20 (they're not skipping).
+
+\textbf{37--38 min:} Pencils down. ``How did that feel? Was time an issue? Did anyone skip and come back?''
+
+\textbf{38--50 min:} Targeted debrief. Pick these 5:
+
+\begin{itemize}[leftmargin=0.25in, itemsep=2pt]
+\item \textbf{Q7} --- the ``after'' trap
+\item \textbf{Q11} --- exponential model elimination
+\item \textbf{Q13} --- literal equation (both ways: algebra AND Cheat \#4)
+\item \textbf{Q18} --- inequality table (Desmos demo)
+\item \textbf{Q22} --- ``increase BY 400\%'' trap
+\end{itemize}
+
+\columnbreak
+
+\textbf{OPTION B: Guided Walk-Through}
+
+\textbf{0--5 min:} Hand out test. ``We're going through this together.''
+
+\textbf{5--15 min:} Q1--8 independent. Put up answers. Quick poll: ``Who got all 8?''
+
+\textbf{15--30 min:} Q9--15. Give 8 min, then debrief Q11, Q12, Q13.
+
+\textbf{30--45 min:} Q16--22. Give 8 min, then debrief Q18, Q20, Q22.
+
+\textbf{45--50 min:} Final pep talk. Game plan reminder.
+
+\vspace{0.15cm}
+\noindent\rule{\linewidth}{0.4pt}
+\vspace{0.08cm}
+
+\textbf{DIAGNOSTIC NOTES:}
+
+\textit{Missing Q1--8:} Careless errors, not reading. Slow them down.
+
+\textit{Getting Q1--8 but missing Q9--15:} Need more practice translating words to equations and using strategies.
+
+\textit{Getting 12+ right:} On track for 530+. Module 2 will determine final score.
+}
+\end{multicols}
+
+\end{document}

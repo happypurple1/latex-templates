@@ -1,0 +1,188 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.6in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{array}
+\usepackage{fancyhdr}
+\usepackage{multicol}
+
+\definecolor{keyconcept}{RGB}{226,239,218}
+\definecolor{tip}{RGB}{252,228,214}
+\definecolor{challenge}{RGB}{250,242,250}
+\definecolor{answer}{RGB}{255,230,230}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+
+\setlength{\parindent}{0pt}
+
+\newcommand{\cuberoot}[1]{\sqrt[3]{#1}}
+\newcommand{\ans}[1]{\textcolor{red}{\textbf{#1}}}
+
+\begin{document}
+
+\begin{center}
+\textbf{\Large Day 5: Parent Functions --- ANSWER KEY}
+\end{center}
+
+\vspace{-0.1in}
+\hrule
+\vspace{0.1in}
+
+\textbf{\large NOTES}
+
+\vspace{0.05in}
+
+\begin{multicols}{2}
+\textbf{Cube Root Table:}
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+$x$ & $y = \cuberoot{x}$ \\
+\hline
+$-8$ & \ans{$-2$} \\
+\hline
+$-1$ & \ans{$-1$} \\
+\hline
+$0$ & \ans{$0$} \\
+\hline
+$1$ & \ans{$1$} \\
+\hline
+$8$ & \ans{$2$} \\
+\hline
+\end{tabular}
+\end{center}
+
+\columnbreak
+
+\textbf{Cubic Table:}
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+$x$ & $y = x^3$ \\
+\hline
+$-2$ & \ans{$-8$} \\
+\hline
+$-1$ & \ans{$-1$} \\
+\hline
+$0$ & \ans{$0$} \\
+\hline
+$1$ & \ans{$1$} \\
+\hline
+$2$ & \ans{$8$} \\
+\hline
+\end{tabular}
+\end{center}
+\end{multicols}
+
+\textbf{Key Features:} Both have Domain: \ans{$(-\infty, \infty)$}, Range: \ans{$(-\infty, \infty)$}, Intercept: \ans{$(0,0)$}, Symmetry: \ans{Odd/Origin}, Max/Min: \ans{None}
+
+\textbf{Extension:} End behavior: both go to $-\infty$ as $x \to -\infty$ and $\infty$ as $x \to \infty$. Always increasing. Cube root: Center (inflection) point at $(0,0)$. Cubic: Inflection point at $(0,0)$.
+
+\vspace{0.1in}
+\hrule
+\vspace{0.1in}
+
+\textbf{\large PRACTICE}
+
+\vspace{0.05in}
+
+\textbf{Part 1 \& 2:} Same as notes above.
+
+\textbf{5.} \ans{Odd symmetry means the graph looks the same if rotated 180° around the origin. If $(a,b)$ is on the graph, then $(-a,-b)$ is also on the graph.}
+
+\vspace{0.05in}
+
+\textbf{Part 3:} \hspace{0.2in} \textbf{6.} \ans{CR} \hspace{0.3in} \textbf{7.} \ans{C} \hspace{0.3in} \textbf{8.} \ans{C} \hspace{0.3in} \textbf{9.} \ans{CR}
+
+\vspace{0.05in}
+
+\textbf{Part 4:}
+
+\textbf{10.} \ans{FALSE} --- Domain is all real numbers (cube root can take negative inputs)
+
+\textbf{11.} \ans{TRUE} --- $\cuberoot{8} = 2$
+
+\textbf{12.} \ans{FALSE} --- No local max or min (always increasing)
+
+\textbf{13.} \ans{TRUE}
+
+\vspace{0.05in}
+
+\textbf{Part 5:}
+
+\textbf{14.} Cube Root: \ans{1, 2} \hspace{0.5in} Cubic: \ans{1, 8}
+
+\textbf{15.} Cube Root: \ans{Wide} \hspace{0.5in} Cubic: \ans{Tall}
+
+\vspace{0.05in}
+
+\textbf{Part 6:} \hspace{0.2in} \textbf{16.} \ans{CR} \hspace{0.3in} \textbf{17.} \ans{C} \hspace{0.3in} \textbf{18.} \ans{CR} \hspace{0.3in} \textbf{19.} \ans{C}
+
+\vspace{0.1in}
+\hrule
+\vspace{0.1in}
+
+\textbf{\large EXTENSION}
+
+\vspace{0.05in}
+
+\textbf{20.} Odd function verification:
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+$x$ & $f(x)$ & $-x$ & $f(-x)$ & $f(-x) = -f(x)$? \\
+\hline
+$2$ & $8$ & $-2$ & \ans{$-8$} & \ans{Yes, $-8 = -8$} \\
+\hline
+$3$ & \ans{$27$} & $-3$ & \ans{$-27$} & \ans{Yes, $-27 = -27$} \\
+\hline
+\end{tabular}
+\end{center}
+
+\textbf{21.} $f(8) = \ans{2}$, \hspace{0.2in} $f(-8) = \ans{-2}$, \hspace{0.2in} Is $f(-8) = -f(8)$? \ans{Yes, $-2 = -2$}
+
+\vspace{0.1in}
+
+\textbf{22.} Left of origin: concave \ans{up}. Right of origin: concave \ans{down}. Inflection point: \ans{$(0,0)$}
+
+\textbf{23.} Left of origin: concave \ans{down}. Right of origin: concave \ans{up}. Center (inflection) point: \ans{$(0,0)$}
+
+\vspace{0.1in}
+
+\textbf{24.} For $f(x) = x^3 - 3x$: Local max at \ans{$(-1, 2)$}, Local min at \ans{$(1, -2)$}
+
+For $g(x) = -x^3 + 3x$: Local min at \ans{$(-1, -2)$}, Local max at \ans{$(1, 2)$}
+
+\vspace{0.1in}
+
+\textbf{25.} \ans{The parent functions have no local max or min because they are always increasing (or always decreasing if reflected)---they never change direction. There's no ``hill'' or ``valley.''}
+
+\vspace{0.1in}
+
+\textbf{26.} \ans{No! The cube root can NEVER have a local max or min, no matter what transformations you apply. Shifts just move it, stretches make it steeper or flatter, and reflections make it decreasing instead of increasing---but it's ALWAYS monotonic (always going one direction). It changes concavity at its center point, but it never ``turns around.'' This is different from the cubic, which CAN have local extrema if you add extra terms.}
+
+\vspace{0.1in}
+
+\textbf{27.} \ans{The equations $x^3 - 3x$ and $-x^3 + 3x$ have additional terms (the $-3x$ or $+3x$). These extra terms create the ``wiggle'' that produces local max and min. The parent $x^3$ has no middle term, so no wiggle. In calculus terms: the derivative of $x^3$ is $3x^2$ which is always $\geq 0$, but the derivative of $x^3 - 3x$ is $3x^2 - 3$ which CAN equal zero (at $x = \pm 1$).}
+
+\vspace{0.1in}
+\hrule
+\vspace{0.1in}
+
+\textbf{\large MATCHING}
+
+\vspace{0.05in}
+
+\begin{tabular}{llllll}
+\textbf{1.} \ans{CR} & \textbf{2.} \ans{C} & \textbf{3.} \ans{C} & \textbf{4.} \ans{CR} & \textbf{5.} \ans{CR} & \textbf{6.} \ans{C}
+\end{tabular}
+
+\vspace{0.1in}
+
+\textbf{7.} \ans{Look at the shape: cube root is wide/flat, cubic is tall/skinny. The laid-back cube root levels off far from the origin; the greedy cubic shoots up/down.}
+
+\end{document}

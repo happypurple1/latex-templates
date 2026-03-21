@@ -1,0 +1,50 @@
+\documentclass[12pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{setspace}
+\usepackage{amsmath}
+
+\setstretch{1.15}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+
+\begin{document}
+\begin{center}
+\textbf{Viscous Flow Through Pipes of Various Cross-Sections}\\[0.5em]
+\large\textit{by John Lekner (2007)}\\
+\large\textit{European Journal of Physics, Vol.\ 28, pp.\ 521--527}
+
+C. Goforth \\
+R\#00763992 \\
+ME 5338 \; Introduction to Advanced Fluid Mechanics \\
+Due: March 10, 2026 \\[6pt]
+Word Count: 766
+\end{center}
+\date{}
+
+\section*{Summary}
+
+Lekner presents a compact method for generating exact solutions to the Navier--Stokes equations for steady, incompressible, laminar flow through pipes with non-circular cross-sections. For a straight pipe of uniform cross-section, the velocity is purely axial, so the governing equations reduce to a two-dimensional Poisson equation in the cross-sectional plane. Lekner then shows that harmonic functions built from analytic functions of $x+iy$ can be combined with quadratic terms to produce velocity profiles that satisfy both the Poisson equation and the no-slip condition at the wall. He develops the method first for elliptical and equilateral triangular pipes, then for a fourfold-symmetric $(x+iy)^4$ family that can produce square-like enclosed regions for certain parameter values. The paper ends with a short discussion of additional examples, including $(x+iy)^6$, $\sin(x+iy)$, and $e^{i(x+iy)}$, mainly as starting points for further exploration.
+
+\section*{Connection to Course Material}
+
+This paper connects to our course because it strips pipe flow down to one of the rare cases where the Navier--Stokes equations become exactly solvable. In class, we discussed the fact that viscous flow is difficult because the equations are nonlinear. Lekner's examples are useful because they show a case where the geometry and assumptions simplify the problem enough that the mathematics becomes manageable without losing the physical meaning. The paper also reinforces that the boundary shape strongly affects the velocity distribution and flow rate. That principle shows up first in the context of circular pipes, but Lekner extends it to geometries where the connection between boundary shape and flow behavior is less obvious and more dependent on mathematical construction.
+
+\section*{Critical Analysis}
+
+As a teaching paper, this one is stronger in organization than in explanation. Its biggest strength is the order of the examples. The elliptical pipe gives the reader a familiar starting point, the equilateral triangle introduces the harmonic-function idea in a more interesting setting, and the $(x+iy)^4$ case adds a parameter that changes the topology of the enclosed region. That progression works because each section builds on the same core method while introducing one new complication.
+
+The $Q/(area)^2$ comparison is also a nice move. It gives you one number to judge how well a pipe shape carries flow for a given area and pressure drop. I also think the visualizations do real pedagogical work here. The figures help a lot because they turn the geometry into something you can actually look at instead of just working through algebraically. In the triangular case especially, the velocity contours are not just scaled copies of the wall shape, and that gives a more physical sense of how the boundary influences the interior flow. The topology figures for the $(x+iy)^4$ case are similarly instructive because they show how a single parameter controls whether an enclosed pipe region exists at all, which makes that idea a lot easier to follow.
+
+The main weakness is that the paper sometimes moves too quickly through the very steps students would need help with. In the triangular example, Lekner identifies the wall function and states the constant needed for the velocity profile to satisfy the Poisson equation, but the verification is not shown in much detail. For an experienced reader, that is probably fine. For a student trying to understand why the construction works, that missing step matters. The paper is clearly teachable, but it is not fully self-teaching.
+
+The last section is also thin. Lekner introduces additional solvable shapes, but they are treated more like suggestions than fully developed examples. No comparable flow-rate analysis is carried out for those cases, and the paper does not really guide the reader on what to do with them beyond noticing that more examples exist. Because of that, the ending feels somewhat abrupt.
+
+Lekner admits the exercise has no obvious practical application, which is not great for keeping students interested. It would have helped to mention why exact solutions are still worth having, whether as a sanity check on numerical work, or for building intuition about how shape affects flow.
+
+\section*{Conclusion}
+
+Overall, I think Lekner's paper succeeds as a compact and clever introduction to exact viscous-flow solutions in non-circular pipes. Its best feature is the way it makes a difficult subject feel approachable through carefully chosen examples and visual comparisons. At the same time, it does not quite land as a teaching tool because some key steps are rushed, and the last section feels thin. With some instructor support, though, this paper could work very well as a bridge between the formal mathematics of fluid mechanics and the physical intuition students need to build.
+
+\end{document}

@@ -1,0 +1,312 @@
+\documentclass[handout]{beamer}
+\usetheme{Madrid}
+\usecolortheme{seahorse}
+\usepackage{amsmath, amssymb}
+\usepackage{array}
+
+% Remove navigation symbols
+\setbeamertemplate{navigation symbols}{}
+
+% Custom colors
+\definecolor{lightgreen}{RGB}{226,239,217}
+\definecolor{lightyellow}{RGB}{255,242,204}
+\definecolor{lightblue}{RGB}{222,234,246}
+\definecolor{lightred}{RGB}{255,199,206}
+
+\title{8.1.6 -- Solving Rational Equations}
+\subtitle{On-Level Algebra 2}
+\author{}
+\date{}
+
+\begin{document}
+
+% ===== SLIDE 1: TITLE =====
+\begin{frame}
+\titlepage
+\end{frame}
+
+% ===== SLIDE 2: OBJECTIVE =====
+\begin{frame}{Today's Objective}
+
+\begin{alertblock}{I Can Statement}
+\textbf{I can} solve rational equations using cross multiplication and the LCD method, and identify extraneous solutions.
+\end{alertblock}
+
+\vspace{0.3in}
+
+\textbf{TEKS 2A.6I:} Solve rational equations that have real solutions
+
+\end{frame}
+
+% ===== SLIDE 3: TWO METHODS =====
+\begin{frame}{Two Methods}
+
+\begin{columns}
+\begin{column}{0.48\textwidth}
+\begin{block}{\textbf{Cross Multiplication}}
+Use when: $\dfrac{a}{b} = \dfrac{c}{d}$
+
+\vspace{0.1in}
+
+Process: $ad = bc$
+\end{block}
+\end{column}
+
+\begin{column}{0.48\textwidth}
+\begin{block}{\textbf{Multiply by LCD}}
+Use when: More than 2 terms, or mix of fractions and non-fractions
+
+\vspace{0.1in}
+
+Process: Multiply ALL terms by LCD
+\end{block}
+\end{column}
+\end{columns}
+
+\vspace{0.2in}
+
+\begin{alertblock}{ALWAYS Check for Extraneous Solutions!}
+If your answer makes a denominator = 0, it's NOT valid!
+\end{alertblock}
+
+\end{frame}
+
+% ===== SLIDE 4: EXTRANEOUS SOLUTIONS =====
+\begin{frame}{What is an Extraneous Solution?}
+
+\begin{block}{Definition}
+An \textbf{extraneous solution} is a value that appears to be a solution but makes a denominator equal to zero.
+\end{block}
+
+\vspace{0.2in}
+
+\textbf{Why does this happen?}
+
+When we multiply by the LCD, we might introduce solutions that don't work in the original equation.
+
+\vspace{0.2in}
+
+\begin{alertblock}{Always Check!}
+\begin{enumerate}
+\item Find restrictions FIRST (set each denominator = 0)
+\item Solve the equation
+\item Compare your answer to the restrictions
+\end{enumerate}
+\end{alertblock}
+
+\end{frame}
+
+% ===== SLIDE 5: CROSS MULTIPLICATION EXAMPLE =====
+\begin{frame}{Example 1: Cross Multiplication}
+
+\textbf{Solve:} $\dfrac{3}{x+2} = \dfrac{6}{x+5}$
+
+\vspace{0.1in}
+
+\textbf{Step 1: Restrictions}
+
+$x + 2 \neq 0 \Rightarrow x \neq -2$ \quad $x + 5 \neq 0 \Rightarrow x \neq -5$
+
+\vspace{0.1in}
+
+\textbf{Step 2: Cross multiply}
+$$3(x + 5) = 6(x + 2)$$
+$$3x + 15 = 6x + 12$$
+
+\vspace{0.1in}
+
+\textbf{Step 3: Solve}
+$$3 = 3x \quad \Rightarrow \quad x = 1$$
+
+\textbf{Step 4: Check} -- Is $x = 1$ restricted? No! $\checkmark$
+
+\end{frame}
+
+% ===== SLIDE 6: LCD EXAMPLE =====
+\begin{frame}{Example 2: LCD Method}
+
+\textbf{Solve:} $\dfrac{4}{x} + 3 = \dfrac{7}{x}$
+
+\vspace{0.1in}
+
+\textbf{Step 1: Restriction:} $x \neq 0$
+
+\vspace{0.1in}
+
+\textbf{Step 2: LCD} = $x$
+
+\vspace{0.1in}
+
+\textbf{Step 3: Multiply ALL terms by $x$}
+$$x \cdot \frac{4}{x} + x \cdot 3 = x \cdot \frac{7}{x}$$
+$$4 + 3x = 7$$
+
+\vspace{0.1in}
+
+\textbf{Step 4: Solve}
+$$3x = 3 \quad \Rightarrow \quad x = 1$$
+
+\textbf{Step 5: Check} -- Is $x = 1$ restricted? No! $\checkmark$
+
+\end{frame}
+
+% ===== SLIDE 7: EXTRANEOUS EXAMPLE =====
+\begin{frame}{Example 3: Extraneous Solution}
+
+\textbf{Solve:} $\dfrac{x+2}{x-1} = \dfrac{3}{x-1}$
+
+\vspace{0.1in}
+
+\textbf{Step 1: Restriction:} $x \neq 1$
+
+\vspace{0.1in}
+
+\textbf{Step 2: LCD} = $x - 1$
+
+\vspace{0.1in}
+
+\textbf{Step 3: Multiply by $(x-1)$}
+$$x + 2 = 3$$
+
+\vspace{0.1in}
+
+\textbf{Step 4: Solve}
+$$x = 1$$
+
+\vspace{0.1in}
+
+\textbf{Step 5: Check} -- Is $x = 1$ restricted? \textbf{YES!}
+
+\begin{alertblock}{EXTRANEOUS!}
+$x = 1$ makes the denominator zero. \textbf{No solution!}
+\end{alertblock}
+
+\end{frame}
+
+% ===== SLIDE 8: ANOTHER LCD EXAMPLE =====
+\begin{frame}{Example 4: LCD with Different Denominators}
+
+\textbf{Solve:} $\dfrac{3}{x+2} + 1 = \dfrac{5}{x+2}$
+
+\vspace{0.1in}
+
+\textbf{Step 1: Restriction:} $x \neq -2$
+
+\textbf{Step 2: LCD} = $x + 2$
+
+\textbf{Step 3: Multiply ALL terms}
+$$3 + (x + 2) = 5$$
+
+\textbf{Step 4: Solve}
+$$x + 5 = 5$$
+$$x = 0$$
+
+\textbf{Step 5: Check} -- Is $x = 0$ restricted? No! $\checkmark$
+
+\end{frame}
+
+% ===== SLIDE 9: WHICH METHOD? =====
+\begin{frame}{Which Method Should I Use?}
+
+\begin{block}{Use Cross Multiplication when:}
+\begin{itemize}
+\item You have exactly ONE fraction = ONE fraction
+\item $\dfrac{a}{b} = \dfrac{c}{d}$
+\end{itemize}
+\end{block}
+
+\vspace{0.2in}
+
+\begin{block}{Use LCD Method when:}
+\begin{itemize}
+\item You have 3 or more terms
+\item You have a mix of fractions and non-fractions
+\item Cross multiplication doesn't apply
+\end{itemize}
+\end{block}
+
+\end{frame}
+
+% ===== SLIDE 10: COMMON MISTAKES =====
+\begin{frame}{Common Mistakes to Avoid}
+
+\begin{alertblock}{Mistake \#1: Forgetting to Check}
+Always compare your answer to the restrictions!
+\end{alertblock}
+
+\vspace{0.15in}
+
+\begin{alertblock}{Mistake \#2: Not Multiplying ALL Terms}
+When using LCD, multiply \textbf{every} term -- including non-fractions!
+
+$\dfrac{3}{x} + 2 = 5$ \quad $\Rightarrow$ \quad $3 + 2x = 5x$ \quad (multiplied ALL by $x$)
+\end{alertblock}
+
+\vspace{0.15in}
+
+\begin{alertblock}{Mistake \#3: Finding Restrictions Too Late}
+Find restrictions BEFORE you solve!
+\end{alertblock}
+
+\end{frame}
+
+% ===== SLIDE 11: KEY TAKEAWAYS =====
+\begin{frame}{Key Takeaways}
+
+\begin{block}{Remember These!}
+\begin{enumerate}
+\item \textbf{Find restrictions FIRST}
+\item \textbf{Cross multiply} for $\dfrac{a}{b} = \dfrac{c}{d}$
+\item \textbf{Multiply by LCD} for more complex equations
+\item \textbf{Check your answer} against restrictions
+\item \textbf{``No solution''} is valid if answer is extraneous
+\end{enumerate}
+\end{block}
+
+\end{frame}
+
+% ===== SLIDE 12: PRACTICE =====
+\begin{frame}{Practice}
+
+\textbf{Solve and check for extraneous solutions:}
+
+\vspace{0.2in}
+
+1. $\dfrac{4}{x-3} = \dfrac{8}{x+1}$
+
+\vspace{0.25in}
+
+2. $\dfrac{5}{x} + 2 = \dfrac{9}{x}$
+
+\vspace{0.25in}
+
+3. $\dfrac{x}{x-2} = \dfrac{2}{x-2} + 1$
+
+\end{frame}
+
+% ===== SLIDE 13: ANSWERS =====
+\begin{frame}{Answers}
+
+1. Cross multiply: $4(x+1) = 8(x-3)$
+
+$4x + 4 = 8x - 24$, so $28 = 4x$, $x = 7$ $\checkmark$
+
+\vspace{0.15in}
+
+2. LCD = $x$: $5 + 2x = 9$
+
+$2x = 4$, $x = 2$ $\checkmark$
+
+\vspace{0.15in}
+
+3. Restriction: $x \neq 2$, LCD = $x - 2$
+
+$x = 2 + (x - 2) = x$
+
+This gives $x = x$ (always true), but $x \neq 2$
+
+\textbf{Answer:} All real numbers except $x = 2$
+
+\end{frame}
+
+\end{document}

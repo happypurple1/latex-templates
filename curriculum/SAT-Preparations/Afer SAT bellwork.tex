@@ -1,0 +1,258 @@
+\documentclass[12pt]{article}
+\usepackage[margin=0.45in, top=0.4in, bottom=0.4in]{geometry}
+\usepackage{multicol}
+\usepackage{amsmath, amssymb}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{tcolorbox}
+\usepackage{graphicx}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage{tabularx}
+\usepackage{array}
+
+\definecolor{navy}{HTML}{1a1a2e}
+\definecolor{softgray}{HTML}{f5f5f5}
+\definecolor{medgray}{HTML}{cccccc}
+\definecolor{teacherblue}{HTML}{2e86ab}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\columnsep}{0.3in}
+\setlength{\columnseprule}{0.4pt}
+
+% Compact list spacing
+\setlist[enumerate]{leftmargin=*, topsep=2pt, itemsep=1pt, parsep=0pt, label=\Alph*)}
+
+\newcommand{\dayheader}[2]{%
+  \colorbox{navy}{\parbox{\dimexpr\linewidth-2\fboxsep}{%
+    \centering\color{white}\sffamily\bfseries\small #1}}\\[1pt]
+  {\scriptsize\itshape\color{gray} #2}\\[4pt]
+}
+
+\newcommand{\workbox}[1]{%
+  \begin{tcolorbox}[colback=softgray, colframe=medgray, boxrule=0.3pt, 
+    arc=0pt, left=2pt, right=2pt, top=1pt, bottom=1pt, height=#1, 
+    before skip=2pt, after skip=4pt]
+  \end{tcolorbox}
+}
+
+\begin{document}
+
+% ============ HEADER ============
+\begin{center}
+{\Large\bfseries\sffamily 3/1-3/5  Bellwork}\\[1pt]
+{\small \quad\quad 5 Problems \quad\textbar\quad Mon\,/\,Tue\,/\,Thu\,/\,Fri}\\[4pt]
+\end{center}
+
+{\small Name:\,\hrulefill\quad Period:\,\rule{0.6in}{0.4pt}}
+
+\vspace{6pt}
+
+\begin{multicols}{2}
+
+% ============ MONDAY ============
+\dayheader{Monday --- Evaluating Rational Functions}{Evaluate a function at a given input\;\textbar\; Connects to: Rational expressions \& simplifying}
+
+\textbf{1.}\; The function $h$ is defined by
+\[
+h(x) = \frac{8}{5x + 6}
+\]
+What is the value of $h(2)$\,?
+
+\begin{enumerate}
+  \item $\dfrac{1}{2}$
+  \item $\dfrac{8}{16}$
+  \item $1$
+  \item $\dfrac{8}{4}$
+\end{enumerate}
+
+\vspace{-2pt}
+{\scriptsize\itshape\color{gray} Work:}
+\workbox{.5in}
+
+% ============ TUESDAY ============
+\dayheader{Tuesday --- Simplifying \& Combining}{Factor \& cancel in rationals; like terms\;\textbar\; Connects to: Adding rationals\,/\,LCD}
+
+\textbf{2.}\; Which expression is equivalent to
+\[
+\frac{8x(x-7) - 3(x-7)}{2x - 14}\,,\quad x > 7\;?
+\]
+
+\begin{enumerate}
+  \item $\dfrac{x-7}{5}$
+  \item $\dfrac{8x - 3}{2}$
+  \item $\dfrac{8x^2 - 3x - 14}{2x - 14}$
+  \item $\dfrac{8x^2 - 3x - 77}{2x - 14}$
+\end{enumerate}
+
+\vspace{-2pt}
+{\scriptsize\itshape\color{gray} Work:}
+\workbox{0.9in}
+\columnbreak
+\textbf{3.}\; Which expression is equivalent to $\;6x + 5x + 4y$\,?
+
+\begin{enumerate}
+  \item $15x$
+  \item $15y$
+  \item $11x + 4y$
+  \item $30x + 4y$
+\end{enumerate}
+
+\vspace{-2pt}
+{\scriptsize\itshape\color{gray} Work:}
+\workbox{0.3in}
+
+
+
+% ============ THURSDAY ============
+\dayheader{Thursday --- Systems \& Fraction Arithmetic}
+\textbf{4.}\; 
+\begin{align*}
+5y &= 10x + 11\\[-2pt]
+-5y &= 5x - 21
+\end{align*}
+
+\vspace{6pt}
+The solution to the given system of equations is $(x,\,y)$. What is the value of $30x$\,?
+
+\smallskip
+{\small\itshape (Student-produced response --- no answer choices.)}
+
+\vspace{2pt}
+{\scriptsize\itshape\color{gray} Work:}\hfill Answer:\;\rule{0.8in}{0.4pt}
+\workbox{.1in}
+
+% ============ FRIDAY ============
+\dayheader{Friday --- Rational Function Transformations}{Vertical shifts of functions\;\textbar\; Connects to: Graphing rational functions}
+
+\textbf{5.}\; The graph of the rational function $f$ is shown below, where $y = f(x)$ and $x \geq 0$. 
+
+\begin{center}
+\begin{tikzpicture}[scale=0.75]
+  \begin{axis}[
+    axis lines=middle,
+    xlabel={$x$}, ylabel={$y$},
+    xmin=-0.5, xmax=10.5,
+    ymin=-1, ymax=12,
+    xtick={0,2,4,6,8,10},
+    ytick={0,2,4,6,8,10,12},
+    tick label style={font=\scriptsize},
+    xlabel style={at={(ticklabel* cs:1)}, anchor=west, font=\scriptsize},
+    ylabel style={at={(ticklabel* cs:1)}, anchor=south, font=\scriptsize},
+    grid=major,
+    grid style={line width=0.2pt, draw=gray!30},
+    width=6.5cm, height=5.8cm,
+    every axis plot/.append style={thick},
+  ]
+    % Horizontal asymptote at y=2
+    \addplot[dashed, gray, thin, domain=0:10.5] {2};
+    \node[anchor=west, font=\scriptsize, gray] at (axis cs:8.2,2.4) {$y=2$};
+    
+    % Rational function: f(x) = 6/(x+1) + 2, approaching y=2
+    \addplot[navy, very thick, domain=0:10.5, samples=100, smooth] {6/(x+0.8) + 2};
+    
+    % Label
+    \node[anchor=west, font=\scriptsize, navy] at (axis cs:4, 5.5) {$y = f(x)$};
+  \end{axis}
+\end{tikzpicture}
+\end{center}
+
+\vspace{-2pt}
+Which of the following is the graph of $y = f(x) + 5$, where $x \geq 0$\,?
+
+\begin{enumerate}
+  \item The graph shifts 5 units right; horizontal asymptote at $y = 2$.
+  \item The graph shifts 5 units up; horizontal asymptote at $y = 7$.
+  \item The graph shifts 5 units up; horizontal asymptote at $y = 2$.
+  \item The graph shifts 5 units left; horizontal asymptote at $y = 7$.
+\end{enumerate}
+
+\vspace{-2pt}
+{\scriptsize\itshape\color{gray} Work\,/\,Sketch:}
+\workbox{0.65in}
+
+\end{multicols}
+
+% ============================================================
+% PAGE 2 --- ANSWER KEY
+% ============================================================
+\newpage
+
+\begin{center}
+{\Large\bfseries\sffamily Answer Key --- Teacher Copy}\\[-2pt]
+\rule{\textwidth}{0.8pt}
+\end{center}
+
+\vspace{2pt}
+
+\begin{multicols}{2}
+
+{\bfseries\sffamily\color{navy} MONDAY}\\[2pt]
+\textbf{1.\; A)\; $\dfrac{1}{2}$}
+
+\smallskip
+$h(2) = \dfrac{8}{5(2)+6} = \dfrac{8}{16} = \dfrac{1}{2}$
+
+\smallskip
+{\small\color{teacherblue}\itshape Trap: B is $8/16$ unsimplified---catches kids who don't reduce. Ask: ``Would the SAT accept $8/16$?'' (Yes, but recognizing equivalence matters for harder problems.) Good lead-in to LCD work.}
+
+\bigskip
+{\bfseries\sffamily\color{navy} TUESDAY}\\[2pt]
+\textbf{2.\; B)\; $\dfrac{8x-3}{2}$}
+
+\smallskip
+Factor $(x-7)$ from numerator:
+\[
+\frac{(x-7)(8x-3)}{2(x-7)} = \frac{8x-3}{2}
+\]
+
+{\small\color{teacherblue}\itshape This IS adding rationals in reverse---spot the common factor, then simplify. Traps C \& D result from distributing instead of factoring. Great bridge: ``Why did we factor first?''}
+
+\medskip
+\textbf{3.\; C)\; $11x + 4y$}
+
+\smallskip
+$6x + 5x = 11x$;\; $4y$ is not a like term.
+
+\smallskip
+{\small\color{teacherblue}\itshape Trap: A combines unlike terms, D multiplies instead of adds. Bridge to lesson: ``You can only combine LIKE terms---same reason you need a COMMON denominator.''}
+
+\columnbreak
+
+{\bfseries\sffamily\color{navy} THURSDAY}\\[2pt]
+\textbf{4.\; 20}
+
+\smallskip
+Add both equations:
+\begin{align*}
+5y + (-5y) &= (10x+11)+(5x-21)\\
+0 &= 15x - 10\\
+x &= \tfrac{10}{15} = \tfrac{2}{3}
+\end{align*}
+
+\vspace{-6pt}
+Then $30x = 30 \cdot \dfrac{2}{3} = 20$.
+
+\smallskip
+{\small\color{teacherblue}\itshape Classic SAT twist---they ask for $30x$, not $x$. Kids who stop at $x=2/3$ lose the point. Great debrief Q: ``Did you see something like this on Wednesday?'' Also reinforces fraction $\times$ whole number.}
+
+\bigskip
+{\bfseries\sffamily\color{navy} FRIDAY}\\[2pt]
+\textbf{5.\; B)\; Shift up 5; HA at $y = 7$}
+
+\smallskip
+Adding 5 \textit{outside} $f(x)$ shifts every $y$-value up 5, including the horizontal asymptote: $2 + 5 = 7$.
+
+\smallskip
+{\small\color{teacherblue}\itshape Traps: A/D confuse vertical and horizontal shifts. C is the sneaky one---kids who know it shifts up but forget the asymptote moves too. Preview for graphing rationals: ``What moves when we add outside the function?''}
+
+\bigskip
+\rule{\linewidth}{0.4pt}\\[4pt]
+{\footnotesize\itshape\color{black!70} \textbf{Week at a glance:} Mon = evaluate a rational $\to$ LCD lesson. Tue = factor/cancel + like terms $\to$ adding rationals. Wed = SAT day (snacks!). Thu = systems w/ fraction answer $\to$ ease back in, 10--15 min debrief. Fri = rational graph transformation $\to$ preview graphing rationals.}
+
+\end{multicols}
+
+\end{document}

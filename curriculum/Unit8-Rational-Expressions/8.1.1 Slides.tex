@@ -1,0 +1,333 @@
+\documentclass[handout]{beamer}
+
+% ===== PACKAGES =====
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tikz}
+
+% ===== CUSTOM SANDIES COLORS =====
+\definecolor{SandiesGold}{HTML}{CBA24A}
+\definecolor{SandiesBlack}{HTML}{000000}
+\definecolor{SandiesWhite}{HTML}{FFFFFF}
+\definecolor{SandiesGoldLight}{HTML}{E8D5A3}  % Lighter gold for backgrounds
+\definecolor{SandiesGoldDark}{HTML}{9A7A38}   % Darker gold for accents
+
+% ===== APPLY COLORS TO THEME =====
+\usetheme{Madrid}
+
+% Title page
+\setbeamercolor{title}{fg=SandiesWhite}
+\setbeamercolor{subtitle}{fg=SandiesWhite}
+\setbeamercolor{author}{fg=SandiesWhite}
+\setbeamercolor{institute}{fg=SandiesGoldLight}
+\setbeamercolor{date}{fg=SandiesGoldLight}
+\setbeamercolor{title page}{bg=SandiesBlack}
+
+% Frame titles
+\setbeamercolor{frametitle}{fg=SandiesWhite, bg=SandiesBlack}
+\setbeamercolor{framesubtitle}{fg=SandiesGold}
+
+% Header/footer
+\setbeamercolor{section in head/foot}{fg=SandiesWhite, bg=SandiesBlack}
+\setbeamercolor{subsection in head/foot}{fg=SandiesBlack, bg=SandiesGold}
+\setbeamercolor{author in head/foot}{fg=SandiesWhite, bg=SandiesBlack}
+\setbeamercolor{title in head/foot}{fg=SandiesBlack, bg=SandiesGold}
+\setbeamercolor{date in head/foot}{fg=SandiesWhite, bg=SandiesBlack}
+
+% Structure elements
+\setbeamercolor{structure}{fg=SandiesGold}
+\setbeamercolor{normal text}{fg=SandiesBlack}
+\setbeamercolor{alerted text}{fg=SandiesGoldDark}
+\setbeamercolor{example text}{fg=SandiesBlack}
+
+% Blocks
+\setbeamercolor{block title}{fg=SandiesWhite, bg=SandiesBlack}
+\setbeamercolor{block body}{fg=SandiesBlack, bg=SandiesGoldLight}
+\setbeamercolor{block title alerted}{fg=SandiesWhite, bg=SandiesGoldDark}
+\setbeamercolor{block body alerted}{fg=SandiesBlack, bg=SandiesGoldLight}
+\setbeamercolor{block title example}{fg=SandiesWhite, bg=SandiesGold}
+\setbeamercolor{block body example}{fg=SandiesBlack, bg=SandiesGoldLight}
+
+% Items/bullets
+\setbeamercolor{item}{fg=SandiesGold}
+\setbeamercolor{subitem}{fg=SandiesGoldDark}
+\setbeamercolor{itemize item}{fg=SandiesGold}
+\setbeamercolor{enumerate item}{fg=SandiesGold}
+
+% Navigation
+\setbeamercolor{navigation symbols}{fg=SandiesGold}
+\setbeamercolor{navigation symbols dimmed}{fg=SandiesGoldLight}
+
+% ===== FONTS (optional - makes it bolder) =====
+\setbeamerfont{frametitle}{series=\bfseries}
+\setbeamerfont{title}{series=\bfseries}
+
+% ===== TITLE INFO =====
+\title{Rational Expressions}
+\subtitle{Unit 8.1.1 \\I can simplify, multiply, and divide rational expressions by factoring and canceling common factors.}
+\author{Ms. Goforth}
+\institute{Amarillo High School}
+\date{Algebra 2 \textbullet{} 2026}
+
+% Logo on all slides (except title)
+\logo{\includegraphics[height=0.8cm]{LOGO_Amarillo-ISD-2.png}}
+
+% ===== DOCUMENT =====
+\begin{document}
+
+% ===== TITLE SLIDE =====
+% --------------------------------------------------
+% TITLE SLIDE
+% --------------------------------------------------
+{
+\setbeamercolor{background canvas}{bg=SandiesBlack}
+\logo{}  % Hide automatic logo on title slide
+\begin{frame}
+    \begin{center}
+        % White circle behind the logo so it's visible on black background
+        \begin{tikzpicture}
+            \fill[white] (0,0) circle (1.4cm);
+            \node at (0,0) {\includegraphics[height=2.5cm]{Amarillo-Sandies-large.png}};
+        \end{tikzpicture}
+    \end{center}
+    \vspace{-0.5em}
+    \titlepage
+\end{frame}
+}
+
+% ===== SLIDE 2: OBJECTIVE =====
+\begin{frame}{Today's Objective}
+
+\begin{alertblock}{I Can Statement}
+\textbf{I can} multiply rational expressions by factoring polynomials, canceling common factors, and expressing the result in simplest form.
+\end{alertblock}
+
+\vspace{0.3in}
+
+\textbf{TEKS 2A.7F:} Determine the product of rational expressions with integral exponents of degree one and degree two
+
+\end{frame}
+
+% ===== SLIDE 3: BUILDING ON DAY 0 =====
+\begin{frame}{Building on Day 0}
+
+\begin{columns}
+\begin{column}{0.48\textwidth}
+\textbf{Day 0: Already Factored}
+$$\frac{(x+3)(x-2)}{(x+5)} \times \frac{(x+5)}{(x-2)(x+1)}$$
+\begin{center}
+\textcolor{blue}{Cancel $\rightarrow$ Simplify}
+\end{center}
+\end{column}
+
+\begin{column}{0.48\textwidth}
+\textbf{Day 1: YOU Factor First}
+$$\frac{x^2 + x - 6}{x + 5} \times \frac{x + 5}{x^2 - x - 2}$$
+\begin{center}
+\textcolor{red}{Factor $\rightarrow$} \textcolor{blue}{Cancel $\rightarrow$ Simplify}
+\end{center}
+\end{column}
+\end{columns}
+
+\vspace{0.3in}
+
+\begin{alertblock}{What's New?}
+Today you must \textbf{factor first} before you can cancel!
+\end{alertblock}
+
+\end{frame}
+
+% ===== SLIDE 4: THE PROCESS =====
+\begin{frame}{The Process}
+
+\begin{block}{Steps to Multiply Rational Expressions}
+\begin{enumerate}
+\item \textbf{FACTOR} all numerators and denominators completely
+\item \textbf{FIND EXCLUDED VALUES} (set each denominator factor = 0)
+\item \textbf{CANCEL} common factors
+\item \textbf{MULTIPLY} remaining factors
+\end{enumerate}
+\end{block}
+
+\vspace{0.2in}
+
+\begin{alertblock}{Important!}
+Find excluded values \textbf{BEFORE} you cancel -- they don't disappear!
+\end{alertblock}
+
+\end{frame}
+
+% ===== SLIDE 5: FACTORING REVIEW =====
+\begin{frame}{Quick Factoring Review}
+
+\textbf{GCF (Greatest Common Factor)}
+$$6x^2 + 9x = 3x(2x + 3)$$
+
+\vspace{0.15in}
+
+\textbf{Difference of Squares} ($a^2 - b^2 = (a+b)(a-b)$)
+$$x^2 - 16 = (x+4)(x-4)$$
+
+\vspace{0.15in}
+
+\textbf{Trinomial} ($x^2 + bx + c$): Find two numbers that \textit{multiply} to $c$ and \textit{add} to $b$
+$$x^2 + 5x + 6 = (x+2)(x+3) \quad \text{because } 2 \times 3 = 6 \text{ and } 2+3=5$$
+
+\end{frame}
+
+% ===== SLIDE 6: EXAMPLE 1 =====
+\begin{frame}{Example 1: GCF Factoring}
+
+\textbf{Simplify:} $\dfrac{5x}{x+2} \times \dfrac{x+2}{10x^2}$
+
+\vspace{0.15in}
+
+\textbf{Step 1: Factor} (already mostly factored)
+
+\textbf{Step 2: Excluded Values}
+\begin{itemize}
+\item $x + 2 = 0 \Rightarrow x \neq -2$
+\item $10x^2 = 0 \Rightarrow x \neq 0$
+\end{itemize}
+
+\textbf{Step 3: Cancel}
+$$\frac{5\cancel{x}}{\cancel{(x+2)}} \times \frac{\cancel{(x+2)}}{10x \cdot \cancel{x}} = \frac{5}{10x}$$
+
+\textbf{Step 4: Simplify}
+$$= \frac{1}{2x}, \quad x \neq -2, 0$$
+
+\end{frame}
+
+% ===== SLIDE 7: EXAMPLE 2 =====
+\begin{frame}{Example 2: Trinomial Factoring}
+
+\textbf{Simplify:} $\dfrac{x^2 + 5x + 6}{x + 1} \times \dfrac{x + 1}{x^2 + 2x}$
+
+\vspace{0.15in}
+
+\textbf{Step 1: Factor}
+\begin{itemize}
+\item $x^2 + 5x + 6 = (x+2)(x+3)$
+\item $x^2 + 2x = x(x+2)$
+\end{itemize}
+
+Rewrite: $\dfrac{(x+2)(x+3)}{x+1} \times \dfrac{x+1}{x(x+2)}$
+
+\vspace{0.1in}
+
+\textbf{Step 2: Excluded Values:} $x \neq -1, 0, -2$
+
+\vspace{0.1in}
+
+\textbf{Step 3: Cancel:} $\dfrac{\cancel{(x+2)}(x+3)}{\cancel{(x+1)}} \times \dfrac{\cancel{(x+1)}}{x\cancel{(x+2)}}$
+
+\vspace{0.1in}
+
+\textbf{Answer:} $\dfrac{x+3}{x}$, \quad $x \neq -1, 0, -2$
+
+\end{frame}
+
+% ===== SLIDE 8: EXAMPLE 3 =====
+\begin{frame}{Example 3: Special Products}
+
+\textbf{Simplify:} $\dfrac{x^2 - 9}{x + 4} \times \dfrac{x + 4}{x^2 - 6x + 9}$
+
+\vspace{0.15in}
+
+\textbf{Step 1: Factor}
+\begin{itemize}
+\item $x^2 - 9 = (x+3)(x-3)$ \quad (Difference of Squares)
+\item $x^2 - 6x + 9 = (x-3)(x-3) = (x-3)^2$ \quad (Perfect Square)
+\end{itemize}
+
+Rewrite: $\dfrac{(x+3)(x-3)}{x+4} \times \dfrac{x+4}{(x-3)^2}$
+
+\vspace{0.1in}
+
+\textbf{Step 2: Excluded Values:} $x \neq -4, 3$
+
+\vspace{0.1in}
+
+\textbf{Step 3: Cancel:} $\dfrac{(x+3)\cancel{(x-3)}}{\cancel{(x+4)}} \times \dfrac{\cancel{(x+4)}}{(x-3)\cancel{(x-3)}}$
+
+\vspace{0.1in}
+
+\textbf{Answer:} $\dfrac{x+3}{x-3}$, \quad $x \neq -4, 3$
+
+\end{frame}
+
+% ===== SLIDE 9: COMMON MISTAKES =====
+\begin{frame}{Common Mistakes to Avoid}
+
+\begin{alertblock}{Mistake \#1: Canceling Terms (Not Factors)}
+\textbf{WRONG:} $\dfrac{x+3}{x+5} = \dfrac{\cancel{x}+3}{\cancel{x}+5} = \dfrac{3}{5}$ \quad \textcolor{red}{\textbf{NO!}}
+
+You can only cancel \textbf{factors} (things being multiplied), not \textbf{terms} (things being added).
+\end{alertblock}
+
+\vspace{0.15in}
+
+\begin{alertblock}{Mistake \#2: Forgetting Excluded Values}
+Even after you cancel $(x+2)$, you still need $x \neq -2$!
+
+The original expression was undefined there.
+\end{alertblock}
+
+\end{frame}
+
+% ===== SLIDE 10: KEY TAKEAWAYS =====
+\begin{frame}{Key Takeaways}
+
+\begin{block}{Remember These!}
+\begin{enumerate}
+\item \textbf{Always factor FIRST} -- you can only cancel factors, not terms
+\item \textbf{Find excluded values BEFORE canceling} -- they don't disappear
+\item \textbf{Common factoring patterns:}
+\begin{itemize}
+\item GCF: $6x^2 + 9x = 3x(2x+3)$
+\item Difference of Squares: $x^2 - 16 = (x+4)(x-4)$
+\item Trinomials: $x^2 + 5x + 6 = (x+2)(x+3)$
+\end{itemize}
+\item \textbf{Final answer} can be left in factored form
+\end{enumerate}
+\end{block}
+
+\end{frame}
+
+% ===== SLIDE 11: PRACTICE PROBLEMS =====
+\begin{frame}{Practice}
+
+\textbf{Simplify and state excluded values:}
+
+\vspace{0.2in}
+
+1. $\dfrac{4x^2}{x-3} \times \dfrac{x-3}{8x}$
+
+\vspace{0.3in}
+
+2. $\dfrac{x^2 + 7x + 12}{x - 1} \times \dfrac{x-1}{x+4}$
+
+\vspace{0.3in}
+
+3. $\dfrac{x^2 - 4}{x + 5} \times \dfrac{x+5}{x^2 - 4x + 4}$
+
+\end{frame}
+
+% ===== SLIDE 12: ANSWERS =====
+\begin{frame}{Answers}
+
+1. $\dfrac{4x^2}{x-3} \times \dfrac{x-3}{8x} = \dfrac{x}{2}$, \quad $x \neq 3, 0$
+
+\vspace{0.25in}
+
+2. $\dfrac{x^2 + 7x + 12}{x - 1} \times \dfrac{x-1}{x+4} = \dfrac{(x+3)(x+4)}{x-1} \times \dfrac{x-1}{x+4} = x+3$, \quad $x \neq 1, -4$
+
+\vspace{0.25in}
+
+3. $\dfrac{x^2 - 4}{x + 5} \times \dfrac{x+5}{x^2 - 4x + 4} = \dfrac{(x+2)(x-2)}{x+5} \times \dfrac{x+5}{(x-2)^2} = \dfrac{x+2}{x-2}$, \quad $x \neq -5, 2$
+
+\end{frame}
+
+\end{document}

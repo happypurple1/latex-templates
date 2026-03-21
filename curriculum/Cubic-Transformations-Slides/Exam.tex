@@ -1,0 +1,128 @@
+\documentclass[12pt, addpoints]{exam}
+% addpoints = automatically tallies points
+
+% ===== PACKAGES =====
+\usepackage{amsmath}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor}              % Needed for colored text in answers
+
+% ===== ANSWER KEY TOGGLE =====
+% Uncomment ONE of these lines:
+\printanswers          % <-- Shows answers (for your key)
+%\noprintanswers       % <-- Hides answers (for student version)
+
+% ===== CUSTOMIZE SOLUTION BOX =====
+\CorrectChoiceEmphasis{\color{red}\bfseries}  % Makes correct MC answers red/bold
+\SolutionEmphasis{\color{blue}}               % Makes solutions blue
+
+% ===== HEADER/FOOTER =====
+\pagestyle{headandfoot}
+\firstpageheader{Algebra 2}{Quiz: Quadratic Functions}{Name: \underline{\hspace{2in}}}
+\runningheader{Algebra 2}{Quiz: Quadratics}{Page \thepage\ of \numpages}
+\firstpagefooter{}{}{}
+\runningfooter{}{}{Total Points: \numpoints}
+
+% ===== DOCUMENT STARTS =====
+\begin{document}
+
+% --- Grade Table (optional) ---
+\begin{center}
+\gradetable[h][questions]  % h = horizontal, [questions] = by question number
+\end{center}
+
+\vspace{0.5em}
+
+% ===== QUESTIONS =====
+\begin{questions}
+
+% --- Multiple Choice ---
+\question[2] Which of the following is the vertex of $f(x) = (x - 3)^2 + 5$?
+\begin{choices}
+    \choice $(3, -5)$
+    \choice $(-3, 5)$
+    \CorrectChoice $(3, 5)$      % This marks the correct answer
+    \choice $(-3, -5)$
+\end{choices}
+
+\vspace{1em}
+
+% --- Short Answer with Solution ---
+\question[5] Find the vertex of $f(x) = x^2 - 6x + 11$ by completing the square.
+
+\begin{solution}[2in]   % [2in] = leaves 2 inches of blank space for student work
+    \begin{align*}
+        f(x) &= x^2 - 6x + 11 \\
+        &= (x^2 - 6x + 9) + 11 - 9 \\
+        &= (x - 3)^2 + 2
+    \end{align*}
+    Vertex: $(3, 2)$
+\end{solution}
+
+% --- Fill in the Blank ---
+\question[2] The axis of symmetry for $f(x) = 2(x + 4)^2 - 7$ is $x = $ \fillin[$-4$][1in].
+
+\vspace{1em}
+
+% --- Multi-Part Question ---
+\question Consider the function $f(x) = -x^2 + 4x + 5$.
+\begin{parts}
+    \part[2] Does the parabola open up or down? 
+    \begin{solution}[0.5in]
+        Down (because $a = -1 < 0$)
+    \end{solution}
+    
+    \part[3] Find the vertex.
+    \begin{solution}[1.5in]
+        $x = \frac{-b}{2a} = \frac{-4}{-2} = 2$
+        
+        $f(2) = -(2)^2 + 4(2) + 5 = -4 + 8 + 5 = 9$
+        
+        Vertex: $(2, 9)$
+    \end{solution}
+    
+    \part[3] Find the $x$-intercepts.
+    \begin{solution}[1.5in]
+        $0 = -x^2 + 4x + 5$
+        
+        $0 = -(x^2 - 4x - 5)$
+        
+        $0 = -(x - 5)(x + 1)$
+        
+        $x = 5$ or $x = -1$
+    \end{solution}
+\end{parts}
+
+% --- Solve Equation ---
+\question[5] Solve using the quadratic formula: $2x^2 - 3x - 5 = 0$
+
+\begin{solution}[2.5in]
+    $a = 2, \quad b = -3, \quad c = -5$
+    
+    \begin{align*}
+        x &= \frac{-(-3) \pm \sqrt{(-3)^2 - 4(2)(-5)}}{2(2)} \\[1em]
+        &= \frac{3 \pm \sqrt{9 + 40}}{4} \\[1em]
+        &= \frac{3 \pm \sqrt{49}}{4} \\[1em]
+        &= \frac{3 \pm 7}{4}
+    \end{align*}
+    
+    $x = \frac{10}{4} = \frac{5}{2}$ \quad or \quad $x = \frac{-4}{4} = -1$
+\end{solution}
+
+% --- Bonus Question ---
+\bonusquestion[3] For what value(s) of $k$ does $x^2 + kx + 9 = 0$ have exactly one real solution?
+
+\begin{solution}[1.5in]
+    One real solution means the discriminant equals zero:
+    
+    $b^2 - 4ac = 0$
+    
+    $k^2 - 4(1)(9) = 0$
+    
+    $k^2 = 36$
+    
+    $k = \pm 6$
+\end{solution}
+
+\end{questions}
+
+\end{document}

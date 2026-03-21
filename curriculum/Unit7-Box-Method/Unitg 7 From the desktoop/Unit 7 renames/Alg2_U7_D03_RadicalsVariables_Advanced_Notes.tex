@@ -1,0 +1,212 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.75in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{array}
+\usepackage{colortbl}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{enumitem}
+
+\definecolor{lightgray}{RGB}{232,232,232}
+\definecolor{lightgreen}{RGB}{213,245,227}
+\definecolor{lightblue}{RGB}{214,234,248}
+\definecolor{lightyellow}{RGB}{255,242,204}
+\definecolor{lightpurple}{RGB}{232,218,239}
+\definecolor{lightorange}{RGB}{252,228,214}
+
+\begin{document}
+
+\noindent
+\begin{minipage}[t]{0.6\textwidth}
+\textbf{\Large 7.8 -- Simplifying Radical Expressions}\\[2pt]
+Advanced
+\end{minipage}
+\begin{minipage}[t]{0.4\textwidth}
+\raggedleft
+Name: \underline{\hspace{2in}}\\[4pt]
+Period: \underline{\hspace{0.5in}}
+\end{minipage}
+
+\vspace{10pt}
+
+\begin{tcolorbox}[colback=lightgray,colframe=black,boxrule=0.5pt]
+\textbf{TEKS 2A.7G:} Rewrite radical expressions that contain variables to equivalent forms.
+\end{tcolorbox}
+
+\vspace{12pt}
+
+\noindent\textbf{\Large Part 1: The Fundamental Rule}
+
+\vspace{8pt}
+
+\begin{tcolorbox}[colback=lightgreen,colframe=black,boxrule=0.5pt]
+\centering
+\Large $\sqrt[n]{x^m} = x^{m/n}$ \quad and \quad $\sqrt[n]{x^n} = x$
+
+\vspace{6pt}
+\normalsize The index of the radical becomes the denominator of the exponent.
+\end{tcolorbox}
+
+\vspace{10pt}
+
+\noindent\begin{tabular}{|c|c|c|c|}
+\hline
+\rowcolor{lightblue}
+\textbf{Radical} & \textbf{Index} & \textbf{Rule} & \textbf{Example} \\
+\hline
+$\sqrt{\phantom{x}}$ (square root) & 2 & Divide exponent by 2 & $\sqrt{x^6} = x^3$ \\
+\hline
+$\sqrt[3]{\phantom{x}}$ (cube root) & 3 & Divide exponent by 3 & $\sqrt[3]{x^9} = x^3$ \\
+\hline
+$\sqrt[4]{\phantom{x}}$ (fourth root) & 4 & Divide exponent by 4 & $\sqrt[4]{x^{12}} = x^3$ \\
+\hline
+$\sqrt[n]{\phantom{x}}$ (nth root) & $n$ & Divide exponent by $n$ & $\sqrt[n]{x^{kn}} = x^k$ \\
+\hline
+\end{tabular}
+
+\vspace{16pt}
+
+\noindent\textbf{\Large Part 2: Simplifying with Variables}
+
+\vspace{10pt}
+
+\noindent\textbf{Example 1:} Simplify $\sqrt{x^8y^6}$
+
+\hspace{0.3in} $= \sqrt{x^8} \cdot \sqrt{y^6} = x^{8/2} \cdot y^{6/2} = \mathbf{x^4y^3}$
+
+\vspace{10pt}
+
+\noindent\textbf{Example 2:} Simplify $\sqrt[3]{27x^9y^{12}}$
+
+\hspace{0.3in} $= \sqrt[3]{27} \cdot \sqrt[3]{x^9} \cdot \sqrt[3]{y^{12}} = 3 \cdot x^3 \cdot y^4 = \mathbf{3x^3y^4}$
+
+\vspace{10pt}
+
+\noindent\textbf{Example 3:} Simplify $\sqrt[4]{16x^8y^{12}}$
+
+\hspace{0.3in} $= \sqrt[4]{16} \cdot \sqrt[4]{x^8} \cdot \sqrt[4]{y^{12}} =$ \underline{\hspace{0.3in}} $\cdot$ \underline{\hspace{0.3in}} $\cdot$ \underline{\hspace{0.3in}} $=$ \underline{\hspace{1in}}
+
+\vspace{16pt}
+
+\noindent\textbf{\Large Part 3: Handling ``Leftovers''}
+
+\vspace{8pt}
+
+\begin{tcolorbox}[colback=lightyellow,colframe=black,boxrule=0.5pt]
+When the exponent doesn't divide evenly by the index, split into:\\[4pt]
+\hspace{0.3in} \textbf{Perfect part} (comes out) $+$ \textbf{Leftover} (stays under radical)
+\end{tcolorbox}
+
+\vspace{10pt}
+
+\noindent\textbf{Example 4:} Simplify $\sqrt{x^7}$
+
+\hspace{0.3in} $7 \div 2 = 3$ remainder $1$, so $x^7 = x^6 \cdot x$
+
+\hspace{0.3in} $\sqrt{x^7} = \sqrt{x^6 \cdot x} = \sqrt{x^6} \cdot \sqrt{x} = \mathbf{x^3\sqrt{x}}$
+
+\vspace{10pt}
+
+\noindent\textbf{Example 5:} Simplify $\sqrt[3]{x^{10}}$
+
+\hspace{0.3in} $10 \div 3 = 3$ remainder $1$, so $x^{10} = x^9 \cdot x$
+
+\hspace{0.3in} $\sqrt[3]{x^{10}} = \sqrt[3]{x^9 \cdot x} = x^3 \cdot \sqrt[3]{x} = \mathbf{x^3\sqrt[3]{x}}$
+
+\vspace{10pt}
+
+\noindent\textbf{Example 6:} Simplify $\sqrt{50x^5y^7}$
+
+\hspace{0.3in} $50 = 25 \cdot 2$, \quad $x^5 = x^4 \cdot x$, \quad $y^7 = y^6 \cdot y$
+
+\hspace{0.3in} $= \sqrt{25 \cdot x^4 \cdot y^6} \cdot \sqrt{2xy} = 5x^2y^3\sqrt{2xy}$
+
+\vspace{10pt}
+
+\noindent\textbf{Example 7:} Simplify $\sqrt[3]{54x^8y^5}$
+
+\hspace{0.3in} $54 = 27 \cdot 2$, \quad $x^8 = x^6 \cdot x^2$, \quad $y^5 = y^3 \cdot y^2$
+
+\hspace{0.3in} $= \sqrt[3]{27 \cdot x^6 \cdot y^3} \cdot \sqrt[3]{2x^2y^2} =$ \underline{\hspace{1.5in}}
+
+\vspace{16pt}
+
+\noindent\textbf{\Large Part 4: Converting Between Forms}
+
+\vspace{8pt}
+
+\begin{tcolorbox}[colback=lightpurple,colframe=black,boxrule=0.5pt]
+\centering
+$\sqrt[n]{x^m} = x^{m/n}$ \quad $\longleftrightarrow$ \quad $x^{m/n} = \sqrt[n]{x^m}$
+
+\vspace{6pt}
+\normalsize \textbf{Denominator = Root} \quad \textbf{Numerator = Power}
+\end{tcolorbox}
+
+\vspace{10pt}
+
+\noindent\textbf{Example 8:} Write $x^{3/4}$ in radical form.
+
+\hspace{0.3in} Denominator 4 $\rightarrow$ 4th root, \quad Numerator 3 $\rightarrow$ power of 3
+
+\hspace{0.3in} $x^{3/4} = \mathbf{\sqrt[4]{x^3}}$
+
+\vspace{10pt}
+
+\noindent\textbf{Example 9:} Write $\sqrt[5]{x^2}$ in rational exponent form.
+
+\hspace{0.3in} Index 5 $\rightarrow$ denominator, \quad Power 2 $\rightarrow$ numerator
+
+\hspace{0.3in} $\sqrt[5]{x^2} = \mathbf{x^{2/5}}$
+
+\vspace{10pt}
+
+\noindent\textbf{Example 10:} Simplify $x^{2/3} \cdot x^{1/3}$
+
+\hspace{0.3in} Using exponent rules: $x^{2/3} \cdot x^{1/3} = x^{2/3 + 1/3} = x^{3/3} = \mathbf{x}$
+
+\vspace{16pt}
+
+\noindent\textbf{\Large Part 5: Rationalizing Denominators}
+
+\vspace{8pt}
+
+\begin{tcolorbox}[colback=lightorange,colframe=black,boxrule=0.5pt]
+To rationalize: Multiply by a form of 1 that eliminates the radical from the denominator.
+\end{tcolorbox}
+
+\vspace{10pt}
+
+\noindent\textbf{Example 11:} Rationalize $\dfrac{1}{\sqrt{x}}$
+
+\hspace{0.3in} $\dfrac{1}{\sqrt{x}} \cdot \dfrac{\sqrt{x}}{\sqrt{x}} = \dfrac{\sqrt{x}}{x}$
+
+\vspace{10pt}
+
+\noindent\textbf{Example 12:} Rationalize $\dfrac{3}{\sqrt[3]{x^2}}$
+
+\hspace{0.3in} Need $\sqrt[3]{x^3}$ in denominator. Have $x^2$, need one more $x$.
+
+\hspace{0.3in} $\dfrac{3}{\sqrt[3]{x^2}} \cdot \dfrac{\sqrt[3]{x}}{\sqrt[3]{x}} = \dfrac{3\sqrt[3]{x}}{\sqrt[3]{x^3}} = \mathbf{\dfrac{3\sqrt[3]{x}}{x}}$
+
+\vspace{16pt}
+
+\noindent\textbf{\Large You Try}
+
+\vspace{8pt}
+
+\begin{enumerate}[itemsep=12pt]
+\item $\sqrt{x^{10}y^4} = $ \underline{\hspace{1.2in}}
+
+\item $\sqrt[3]{64x^{12}y^9} = $ \underline{\hspace{1.2in}}
+
+\item $\sqrt[4]{81x^{16}} = $ \underline{\hspace{1.2in}}
+
+\item $\sqrt{72x^5y^3} = $ \underline{\hspace{1.2in}}
+
+\item Write $x^{5/6}$ in radical form: \underline{\hspace{1.2in}}
+
+\item Rationalize: $\dfrac{2}{\sqrt{x^3}} = $ \underline{\hspace{1.2in}}
+\end{enumerate}
+
+\end{document}

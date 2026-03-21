@@ -1,0 +1,274 @@
+\documentclass[handout]{beamer}
+\usetheme{Madrid}
+\usecolortheme{seahorse}
+\usepackage{amsmath, amssymb}
+\usepackage{array}
+\usepackage{tikz}
+
+% Remove navigation symbols
+\setbeamertemplate{navigation symbols}{}
+
+% Custom colors
+\definecolor{lightgreen}{RGB}{226,239,217}
+\definecolor{lightyellow}{RGB}{255,242,204}
+\definecolor{lightblue}{RGB}{222,234,246}
+\definecolor{lightpurple}{RGB}{228,223,236}
+
+\title{8.2.7 -- Complete Graph Analysis}
+\subtitle{On-Level Algebra 2}
+\author{}
+\date{}
+
+\begin{document}
+
+% ===== SLIDE 1: TITLE =====
+\begin{frame}
+\titlepage
+\end{frame}
+
+% ===== SLIDE 2: OBJECTIVE =====
+\begin{frame}{Today's Objective}
+
+\begin{alertblock}{I Can Statement}
+\textbf{I can} analyze a rational function by finding all key features and sketching its graph.
+\end{alertblock}
+
+\vspace{0.3in}
+
+\textbf{TEKS 2A.2A, 2A.6K}
+
+\end{frame}
+
+% ===== SLIDE 3: THE CHECKLIST =====
+\begin{frame}{Complete Analysis Checklist}
+
+\begin{block}{Steps for Every Rational Function}
+\begin{enumerate}
+\item \textbf{Factor} (if needed)
+\item \textbf{VA:} Set denominator $= 0$ $\rightarrow$ $x = $
+\item \textbf{HA:} Compare degrees $\rightarrow$ $y = $ (or No HA)
+\item \textbf{x-int:} Set numerator $= 0$ $\rightarrow$ $(x, 0)$
+\item \textbf{y-int:} Plug in $x = 0$ $\rightarrow$ $(0, y)$
+\item \textbf{Domain:} All real except VA values
+\item \textbf{Sketch:} Asymptotes $\rightarrow$ points $\rightarrow$ curves
+\end{enumerate}
+\end{block}
+
+\end{frame}
+
+% ===== SLIDE 4: QUICK REFERENCE =====
+\begin{frame}{Quick Reference}
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Feature} & \textbf{How to Find} & \textbf{Format} \\
+\hline
+VA & Denom $= 0$ & $x = $ \\
+\hline
+HA & Compare degrees & $y = $ or None \\
+\hline
+x-int & Numer $= 0$ & $(x, 0)$ \\
+\hline
+y-int & Plug in $x = 0$ & $(0, y)$ \\
+\hline
+\end{tabular}
+\end{center}
+
+\vspace{0.2in}
+
+\begin{alertblock}{HA Rules Reminder}
+Bottom wins $\rightarrow y = 0$ \quad Tie $\rightarrow y = \frac{\text{coeffs}}{}$ \quad Top wins $\rightarrow$ No HA
+\end{alertblock}
+
+\end{frame}
+
+% ===== SLIDE 5: EXAMPLE 1 SETUP =====
+\begin{frame}{Example 1: $f(x) = \dfrac{x - 2}{x + 3}$}
+
+\textbf{1. Factor:} Already done!
+
+\vspace{0.15in}
+
+\textbf{2. VA:} $x + 3 = 0$ $\Rightarrow$ \textbf{VA: $x = -3$}
+
+\vspace{0.15in}
+
+\textbf{3. HA:} Degrees: 1 and 1 (Tie!)
+
+$y = \dfrac{1}{1} = 1$ $\Rightarrow$ \textbf{HA: $y = 1$}
+
+\vspace{0.15in}
+
+\textbf{4. x-int:} $x - 2 = 0$ $\Rightarrow$ \textbf{x-int: $(2, 0)$}
+
+\vspace{0.15in}
+
+\textbf{5. y-int:} $f(0) = \dfrac{0-2}{0+3} = -\dfrac{2}{3}$ $\Rightarrow$ \textbf{y-int: $(0, -\frac{2}{3})$}
+
+\end{frame}
+
+% ===== SLIDE 6: EXAMPLE 1 GRAPH =====
+\begin{frame}{Example 1: The Graph}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+\draw[gray!30, very thin] (-5,-3) grid (5,5);
+\draw[thick, ->] (-5,0) -- (5,0) node[right] {$x$};
+\draw[thick, ->] (0,-3) -- (0,5) node[above] {$y$};
+
+% Asymptotes
+\draw[red, dashed, thick] (-3,-3) -- (-3,5);
+\draw[blue, dashed, thick] (-5,1) -- (5,1);
+
+% Intercepts
+\fill[green!70!black] (2,0) circle (4pt);
+\fill[orange] (0,-0.67) circle (4pt);
+
+% Graph
+\draw[very thick, domain=-2.5:5, samples=50] plot (\x, {(\x-2)/(\x+3)});
+\draw[very thick, domain=-5:-3.5, samples=30] plot (\x, {(\x-2)/(\x+3)});
+
+% Labels
+\node[red] at (-3, -3.5) {VA: $x=-3$};
+\node[blue] at (4, 1.5) {HA: $y=1$};
+\node[green!70!black] at (2.8, -0.5) {$(2,0)$};
+
+\foreach \x in {-4,-2,-1,1,2,3,4} \draw (\x,0.1) -- (\x,-0.1);
+\foreach \y in {-2,-1,1,2,3,4} \draw (0.1,\y) -- (-0.1,\y);
+\end{tikzpicture}
+\end{center}
+
+\end{frame}
+
+% ===== SLIDE 7: EXAMPLE 2 =====
+\begin{frame}{Example 2: $f(x) = \dfrac{3}{x + 2}$}
+
+\textbf{1. Factor:} Already done!
+
+\vspace{0.1in}
+
+\textbf{2. VA:} $x + 2 = 0$ $\Rightarrow$ \textbf{VA: $x = -2$}
+
+\vspace{0.1in}
+
+\textbf{3. HA:} Top: 0, Bottom: 1, Bottom wins $\Rightarrow$ \textbf{HA: $y = 0$}
+
+\vspace{0.1in}
+
+\textbf{4. x-int:} Numerator is 3 (constant) $\Rightarrow$ \textbf{No x-intercept!}
+
+\vspace{0.1in}
+
+\textbf{5. y-int:} $f(0) = \dfrac{3}{0+2} = \dfrac{3}{2}$ $\Rightarrow$ \textbf{y-int: $(0, \frac{3}{2})$}
+
+\vspace{0.1in}
+
+\textbf{6. Domain:} All real except $x = -2$
+
+\end{frame}
+
+% ===== SLIDE 8: EXAMPLE 3 =====
+\begin{frame}{Example 3: Need to Factor}
+
+\textbf{Analyze} $f(x) = \dfrac{x^2 - 4}{x - 3}$
+
+\vspace{0.1in}
+
+\textbf{1. Factor:} $x^2 - 4 = (x+2)(x-2)$
+
+\vspace{0.1in}
+
+\textbf{2. VA:} $x - 3 = 0$ $\Rightarrow$ \textbf{VA: $x = 3$}
+
+\vspace{0.1in}
+
+\textbf{3. HA:} Top: 2, Bottom: 1, Top wins $\Rightarrow$ \textbf{No HA}
+
+\vspace{0.1in}
+
+\textbf{4. x-int:} $(x+2)(x-2) = 0$ $\Rightarrow$ \textbf{x-int: $(-2, 0)$ and $(2, 0)$}
+
+\vspace{0.1in}
+
+\textbf{5. y-int:} $f(0) = \dfrac{-4}{-3} = \dfrac{4}{3}$ $\Rightarrow$ \textbf{y-int: $(0, \frac{4}{3})$}
+
+\end{frame}
+
+% ===== SLIDE 9: SKETCHING TIPS =====
+\begin{frame}{Tips for Sketching}
+
+\begin{block}{Order of Operations}
+\begin{enumerate}
+\item Draw asymptotes as \textbf{dashed lines} first
+\item Plot \textbf{intercepts} as points
+\item Draw \textbf{smooth curves} that approach (but don't cross) the asymptotes
+\end{enumerate}
+\end{block}
+
+\vspace{0.2in}
+
+\begin{alertblock}{Remember}
+\begin{itemize}
+\item Graph approaches VA vertically (goes to $\pm\infty$)
+\item Graph approaches HA horizontally (levels off)
+\item Two branches if there's a VA
+\end{itemize}
+\end{alertblock}
+
+\end{frame}
+
+% ===== SLIDE 10: KEY TAKEAWAYS =====
+\begin{frame}{Key Takeaways}
+
+\begin{block}{The Complete Process}
+\begin{enumerate}
+\item Factor first (if needed)
+\item Find ALL key features systematically
+\item Use the checklist every time
+\item Sketch asymptotes before curves
+\item Domain excludes VA values
+\end{enumerate}
+\end{block}
+
+\end{frame}
+
+% ===== SLIDE 11: PRACTICE =====
+\begin{frame}{Practice}
+
+\textbf{Find all key features of:}
+
+\vspace{0.15in}
+
+$f(x) = \dfrac{x + 1}{x - 2}$
+
+\vspace{0.2in}
+
+\begin{itemize}
+\item VA: \underline{\hspace{1in}}
+\item HA: \underline{\hspace{1in}}
+\item x-int: \underline{\hspace{1in}}
+\item y-int: \underline{\hspace{1in}}
+\item Domain: \underline{\hspace{1.5in}}
+\end{itemize}
+
+\end{frame}
+
+% ===== SLIDE 12: ANSWER =====
+\begin{frame}{Answer}
+
+$f(x) = \dfrac{x + 1}{x - 2}$
+
+\vspace{0.15in}
+
+\begin{itemize}
+\item VA: $x - 2 = 0$ $\Rightarrow$ $x = 2$
+\item HA: Tie (both degree 1) $\Rightarrow$ $y = 1$
+\item x-int: $x + 1 = 0$ $\Rightarrow$ $(-1, 0)$
+\item y-int: $f(0) = \frac{1}{-2} = -\frac{1}{2}$ $\Rightarrow$ $(0, -\frac{1}{2})$
+\item Domain: All real except $x = 2$
+\end{itemize}
+
+\end{frame}
+
+\end{document}

@@ -1,0 +1,403 @@
+\documentclass[12pt]{article}
+\usepackage[margin=0.35in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage{array}
+\usepackage{multicol}
+\usepackage{tcolorbox}
+\usepackage{enumitem}
+\pgfplotsset{compat=1.18}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\pagestyle{empty}
+
+\begin{document}
+
+% --- HEADER ---
+\begin{minipage}[t]{0.55\textwidth}
+\textbf{\large Unit 6 Cubic \& Cube Root Inverses — Notes}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.43\textwidth}
+\raggedleft
+Name: \underline{\hspace{1.3in}} Period: \underline{\hspace{0.4in}}
+\end{minipage}
+
+\vspace{0.03in}
+\hrule
+\vspace{0.06in}
+
+% --- PARENT FUNCTIONS BOX ---
+\begin{tcolorbox}[colback=white,colframe=black,title=\textbf{\small Parent Functions \& Key Points},boxsep=1pt,left=2pt,right=2pt,top=1pt,bottom=1pt]
+\small
+\begin{minipage}[t]{0.32\textwidth}
+\centering
+\textbf{Cubic:} $f(x) = x^3$
+
+\vspace{0.02in}
+\footnotesize
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+$x$ & $-2$ & $-1$ & $0$ & $1$ & $2$ \\
+\hline
+$y$ & $-8$ & $-1$ & $0$ & $1$ & $8$ \\
+\hline
+\end{tabular}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.32\textwidth}
+\centering
+\textbf{Cube Root:} $f(x) = \sqrt[3]{x}$
+
+\vspace{0.02in}
+\footnotesize
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+$x$ & $-8$ & $-1$ & $0$ & $1$ & $8$ \\
+\hline
+$y$ & $-2$ & $-1$ & $0$ & $1$ & $2$ \\
+\hline
+\end{tabular}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.30\textwidth}
+\centering
+\textbf{Inverses Graph}
+
+\begin{tikzpicture}[scale=0.22, baseline=(current bounding box.center)]
+\draw[gray!40, thin] (-8,-8) grid (8,8);
+\draw[thick, ->] (-8.3,0) -- (8.5,0) node[right] {\tiny$x$};
+\draw[thick, ->] (0,-8.3) -- (0,8.5) node[above] {\tiny$y$};
+\draw[dashed, gray] (-8,-8) -- (8,8);
+\draw[thick, domain=-2:2, samples=50] plot (\x, {\x*\x*\x});
+\draw[thick, domain=0:8, samples=50] plot (\x, {pow(\x,0.333)});
+\draw[thick, domain=-8:0, samples=50] plot (\x, {-pow(-\x,0.333)});
+\node[font=\tiny] at (-1.5,5) {$x^3$};
+\node[font=\tiny] at (5.5,1.2) {$\sqrt[3]{x}$};
+\end{tikzpicture}
+\end{minipage}
+
+\vspace{0.02in}
+\centering
+\footnotesize \textbf{Remember:} Inverse graphs reflect over the line \underline{\hspace{0.8in}}. Points $(x,y)$ become \underline{\hspace{0.8in}}.
+\end{tcolorbox}
+
+\vspace{0.04in}
+
+% --- METHOD & PROPERTY BOXES ---
+\begin{minipage}[t]{0.48\textwidth}
+\begin{tcolorbox}[colback=white,colframe=black,title=\textbf{\small 4-Step Inverse Method},boxsep=1pt,left=9pt,right=2pt,top=1pt,bottom=1pt]
+\footnotesize
+\begin{enumerate}[leftmargin=0.3cm, itemsep=0pt, topsep=0pt]
+\item Replace $f(x)$ with $y$
+\item Swap $x$ and $y$
+\item Solve for $y$ (Isolate the power first!)
+\item Write using $f^{-1}(x)$ notation
+\end{enumerate}
+\end{tcolorbox}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\begin{tcolorbox}[colback=white,colframe=black,title=\textbf{\small Key Property},boxsep=1pt,left=9pt,right=2pt,top=1pt,bottom=1pt]
+\footnotesize
+\textbf{The "Un-doing" Relationship:}
+\begin{itemize}[leftmargin=0.3cm, itemsep=0pt, topsep=0pt]
+\item To undo $x^3$, use $\sqrt[3]{x}$
+\item To undo $\sqrt[3]{x}$, use $x^3$
+\end{itemize}
+\vspace{0.02in}
+Example: $\sqrt[3]{x^3} = x$
+\end{tcolorbox}
+\end{minipage}
+
+\vspace{0.08in}
+
+% --- EXAMPLE 1 ---
+\textbf{Example 1:} $f(x) = 2x^3-3$ \hfill \textit{\small(Vertical stretch by 2, down 3)}
+
+\vspace{0.02in}
+\begin{minipage}[t]{0.52\textwidth}
+\textbf{Find the inverse:}
+
+\vspace{0.8in} % Extra space for the division step
+
+$f^{-1}(x) = $ \underline{\hspace{1.2in}}
+
+\vspace{0.06in}
+\textbf{Key points:}
+
+\vspace{0.03in}
+\small
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{$f(x) = 2x^3-3$}& \textbf{$f^{-1}(x)$} \\
+\hline
+$(-2,-19)$&\hspace*{.6in}\\
+\hline
+$(-1, -5)$& \\
+\hline
+$(0, -5)$& \\
+\hline
+$(1, -1)$& \\
+\hline
+$(2,13)$&\\
+\hline
+\end{tabular}
+\end{minipage}
+\hspace{-1.5in}
+\begin{minipage}[t]{0.45\textwidth}
+\textbf{Graph both:}
+
+\begin{tikzpicture}[scale=0.30]
+\draw[gray!40, thin] (-19.3,-19.3) grid (13.8,13.3);
+\draw[thick, ->] (-19.3,0) -- (13.3,0) node[right] {\tiny$x$};
+\draw[thick, ->] (0,-19.3) -- (0,13.5) node[above] {\tiny$y$};
+\draw[dashed, gray] (-19,-19) -- (8,8);
+\foreach \x in {-16,-12,-8,-4,4,8,12} \draw (\x,0.2) -- (\x,-0.2) node[below, font=\tiny] {\x};
+\foreach \y in {-16,-12,-8,-4,4,8,12} \draw (0.2,\y) -- (-0.2,\y) node[left, font=\tiny] {\y};
+\node[font=\tiny, gray] at (5.5,7) {$y=x$};
+\end{tikzpicture}
+\end{minipage}
+
+\vspace{0.06in}
+\newpage
+\begin{tcolorbox}[colback=white,colframe=black,boxsep=1pt,left=2pt,right=2pt,top=1pt,bottom=1pt]
+\small
+\textbf{Big Idea:} When solving, always \textbf{isolate} the term with the exponent or radical \textit{before} you take the root or power!
+\end{tcolorbox}
+
+\vspace{0.06in}
+\hrule
+\vspace{0.06in}
+
+% --- ALGEBRAIC PRACTICE ---
+\textbf{Algebraic Practice:} Find the inverse using the 4-step method.
+
+\vspace{0.05in}
+\vspace{0.1in}
+
+\begin{minipage}[t]{0.48\textwidth}
+% Complex Problem 1
+\textbf{Example 4:} $f(x) = 4(x - 2)^3$
+
+\vspace{1.0in}
+
+$f^{-1}(x) = $ \underline{\hspace{1.3in}}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+% Complex Problem 2
+\textbf{Example 5:} $f(x) = -2\sqrt[3]{x + 6}$
+
+\vspace{1.0in}
+
+$f^{-1}(x) = $ \underline{\hspace{1.3in}}
+\end{minipage}
+
+% --- CONTINUED ON PAGE 2 ---
+\vspace{0.3in}
+
+\textbf{Example 6:} $f(x) = x^3 + 4$ \hfill \textit{\small(Shifted Up 4)}
+
+\vspace{0.02in}
+\begin{minipage}[t]{0.52\textwidth}
+\textbf{Find the inverse:}
+
+\vspace{0.55in}
+
+$f^{-1}(x) = $ \underline{\hspace{1.3in}}
+
+\vspace{0.06in}
+\textbf{Key points:} \footnotesize Start with parent, shift up 4
+
+\small
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Parent} & \textbf{$f(x)$} \\
+\hline
+$(-2, -8)$ & $(-2, \quad)$ \\
+\hline
+$(-1, -1)$ & $(-1, \quad)$ \\
+\hline
+$(0, 0)$ & $(0, \quad)$ \\
+\hline
+$(1, 1)$ & $(1, \quad)$ \\
+\hline
+$(2, 8)$ & $(2, \quad)$ \\
+\hline
+\end{tabular}
+\hfill
+\begin{tabular}{|c|c|}
+\hline
+\textbf{$f(x)$} & \textbf{$f^{-1}(x)$} \\
+\hline
+$(\quad, \quad)$ & $(\quad, \quad)$ \\
+\hline
+$(\quad, \quad)$ & $(\quad, \quad)$ \\
+\hline
+$(\quad, \quad)$ & $(\quad, \quad)$ \\
+\hline
+$(\quad, \quad)$ & $(\quad, \quad)$ \\
+\hline
+$(\quad, \quad)$ & $(\quad, \quad)$ \\
+\hline
+\end{tabular}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.45\textwidth}
+\textbf{Graph both:}
+
+\begin{tikzpicture}[scale=0.30]
+\draw[gray!40, thin] (-6,-10) grid (14,14);
+\draw[thick, ->] (-6.3,0) -- (14.5,0) node[right] {\tiny$x$};
+\draw[thick, ->] (0,-10.3) -- (0,14.5) node[above] {\tiny$y$};
+\draw[dashed, gray] (-6,-6) -- (14,14);
+\foreach \x in {-4,4,8,12} \draw (\x,0.25) -- (\x,-0.25) node[below, font=\tiny] {\x};
+\foreach \y in {-8,-4,4,8,12} \draw (0.25,\y) -- (-0.25,\y) node[left, font=\tiny] {\y};
+\node[font=\tiny, gray] at (10,11) {$y=x$};
+\end{tikzpicture}
+\end{minipage}
+
+\vspace{0.08in}
+\hrule
+\vspace{0.08in}
+
+\textbf{Example 7:} $f(x) = \sqrt[3]{x + 8}$ \hfill \textit{\small(Shifted Left 8)}
+
+\vspace{0.02in}
+\begin{minipage}[t]{0.52\textwidth}
+\textbf{Find the inverse:}
+
+\vspace{0.55in}
+
+$f^{-1}(x) = $ \underline{\hspace{1.3in}}
+
+\vspace{0.06in}
+\textbf{Key points:} \footnotesize Start with parent, shift left 8
+
+\small
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Parent} & \textbf{$f(x)$} \\
+\hline
+$(-8, -2)$ & $(\quad, -2)$ \\
+\hline
+$(-1, -1)$ & $(\quad, -1)$ \\
+\hline
+$(0, 0)$ & $(\quad, 0)$ \\
+\hline
+$(1, 1)$ & $(\quad, 1)$ \\
+\hline
+$(8, 2)$ & $(\quad, 2)$ \\
+\hline
+\end{tabular}
+\hfill
+\begin{tabular}{|c|c|}
+\hline
+\textbf{$f(x)$} & \textbf{$f^{-1}(x)$} \\
+\hline
+$(\quad, \quad)$ & $(\quad, \quad)$ \\
+\hline
+$(\quad, \quad)$ & $(\quad, \quad)$ \\
+\hline
+$(\quad, \quad)$ & $(\quad, \quad)$ \\
+\hline
+$(\quad, \quad)$ & $(\quad, \quad)$ \\
+\hline
+$(\quad, \quad)$ & $(\quad, \quad)$ \\
+\hline
+\end{tabular}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.45\textwidth}
+\textbf{Graph both:}
+
+\begin{tikzpicture}[scale=0.35]
+\draw[gray!40, thin] (-16,-16) grid (4,4);
+\draw[thick, ->] (-16.3,0) -- (4.5,0) node[right] {\tiny$x$};
+\draw[thick, ->] (0,-16.3) -- (0,4.5) node[above] {\tiny$y$};
+\draw[dashed, gray] (-16.3,-14) -- (4,4);
+\foreach \x in {-16,-12,-8,-4} \draw (\x,0.18) -- (\x,-0.18) node[below, font=\tiny] {\x};
+\foreach \y in {-16,-12,-8,-4,2} \draw (0.18,\y) -- (-0.18,\y) node[left, font=\tiny] {\y};
+\node[font=\tiny, gray] at (3,3.5) {$y=x$};
+\end{tikzpicture}
+\end{minipage}
+
+\vspace{0.1in}
+\hrule
+\vspace{0.08in}
+
+\begin{tcolorbox}[colback=white,colframe=black,title=\textbf{\small Summary: Graphing a Function and Its Inverse},boxsep=1pt,left=2pt,right=2pt,top=1pt,bottom=1pt]
+\small
+\begin{enumerate}[leftmargin=0.4cm, itemsep=0pt, topsep=1pt]
+\item Find key points of the original function (start with parent, apply any shifts)
+\item Use the 4-step method to find the inverse equation
+\item Swap coordinates $(a, b) \to (b, a)$ to get inverse points
+\item Graph both — they reflect over $y = x$
+\end{enumerate}
+\end{tcolorbox}
+
+% --- NEW PAGE 3: CHALLENGE PROBLEMS ---
+\newpage
+\begin{center}
+\textbf{\large Challenge Problems: Advanced Transformations}
+\end{center}
+\vspace{-0.1in}
+\textbf{Directions:} Find the inverse algebraically.
+\begin{itemize}[itemsep=0pt]
+\item These problems contain horizontal AND vertical stretches/compressions.
+\item \textbf{Hint:} If the inside of the function is $(bx \pm c)$, you must factor out $b$ to see the true shift!
+\end{itemize}
+
+\vspace{0.1in}
+
+\noindent
+\begin{minipage}[t]{0.48\textwidth}
+% Challenge 1: Cubic with factoring required (2x - 6)
+\textbf{8.} $f(x) = -2(2x - 6)^3 + 1$
+
+\vspace{2.2in}
+
+$f^{-1}(x) = $ \underline{\hspace{2.0in}}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+% Challenge 2: Cube Root with factoring required (2x + 10)
+\textbf{9.} $f(x) = -3\sqrt[3]{2x + 10} - 1$
+
+\vspace{2.2in}
+
+$f^{-1}(x) = $ \underline{\hspace{2.0in}}
+\end{minipage}
+
+\vspace{0.2in}
+\hrule
+\vspace{0.2in}
+
+\noindent
+\begin{minipage}[t]{0.48\textwidth}
+% Challenge 3: Cubic with fractional coeff and shift
+\textbf{10.} $f(x) = -\frac{1}{4}(3x + 9)^3 - 2$
+
+\vspace{2.2in}
+
+$f^{-1}(x) = $ \underline{\hspace{2.0in}}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+% Challenge 4: Cube Root with fractional coeff and shift
+\textbf{11.} $f(x) = -\frac{1}{2}\sqrt[3]{3x - 12} + 5$
+
+\vspace{2.2in}
+
+$f^{-1}(x) = $ \underline{\hspace{2.0in}}
+\end{minipage}
+
+\end{document}

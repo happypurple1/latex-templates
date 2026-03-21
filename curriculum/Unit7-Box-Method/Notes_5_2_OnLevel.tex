@@ -1,0 +1,239 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.75in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{colortbl}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{tcolorbox}
+
+% Define colors
+\definecolor{lightgray}{RGB}{232,232,232}
+\definecolor{lightgreen}{RGB}{232,244,232}
+\definecolor{lightyellow}{RGB}{255,249,230}
+\definecolor{lightblue}{RGB}{230,243,255}
+\definecolor{lightpink}{RGB}{255,230,230}
+
+% Header setup
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{Algebra 2}
+\rhead{Name: \underline{\hspace{3in}}}
+\renewcommand{\headrulewidth}{0pt}
+
+% Custom commands
+\newcommand{\sectionbox}[1]{\colorbox{lightgray}{\parbox{\dimexpr\textwidth-2\fboxsep}{\textbf{#1}}}}
+\newcommand{\blank}{\underline{\hspace{1.5in}}}
+\newcommand{\shortblank}{\underline{\hspace{0.75in}}}
+
+\begin{document}
+
+\begin{center}
+{\Large \textbf{Unit 5.2 Notes: Inverse Functions}}
+
+\vspace{0.1in}
+{\small\textit{Learning Target: I can find the inverse of a function and understand the quadratic-square root relationship.}}
+\end{center}
+
+\vspace{0.15in}
+
+%% PART 1
+\sectionbox{Part 1: What is an Inverse Function?}
+
+\vspace{0.1in}
+
+\begin{tcolorbox}[colback=lightgreen, colframe=black, title=Big Idea:]
+An inverse function ``undoes'' what the original function does.
+
+If $f(x)$ takes an input and gives an output, then $f^{-1}(x)$ takes that output and gives back the original input.
+\end{tcolorbox}
+
+\vspace{0.1in}
+
+Think of it like this:
+\begin{itemize}[nosep]
+\item Putting on your shoes $\to$ Taking off your shoes (inverse)
+\item Adding 5 $\to$ Subtracting 5 (inverse)
+\item Squaring a number $\to$ Taking the square root (inverse)
+\end{itemize}
+
+\vspace{0.1in}
+
+\textbf{Notation:}
+
+If $f(x)$ is a function, its inverse is written as $\mathbf{f^{-1}(x)}$ (read as ``$f$ inverse of $x$'')
+
+\vspace{0.05in}
+
+$\triangleright$ \textit{Note: $f^{-1}(x)$ does NOT mean $\dfrac{1}{f(x)}$. The $-1$ is not an exponent here!}
+
+\vspace{0.15in}
+
+%% PART 2
+\sectionbox{Part 2: Key Properties of Inverse Functions}
+
+\vspace{0.1in}
+
+\begin{center}
+\begin{tabular}{|p{3in}|p{3in}|}
+\hline
+\textbf{Property 1: Switching $x$ and $y$} & \textbf{Property 2: Reflection} \\[0.1in]
+If the point $(a, b)$ is on $f(x)$, & The graph of $f^{-1}(x)$ is a reflection \\
+then the point $(b, a)$ is on $f^{-1}(x)$. & of $f(x)$ over the line $y = x$. \\[0.1in]
+\textit{The $x$ and $y$ coordinates swap!} & \textit{(The diagonal line through the origin)} \\[0.1in]
+\hline
+\multicolumn{2}{|c|}{\textbf{Property 3: Domain and Range Swap}} \\[0.1in]
+\multicolumn{2}{|c|}{The domain of $f(x)$ becomes the range of $f^{-1}(x)$, and vice versa.} \\[0.1in]
+\hline
+\end{tabular}
+\end{center}
+
+\vspace{0.15in}
+
+%% PART 3
+\sectionbox{Part 3: How to Find an Inverse Function}
+
+\vspace{0.1in}
+
+\begin{tcolorbox}[colback=lightyellow, colframe=black, title=Steps to Find an Inverse:]
+\textbf{Step 1:} Replace $f(x)$ with $y$
+
+\textbf{Step 2:} Switch $x$ and $y$ (swap their positions)
+
+\textbf{Step 3:} Solve for $y$
+
+\textbf{Step 4:} Replace $y$ with $f^{-1}(x)$
+\end{tcolorbox}
+
+\vspace{0.1in}
+
+\textbf{Example 1: Find the inverse of $f(x) = 2x + 6$}
+
+\vspace{0.1in}
+
+\begin{center}
+\begin{tabular}{|p{3in}|p{3in}|}
+\hline
+Step 1: $y = 2x + 6$ & \textbf{You Try! Find the inverse:} \\[0.1in]
+Step 2: $x = 2y + 6$ & $f(x) = 3x - 9$ \\[0.1in]
+Step 3: $x - 6 = 2y$ & Step 1: \blank \\[0.15in]
+\hspace{0.5in} $\dfrac{x-6}{2} = y$ & Step 2: \blank \\[0.2in]
+Step 4: $\mathbf{f^{-1}(x) = \dfrac{x-6}{2}}$ & Step 3: \blank \\[0.2in]
+& Step 4: $f^{-1}(x) =$ \shortblank \\[0.1in]
+\hline
+\end{tabular}
+\end{center}
+
+\vspace{0.15in}
+
+%% PART 4
+\sectionbox{Part 4: The Quadratic $\leftrightarrow$ Square Root Relationship}
+
+\vspace{0.1in}
+
+\textbf{Quadratic functions and square root functions are inverses of each other!}
+
+\vspace{0.1in}
+
+\begin{center}
+\begin{tabular}{|>{\columncolor{lightblue}}p{3in}|>{\columncolor{lightpink}}p{3in}|}
+\hline
+\centering \textbf{Quadratic Function} & \centering \textbf{Square Root Function} \tabularnewline[0.1in]
+\centering $f(x) = x^2$ & \centering $f^{-1}(x) = \sqrt{x}$ \tabularnewline[0.1in]
+\centering \textit{(with domain restriction $x \geq 0$)} & \centering \textit{(the inverse!)} \tabularnewline[0.1in]
+\hline
+\end{tabular}
+\end{center}
+
+\vspace{0.1in}
+
+\begin{tcolorbox}[colback=lightyellow, colframe=black, title=$\triangle$ Important: Domain Restriction]
+For a quadratic to have an inverse, we must restrict its domain to either:
+\begin{itemize}[nosep]
+\item $x \geq 0$ (right half of parabola) \quad OR
+\item $x \leq 0$ (left half of parabola)
+\end{itemize}
+This is because a function can only have an inverse if it passes the horizontal line test.
+\end{tcolorbox}
+
+\vspace{0.1in}
+
+\textbf{Example 2: Find the inverse of $f(x) = x^2 + 3$, where $x \geq 0$}
+
+\vspace{0.05in}
+
+Step 1: $y = x^2 + 3$
+
+Step 2: $x = y^2 + 3$ \hspace{0.25in} (switch $x$ and $y$)
+
+Step 3: $x - 3 = y^2$ \hspace{0.25in} (subtract 3)
+
+\hspace{0.55in} $\sqrt{x-3} = y$ \hspace{0.25in} (take square root of both sides)
+
+Step 4: $\mathbf{f^{-1}(x) = \sqrt{x-3}}$
+
+\newpage
+
+\textbf{Example 3: Find the inverse of $f(x) = (x-2)^2 + 5$, where $x \geq 2$}
+
+\vspace{0.1in}
+
+\begin{center}
+\begin{tabular}{|p{3in}|p{3in}|}
+\hline
+Step 1: $y = (x-2)^2 + 5$ & \textbf{You Try!} \\[0.1in]
+Step 2: $x = (y-2)^2 + 5$ & Find the inverse of: \\[0.1in]
+Step 3: $x - 5 = (y-2)^2$ & $f(x) = (x+1)^2 - 4$, where $x \geq -1$ \\[0.15in]
+\hspace{0.5in} $\sqrt{x-5} = y - 2$ & \\[0.15in]
+\hspace{0.5in} $\sqrt{x-5} + 2 = y$ & \\[0.5in]
+Step 4: $\mathbf{f^{-1}(x) = \sqrt{x-5} + 2}$ & $f^{-1}(x) =$ \blank \\[0.1in]
+\hline
+\end{tabular}
+\end{center}
+
+\vspace{0.15in}
+
+%% PART 5
+\sectionbox{Part 5: Finding the Inverse of a Square Root Function}
+
+\vspace{0.1in}
+
+We can also go backwards! If we have a square root function, its inverse is quadratic.
+
+\vspace{0.1in}
+
+\textbf{Example 4: Find the inverse of $f(x) = \sqrt{x+4} - 1$}
+
+\vspace{0.05in}
+
+Step 1: $y = \sqrt{x+4} - 1$
+
+Step 2: $x = \sqrt{y+4} - 1$ \hspace{0.25in} (switch $x$ and $y$)
+
+Step 3: $x + 1 = \sqrt{y+4}$ \hspace{0.25in} (add 1)
+
+\hspace{0.55in} $(x+1)^2 = y + 4$ \hspace{0.25in} (square both sides)
+
+\hspace{0.55in} $(x+1)^2 - 4 = y$
+
+Step 4: $\mathbf{f^{-1}(x) = (x+1)^2 - 4}$, where $x \geq -1$
+
+\vspace{0.1in}
+
+\textit{(The domain restriction comes from the range of the original function!)}
+
+\vspace{0.2in}
+
+\begin{tcolorbox}[colback=lightgray, colframe=black, boxrule=2pt, title=\textbf{KEY TAKEAWAYS}]
+\begin{itemize}[nosep]
+\item[$\checkmark$] Inverse functions ``undo'' each other
+\item[$\checkmark$] To find an inverse: switch $x$ and $y$, then solve for $y$
+\item[$\checkmark$] Quadratic and square root functions are inverses of each other
+\item[$\checkmark$] Quadratics need a domain restriction to have an inverse
+\item[$\checkmark$] The inverse graph reflects over the line $y = x$
+\end{itemize}
+\end{tcolorbox}
+
+\end{document}

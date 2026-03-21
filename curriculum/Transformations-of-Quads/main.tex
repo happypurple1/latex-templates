@@ -1,0 +1,569 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{Quadratic Transformations}
+\lhead{Vertex Form}
+\cfoot{\thepage}
+
+\title{\textbf{Transformations of Quadratics in Vertex Form}\\\large{Comprehensive Notes and Practice}}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section{Core Concept: Vertex Form}
+
+The \textbf{vertex form} of a quadratic function is:
+
+\begin{equation}
+\boxed{y = a(x - h)^2 + k}
+\end{equation}
+
+Where:
+\begin{itemize}
+    \item $(h, k)$ is the \textbf{vertex} of the parabola
+    \item $a$ controls the \textbf{direction} and \textbf{width} of the parabola
+\end{itemize}
+
+\section{Transformation Examples}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{|p{0.45\textwidth}|p{0.45\textwidth}|}
+\hline
+\multicolumn{2}{|c|}{\textbf{Worked Examples}} \\
+\hline
+\textbf{Example 1:} $y = 2(x - 3)^2 + 1$ & \textbf{Example 2:} $y = -\frac{1}{2}(x + 4)^2 - 2$ \\
+\hline
+Starting from $y = x^2$: & Starting from $y = x^2$: \\
+& \\
+1. \textbf{Vertical stretch by 2} ($a = 2$) & 1. \textbf{Vertical compression by $\frac{1}{2}$} ($|a| = \frac{1}{2}$) \\
+\quad $\rightarrow$ Narrower parabola & \quad $\rightarrow$ Wider parabola \\
+& \\
+2. \textbf{Shift right 3 units} ($h = 3$) & 2. \textbf{Reflection over $x$-axis} ($a < 0$) \\
+\quad $\rightarrow$ Vertex: $(0,0) \to (3,0)$ & \quad $\rightarrow$ Opens downward \\
+& \\
+3. \textbf{Shift up 1 unit} ($k = 1$) & 3. \textbf{Shift left 4 units} ($h = -4$) \\
+\quad $\rightarrow$ Vertex: $(3,0) \to (3,1)$ & \quad $\rightarrow$ Vertex: $(0,0) \to (-4,0)$ \\
+& \\
+& 4. \textbf{Shift down 2 units} ($k = -2$) \\
+& \quad $\rightarrow$ Vertex: $(-4,0) \to (-4,-2)$ \\
+& \\
+\textbf{Final vertex:} $(3, 1)$ & \textbf{Final vertex:} $(-4, -2)$ \\
+\textbf{Opens:} Upward ($a > 0$) & \textbf{Opens:} Downward ($a < 0$) \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{|p{0.45\textwidth}|p{0.45\textwidth}|}
+\hline
+\textbf{Example 3:} $y = (x - 1)^2 + 5$ & \textbf{Example 4:} $y = 3(x + 2)^2 - 6$ \\
+\hline
+Starting from $y = x^2$: & Starting from $y = x^2$: \\
+& \\
+1.\textbf{No vertical stretch/compression} \quad ($a = 1$)& 1. \textbf{Vertical stretch by 3} ($a = 3$) \\
+& \quad $\rightarrow$ Narrower parabola \\
+& \\
+2. \textbf{Shift right 1 unit} ($h = 1$) & 2. \textbf{Shift left 2 units} ($h = -2$) \\
+& \quad $\rightarrow$ Vertex: $(0,0) \to (-2,0)$ \\
+& \\
+3. \textbf{Shift up 5 units} ($k = 5$) & 3. \textbf{Shift down 6 units} ($k = -6$) \\
+& \quad $\rightarrow$ Vertex: $(-2,0) \to (-2,-6)$ \\
+& \\
+\textbf{Final vertex:} $(1, 5)$ & \textbf{Final vertex:} $(-2, -6)$ \\
+\textbf{Opens:} Upward & \textbf{Opens:} Upward ($a > 0$) \\
+\hline
+\end{tabular}
+\end{table}
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Transformation} & \textbf{Effect} & \textbf{Example} \\ \midrule
+$a > 1$ & Narrower (vertical stretch) & $y = 3x^2$ \\
+$0 < a < 1$ & Wider (vertical compression) & $y = 0.25x^2$ \\
+$a < 0$ & Opens down (reflection) & $y = -x^2$ \\
+$(x - h)$, $h > 0$ & Shift right $h$ units & $y = (x - 5)^2$ \\
+$(x + h)$, $h > 0$ & Shift left $h$ units & $y = (x + 5)^2$ \\
+$+ k$ & Shift up $k$ units & $y = x^2 + 7$ \\
+$- k$ & Shift down $k$ units & $y = x^2 - 3$ \\ \bottomrule
+\end{tabular}
+\end{table}
+
+\section{Practice Problems}
+
+\subsection{Section A: Identifying Transformations}
+
+For each function, identify the vertex, direction (up/down), and describe all transformations from $y = x^2$.
+
+\begin{enumerate}
+    \item $y = 3(x - 2)^2 + 5$
+    
+    \vspace{.2cm}
+    
+  \fbox{\parbox{0.5\textwidth}{Answer: \\[1.5cm]}{Vertex: \underline{\hspace{3cm}} \quad Opens: \underline{\hspace{3cm}}}}
+    
+    \vspace{0.2cm}
+    
+    \item $y = -(x + 1)^2 - 4$
+    
+    \vspace{.2 cm}
+    
+  \fbox{\parbox{0.5\textwidth}{Answer: \\[1.5cm]}{Vertex: \underline{\hspace{3cm}} \quad Opens: \underline{\hspace{3cm}}}}
+    
+    \vspace{0.2cm}
+    
+    \item $y = \frac{1}{2}(x - 6)^2$
+    
+    \vspace{.2cm}
+    
+  \fbox{\parbox{0.5\textwidth}{Answer: \\[1.5cm]}{Vertex: \underline{\hspace{3cm}} \quad Opens: \underline{\hspace{3cm}}}}
+    
+    \vspace{0.2cm}
+    
+    \item $y = -2(x + 3)^2 + 1$
+    
+        \vspace{.2cm}
+    
+  \fbox{\parbox{0.5\textwidth}{Answer: \\[1.5cm]}{Vertex: \underline{\hspace{3cm}} \quad Opens: \underline{\hspace{3cm}}}}
+    
+    \vspace{0.2cm}
+    
+    \item $y = (x + 5)^2 - 7$
+    
+        \vspace{.2cm}
+    
+  \fbox{\parbox{0.5\textwidth}{Answer: \\[1.5cm]}{Vertex: \underline{\hspace{3cm}} \quad Opens: \underline{\hspace{3cm}}}}
+    
+    \vspace{0.2cm}
+    
+    \item $y = 4(x - 1)^2 - 2$
+    
+        \vspace{.2cm}
+    
+  \fbox{\parbox{0.5\textwidth}{Answer: \\[1.5cm]}{Vertex: \underline{\hspace{3cm}} \quad Opens: \underline{\hspace{3cm}}}}
+    
+    \vspace{0.2cm}
+    
+    \item $y = -\frac{1}{4}(x + 2)^2 + 3$
+    
+        \vspace{.2cm}
+    
+  \fbox{\parbox{0.5\textwidth}{Answer: \\[1.5cm]}{Vertex: \underline{\hspace{3cm}} \quad Opens: \underline{\hspace{3cm}}}}
+    
+    \vspace{0.2cm}
+    
+    \item $y = -(x - 4)^2$
+    
+        \vspace{.1cm}
+    
+  \fbox{\parbox{0.5\textwidth}{Answer: \\[1.5cm]}{Vertex: \underline{\hspace{3cm}} \quad Opens: \underline{\hspace{3cm}}}}
+    
+    \vspace{0.5cm}
+\end{enumerate}
+
+\subsection{Section B: Writing Equations from Descriptions}
+
+Write the vertex form equation for each description.
+
+\begin{enumerate}[resume]
+    \item Vertex at $(2, 3)$, opens upward, vertical stretch by factor of 2
+    
+        \vspace{.2cm}
+    
+  \fbox{\parbox{0.5\textwidth}{Answer: \\[1.5cm]}{Answer: \underline{\hspace{3cm}}}}
+    
+    \vspace{0.5cm}
+    
+    \item Vertex at $(-1, -5)$, opens downward, no vertical stretch/compression
+    
+        \vspace{.2cm}
+    
+  \fbox{\parbox{0.5\textwidth}{Answer: \\[1.5cm]}{Answer: \underline{\hspace{3cm}}}}
+    
+    \vspace{0.5cm}
+    
+    \item Vertex at $(0, 4)$, opens upward, vertical compression by factor of $\frac{1}{3}$
+    
+        \vspace{.2cm}
+    
+  \fbox{\parbox{0.5\textwidth}{Answer: \\[1.5cm]}{Answer: \underline{\hspace{3cm}}}}
+    
+    \vspace{0.5cm}
+    
+    \item Vertex at $(7, -2)$, opens downward, vertical stretch by factor of 5
+    
+        \vspace{.2cm}
+    
+  \fbox{\parbox{0.5\textwidth}{Answer: \\[1.5cm]}{Answer: \underline{\hspace{3cm}}}}
+    
+    \vspace{0.5cm}
+    
+    \item The parent function $y = x^2$ shifted left 3 units and down 6 units
+    
+        \vspace{.2cm}
+    
+  \fbox{\parbox{0.5\textwidth}{Answer: \\[1.5cm]}{Answer: \underline{\hspace{3cm}}}}
+    
+    \vspace{0.5cm}
+    
+
+\end{enumerate}
+
+\subsection{Section C: Comparing Parabolas}
+
+\begin{enumerate}[resume]
+    \item Which is narrower: $y = 2(x - 1)^2$ or $y = 5(x - 1)^2$?
+    
+        \vspace{.2cm}
+    
+    %\fbox{\parbox{0.3\textwidth}{Answer: \underline{\hspace{3cm}}}}
+    \fbox{\parbox{0.5\textwidth}{Answer: \\[1.5cm]}}
+
+    \vspace{0.5cm}
+    
+    \item Which opens downward: $y = -3(x + 2)^2 + 1$ or $y = 0.5(x - 2)^2 - 1$?
+    
+        \vspace{.2cm}
+    
+  \fbox{\parbox{0.5\textwidth}{Answer: \\[1.5cm]}}
+    
+    \vspace{0.5cm}
+    
+    \item Which has a vertex further left: $y = (x - 3)^2$ or $y = (x + 2)^2$?
+    
+        \vspace{.2cm}
+    
+  \fbox{\parbox{0.5\textwidth}{Answer: \\[1.5cm]}}
+    
+    \vspace{0.5cm}
+    
+    \item Which has a higher vertex: $y = (x - 1)^2 + 4$ or $y = (x + 1)^2 + 2$?
+    
+        \vspace{.2cm}
+    
+  \fbox{\parbox{0.5\textwidth}{Answer: \\[1.5cm]}}
+    
+    \vspace{0.5cm}
+\end{enumerate}
+\newpage
+\subsection{Section D: Graphing Practice}
+
+Sketch graphs for these functions. Label the vertex and at least 2 other points.
+
+\begin{enumerate}[resume]
+    \item 
+    \begin{minipage}[t]{0.45\textwidth}
+        $y = (x - 2)^2 + 1$
+        \vspace{1cm} % Add some space below the equation for readability
+    \end{minipage}%
+    \begin{minipage}[t]{0.5\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=0.5]
+            % Draw the 10x10 grid (from x=-5 to x=5, y=-5 to y=5)
+            \draw[step=1cm,gray,very thin] (-5,-5) grid (5,5);
+            
+            % Draw the axes with labels
+            \draw[->,thick] (-5,0) -- (5.5,0) node[right] {$x$};
+            \draw[->,thick] (0,-5) -- (0,5.5) node[above] {$y$};
+            
+            % Mark the major ticks (optional, adjust as needed)
+            \foreach \x in {-4,-3,-2,-1,1,2,3,4,5}
+                \draw (\x,0.1) -- (\x,-0.1) node[below] {$\x$};
+            \foreach \y in {-4,-3,-2,-1,1,2,3,4,5}
+                \draw (0.1,\y) -- (-0.1,\y) node[left] {$\y$};
+        \end{tikzpicture}
+    \end{minipage}
+
+    \vspace{0.5cm} % Space between problems
+    
+    \item 
+    \begin{minipage}[t]{0.45\textwidth}
+        $y = -\frac{1}{2}(x + 1)^2 + 3$
+        \vspace{1cm}
+    \end{minipage}%
+    \begin{minipage}[t]{0.5\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=0.5]
+            \draw[step=1cm,gray,very thin] (-5,-5) grid (5,5);
+            \draw[->,thick] (-5,0) -- (5.5,0) node[right] {$x$};
+            \draw[->,thick] (0,-5) -- (0,5.5) node[above] {$y$};
+            \foreach \x in {-4,-3,-2,-1,1,2,3,4,5}
+                \draw (\x,0.1) -- (\x,-0.1) node[below] {$\x$};
+            \foreach \y in {-4,-3,-2,-1,1,2,3,4,5}
+                \draw (0.1,\y) -- (-0.1,\y) node[left] {$\y$};
+        \end{tikzpicture}
+    \end{minipage}
+    
+    \vspace{0.5cm}
+    
+    \item 
+    \begin{minipage}[t]{0.45\textwidth}
+        $y = 2(x - 3)^2 - 4$
+        \vspace{1cm}
+    \end{minipage}%
+    \begin{minipage}[t]{0.5\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=0.5]
+            \draw[step=1cm,gray,very thin] (-5,-5) grid (5,5);
+            \draw[->,thick] (-5,0) -- (5.5,0) node[right] {$x$};
+            \draw[->,thick] (0,-5) -- (0,5.5) node[above] {$y$};
+            \foreach \x in {-4,-3,-2,-1,1,2,3,4,5}
+                \draw (\x,0.1) -- (\x,-0.1) node[below] {$\x$};
+            \foreach \y in {-4,-3,-2,-1,1,2,3,4,5}
+                \draw (0.1,\y) -- (-0.1,\y) node[left] {$\y$};
+        \end{tikzpicture}
+    \end{minipage}
+
+    \vspace{0.5cm}
+    
+    \item 
+    \begin{minipage}[t]{0.45\textwidth}
+        $y = -(x + 2)^2 - 1$
+        \vspace{1cm}
+    \end{minipage}%
+    \begin{minipage}[t]{0.5\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=0.5]
+            \draw[step=1cm,gray,very thin] (-5,-5) grid (5,5);
+            \draw[->,thick] (-5,0) -- (5.5,0) node[right] {$x$};
+            \draw[->,thick] (0,-5) -- (0,5.5) node[above] {$y$};
+            \foreach \x in {-4,-3,-2,-1,1,2,3,4,5}
+                \draw (\x,0.1) -- (\x,-0.1) node[below] {$\x$};
+            \foreach \y in {-4,-3,-2,-1,1,2,3,4,5}
+                \draw (0.1,\y) -- (-0.1,\y) node[left] {$\y$};
+        \end{tikzpicture}
+    \end{minipage}
+\end{enumerate}
+
+
+\subsection{Section E: Advanced Application}
+
+\begin{enumerate}[resume]
+    \item A parabola has vertex $(-2, 5)$ and passes through the point $(0, 1)$. Write its equation in vertex form.
+    
+    \vspace {.5cm}
+    
+  \fbox{\parbox{0.5\textwidth}{Answer: \\[1.5cm]}}
+    
+    \vspace{0.2cm}
+    
+    \item Write an equation for a parabola that opens downward, is wider than $y = x^2$, and has its vertex at $(3, -2)$.
+    
+    \vspace.{5cm}
+    
+  \fbox{\parbox{0.5\textwidth}{Answer: \\[1.5cm]}}
+    
+    \vspace{0.2cm}
+    
+    
+    \item If the vertex of $y = a(x - 2)^2 + 3$ is at the point $(2, 3)$, and the parabola passes through $(4, 7)$, find the value of $a$.
+    
+    \vspace{.5cm}
+    
+  \fbox{\parbox{0.5\textwidth}{Answer: $a=$ \\[1.5cm]}}
+    
+    \vspace{0.2cm}
+    
+    \item A parabola in vertex form $y = a(x - 1)^2 - 8$ passes through the point $(3, 4)$. Find the value of $a$.
+    
+    \vspace{.5cm}
+    
+  \fbox{\parbox{0.5\textwidth}{Answer: $a=$ \\[1.5cm]}}
+    
+    \vspace{0.2cm}
+    
+    \item The parabola $y = a(x + 5)^2 + k$ has a vertex at $(-5, 7)$ and passes through the point $(-3, 3)$. Find the values of $a$ and $k$.
+    
+    \vspace{.5cm}
+    
+  \fbox{\parbox{0.5\textwidth}{Answer\\[1.5cm]}{ $a =$ \underline{\hspace{3cm}} \quad $k =$ \underline{\hspace{3cm}}}}
+    
+    \vspace{0.5cm}
+    
+
+\end{enumerate}
+
+\newpage
+
+\section{Answer Key}
+
+\subsection{Section A}
+
+\begin{enumerate}
+    \item \textbf{Vertex: $(2, 5)$}, Opens up\\
+    Vertical stretch by 3, right 2, up 5
+    
+    \item \textbf{Vertex: $(-1, -4)$}, Opens down\\
+    Reflection over $x$-axis, left 1, down 4
+    
+    \item \textbf{Vertex: $(6, 0)$}, Opens up\\
+    Vertical compression by $\frac{1}{2}$, right 6
+    
+    \item \textbf{Vertex: $(-3, 1)$}, Opens down\\
+    Vertical stretch by 2, reflection, left 3, up 1
+    
+    \item \textbf{Vertex: $(-5, -7)$}, Opens up\\
+    Left 5, down 7
+    
+    \item \textbf{Vertex: $(1, -2)$}, Opens up\\
+    Vertical stretch by 4, right 1, down 2
+    
+    \item \textbf{Vertex: $(-2, 3)$}, Opens down\\
+    Vertical compression by $\frac{1}{4}$, reflection, left 2, up 3
+    
+    \item \textbf{Vertex: $(4, 0)$}, Opens down\\
+    Reflection over $x$-axis, right 4
+\end{enumerate}
+
+\subsection{Section B}
+
+\begin{enumerate}[resume]
+    \item $y = 2(x - 2)^2 + 3$
+    
+    \item $y = -(x + 1)^2 - 5$
+    
+    \item $y = \frac{1}{3}x^2 + 4$
+    
+    \item $y = -5(x - 7)^2 - 2$
+    
+    \item $y = (x + 3)^2 - 6$
+    
+    \item $y = -(x - 1)^2$
+\end{enumerate}
+
+\subsection{Section C}
+
+\begin{enumerate}[resume]
+    \item $y = 5(x - 1)^2$ is narrower ($|a| = 5 > 2$)
+    
+    \item $y = -3(x + 2)^2 + 1$ opens downward ($a < 0$)
+    
+    \item $y = (x + 2)^2$ has vertex at $(-2, 0)$, which is further left than $(3, 0)$
+    
+    \item $y = (x - 1)^2 + 4$ has vertex at height 4, which is higher than height 2
+\end{enumerate}
+
+\subsection{Section D}
+
+\begin{enumerate}[resume]
+    \item Vertex: $(2, 1)$, passes through $(0, 5)$, $(1, 2)$, $(3, 2)$, $(4, 5)$
+    
+    \item Vertex: $(-1, 3)$, passes through $(-3, 1)$, $(0, 2.5)$, $(1, 1)$
+    
+    \item Vertex: $(3, -4)$, passes through $(2, -2)$, $(4, -2)$, $(5, 4)$
+    
+    \item Vertex: $(-2, -1)$, passes through $(-3, -2)$, $(-1, -2)$, $(0, -5)$
+\end{enumerate}
+
+\subsection{Section E}
+
+\begin{enumerate}[resume]
+    \item Using vertex form: $y = a(x + 2)^2 + 5$
+    \begin{align*}
+        \text{Substitute } (0, 1): \quad 1 &= a(0 + 2)^2 + 5\\
+        1 &= 4a + 5\\
+        -4 &= 4a\\
+        a &= -1
+    \end{align*}
+    \textbf{Answer:} $y = -(x + 2)^2 + 5$
+    
+    \item Sample answer: $y = -\frac{1}{2}(x - 3)^2 - 2$\\
+    (Any $|a| < 1$ with negative sign works)
+    
+    \item Transformations in order:
+    \begin{enumerate}
+        \item Vertical stretch by factor of 3
+        \item Reflection over $x$-axis
+        \item Shift left 4 units
+        \item Shift down 1 unit
+    \end{enumerate}
+    
+    \item Using $y = a(x - 2)^2 + 3$
+    \begin{align*}
+        \text{Substitute } (4, 7): \quad 7 &= a(4 - 2)^2 + 3\\
+        7 &= 4a + 3\\
+        4 &= 4a\\
+        a &= 1
+    \end{align*}
+    \textbf{Answer:} $a = 1$
+    
+    \item Using $y = a(x - 1)^2 - 8$
+    \begin{align*}
+        \text{Substitute } (3, 4): \quad 4 &= a(3 - 1)^2 - 8\\
+        4 &= a(2)^2 - 8\\
+        4 &= 4a - 8\\
+        12 &= 4a\\
+        a &= 3
+    \end{align*}
+    \textbf{Answer:} $a = 3$, so $y = 3(x - 1)^2 - 8$
+    
+    \item The vertex is $(-5, 7)$, so $k = 7$.\\
+    Using $y = a(x + 5)^2 + 7$
+    \begin{align*}
+        \text{Substitute } (-3, 3): \quad 3 &= a(-3 + 5)^2 + 7\\
+        3 &= a(2)^2 + 7\\
+        3 &= 4a + 7\\
+        -4 &= 4a\\
+        a &= -1
+    \end{align*}
+    \textbf{Answer:} $a = -1$, $k = 7$
+    
+    \item Using vertex $(4, -1)$: $y = a(x - 4)^2 - 1$
+    \begin{align*}
+        \text{Substitute } (6, 7): \quad 7 &= a(6 - 4)^2 - 1\\
+        7 &= a(2)^2 - 1\\
+        7 &= 4a - 1\\
+        8 &= 4a\\
+        a &= 2
+    \end{align*}
+    \textbf{Answer:} $y = 2(x - 4)^2 - 1$
+\end{enumerate}
+
+\section{Tips for Success}
+
+\begin{itemize}
+    \item[$\checkmark$] \textbf{Remember the sign trick}: $(x - h)$ means shift RIGHT, $(x + h)$ means shift LEFT
+    
+    \item[$\checkmark$] \textbf{The vertex is always $(h, k)$}: Read it directly from the equation
+    
+    \item[$\checkmark$] \textbf{Check the ``$a$'' value first}: It tells you direction and width
+    
+    \item[$\checkmark$] \textbf{Practice visualizing}: Sketch a quick graph to verify your transformations
+    
+    \item[$\checkmark$] \textbf{Use test points}: Pick easy $x$-values near the vertex to plot additional points
+\end{itemize}
+
+\section{Common Mistakes to Avoid}
+
+\begin{itemize}
+    \item[$\times$] Confusing the sign of $h$ (horizontal shift)
+    
+    \item[$\times$] Forgetting that $|a| > 1$ makes the graph narrower, not wider
+    
+    \item[$\times$] Missing the negative sign when $a < 0$
+    
+    \item[$\times$] Mixing up horizontal and vertical shifts
+    
+    \item[$\times$] Forgetting to apply all transformations when graphing
+\end{itemize}
+
+\vspace{1cm}
+\begin{center}
+\textit{Good luck with your practice! Remember: vertex form makes transformations easy to see!}
+\end{center}
+
+\end{document}

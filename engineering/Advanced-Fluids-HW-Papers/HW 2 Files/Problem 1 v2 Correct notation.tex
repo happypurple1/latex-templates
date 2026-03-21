@@ -1,0 +1,274 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{hyperref}
+\usepackage{caption}
+
+\definecolor{headblue}{HTML}{1B3A5C}
+\definecolor{secblue}{HTML}{2E5984}
+
+\titleformat{\section}{\Large\bfseries\color{headblue}}{}{0em}{}
+\titleformat{\subsection}{\large\bfseries\color{secblue}}{}{0em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\color{secblue}}{}{0em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{gray} Advanced Fluid Mechanics --- Homework 2, Problem 1}
+\fancyfoot[C]{\small\color{gray} Page \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries\color{headblue} Homework 2 --- Problem 1}\\[8pt]
+{\Large\color{secblue} Stagnation Flow vs.\ Wedge Flow (Angle $\pi$)}\\[6pt]
+{\normalsize\itshape Advanced Fluid Mechanics}
+\end{center}
+
+\vspace{0.5cm}
+
+% ================================================================
+\section{General Framework}
+% ================================================================
+
+Both stagnation flow and wedge flow arise from the general potential flow solution for 2D, incompressible, irrotational flow. The velocity potential $\phi$ satisfies Laplace's equation $\nabla^2\phi = 0$.
+
+For flow into a corner (or around a wedge) where two walls meet, with the \textbf{flow region} spanning an angle $\alpha$, the stream function takes the form:
+\begin{equation}
+\boxed{\phi = A\,r^{\pi/\alpha}\sin\!\left(\frac{\pi}{\alpha}\,\theta\right)}
+\label{eq:phi_general}
+\end{equation}
+where $A$ is a constant setting the flow strength, and $\alpha$ is the angle of the region in which the fluid flows. The walls are at $\theta = 0$ and $\theta = \alpha$, since $\sin(\pi\cdot 0/\alpha) = \sin(\pi\cdot\alpha/\alpha) = 0$.
+
+\subsection{Velocity Field}
+
+The velocity components in polar coordinates are:
+\begin{equation}
+v_r = \frac{1}{r}\frac{\partial\phi}{\partial\theta} = \frac{\pi}{\alpha}\,A\,r^{(\pi/\alpha)-1}\cos\!\left(\frac{\pi}{\alpha}\,\theta\right), \qquad
+v_\theta = -\frac{\partial\phi}{\partial r} = -\frac{\pi}{\alpha}\,A\,r^{(\pi/\alpha)-1}\sin\!\left(\frac{\pi}{\alpha}\,\theta\right)
+\end{equation}
+
+The velocity magnitude depends only on $r$:
+\begin{equation}
+\boxed{|\mathbf{V}| = \frac{\pi}{\alpha}\,A\,r^{(\pi/\alpha)-1}}
+\label{eq:Vmag}
+\end{equation}
+
+\subsection{Pressure Field (Bernoulli)}
+
+From Bernoulli's equation for steady, inviscid, irrotational flow:
+\begin{equation}
+p + \tfrac{1}{2}\rho|\mathbf{V}|^2 = p_0 \qquad\Longrightarrow\qquad
+\boxed{p - p_0 = -\tfrac{1}{2}\rho\left(\frac{\pi}{\alpha}\right)^{\!2} A^2\,r^{2(\pi/\alpha - 1)}}
+\label{eq:pressure}
+\end{equation}
+
+\subsection{Two Regimes}
+
+The behavior at the origin depends entirely on whether $\pi/\alpha$ is greater or less than 1:
+\begin{itemize}
+\item \textbf{$\alpha < \pi$ (flow into a corner):} The exponent $(\pi/\alpha - 1) > 0$, so $|\mathbf{V}| \to 0$ as $r \to 0$. This is a \textbf{stagnation point}---the fluid decelerates into the corner and pressure is maximum there.
+\item \textbf{$\alpha > \pi$ (flow around an outer edge):} The exponent $(\pi/\alpha - 1) < 0$, so $|\mathbf{V}| \to \infty$ as $r \to 0$. This is a \textbf{velocity singularity}---the fluid accelerates around the sharp tip and pressure plunges to $-\infty$ there.
+\end{itemize}
+
+The dividing case $\alpha = \pi$ gives $\pi/\alpha = 1$, which is uniform flow.
+
+
+% ================================================================
+\section{Stagnation Flow ($\alpha = \pi/2$)}
+% ================================================================
+
+\subsection{Physical Setup}
+
+Two walls meet at a right angle. The flow region spans $\alpha = \pi/2$ (a $90^\circ$ corner), with walls at $\theta = 0$ and $\theta = \pi/2$. The exponent is $\pi/\alpha = \pi/(\pi/2) = 2$. Fluid flows into the corner and is deflected along the walls.
+
+\subsection{Derivation}
+
+\textbf{Stream function} (from Eq.~\ref{eq:phi_general} with $\pi/\alpha = 2$):
+\begin{equation}
+\phi = A\,r^2\sin(2\theta) = 2A\,r^2\sin\theta\cos\theta = 2Axy
+\end{equation}
+
+The streamlines $\phi = \text{const}$ are \textbf{hyperbolas} ($xy = C$).
+
+\textbf{Velocity components} (Cartesian, with $u = \partial\phi/\partial y$, $v = -\partial\phi/\partial x$ from the stream function):
+\begin{equation}
+u = 2Ax, \qquad v = -2Ay
+\end{equation}
+
+\textbf{Velocity components} (polar):
+\begin{equation}
+v_r = 2Ar\cos(2\theta), \qquad v_\theta = -2Ar\sin(2\theta)
+\end{equation}
+
+\textbf{Velocity magnitude:}
+\begin{equation}
+\boxed{|\mathbf{V}| = \frac{\pi}{\alpha}Ar^{(\pi/\alpha)-1} = 2Ar}
+\label{eq:Vstag}
+\end{equation}
+Velocity grows \emph{linearly} with distance from the stagnation point. At the origin, $|\mathbf{V}| = 0$.
+
+\textbf{Pressure} (from Eq.~\ref{eq:pressure}):
+\begin{equation}
+\boxed{p - p_0 = -2\rho A^2 r^2}
+\label{eq:pstag}
+\end{equation}
+Pressure is \emph{maximum} at the stagnation point ($p = p_0$) and decreases quadratically outward.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{fig1_stagnation_streamlines.png}
+\caption{Stagnation flow ($\alpha = \pi/2$, $\pi/\alpha = 2$): streamlines (blue) and velocity vectors (red). The walls are at $\theta = 0$ ($y=0$) and $\theta = \pi/2$ ($x=0$). The stagnation point is at the origin.}
+\label{fig:stag}
+\end{figure}
+
+
+% ================================================================
+\section{Wedge Flow with Angle $\pi$ ($\alpha = 2\pi$)}
+% ================================================================
+
+\subsection{Physical Setup and Interpretation}
+
+The solid wedge has an included angle of $\pi$ (a flat plate). The fluid flows around the \emph{outside} of the plate, wrapping all the way around the sharp edge. The flow region therefore spans the full $\alpha = 2\pi$, and the exponent is:
+\begin{equation}
+\frac{\pi}{\alpha} = \frac{\pi}{2\pi} = \frac{1}{2}
+\end{equation}
+
+Since $\pi/\alpha = 1/2 < 1$, we are in the $\alpha > \pi$ regime: the velocity will be singular at the tip.
+
+\subsection{Derivation}
+
+\textbf{Stream function} (from Eq.~\ref{eq:phi_general} with $\pi/\alpha = 1/2$):
+\begin{equation}
+\phi = A\sqrt{r}\,\sin\!\left(\frac{\theta}{2}\right)
+\end{equation}
+
+The corresponding velocity potential is:
+\begin{equation}
+\varphi = A\sqrt{r}\,\cos\!\left(\frac{\theta}{2}\right)
+\end{equation}
+
+\textbf{Velocity components} (polar):
+\begin{equation}
+v_r = \frac{A}{2\sqrt{r}}\cos\!\left(\frac{\theta}{2}\right), \qquad
+v_\theta = -\frac{A}{2\sqrt{r}}\sin\!\left(\frac{\theta}{2}\right)
+\end{equation}
+
+\textbf{Velocity magnitude:}
+\begin{equation}
+\boxed{|\mathbf{V}| = \frac{\pi}{\alpha}Ar^{(\pi/\alpha)-1} = \frac{A}{2\sqrt{r}}}
+\label{eq:Vwedge}
+\end{equation}
+The velocity has a \textbf{singularity at the tip} ($r\to 0$, $|\mathbf{V}|\to\infty$) and decays as $r^{-1/2}$ away from it. Physically, the fluid must accelerate dramatically to squeeze around the infinitely sharp edge.
+
+\textbf{Pressure} (from Eq.~\ref{eq:pressure}):
+\begin{equation}
+\boxed{p - p_0 = -\frac{\rho A^2}{8r}}
+\label{eq:pwedge}
+\end{equation}
+Pressure plunges to $-\infty$ at the tip (a suction singularity) and recovers toward $p_0$ far away.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.55\textwidth]{fig2_wedge_streamlines.png}
+\caption{Wedge flow ($\alpha = 2\pi$, $\pi/\alpha = 1/2$): streamlines curving around a semi-infinite flat plate (thick black line). The red dot marks the edge where the velocity singularity occurs. The flow region spans the full $2\pi$ around the tip.}
+\label{fig:wedge}
+\end{figure}
+
+
+% ================================================================
+\section{Comparison of Velocity Profiles}
+% ================================================================
+
+The fundamental contrast is captured by the general velocity scaling from Eq.~\eqref{eq:Vmag}: $|\mathbf{V}| = (\pi/\alpha)\,A\,r^{(\pi/\alpha)-1}$.
+
+\begin{table}[H]
+\centering
+\caption{Summary comparison of stagnation flow and wedge flow.}
+\label{tab:compare}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Quantity} & \textbf{Stagnation ($\alpha = \pi/2$)} & \textbf{Wedge ($\alpha = 2\pi$)} \\
+\midrule
+$\pi/\alpha$ & $2$ & $1/2$ \\
+Flow region & $90^\circ$ corner & Full $360^\circ$ around plate edge \\
+$\phi$ & $Ar^2\sin(2\theta) = 2Axy$ & $A\sqrt{r}\,\sin(\theta/2)$ \\
+$|\mathbf{V}|$ & $2Ar$ \;\;(linear growth) & $A/(2\sqrt{r})$ \;\;(singular decay) \\
+$p - p_0$ & $-2\rho A^2 r^2$ \;\;(quadratic drop) & $-\rho A^2/(8r)$ \;\;(singular at tip) \\
+At origin & $|\mathbf{V}| = 0$ \;\;(stagnation point) & $|\mathbf{V}|\to\infty$ \;\;(velocity singularity) \\
+Far field & $|\mathbf{V}|\to\infty$ \;\;(accelerating) & $|\mathbf{V}|\to 0$ \;\;(decaying) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{fig3_velocity_comparison.png}
+\caption{Velocity magnitude vs.\ distance from the origin. Left: linear scale showing the crossover. Right: log-log scale revealing the power-law slopes ($+1$ for stagnation, $-1/2$ for wedge).}
+\label{fig:vel}
+\end{figure}
+
+On the log-log plot, the stagnation flow has slope $+1$ (linear growth, $\pi/\alpha - 1 = +1$) while the wedge flow has slope $-1/2$ (inverse square-root decay, $\pi/\alpha - 1 = -1/2$). These are opposite behaviors: stagnation flow \emph{decelerates} fluid approaching the corner, while wedge flow \emph{accelerates} fluid near the sharp edge.
+
+
+% ================================================================
+\section{Comparison of Pressure Distributions}
+% ================================================================
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{fig4_pressure_comparison.png}
+\caption{Pressure vs.\ distance. Left: stagnation flow ($p$ drops as $r^2$ from a maximum at the origin). Right: wedge flow ($p$ drops as $1/r$ near the tip, creating a suction singularity).}
+\label{fig:press}
+\end{figure}
+
+The pressure fields are qualitatively opposite. In stagnation flow ($\alpha < \pi$), the origin is a pressure \textbf{maximum} (the stagnation pressure $p_0$), and pressure decreases as the fluid accelerates away from the corner. In wedge flow ($\alpha > \pi$), the origin is a pressure \textbf{minimum} (negative singularity)---the intense suction at the sharp edge is what pulls the fluid around the corner.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{fig5_pressure_contours.png}
+\caption{2D pressure contour maps with streamlines (white) overlaid. Left: stagnation flow showing elliptical pressure contours with maximum at the origin. Right: wedge flow showing the intense low-pressure region concentrated at the plate edge.}
+\label{fig:pcont}
+\end{figure}
+
+
+% ================================================================
+\section{Physical Discussion}
+% ================================================================
+
+\subsection{What the Flows Represent}
+
+\textbf{Stagnation flow ($\alpha = \pi/2$, $\pi/\alpha = 2$)} models a jet or stream impinging on a flat wall---fluid flowing into the corner where two walls meet at $90^\circ$. It captures the behavior near the stagnation point in flows like wind hitting a building, or the nose of an airfoil where oncoming flow splits. The velocity vanishes at the impact point and grows linearly away from it.
+
+\textbf{Wedge flow ($\alpha = 2\pi$, $\pi/\alpha = 1/2$)} models flow around the outside of a sharp edge---fluid wrapping around the tip of a flat plate. The velocity singularity at the tip signals where the inviscid solution breaks down. In reality, viscosity regularizes this into a thin boundary layer or separation zone, possibly with cavitation if the pressure drops below vapor pressure.
+
+\subsection{The Two Regimes: $\alpha < \pi$ vs.\ $\alpha > \pi$}
+
+The most important takeaway is that the exponent $\pi/\alpha$ controls everything:
+\begin{itemize}
+\item For $\alpha < \pi$ (flow into a corner): $\pi/\alpha > 1$, the exponent $(\pi/\alpha - 1)>0$, velocity vanishes at the origin. Pressure is maximum there. Flow \textbf{decelerates} toward the corner.
+\item For $\alpha > \pi$ (flow around an outer edge): $\pi/\alpha < 1$, the exponent $(\pi/\alpha - 1)<0$, velocity blows up at the origin. Pressure is minimum (singular) there. Flow \textbf{accelerates} around the tip.
+\end{itemize}
+
+The critical dividing case $\alpha = \pi$ ($\pi/\alpha = 1$) gives uniform flow---the flow neither accelerates nor decelerates, and there is no singular behavior.
+
+\subsection{Physical Implications of the Singularity}
+
+The stagnation flow pressure maximum is physically realizable---it represents the conversion of kinetic energy to pressure (ram pressure). The wedge flow pressure singularity, however, is \emph{not physically realizable}. In a real fluid, the infinite velocity and negative infinite pressure at the edge would cause:
+\begin{enumerate}
+\item \textbf{Boundary layer separation} at the sharp edge,
+\item \textbf{Cavitation} if the pressure drops below the vapor pressure, or
+\item \textbf{Vortex shedding} due to flow instability.
+\end{enumerate}
+This is a fundamental limitation of potential flow theory at sharp edges, and it motivates the \textbf{Kutta condition} used in airfoil theory to remove such singularities.
+
+\end{document}

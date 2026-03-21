@@ -1,0 +1,300 @@
+\documentclass[12pt]{article}
+\usepackage[letterpaper, margin=0.65in, top=0.6in, bottom=0.6in]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{tcolorbox}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{multicol}
+\usepackage{pifont}
+\usepackage{colortbl}
+\renewcommand{\familydefault}{\sfdefault}
+
+\tcbset{
+  cheatbox/.style={colback=white, colframe=black, fonttitle=\bfseries, left=4pt, right=4pt, top=2pt, bottom=2pt, boxrule=0.7pt},
+  exbox/.style={colback=white, colframe=black, left=4pt, right=4pt, top=2pt, bottom=2pt, boxrule=0.4pt},
+  alertbox/.style={colback=white, colframe=black, left=4pt, right=4pt, top=2pt, bottom=2pt, boxrule=1pt},
+  dayheader/.style={colback=black, colframe=black, colupper=white, left=6pt, right=6pt, top=3pt, bottom=3pt, boxrule=0pt, sharp corners},
+  desmosbox/.style={colback=white, colframe=black, left=4pt, right=4pt, top=2pt, bottom=2pt, boxrule=0.4pt},
+  activitybox/.style={colback=white, colframe=black, boxrule=0.7pt, left=4pt, right=4pt, top=3pt, bottom=3pt},
+  stratbox/.style={colback=white, colframe=black, fonttitle=\bfseries, left=4pt, right=4pt, top=2pt, bottom=2pt, boxrule=0.7pt},
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{\footnotesize\textit{SAT Math Prep Sprint \textbullet\ Day 1 \textbullet\ 530+ Target}}
+\cfoot{\footnotesize Page \thepage}
+\renewcommand{\headrulewidth}{0pt}
+
+\newcommand{\namedate}{%
+  \noindent\begin{tabularx}{\textwidth}{@{}X X@{}}
+  Name: \hrulefill & Date: \underline{\hspace{0.9in}} \; Period: \underline{\hspace{0.35in}}
+  \end{tabularx}
+  \vspace{0.03cm}
+}
+
+\newcommand{\sectiontitle}[1]{%
+  \vspace{0.12cm}
+  {\noindent\bfseries\normalsize #1\par}
+  \vspace{1pt}
+  {\noindent\rule{\linewidth}{0.7pt}\par}
+  \vspace{0.06cm}
+}
+
+\newcommand{\workspace}[1][1in]{%
+  \par\noindent\hspace{0.25in}{\scriptsize\textit{Work:}}
+  \vspace{#1}
+  \par\noindent\textcolor{gray!35}{\dotfill}
+  \vspace{0.03cm}
+}
+
+\newcommand{\workspacens}[1][1in]{%
+  \par\noindent\hspace{0.25in}{\scriptsize\textit{Work:}}
+  \vspace{#1}
+}
+
+\newcommand{\choices}[4]{%
+  \par\vspace{0.02cm}
+  \begin{tabular}{@{\hspace{0.35in}}l@{\hspace{0.45in}}l}
+  \textbf{A)} #1 & \textbf{B)} #2 \\[1pt]
+  \textbf{C)} #3 & \textbf{D)} #4
+  \end{tabular}
+  \par\vspace{0.02cm}
+}
+
+\newcommand{\prob}[2]{\par\vspace{0.08cm}\noindent\textbf{#1.}\quad #2}
+
+\newcommand{\hint}[1]{\par\hspace{0.25in}{\scriptsize\textit{[Hint: #1]}}}
+
+\newcommand{\destag}{\par\hspace{0.25in}{\small\textbf{[Desmos \checkmark]}}}
+\newcommand{\nodestag}{\par\hspace{0.25in}{\small\textbf{[No Desmos needed]}}}
+\newcommand{\sprtag}{\par\hspace{0.25in}{\small\textit{[Student-Produced Response]}}}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+\begin{document}
+
+% ============================================================
+%  DAY 1 --- PAGE 1
+% ============================================================
+\begin{tcolorbox}[dayheader]
+{\Large\bfseries DAY 1: THE CHEATS} \hfill {\itshape You like to cheat? Good. Let's cheat BIG.}
+\end{tcolorbox}
+\vspace{0.02cm}
+\namedate
+
+\begin{tcolorbox}[alertbox]
+\textbf{REAL TALK:} The SAT doesn't give extra points for solving things the ``right'' way. You get points for the right \textbf{ANSWER}. Here are 4 legal cheats that get you answers when you're stuck.
+\end{tcolorbox}
+
+% ---- 4 CHEATS REFERENCE GRID ----
+\vspace{0.08cm}
+\begin{minipage}[t]{0.48\textwidth}
+\begin{tcolorbox}[cheatbox, title={CHEAT \#1: Plug In Your Own Numbers}]
+{\small \textbf{When:} Answers have \textbf{variables}.\\
+Pick a number $\rightarrow$ plug in $\rightarrow$ test each choice.}
+\end{tcolorbox}
+\vspace{0.08cm}
+\begin{tcolorbox}[cheatbox, title={CHEAT \#3: Eliminate \& Skip}]
+{\small \textbf{30-sec rule:} Can't start? \textbf{Skip it.}\\
+Cross out 1--2 wrong answers, then guess. No penalty. 4$\rightarrow$2 = double your odds.}
+\end{tcolorbox}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\begin{tcolorbox}[cheatbox, title={CHEAT \#2: Back-Solve from Answers}]
+{\small \textbf{When:} Answers are \textbf{numbers}.\\
+Plug answers INTO the problem. Start with B or C.}
+\end{tcolorbox}
+\vspace{0.08cm}
+\begin{tcolorbox}[cheatbox, title={CHEAT \#4: Literal Equations}]
+{\small \textbf{When:} Rearranging formulas with \textbf{lots of variables}. Pick numbers for everything except what you're solving for. Test choices.}
+\end{tcolorbox}
+\end{minipage}
+
+% ---- WORKED EXAMPLES ----
+\sectiontitle{Worked Examples --- Watch These, Then Practice Below}
+
+\begin{tcolorbox}[exbox]
+\textbf{Cheat \#1 Example:} Coaches:athletes = 1:26. If $x$ coaches, which gives \# athletes? \; A) $x/26$ \; B) $26x$ \; C) $x+26$ \; D) $26/x$\\[1pt]
+\textbf{Pick} $x = 2 \rightarrow$ should be 52. \quad B) $26(2) = 52$ \checkmark \quad \textbf{Answer: B}
+\end{tcolorbox}
+\vspace{0.04cm}
+\begin{tcolorbox}[exbox]
+\textbf{Cheat \#4 Example:} $A = P(1+rt)$. Solve for $P$. \;\; A) $A - 1 - rt$ \;\; B) $\frac{A}{1+rt}$ \;\; C) $A(1+rt)$ \;\; D) $A - rt$\\[1pt]
+\textbf{Pick} $P=100$, $r=0.05$, $t=2$. Then $A = 100(1.1) = 110$. Which gives $P=100$ back? \; B) $\frac{110}{1.1} = 100$ \checkmark \quad \textbf{Answer: B}
+\end{tcolorbox}
+
+% ---- PRACTICE SECTION ----
+\sectiontitle{Your Turn --- Use the Cheats (work these WITH me)}
+
+\prob{1}{\textit{(Cheat \#1)} A vet recommends a rabbit eat 25 calories per pound of body weight, plus 11 extra calories daily. If the rabbit weighs $x$ pounds, which gives total daily calories $c$?}
+\choices{$c = 25x$}{$c = 36x$}{$c = 11x + 25$}{$c = 25x + 11$}
+
+{\small\hspace{0.25in} I picked $x =$ \underline{\hspace{0.35in}}. Expected answer: \underline{\hspace{0.5in}}. Tested: A) \underline{\hspace{0.35in}} \; B) \underline{\hspace{0.35in}} \; C) \underline{\hspace{0.35in}} \; D) \underline{\hspace{0.35in}}}
+\workspace[0.55in]
+
+\prob{2}{\textit{(Cheat \#2)} $f(x) = 4x + b$, where $b$ is a constant. If $f(7) = 28$, what is $b$?}
+\choices{0}{1}{4}{7}
+
+{\small\hspace{0.25in} Try B) $b = 1$: \; $f(7) = 4(7) + 1 = $ \underline{\hspace{0.5in}}. Does it equal 28? \underline{\hspace{0.3in}}}
+
+{\small\hspace{0.25in} Try A) $b = 0$: \; $f(7) = 4(7) + 0 = $ \underline{\hspace{0.5in}}. Does it equal 28? \underline{\hspace{0.3in}}}
+\workspace[0.45in]
+
+\prob{3}{\textit{(Cheat \#3)} Snowstorm: min rate 0.6 in/hr, max 1.8 in/hr. Which inequality holds for all rates $s$?}
+\choices{$s \geq 2.4$}{$s \geq 1.8$}{$0 \leq s \leq 0.6$}{$0.6 \leq s \leq 1.8$}
+
+{\small\hspace{0.25in} Which choices can you eliminate FIRST? \underline{\hspace{0.4in}} and \underline{\hspace{0.4in}} \; Why? \underline{\hspace{2.5in}}}
+\workspacens[0.4in]
+
+% ============================================================
+%  DAY 1 --- PAGE 2
+% ============================================================
+
+
+\prob{4}{\textit{(Cheat \#4)} $V = \dfrac{1}{3}\pi r^2 h$. Which equation gives $h$ in terms of $V$ and $r$?}
+\choices{$h = \dfrac{3V}{\pi r^2}$}{$h = \dfrac{V}{3\pi r^2}$}{$h = 3V\pi r^2$}{$h = \dfrac{V\pi r^2}{3}$}
+
+{\small\hspace{0.25in} I picked: $r =$ \underline{\hspace{0.35in}}, $h =$ \underline{\hspace{0.35in}}, so $V =$ \underline{\hspace{0.5in}}. Tested choice \underline{\hspace{0.2in}}: \underline{\hspace{1.5in}}}
+\workspace[0.7in]
+
+\prob{5}{\textit{(Cheat \#4)} $C = \dfrac{5}{9}(F - 32)$ converts Fahrenheit to Celsius. Which gives $F$ in terms of $C$?}
+\choices{$F = \dfrac{9}{5}C + 32$}{$F = \dfrac{5}{9}C + 32$}{$F = \dfrac{9C}{5} - 32$}{$F = \dfrac{(C+32) \cdot 9}{5}$}
+
+{\small\hspace{0.25in} I picked: $F =$ \underline{\hspace{0.35in}}, so $C =$ \underline{\hspace{0.5in}}. Tested choice \underline{\hspace{0.2in}}: \underline{\hspace{1.5in}}}
+\workspace[0.7in]
+
+\begin{tcolorbox}[desmosbox]
+\textbf{DESMOS TIP:} After picking numbers, type each answer choice into Desmos to check. Faster than hand-calculating all four!
+\end{tcolorbox}
+
+% ---- MORE REPS ----
+\sectiontitle{More Reps --- On Your Own}
+
+\prob{6}{\textit{(Cheat \#1)} Sean rents a tent at \$11 per day plus a one-time insurance fee of \$10. Which equation gives the total cost $c$ for $d$ days?}
+\choices{$c = 11(d + 10)$}{$c = 10(d + 11)$}{$c = 11d + 10$}{$c = 10d + 11$}
+
+{\small\hspace{0.25in} I picked $d =$ \underline{\hspace{0.35in}}. Expected total: \underline{\hspace{0.5in}}. Which choice gives that? \underline{\hspace{0.3in}}}
+\workspace[0.5in]
+
+\prob{7}{\textit{(Cheat \#2)} $9(4 - 3x) + 2 = 8(4 - 3x) + 18$. What is the value of $4 - 3x$?}
+\choices{$-16$}{$-4$}{$4$}{$16$}
+
+{\small\hspace{0.25in} Try D) $4 - 3x = 16$: Left side $= 9(16) + 2 =$ \underline{\hspace{0.4in}}. Right side $= 8(16) + 18 =$ \underline{\hspace{0.4in}}. Equal? \underline{\hspace{0.3in}}}
+\workspace[0.5in]
+
+\prob{8}{\textit{(Cheat \#4)} $S = 4\pi r^2$ gives the surface area of a sphere. Which equation gives $r$ in terms of $S$?}
+\choices{$r = \dfrac{S}{4\pi}$}{$r = \sqrt{\dfrac{S}{4\pi}}$}{$r = \dfrac{4\pi}{S}$}{$r = \dfrac{S}{2\pi}$}
+
+{\small\hspace{0.25in} I picked $r =$ \underline{\hspace{0.35in}}, so $S =$ \underline{\hspace{0.5in}}. Tested choice \underline{\hspace{0.2in}}: \underline{\hspace{1.5in}}}
+\workspace[0.6in]
+
+% ============================================================
+%  DAY 1 --- PAGE 3
+% ============================================================
+
+
+\prob{9}{\textit{(Cheat \#4)} $d = rt$ gives distance. Which gives $t$ in terms of $d$ and $r$?}
+\choices{$t = dr$}{$t = d - r$}{$t = \dfrac{r}{d}$}{$t = \dfrac{d}{r}$}
+
+{\small\hspace{0.25in} I picked $r =$ \underline{\hspace{0.35in}}, $t =$ \underline{\hspace{0.35in}}, so $d =$ \underline{\hspace{0.5in}}. Tested choice \underline{\hspace{0.2in}}: \underline{\hspace{1.5in}}}
+\workspace[0.5in]
+
+\prob{10}{\textit{(Cheat \#4)} $A = \dfrac{1}{2}(b_1 + b_2)h$ gives the area of a trapezoid. Which gives $h$?}
+\choices{$h = \dfrac{2A}{b_1 + b_2}$}{$h = \dfrac{A}{2(b_1 + b_2)}$}{$h = 2A(b_1 + b_2)$}{$h = \dfrac{A(b_1 + b_2)}{2}$}
+
+{\small\hspace{0.25in} I picked $b_1 =$ \underline{\hspace{0.25in}}, $b_2 =$ \underline{\hspace{0.25in}}, $h =$ \underline{\hspace{0.25in}}, so $A =$ \underline{\hspace{0.35in}}. Tested choice \underline{\hspace{0.15in}}: \underline{\hspace{0.7in}}}
+\workspace[0.55in]
+
+\prob{11}{\textit{(Cheat \#1)} A producer creates a 70-minute video using 1-minute and 3-minute segments. If $x$ = number of 1-minute segments and $y$ = number of 3-minute segments, which equation represents this?}
+\choices{$4xy = 70$}{$4(x + y) = 70$}{$3x + y = 70$}{$x + 3y = 70$}
+
+{\small\hspace{0.25in} I picked $x =$ \underline{\hspace{0.25in}} and $y =$ \underline{\hspace{0.25in}} (check: do they add to 70 min?). Which choice works? \underline{\hspace{0.3in}}}
+\workspace[0.55in]
+
+% ---- BOSS LEVEL ----
+\vspace{0.08cm}
+\noindent\rule{\linewidth}{0.8pt}
+\vspace{0.08cm}
+
+\begin{tcolorbox}[activitybox]
+\textbf{BOSS LEVEL:} This is from a real SAT practice test. It has 3 variables. It looks terrifying. Cheat \#4 makes it a 20-second problem.
+\end{tcolorbox}
+\vspace{0.04cm}
+
+\prob{12}{\textit{(Cheat \#4)} \; $p = \dfrac{k}{4j + 9}$. \quad The given equation relates the distinct positive numbers $p$, $k$, and $j$. Which equation correctly expresses $4j + 9$ in terms of $p$ and $k$?}
+\choices{$4j + 9 = \dfrac{k}{p}$}{$4j + 9 = kp$}{$4j + 9 = k - p$}{$4j + 9 = \dfrac{p}{k}$}
+
+\vspace{0.06cm}
+{\small\hspace{0.25in} \textbf{Step 1:} Pick numbers......Do this one yourself and see what you get. It's important to understand what you're doing to cheat. This can also be done with algebra.} All of them can be.
+
+
+
+% ============================================================
+%  ANSWER KEY
+% ============================================================
+\newpage
+\begin{center}
+{\Large\bfseries ANSWER KEY --- DAY 1 --- TEACHER COPY}
+\end{center}
+\vspace{0.08cm}
+
+\sectiontitle{Guided Practice (work these WITH students)}
+
+\begin{enumerate}[leftmargin=0.35in, itemsep=2pt]
+\item \textbf{D) $c = 25x + 11$} --- Pick $x = 2$ lbs. $25(2) + 11 = 61$. A) 50 \ding{55} \; B) 72 \ding{55} \; C) 47 \ding{55} \; D) 61 \checkmark
+\item \textbf{A) $b = 0$} --- Try A: $f(7) = 4(7) + 0 = 28$ \checkmark. Done. \\ \textit{Note: Try B first (start middle). $4(7)+1 = 29 \neq 28$. Too big by 1, so try A.}
+\item \textbf{D) $0.6 \leq s \leq 1.8$} --- Eliminate A (2.4 $>$ max), C (excludes rates above 0.6). B says $s \geq 1.8$ but 0.6 is also valid. Only D works.
+\item \textbf{A) $h = 3V/(\pi r^2)$} --- Pick $r=3$, $h=2$: $V = \frac{1}{3}\pi(9)(2) = 6\pi$. Test A: $\frac{3(6\pi)}{\pi(9)} = 2$. \checkmark
+\item \textbf{A) $F = \frac{9}{5}C + 32$} --- Pick $F=212$: $C=100$. Test A: $\frac{9}{5}(100)+32 = 180+32 = 212$. \checkmark \\ \textit{Common error: computing $\frac{9}{5}(100)$ as 45 instead of 180. Watch for this.}
+\end{enumerate}
+
+\sectiontitle{More Reps (independent)}
+
+\begin{enumerate}[leftmargin=0.35in, itemsep=2pt, start=6]
+\item \textbf{C) $c = 11d + 10$} --- Pick $d = 3$: $11(3) + 10 = 43$. A) $11(13)=143$ \ding{55} \; B) $10(14)=140$ \ding{55} \; C) $43$ \checkmark \; D) $41$ \ding{55}
+\item \textbf{D) $4 - 3x = 16$} --- Try D: Left $= 9(16)+2 = 146$. Right $= 8(16)+18 = 146$. \checkmark \\ \textit{Note: This is a Cheat \#2 problem dressed up to look hard. The expression $4-3x$ is just ``the answer.''}
+\item \textbf{B) $r = \sqrt{S/(4\pi)}$} --- Pick $r=3$: $S = 4\pi(9) = 36\pi$. Test B: $\sqrt{36\pi/(4\pi)} = \sqrt{9} = 3$. \checkmark \\ \textit{Common trap: A gives $r^2$, not $r$. Students forget the square root.}
+\item \textbf{D) $t = d/r$} --- Pick $r=60$, $t=2$: $d=120$. Test D: $120/60=2$. \checkmark \\ \textit{Easiest one---builds confidence.}
+\item \textbf{A) $h = 2A/(b_1+b_2)$} --- Pick $b_1=4$, $b_2=6$, $h=5$: $A=25$. Test A: $\frac{2(25)}{10}=5$. \checkmark \\ \textit{Common trap: B confuses $\times 2$ vs.\ $\div 2$.}
+\item \textbf{D) $x + 3y = 70$} --- Pick $x = 10$ (ten 1-min segments) and $y = 20$ (twenty 3-min segments). Total: $10 + 60 = 70$. Test D: $10 + 3(20) = 70$ \checkmark. \\ \textit{Trap: C reverses the coefficients.}
+\end{enumerate}
+
+\sectiontitle{Boss Level}
+
+\begin{enumerate}[leftmargin=0.35in, itemsep=2pt, start=12]
+\item \textbf{A) $4j + 9 = k/p$} --- With $j=1$, $k=26$: $p = 26/13 = 2$. Need $4j+9=13$. A) $26/2 = 13$ \checkmark. \\ \textit{Walk through this on the board. The key insight: they don't need to ``solve for $4j+9$'' algebraically. They just need to find which formula gives 13 when $p=2$ and $k=26$. That's the whole cheat.}
+\end{enumerate}
+
+\sectiontitle{Pacing Guide --- Day 1 (50 min)}
+
+\textbf{0--3 min:} Hook. ``You guys like to cheat? Good. Today I'm teaching you 4 legal cheats for the SAT. These are not tricks---these are how smart test-takers work.''
+
+\textbf{3--10 min:} Walk through the cheat grid at the top. Quick overview of all 4. Then work \textbf{Cheat \#1 Example} (coaches) on the board. Then work \textbf{\#1} (rabbit calories) together---make students fill in the blanks on their paper as you go.
+
+\textbf{10--15 min:} Cheat \#2. Work \textbf{\#2} ($f(7)=28$) together. Show the process: try B first (middle answer), doesn't work, adjust to A. Quick and clean.
+
+\textbf{15--18 min:} Cheat \#3. On \textbf{\#3} (snowstorm), force students to cross out 2 choices BEFORE solving. Ask: ``Which are obviously wrong?'' This takes 30 seconds---that's the point.
+
+\textbf{18--32 min:} Cheat \#4. \textbf{Spend the most time here---highest payoff on the real test.} Walk through \textbf{Cheat \#4 Example} ($A=P(1+rt)$) slowly. Then work \textbf{\#4} (cone) together. Then \textbf{\#5} (Fahrenheit)---give 2 min to try, then show. \textbf{Make them write down the numbers they picked.} The physical act of writing $r = 3, h = 2$ is what builds the habit.
+
+\textbf{32--34 min:} Transition. ``You've seen all 4 cheats with me. Now I need you to do them without me. Same cheats, same steps. Fill in every blank.''
+
+\textbf{34--44 min:} \textbf{More Reps \#6--11} (independent). Walk the room. If a student is stuck, point to the cheat card at the top of page 1---don't re-explain, just point. Watch for:
+\begin{itemize}[leftmargin=0.5in, itemsep=0pt]
+\item \#7: Students who try to distribute and solve algebraically. Redirect: ``Just plug in 16 for the whole expression.''
+\item \#8: Students who pick A instead of B (forgot the square root).
+\item \#11: Students who reverse the coefficients (C vs.\ D).
+\end{itemize}
+
+\textbf{44--50 min:} \textbf{Boss Level.} Put \#12 on the board. Let them see the equation with 3 variables---enjoy the groans. Then walk through it step by step. ``You just solved a problem that most kids would skip. That's the cheat.''
+
+\textit{Short on time?} Cut \#9 (too easy, they'll get it). The priority order is: \#1--5 together, then \#6--8 and \#11 independent, then Boss Level.
+
+\textit{Fast finishers?} Have them try the Boss Level before you walk through it as a class.
+
+\end{document}

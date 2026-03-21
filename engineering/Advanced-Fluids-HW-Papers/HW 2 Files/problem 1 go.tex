@@ -1,0 +1,331 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{hyperref}
+\usepackage{caption}
+
+% Colors
+\definecolor{headblue}{HTML}{1B3A5C}
+\definecolor{secblue}{HTML}{2E5984}
+
+% Section formatting
+\titleformat{\section}{\Large\bfseries\color{headblue}}{}{0em}{}
+\titleformat{\subsection}{\large\bfseries\color{secblue}}{}{0em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\color{secblue}}{}{0em}{}
+
+% Header/footer
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{gray} Advanced Fluid Mechanics --- Homework 2, Problem 1}
+\fancyfoot[C]{\small\color{gray} Page \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries\color{headblue} Homework 2 --- Problem 1}\\[8pt]
+{\Large\color{secblue} Stagnation Flow vs.\ Wedge Flow (Angle $\pi$)}\\[6pt]
+{\normalsize\itshape Advanced Fluid Mechanics}
+\end{center}
+
+\vspace{0.5cm}
+
+% ================================================================
+\section{General Framework: Complex Potential}
+% ================================================================
+
+The easiest way to organize both flows is to start from the general complex potential for two-dimensional, incompressible, irrotational flow:
+\begin{equation}
+W(z) = A z^n, \qquad z = x + iy
+\label{eq:W}
+\end{equation}
+Here, $A$ sets the strength of the flow, and the exponent $n$ determines the geometry.
+
+Writing $z$ in polar form as $z = r e^{i\theta}$ gives
+\begin{equation}
+W = \phi + i\psi = A r^n \cos(n\theta) + i A r^n \sin(n\theta)
+\end{equation}
+so the velocity potential and stream function are
+\begin{equation}
+\boxed{\phi = A r^n \cos(n\theta), \qquad \psi = A r^n \sin(n\theta)}
+\end{equation}
+
+The solid boundaries come from $\psi = 0$. Since
+\[
+\psi = A r^n \sin(n\theta),
+\]
+the walls occur where $\sin(n\theta)=0$, which gives $\theta = 0$ and $\theta = \pi/n$. So the flow region has total angle
+\[
+\frac{\pi}{n}.
+\]
+
+\subsection{Velocity Field}
+
+Using the stream function, the polar velocity components are
+\begin{equation}
+u_r = \frac{1}{r}\frac{\partial\psi}{\partial\theta} = n A r^{n-1}\cos(n\theta),
+\qquad
+u_\theta = -\frac{\partial\psi}{\partial r} = -n A r^{n-1}\sin(n\theta)
+\end{equation}
+
+The magnitude simplifies nicely:
+\begin{equation}
+\boxed{|\mathbf{V}| = \sqrt{u_r^2 + u_\theta^2} = n A r^{n-1}}
+\label{eq:Vmag}
+\end{equation}
+
+So for this whole family of flows, the velocity magnitude depends only on $r$.
+
+\subsection{Pressure Field}
+
+For steady, inviscid, irrotational flow, Bernoulli gives
+\begin{equation}
+p + \tfrac{1}{2}\rho |\mathbf{V}|^2 = p_0
+\end{equation}
+which leads to
+\begin{equation}
+\boxed{p - p_0 = -\tfrac{1}{2}\rho n^2 A^2 r^{2(n-1)}}
+\label{eq:pressure}
+\end{equation}
+
+That expression is useful because it lets us compare both cases with almost no extra work once $n$ is chosen.
+
+% ================================================================
+\section{Stagnation Flow ($n = 2$)}
+% ================================================================
+
+\subsection{Physical Setup}
+
+For stagnation flow, $n=2$. In this case the boundaries are at $\theta=0$ and $\theta=\pi/2$, so the flow lies in the upper half-plane with the wall along $y=0$. The origin is the stagnation point, since that is where the velocity goes to zero.
+
+\subsection{Derivation}
+
+\textbf{Complex potential:}
+\begin{equation}
+W = A z^2 = A(x+iy)^2 = A(x^2-y^2) + 2iAxy
+\end{equation}
+
+\textbf{Velocity potential and stream function:}
+\begin{equation}
+\boxed{\phi = A(x^2-y^2), \qquad \psi = 2Axy}
+\end{equation}
+
+So the streamlines $\psi=\text{const}$ are hyperbolas.
+
+\textbf{Velocity components} (Cartesian):
+\begin{equation}
+u = \frac{\partial\phi}{\partial x} = 2Ax, \qquad
+v = \frac{\partial\phi}{\partial y} = -2Ay
+\end{equation}
+
+\textbf{Velocity components} (polar):
+\begin{equation}
+u_r = 2Ar\cos(2\theta), \qquad
+u_\theta = -2Ar\sin(2\theta)
+\end{equation}
+
+\textbf{Velocity magnitude:}
+\begin{equation}
+\boxed{|\mathbf{V}| = 2Ar}
+\label{eq:Vstag}
+\end{equation}
+
+So in stagnation flow, the speed increases linearly with distance from the origin. Right at the origin, the velocity is zero.
+
+\textbf{Pressure:}
+Substituting $n=2$ into Eq.~\eqref{eq:pressure} gives
+\begin{equation}
+\boxed{p - p_0 = -2\rho A^2 r^2}
+\label{eq:pstag}
+\end{equation}
+
+That means the pressure is largest at the stagnation point and then decreases quadratically as you move away from it.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{fig1_stagnation_streamlines.png}
+\caption{Stagnation flow ($n=2$): streamlines (blue curves) and velocity vectors (red arrows). The wall is at $y=0$, and the stagnation point is at the origin.}
+\label{fig:stag}
+\end{figure}
+
+% ================================================================
+\section{Wedge Flow with Angle $\pi$ ($n = 1/2$)}
+% ================================================================
+
+\subsection{Physical Setup and Interpretation}
+
+The phrase ``flow at a wedge with angle $\pi$'' needs a little interpretation. In this power-law family, the flow-region angle is $\pi/n$. If $n=\tfrac12$, then
+\[
+\frac{\pi}{n} = \frac{\pi}{1/2} = 2\pi,
+\]
+so the flow occupies the full plane around a sharp edge. Physically, that corresponds to flow around the tip of a semi-infinite flat plate. The plate itself has included angle $\pi$, which is why this is the correct wedge case.
+
+So for the flat-plate edge,
+\begin{equation}
+\frac{\pi}{n} = 2\pi
+\qquad\Longrightarrow\qquad
+n=\frac12
+\end{equation}
+
+This is the standard potential-flow model near a sharp plate edge.
+
+\subsection{Derivation}
+
+\textbf{Complex potential:}
+\begin{equation}
+W = A z^{1/2}
+= A\sqrt{r}\,e^{i\theta/2}
+= A\sqrt{r}\left[\cos\!\left(\frac{\theta}{2}\right) + i\sin\!\left(\frac{\theta}{2}\right)\right]
+\end{equation}
+
+\textbf{Velocity potential and stream function:}
+\begin{equation}
+\boxed{\phi = A\sqrt{r}\,\cos\!\left(\frac{\theta}{2}\right), \qquad
+\psi = A\sqrt{r}\,\sin\!\left(\frac{\theta}{2}\right)}
+\end{equation}
+
+\textbf{Velocity components} (polar):
+\begin{equation}
+u_r = \frac{A}{2\sqrt{r}}\cos\!\left(\frac{\theta}{2}\right), \qquad
+u_\theta = -\frac{A}{2\sqrt{r}}\sin\!\left(\frac{\theta}{2}\right)
+\end{equation}
+
+\textbf{Velocity magnitude:}
+\begin{equation}
+\boxed{|\mathbf{V}| = \frac{A}{2\sqrt{r}}}
+\label{eq:Vwedge}
+\end{equation}
+
+This behavior is the opposite of the stagnation case. Here the speed blows up as $r\to 0$, so the tip is a singular point. Away from the tip, the speed decays like $r^{-1/2}$.
+
+\textbf{Pressure:}
+Substituting $n=\tfrac12$ into Eq.~\eqref{eq:pressure} gives
+\begin{equation}
+\boxed{p - p_0 = -\frac{\rho A^2}{8r}}
+\label{eq:pwedge}
+\end{equation}
+
+So the pressure drops sharply near the tip and approaches $p_0$ as $r$ increases.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.55\textwidth]{fig2_wedge_streamlines.png}
+\caption{Wedge flow ($n=1/2$): streamlines curving around a semi-infinite flat plate (thick black line). The red dot marks the edge where the velocity singularity occurs.}
+\label{fig:wedge}
+\end{figure}
+
+% ================================================================
+\section{Comparison of Velocity Profiles}
+% ================================================================
+
+The main difference between the two flows already shows up in the general formula
+\[
+|\mathbf{V}| = nA r^{n-1}.
+\]
+
+\begin{table}[H]
+\centering
+\caption{Summary comparison of stagnation flow and wedge flow.}
+\label{tab:compare}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Quantity} & \textbf{Stagnation ($n=2$)} & \textbf{Wedge ($n=1/2$)} \\
+\midrule
+$\psi$ & $Ar^2\sin(2\theta) = 2Axy$ & $A\sqrt{r}\,\sin(\theta/2)$ \\
+$|\mathbf{V}|$ & $2Ar$ \;\;(linear growth) & $A/(2\sqrt{r})$ \;\;(inverse square-root behavior) \\
+$p - p_0$ & $-2\rho A^2 r^2$ \;\;(quadratic drop) & $-\rho A^2/(8r)$ \;\;(singular at tip) \\
+At origin & $|\mathbf{V}| = 0$ \;\;(stagnation point) & $|\mathbf{V}|\to\infty$ \;\;(singularity) \\
+Far field & $|\mathbf{V}|\to\infty$ \;\;(accelerating) & $|\mathbf{V}|\to 0$ \;\;(decaying) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{fig3_velocity_comparison.png}
+\caption{Velocity magnitude vs.\ distance from the origin. Left: linear scale showing where the two curves cross. Right: log-log scale showing the power-law slopes ($+1$ for stagnation flow and $-1/2$ for wedge flow).}
+\label{fig:vel}
+\end{figure}
+
+On the log-log plot, the stagnation case has slope $+1$, while the wedge case has slope $-1/2$. So one flow slows down as it approaches the origin, and the other speeds up. That is really the whole story here: the two cases sit on opposite sides of the same power-law family.
+
+% ================================================================
+\section{Comparison of Pressure Distributions}
+% ================================================================
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{fig4_pressure_comparison.png}
+\caption{Pressure vs.\ distance. Left: stagnation flow, where pressure drops like $r^2$ away from a maximum at the origin. Right: wedge flow, where pressure behaves like $1/r$ near the tip and becomes singular there.}
+\label{fig:press}
+\end{figure}
+
+The pressure behavior is just as different as the velocity behavior. In stagnation flow, the origin is a pressure maximum because kinetic energy is being converted into pressure there. In wedge flow, the origin is a pressure minimum in the mathematical model, since the sharp edge produces a suction singularity.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{fig5_pressure_contours.png}
+\caption{Pressure contour maps with streamlines overlaid. Left: stagnation flow, with pressure contours centered on the stagnation point. Right: wedge flow, with a concentrated low-pressure region near the plate edge.}
+\label{fig:pcont}
+\end{figure}
+
+% ================================================================
+\section{Physical Discussion}
+% ================================================================
+
+\subsection{What the Flows Represent}
+
+Stagnation flow ($n=2$) is the local model for fluid striking a wall and splitting. It is a reasonable approximation near places like the nose of an airfoil, the front of a cylinder, or a jet impinging on a surface. The defining feature is that the velocity goes to zero at the stagnation point and then increases linearly away from it.
+
+Wedge flow ($n=1/2$) models fluid turning around a sharp edge, like the edge of a flat plate. The singularity at the tip is not something a real viscous fluid can actually sustain. It is a feature of the ideal potential-flow solution.
+
+\subsection{Opposite Behaviors at the Origin}
+
+The sign of the exponent in
+\[
+|\mathbf{V}| = nA r^{n-1}
+\]
+tells you what happens near the origin.
+
+\begin{itemize}
+\item If $n>1$, then $n-1>0$, so $|\mathbf{V}|\to 0$ as $r\to 0$. That gives a stagnation point.
+\item If $n<1$, then $n-1<0$, so $|\mathbf{V}|\to \infty$ as $r\to 0$. That gives a singularity.
+\item If $n=1$, then the velocity is constant, which is just uniform flow.
+\end{itemize}
+
+So $n=2$ and $n=1/2$ are useful comparison cases because they show completely opposite behavior while still coming from the same general form.
+
+\subsection{Physical Implications}
+
+The stagnation-pressure maximum is physically reasonable. It is just Bernoulli in action: the fluid slows down and the pressure rises.
+
+The wedge singularity is different. In a real flow, the infinite velocity and infinite suction at the tip would be removed by viscosity and instability effects. Depending on the situation, that could show up as boundary-layer separation, vortex shedding, or even cavitation if the pressure became low enough.
+
+So the singularity is not a physical prediction in the literal sense. It is really a signal that the inviscid potential-flow model has reached its limit near the sharp edge.
+
+\subsection{Connection to the General Power-Law Family}
+
+Both of these solutions come from the family
+\[
+W = A z^n.
+\]
+That makes the exponent $n$ the main parameter controlling the local flow structure:
+\begin{itemize}
+\item $n=1$ gives uniform flow,
+\item $n=2$ gives stagnation flow,
+\item $n=1/2$ gives flow around a flat-plate edge,
+\item $n=1/3$ gives flow into a $270^\circ$ corner.
+\end{itemize}
+
+In that sense, these are not isolated examples. They are part of one continuous family of power-law solutions, and the difference between them comes directly from whether $n$ is greater than or less than $1$.
+
+\end{document}

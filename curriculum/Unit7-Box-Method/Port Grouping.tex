@@ -1,0 +1,129 @@
+\documentclass[12pt]{article}
+\usepackage[margin=0.5in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{fancyhdr}
+\usepackage{tcolorbox}
+\usepackage{multicol}
+\usepackage{enumitem}
+
+% Configuração de página
+\setlength{\parindent}{0pt}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+
+% Cabeçalho
+\fancyhead[L]{\textbf{Notas 7.4}}
+\fancyhead[R]{Nome: \underline{\hspace{2in}}}
+
+\begin{document}
+
+% Título Principal
+\begin{center}
+    \Large\textbf{Fatoração II (Agrupamento, Soma e Diferença de Cubos)}
+\end{center}
+
+\section*{Lição: Fatorar por Agrupamento}
+
+\begin{tcolorbox}[colback=gray!10,colframe=black,title=\textbf{Processo}]
+    $a(c+d)+b(c+d)=(a+b)(c+d),$ onde $a, b, c$ e $d$ são expressões.
+    \begin{description}
+        \item[Passo 1:] Agrupe os dois primeiros termos e os dois segundos termos.
+        \item[Passo 2:] Fatore o MDC (fator comum) de ambos os agrupamentos.
+        \item[Passo 3:] Fatore o novo MDC. Ele será o binômio comum.
+    \end{description}
+\end{tcolorbox}
+
+\textbf{Exemplo 1:} Fatore a expressão.
+
+\begin{multicols}{2}
+    \begin{enumerate}[label=\Alph*.]
+        \item $2x^{3}+8x^{2}+3x+12$
+        \vspace{1.5in}
+        
+        \item $40g^{3}-5g^{2}-16g+2$
+        \vspace{1.5in}
+        
+        \item $10h^{3}-2h^{2}-70h+14$
+        \vspace{1.5in}
+        
+        \item $12d^{4}+12d^{3}-20d^{2}-20d$
+        \vspace{1.5in}
+    \end{enumerate}
+\end{multicols}
+\vspace{1in}
+\hrule
+\vspace{0.2in}
+
+\textbf{Tente isto!} Fatore $10x^{3}-40x^{2}+5x-20$ por agrupamento sem fatorar o MDC primeiro. O que acontece?
+\vspace{1in}
+
+O problema ainda pode ser fatorado ou você tem que começar de novo?
+\vspace{0.8in}
+
+Quais são os benefícios de verificar se há MDCs antes de usar outros métodos de fatoração?
+\vspace{0.8in}
+
+\vfill
+\footnotesize Math Beach Solutions LLC
+\newpage
+
+% PÁGINA 2
+\fancyhead[L]{\textbf{Lição: Fatoração II}}
+\fancyhead[R]{}
+
+\section*{Soma de Cubos e Diferença de Cubos}
+
+\begin{tcolorbox}[colback=gray!10,colframe=black,title=\textbf{Conceitos Chave}]
+    \begin{center}
+        $a^{3}+b^{3}=(a+b)(a^{2}-ab+b^{2})$ \\
+        $a^{3}-b^{3}=(a-b)(a^{2}+ab+b^{2})$
+    \end{center}
+    \begin{itemize}
+        \item Verifique o primeiro e o segundo termos do binômio para determinar seu status como soma ou diferença de cubos após fatorar qualquer MDC.
+        \item Tanto o primeiro quanto o segundo termo devem ser cubos perfeitos para usar este padrão de fatoração.
+    \end{itemize}
+\end{tcolorbox}
+
+\textbf{Exemplo 2:} Fatore a expressão.
+
+\begin{multicols}{2}
+    \begin{enumerate}[label=\Alph*.]
+        \item $p^{3}+1$
+        \vspace{1.2in}
+        
+        \item $j^{3}-125$
+        \vspace{1.2in}
+        
+        \item $27k^{3}+64$
+        \vspace{1.2in}
+        
+        \item $216w^{3}-1$
+        \vspace{1.2in}
+        
+        \item $2000m^{3}+54$
+        \vspace{1.2in}
+        
+        \item $24z^{3}-81$
+        \vspace{1.2in}
+    \end{enumerate}
+\end{multicols}
+\vspace{1in}
+\hrule
+\vspace{0.2in}
+
+\textbf{Tente isto!} Explique como verificar se você fatorou corretamente.
+\vspace{1in}
+
+\textbf{Exemplo 3:} Qual expressão é equivalente a $x^{3}-216$?
+\begin{enumerate}[label=\Alph*.]
+    \item $(x-6)(x^{2}-6x-36)$
+    \item $(x+6)(x^{2}+6x+36)$
+    \item $(x-6)(x^{2}+6x+36)$
+    \item $(x+6)(x^{2}-6x+36)$
+\end{enumerate}
+
+\vfill
+\footnotesize Math Beach Solutions LLC
+
+\end{document}

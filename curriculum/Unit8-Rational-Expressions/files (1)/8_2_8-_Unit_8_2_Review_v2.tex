@@ -1,0 +1,336 @@
+\documentclass[12pt]{article}
+\usepackage[margin=0.5in]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{array}
+\usepackage{colortbl}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{tcolorbox}
+\usepackage{multicol}
+\usepackage{tikz}
+
+% Define colors
+\definecolor{lightgreen}{RGB}{226,239,217}
+\definecolor{lightgray}{RGB}{217,217,217}
+\definecolor{lightyellow}{RGB}{255,242,204}
+\definecolor{lightblue}{RGB}{222,234,246}
+\definecolor{lightred}{RGB}{255,199,206}
+\definecolor{lightpurple}{RGB}{228,223,236}
+
+% Remove paragraph indent
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+
+\begin{document}
+
+% ===== HEADER =====
+{\Large \textbf{Unit 8.2 Review -- Graphing Rational Functions}} \hfill \textbf{Day 16}\\
+On-Level Algebra 2
+
+\vspace{0.08in}
+
+\begin{tabular}{|p{5in}|p{1.8in}|}
+\hline
+\cellcolor{lightpurple} \textbf{Topics:} VA, HA, x-Intercepts, Transformations, Graphing & 
+Name: \underline{\hspace{1.2in}} \\
+& Period: \underline{\hspace{0.4in}} \\
+\hline
+\end{tabular}
+
+\vspace{0.08in}
+
+% ===== QUICK REFERENCE =====
+\begin{tcolorbox}[colback=lightyellow!30, colframe=orange!50!black, title=\textbf{Quick Reference}]
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Feature} & \textbf{How to Find} & \textbf{Format} \\
+\hline
+VA & Denom $= 0$ & $x = $ \\
+\hline
+HA & Compare degrees & $y = $ or None \\
+\hline
+x-int & Numer $= 0$ & $(x, 0)$ \\
+\hline
+\end{tabular}
+\end{center}
+\textbf{HA:} Bottom wins $\rightarrow y = 0$ \quad Tie $\rightarrow y = \frac{\text{coeffs}}{}$ \quad Top wins $\rightarrow$ No HA
+\end{tcolorbox}
+
+\vspace{0.08in}
+
+% ===== SECTION 1: FIND VA =====
+\colorbox{lightred!50}{\parbox{\textwidth}{\textbf{Section 1: Vertical Asymptotes}}}
+
+\vspace{0.04in}
+
+\begin{multicols}{2}
+\begin{enumerate}[itemsep=0.2in]
+\item $f(x) = \dfrac{5}{x - 4}$ \hfill \textbf{VA:} \underline{\hspace{0.7in}}
+
+\item $f(x) = \dfrac{x + 2}{x^2 - 9}$ \hfill \textbf{VA:} \underline{\hspace{0.7in}}
+\end{enumerate}
+\end{multicols}
+
+\vspace{0.06in}
+
+% ===== SECTION 2: FIND HA =====
+\colorbox{lightblue!50}{\parbox{\textwidth}{\textbf{Section 2: Horizontal Asymptotes}}}
+
+\vspace{0.04in}
+
+\begin{multicols}{2}
+\begin{enumerate}[resume, itemsep=0.2in]
+\item $f(x) = \dfrac{3}{x^2 + 1}$ \hfill \textbf{HA:} \underline{\hspace{0.7in}}
+
+\item $f(x) = \dfrac{4x - 1}{2x + 5}$ \hfill \textbf{HA:} \underline{\hspace{0.7in}}
+
+\item $f(x) = \dfrac{x^2}{x - 3}$ \hfill \textbf{HA:} \underline{\hspace{0.7in}}
+
+\item $f(x) = \dfrac{6x^2 + x}{3x^2 - 2}$ \hfill \textbf{HA:} \underline{\hspace{0.7in}}
+\end{enumerate}
+\end{multicols}
+
+\vspace{0.06in}
+
+% ===== SECTION 3: X-INTERCEPTS =====
+\colorbox{lightgreen!50}{\parbox{\textwidth}{\textbf{Section 3: x-Intercepts}}}
+
+\vspace{0.04in}
+
+\begin{multicols}{2}
+\begin{enumerate}[resume, itemsep=0.2in]
+\item $f(x) = \dfrac{x - 5}{x + 2}$ \hfill \textbf{x-int:} \underline{\hspace{0.8in}}
+
+\item $f(x) = \dfrac{7}{x - 1}$ \hfill \textbf{x-int:} \underline{\hspace{0.8in}}
+\end{enumerate}
+\end{multicols}
+
+\vspace{0.06in}
+
+% ===== SECTION 4: TRANSFORMATIONS =====
+\colorbox{lightyellow!50}{\parbox{\textwidth}{\textbf{Section 4: Transformations -- Find VA and HA}}}
+
+\vspace{0.04in}
+
+\begin{multicols}{2}
+\begin{enumerate}[resume, itemsep=0.2in]
+\item $f(x) = \dfrac{1}{x - 3} + 2$
+
+\textbf{VA:} \underline{\hspace{0.6in}} \quad \textbf{HA:} \underline{\hspace{0.6in}}
+
+\item $f(x) = \dfrac{1}{x + 4} - 1$
+
+\textbf{VA:} \underline{\hspace{0.6in}} \quad \textbf{HA:} \underline{\hspace{0.6in}}
+\end{enumerate}
+\end{multicols}
+
+\vspace{0.06in}
+
+% ===== SECTION 5: COMPLETE ANALYSIS =====
+\colorbox{lightpurple!50}{\parbox{\textwidth}{\textbf{Section 5: Complete Analysis}}}
+
+\vspace{0.04in}
+
+\begin{enumerate}[resume]
+\item $f(x) = \dfrac{x - 4}{x + 2}$
+
+\begin{tabular}{|p{1.5in}|p{1.5in}|p{1.5in}|p{1.5in}|}
+\hline
+\textbf{VA:} & \textbf{HA:} & \textbf{x-int:} & \textbf{y-int:} \\
+& & & \\
+\hline
+\end{tabular}
+\end{enumerate}
+
+\vspace{0.1in}
+
+% ===== SECTION 6: GRAPHING =====
+\colorbox{lightgray}{\parbox{\textwidth}{\textbf{Section 6: Sketch the Graph}}}
+
+\vspace{0.04in}
+
+\textbf{Steps:} (1) Find VA \& HA, (2) Draw asymptotes as dashed lines, (3) Find intercepts, (4) Sketch curves
+
+\vspace{0.08in}
+
+\begin{enumerate}[resume]
+\item Sketch $f(x) = \dfrac{x + 2}{x - 1}$
+
+\begin{minipage}{0.4\textwidth}
+\textbf{VA:} $x = $ \underline{\hspace{0.5in}}
+
+\textbf{HA:} $y = $ \underline{\hspace{0.5in}}
+
+\textbf{x-int:} \underline{\hspace{0.8in}}
+
+\textbf{y-int:} \underline{\hspace{0.8in}}
+\end{minipage}
+\hfill
+\begin{minipage}{0.55\textwidth}
+\begin{center}
+\begin{tikzpicture}[scale=0.6]
+\draw[gray!40, thin] (-6,-6) grid (6,6);
+\draw[thick, ->] (-6,0) -- (6,0) node[right] {$x$};
+\draw[thick, ->] (0,-6) -- (0,6) node[above] {$y$};
+\foreach \x in {-5,-4,-3,-2,-1,1,2,3,4,5} \draw (\x,0.15) -- (\x,-0.15) node[below] {\tiny \x};
+\foreach \y in {-5,-4,-3,-2,-1,1,2,3,4,5} \draw (0.15,\y) -- (-0.15,\y) node[left] {\tiny \y};
+\end{tikzpicture}
+\end{center}
+\end{minipage}
+
+\vspace{0.1in}
+
+\item Sketch $f(x) = \dfrac{1}{x + 2} - 1$ \quad \textit{(Transformation form!)}
+
+\begin{minipage}{0.4\textwidth}
+\textbf{VA:} $x = $ \underline{\hspace{0.5in}}
+
+\textbf{HA:} $y = $ \underline{\hspace{0.5in}}
+
+\textbf{Transformations:}
+
+\underline{\hspace{1.5in}}
+\end{minipage}
+\hfill
+\begin{minipage}{0.55\textwidth}
+\begin{center}
+\begin{tikzpicture}[scale=0.6]
+\draw[gray!40, thin] (-6,-6) grid (6,6);
+\draw[thick, ->] (-6,0) -- (6,0) node[right] {$x$};
+\draw[thick, ->] (0,-6) -- (0,6) node[above] {$y$};
+\foreach \x in {-5,-4,-3,-2,-1,1,2,3,4,5} \draw (\x,0.15) -- (\x,-0.15) node[below] {\tiny \x};
+\foreach \y in {-5,-4,-3,-2,-1,1,2,3,4,5} \draw (0.15,\y) -- (-0.15,\y) node[left] {\tiny \y};
+\end{tikzpicture}
+\end{center}
+\end{minipage}
+
+\vspace{0.1in}
+
+\item Sketch $f(x) = \dfrac{3}{x - 2}$
+
+\begin{minipage}{0.4\textwidth}
+\textbf{VA:} $x = $ \underline{\hspace{0.5in}}
+
+\textbf{HA:} $y = $ \underline{\hspace{0.5in}}
+
+\textbf{x-int:} \underline{\hspace{0.8in}}
+
+\textbf{y-int:} \underline{\hspace{0.8in}}
+\end{minipage}
+\hfill
+\begin{minipage}{0.55\textwidth}
+\begin{center}
+\begin{tikzpicture}[scale=0.6]
+\draw[gray!40, thin] (-6,-6) grid (6,6);
+\draw[thick, ->] (-6,0) -- (6,0) node[right] {$x$};
+\draw[thick, ->] (0,-6) -- (0,6) node[above] {$y$};
+\foreach \x in {-5,-4,-3,-2,-1,1,2,3,4,5} \draw (\x,0.15) -- (\x,-0.15) node[below] {\tiny \x};
+\foreach \y in {-5,-4,-3,-2,-1,1,2,3,4,5} \draw (0.15,\y) -- (-0.15,\y) node[left] {\tiny \y};
+\end{tikzpicture}
+\end{center}
+\end{minipage}
+\end{enumerate}
+
+\vspace{0.1in}
+
+% ===== REFLECTION =====
+\begin{tcolorbox}[colback=lightgray!30, colframe=gray!50!black, title=\textbf{Test Prep Reflection}]
+\begin{enumerate}[itemsep=0.06in]
+\item Most confident topic: \underline{\hspace{2.5in}}
+\item Need to review: \underline{\hspace{2.5in}}
+\item \#1 mistake to avoid: \underline{\hspace{2.5in}}
+\end{enumerate}
+\end{tcolorbox}
+
+\newpage
+
+% ===== ANSWER KEY =====
+{\Large \textbf{Unit 8.2 Review}} \hfill \textbf{ANSWER KEY}
+
+\vspace{0.15in}
+
+\textbf{Section 1: Vertical Asymptotes}
+
+\begin{enumerate}
+\item $f(x) = \dfrac{5}{x - 4}$: \textbf{VA: $x = 4$}
+
+\item $f(x) = \dfrac{x + 2}{x^2 - 9}$: $(x+3)(x-3) = 0$ $\Rightarrow$ \textbf{VA: $x = -3$ and $x = 3$}
+\end{enumerate}
+
+\vspace{0.08in}
+
+\textbf{Section 2: Horizontal Asymptotes}
+
+\begin{enumerate}[resume]
+\item $f(x) = \dfrac{3}{x^2 + 1}$: Bottom wins $\Rightarrow$ \textbf{HA: $y = 0$}
+
+\item $f(x) = \dfrac{4x - 1}{2x + 5}$: Tie, $\frac{4}{2}$ $\Rightarrow$ \textbf{HA: $y = 2$}
+
+\item $f(x) = \dfrac{x^2}{x - 3}$: Top wins $\Rightarrow$ \textbf{No HA}
+
+\item $f(x) = \dfrac{6x^2 + x}{3x^2 - 2}$: Tie, $\frac{6}{3}$ $\Rightarrow$ \textbf{HA: $y = 2$}
+\end{enumerate}
+
+\vspace{0.08in}
+
+\textbf{Section 3: x-Intercepts}
+
+\begin{enumerate}[resume]
+\item $f(x) = \dfrac{x - 5}{x + 2}$: \textbf{x-int: $(5, 0)$}
+
+\item $f(x) = \dfrac{7}{x - 1}$: Constant numerator $\Rightarrow$ \textbf{None}
+\end{enumerate}
+
+\vspace{0.08in}
+
+\textbf{Section 4: Transformations}
+
+\begin{enumerate}[resume]
+\item $f(x) = \dfrac{1}{x - 3} + 2$: \textbf{VA: $x = 3$}, \textbf{HA: $y = 2$}
+
+\item $f(x) = \dfrac{1}{x + 4} - 1$: \textbf{VA: $x = -4$}, \textbf{HA: $y = -1$}
+\end{enumerate}
+
+\vspace{0.08in}
+
+\textbf{Section 5: Complete Analysis}
+
+\begin{enumerate}[resume]
+\item $f(x) = \dfrac{x - 4}{x + 2}$:
+\begin{itemize}[itemsep=0pt]
+\item VA: $x = -2$
+\item HA: $y = 1$ (tie)
+\item x-int: $(4, 0)$
+\item y-int: $f(0) = \frac{-4}{2} = -2$ $\Rightarrow$ $(0, -2)$
+\end{itemize}
+\end{enumerate}
+
+\vspace{0.08in}
+
+\textbf{Section 6: Graphing}
+
+\begin{enumerate}[resume]
+\item $f(x) = \dfrac{x + 2}{x - 1}$:
+\begin{itemize}[itemsep=0pt]
+\item VA: $x = 1$, HA: $y = 1$
+\item x-int: $(-2, 0)$
+\item y-int: $f(0) = \frac{2}{-1} = -2$ $\Rightarrow$ $(0, -2)$
+\end{itemize}
+
+\item $f(x) = \dfrac{1}{x + 2} - 1$:
+\begin{itemize}[itemsep=0pt]
+\item VA: $x = -2$, HA: $y = -1$
+\item Transformations: Shift left 2, shift down 1
+\end{itemize}
+
+\item $f(x) = \dfrac{3}{x - 2}$:
+\begin{itemize}[itemsep=0pt]
+\item VA: $x = 2$, HA: $y = 0$
+\item x-int: None (constant numerator)
+\item y-int: $f(0) = \frac{3}{-2} = -\frac{3}{2}$ $\Rightarrow$ $(0, -\frac{3}{2})$
+\end{itemize}
+\end{enumerate}
+
+\end{document}

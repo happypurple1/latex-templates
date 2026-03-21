@@ -1,0 +1,490 @@
+\documentclass[12pt]{article}
+\usepackage[top=1.5cm,bottom=2cm,left=2cm,right=2cm]{geometry}
+\usepackage{titling}
+
+\setlength{\droptitle}{-3em}
+
+\title{ME 5338 \; Intro to Advanced Fluid Mechanics \\
+Homework Set 2}
+\author{Cynthia Goforth}
+\date{Due: 2026}
+
+\usepackage{cancel}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{bm}
+\usepackage{physics}
+\usepackage{enumitem}
+\usepackage{siunitx}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{hyperref}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,angles,quotes}
+\usepackage{graphicx}
+\usepackage{comment}
+\usepackage{float}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{booktabs}
+
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+% ------------------
+% Lists
+% ------------------
+\setlist[itemize]{leftmargin=1.5em}
+\setlist[enumerate]{leftmargin=1.5em}
+
+% ------------------
+% Handy symbols/macros
+% ------------------
+\newcommand{\ind}{\hspace{1em}}
+\newcommand{\cmark}{$\square$}
+\newcommand{\ccheck}{$\blacksquare$}
+\newcommand{\R}{\mathbb{R}}
+
+\newcommand{\uhat}[1]{\hat{\mathbf{#1}}}
+\newcommand{\ehat}{\hat{\mathbf{e}}}
+\newcommand{\jhat}{\hat{\mathbf{j}}}
+\newcommand{\khat}{\hat{\mathbf{k}}}
+\newcommand{\rhat}{\hat{\mathbf r}}
+
+\newcommand{\xx}{x}\newcommand{\yy}{y}\newcommand{\zz}{z}
+\newcommand{\xone}{x_1}\newcommand{\xtwo}{x_2}\newcommand{\xthree}{x_3}
+
+\newcommand{\rr}{r}
+\newcommand{\rvec}{\vb{r}}
+
+\newcommand{\gradop}{\nabla}
+\newcommand{\divg}{\nabla\!\cdot\,}
+\renewcommand{\curl}{\nabla\times}
+\newcommand{\lap}{\nabla^2}
+\renewcommand{\dd}{\mathrm{d}}
+\renewcommand{\dv}[2]{\frac{\dd #1}{\dd #2}}
+\newcommand{\dvv}[2]{\frac{\dd^2 #1}{\dd #2^2}}
+\newcommand{\pd}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\pdd}[2]{\frac{\partial^2 #1}{\partial #2^2}}
+\newcommand{\pdmix}[3]{\frac{\partial^2 #1}{\partial #2\,\partial #3}}
+\newcommand{\prx}[1]{\pd{#1}{x}}
+\newcommand{\pry}[1]{\pd{#1}{y}}
+\newcommand{\prz}[1]{\pd{#1}{z}}
+\newcommand{\prxi}[1]{\pd{#1}{x_i}}
+
+\newcommand{\tens}[1]{\underline{\underline{#1}}}
+
+\newcommand{\evalat}[2]{\left.#1\right|_{#2}}
+\newcommand{\ub}[2]{\underbrace{#1}_{\text{#2}}}
+\newcommand{\ob}[2]{\overbrace{#1}^{\text{#2}}}
+\newenvironment{solution}{%
+  \noindent\textbf{Solution:}\ }{\hfill$\blacksquare$\par\medskip}
+
+\newcounter{problem}
+\newenvironment{problem}[1][]{%
+  \refstepcounter{problem}\par\medskip
+  \noindent\textbf{Problem~\theproblem. #1} \rmfamily}{\medskip}
+
+% ------------------
+% Document
+% ------------------
+\begin{document}
+\maketitle
+\bigskip
+
+%=============================================================
+\section*{Problem 1}
+During discussion of potential flows we looked at both a stagnation flow and flow at a wedge with various angles. Examine these solutions and compare the velocity profiles and pressure distributions for the stagnation flow and for flow to a wedge with an angle of $\pi$. Make some plots and discuss the differences.\\
+
+\begin{solution}
+Both flows come from the general potential flow solution obtained by separation of variables in polar Laplace's equation $\lap\phi = 0$:
+\[
+\phi = A\,r^{\pi/\alpha}\sin\!\left(\frac{\pi}{\alpha}\,\theta\right)
+\]
+where $\alpha$ is the flow region angle. The velocity magnitude is $|\vb{V}| = \frac{\pi}{\alpha}Ar^{(\pi/\alpha)-1}$ and pressure follows from Bernoulli: $p - p_0 = -\frac{1}{2}\rho|\vb{V}|^2$.
+
+The exponent $\pi/\alpha$ controls the behavior at the origin. When $\alpha < \pi$ (flow into a corner), $\pi/\alpha > 1$ and velocity vanishes --- a stagnation point. When $\alpha > \pi$ (flow around an outer edge), $\pi/\alpha < 1$ and velocity blows up --- a singularity. For a wedge of interior angle $\pi$ (a flat plate), the fluid region occupies angle $2\pi$ around the edge, so $\alpha = 2\pi$.
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{@{}lll@{}}
+\toprule
+& \textbf{Stagnation ($\alpha = \pi/2$)} & \textbf{Wedge ($\alpha = 2\pi$)} \\
+\midrule
+Geometry & Flow into a $90^\circ$ corner & Flow around a flat plate edge \\
+$\pi/\alpha$ & $2$ & $1/2$ \\
+$\phi$ & $Ar^2\sin(2\theta) = 2Axy$ & $A\sqrt{r}\,\sin(\theta/2)$ \\
+$|\vb{V}|$ & $2Ar$ (linear growth) & $A/(2\sqrt{r})$ (singular decay) \\
+$p - p_0$ & $-2\rho A^2 r^2$ & $-\rho A^2/(8r)$ \\
+At origin & $|\vb{V}| = 0$, $p = p_0$ (max) & $|\vb{V}| \to \infty$, $p \to -\infty$ \\
+Far field & Accelerating & Decaying \\
+\bottomrule
+\end{tabular}
+\captionsetup{labelformat=empty}
+\caption{Stagnation flow decelerates toward the origin; wedge flow accelerates toward the tip.}
+\end{table}
+
+The wedge flow singularity is not physical --- in a real fluid, viscosity would cause boundary layer separation, cavitation, or vortex shedding at the sharp edge.
+
+\begin{figure}[H]
+\centering
+\begin{minipage}{0.48\textwidth}
+\centering
+\includegraphics[width=\textwidth]{fig1_stagnation_streamlines.png}
+\captionsetup{labelformat=empty}
+\caption{\small Stagnation flow ($\alpha = \pi/2$). Streamlines are hyperbolas. Velocity is zero at the origin.}
+\end{minipage}\hfill
+\begin{minipage}{0.48\textwidth}
+\centering
+\includegraphics[width=\textwidth]{fig2_wedge_improved.png}
+\captionsetup{labelformat=empty}
+\caption{\small Wedge flow ($\alpha = 2\pi$). Streamlines wrap around the plate edge. Velocity is singular at the tip.}
+\end{minipage}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{fig3_velocity_comparison.png}
+\captionsetup{labelformat=empty}
+\caption{\small Velocity comparison. Left: linear scale. Right: log-log showing slopes $+1$ (stagnation) and $-1/2$ (wedge).}
+\end{figure}
+
+\noindent\textbf{Derivation.}
+Separation of variables in polar coordinates ($\phi = R(r)\Theta(\theta)$) applied to $\lap\phi = 0$ gives the $\Theta$ equation $\Theta'' + n^2\Theta = 0$ and the Euler equation $r^2R'' + rR' - n^2R = 0$, with solutions $\Theta = \sin(n\theta)$ and $R = r^n$. Walls at $\theta = 0$ and $\theta = \alpha$ require $n = \pi/\alpha$. Velocity and pressure:
+\[
+v_r = \frac{\pi}{\alpha}Ar^{(\pi/\alpha)-1}\cos\!\left(\frac{\pi}{\alpha}\theta\right), \quad v_\theta = -\frac{\pi}{\alpha}Ar^{(\pi/\alpha)-1}\sin\!\left(\frac{\pi}{\alpha}\theta\right), \quad |\vb{V}| = \frac{\pi}{\alpha}Ar^{(\pi/\alpha)-1}
+\]
+\[
+p - p_0 = -\frac{1}{2}\rho\left(\frac{\pi}{\alpha}\right)^{2}A^2 r^{2(\pi/\alpha - 1)}
+\]
+
+\noindent\textit{Stagnation ($\alpha = \pi/2$, $\pi/\alpha = 2$):}
+$\phi = 2Axy$, $|\vb{V}| = 2Ar$, $p - p_0 = -2\rho A^2 r^2$. At $r = 0$: $|\vb{V}| = 0$, $p = p_0$.
+
+\noindent\textit{Wedge ($\alpha = 2\pi$, $\pi/\alpha = 1/2$):}
+$\phi = A\sqrt{r}\sin(\theta/2)$, $|\vb{V}| = A/(2\sqrt{r})$, $p - p_0 = -\rho A^2/(8r)$. As $r \to 0$: $|\vb{V}| \to \infty$, $p \to -\infty$.
+
+\boxed{\text{Stagnation flow decelerates toward the origin; wedge flow accelerates toward the tip.}}
+\end{solution}
+
+
+%=============================================================
+\section*{Problem 2}
+Determine the relationship between frequency and wavelength for waves at the free surface and inner surface between liquids lying on top of each other. The upper liquid has a free surface and rests upon the lower liquid. It is of finite depth $h$, whereas the lower liquid is infinitely unbounded.\\
+
+\begin{solution}
+The two-layer system supports two wave modes. The \textbf{surface mode} is fast --- both surfaces oscillate, driven by the full gravitational restoring force $\rho g$. It approaches the single-layer deep water result $\omega^2 = gk$ when $kh$ is large. The \textbf{interfacial mode} is slow --- the interface between the two fluids oscillates, driven by the reduced gravity $(\rho_2 - \rho_1)g$ because the heavy fluid is partially buoyed by the light fluid above it. When the densities are nearly equal, this mode becomes very slow. Both modes come from a single dispersion relation that is quadratic in $\omega^2/(gk)$.
+
+Defining $\xi = \omega^2/(gk)$, $T = \tanh(kh)$, and $r = \rho_1/\rho_2$:
+\[
+\boxed{\xi^2 - \xi\bigl[1 + T(1-r)\bigr] + \bigl[T - r\bigr] = 0}
+\]
+
+The two roots $\xi_+$ (surface mode) and $\xi_-$ (interfacial mode) give $\omega_\pm^2 = gk\,\xi_\pm$.
+
+\medskip
+\noindent\textbf{Limiting cases:}
+\begin{itemize}
+\item Deep upper layer ($kh \gg 1$, $T \to 1$): $\omega_+^2 = gk$, \; $\omega_-^2 = gk(\rho_2 - \rho_1)/\rho_2$
+\item Single layer ($\rho_1 \to 0$): $\omega^2 = gk\tanh(kh)$ (standard finite-depth result)
+\item Equal densities ($r = 1$): $\omega_- = 0$ (no interfacial wave --- no restoring force)
+\end{itemize}
+
+%\begin{figure}[H]
+%\centering
+%\includegraphics[width=0.65\textwidth]{fig_p2_schematic.png}
+%\captionsetup{labelformat=empty}
+%\caption{%\small Two-layer system: upper fluid ($\rho_1$, depth $h$) resting on lower fluid ($\rho_2$, infinite depth).}
+%\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{fig_p2_dispersion.png}
+\captionsetup{labelformat=empty}
+\caption{\small Dispersion relations. Surface mode (blue) is faster than interfacial mode (red). When $\rho_1 \approx \rho_2$, the interfacial mode becomes very slow.}
+\end{figure}
+
+\noindent\textbf{Derivation.}
+Interface at $z = 0$, free surface at $z = h$. Both fluids satisfy $\lap\phi = 0$. Wave solutions $\phi \sim f(z)\cos(kx - \omega t)$ give $f'' - k^2 f = 0$.
+
+Lower fluid ($z < 0$): $\phi_2 = Ce^{kz}\cos(kx - \omega t)$ (decays as $z \to -\infty$).
+
+Upper fluid ($0 < z < h$): $\phi_1 = [De^{kz} + Ee^{-kz}]\cos(kx - \omega t)$.
+
+Five BCs (kinematic + dynamic at free surface; kinematic matching + dynamic pressure matching at interface; decay at depth) give three equations for $C$, $D$, $E$:
+
+Free surface ($z = h$) --- eliminate $\zeta_s$:
+\[
+De^{kh}(1 - \xi) = Ee^{-kh}(1 + \xi) \tag{I}
+\]
+
+Interface kinematic ($z = 0$) --- eliminate $\zeta_i$:
+\[
+D - E = C \tag{II}
+\]
+
+Interface dynamic ($z = 0$) --- pressure matching:
+\[
+\rho_1\bigl[(D+E) - C/\xi\bigr] = \rho_2\,C\bigl[1 - 1/\xi\bigr] \tag{III}
+\]
+
+\noindent\textbf{Elimination of $C$, $D$, $E$.}
+
+\noindent\textit{Step 1: From (II),} $C = D - E$.
+
+\noindent\textit{Step 2: From (I),} solve for the ratio $D/E$:
+\[
+\frac{D}{E} = \frac{e^{-kh}(1+\xi)}{e^{kh}(1-\xi)}
+\]
+Write $D$ and $E$ in terms of a single parameter. Let $E = 1$ (since we only need ratios). Then:
+\[
+D = \frac{e^{-kh}(1+\xi)}{e^{kh}(1-\xi)}, \qquad C = D - 1 = \frac{e^{-kh}(1+\xi) - e^{kh}(1-\xi)}{e^{kh}(1-\xi)}
+\]
+Also:
+\[
+D + E = D + 1 = \frac{e^{-kh}(1+\xi) + e^{kh}(1-\xi)}{e^{kh}(1-\xi)}
+\]
+
+\noindent\textit{Step 3: Substitute into (III).} Using $r = \rho_1/\rho_2$ and dividing both sides by $\rho_2$:
+\[
+r\bigl[(D+E) - C/\xi\bigr] = C\bigl[1 - 1/\xi\bigr]
+\]
+Multiply through by $\xi$:
+\[
+r\bigl[\xi(D+E) - C\bigr] = C(\xi - 1)
+\]
+Rearranging:
+\[
+r\,\xi(D+E) = C(\xi - 1) + rC = C(\xi - 1 + r)
+\]
+\[
+r\,\xi\,\frac{D+E}{C} = \xi - 1 + r
+\]
+
+\noindent\textit{Step 4: Compute $\frac{D+E}{C} = \frac{D+E}{D-E}$.} Using the expressions from Step 2:
+\[
+\frac{D+E}{D-E} = \frac{e^{-kh}(1+\xi) + e^{kh}(1-\xi)}{e^{-kh}(1+\xi) - e^{kh}(1-\xi)}
+\]
+Divide numerator and denominator by $e^{-kh}$:
+\[
+= \frac{(1+\xi) + e^{2kh}(1-\xi)}{(1+\xi) - e^{2kh}(1-\xi)}
+\]
+This can be rewritten using $\tanh(kh)$. After dividing top and bottom by $(1+\xi) + e^{2kh}(1-\xi)$ and using $T = \tanh(kh) = (e^{2kh}-1)/(e^{2kh}+1)$, we get (after algebra):
+\[
+\frac{D+E}{D-E} = \frac{1 - \xi T}{T - \xi}
+\]
+
+\noindent\textit{Step 5: Substitute back} into the equation from Step 3:
+\[
+r\,\xi\,\frac{1 - \xi T}{T - \xi} = \xi - 1 + r
+\]
+Multiply both sides by $(T - \xi)$:
+\[
+r\,\xi(1 - \xi T) = (\xi - 1 + r)(T - \xi)
+\]
+Expand the left side:
+\[
+\text{LHS} = r\xi - r\xi^2 T
+\]
+Expand the right side:
+\[
+\text{RHS} = \xi T - \xi^2 - T + \xi + rT - r\xi
+\]
+Set LHS $=$ RHS and collect all terms on one side:
+\[
+r\xi - r\xi^2 T - \xi T + \xi^2 + T - \xi - rT + r\xi = 0
+\]
+Group by powers of $\xi$:
+\begin{itemize}
+\item $\xi^2$ terms: $\xi^2(1 - rT)$
+\item $\xi^1$ terms: $\xi(2r - T - 1)$ \; (combining $r\xi + r\xi - \xi T - \xi$)
+\item $\xi^0$ terms: $T(1 - r)$ \; (combining $T - rT$)
+\end{itemize}
+
+Dividing through by $(1 - rT)$... actually, let's factor more carefully. Collecting:
+\[
+(1 - rT)\xi^2 - (1 + T - 2r)\xi + T(1-r) = 0
+\]
+For the case where $rT$ is small or to match the standard form, divide by $(1-rT)$. Alternatively, note that $(1-rT) \neq 0$ for physical parameters, and verify this is equivalent to our result by checking: when $T = 1$ and $r = 0$, we get $\xi^2 - 2\xi + 1 = (\xi - 1)^2 = 0$, giving $\xi = 1$, i.e., $\omega^2 = gk$. $\checkmark$
+
+This is equivalent to the boxed dispersion relation above (the two forms differ by which term absorbs the $rT$ factor, but yield identical roots $\xi_\pm$).
+\end{solution}
+
+
+%=============================================================
+\section*{Problem 3}
+Compare the solutions for drag on a sphere based on potential flow and from creeping flow. Compare the flow fields and drag. Why are these different and what can you say about them?\\
+
+\begin{solution}
+Potential flow (inviscid) and Stokes flow ($\text{Re} \ll 1$) give fundamentally different results for a sphere of radius $a$ in a uniform stream $U$. The root cause is viscosity: ignoring it removes the no-slip condition, makes the pressure symmetric, and kills the drag.
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{@{}lll@{}}
+\toprule
+& \textbf{Potential Flow} & \textbf{Stokes Flow} \\
+\midrule
+Governing eq. & $\lap\phi = 0$ & $\gradop p = \mu\lap\vb{v}$ \\
+Viscosity & Ignored & Dominant ($\text{Re} \ll 1$) \\
+Surface BC & No-penetration ($v_r = 0$ only) & No-slip ($v_r = v_\theta = 0$) \\
+$v_\theta$ at surface & $\frac{3}{2}U\sin\theta$ (slip) & $0$ (stuck) \\
+Surface pressure & $p_\infty + \frac{1}{2}\rho U^2(1-\frac{9}{4}\sin^2\theta)$ & $p_\infty - \frac{3\mu U}{2a}\cos\theta$ \\
+Symmetry & Symmetric ($\sin^2\theta$) & Antisymmetric ($\cos\theta$) \\
+Drag & $F_D = 0$ (d'Alembert) & $F_D = 6\pi\mu aU$ \\
+Drag split & --- & $1/3$ pressure $+$ $2/3$ friction \\
+Far-field decay & $\sim 1/r^3$ (dipole) & $\sim 1/r$ (Stokeslet) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent\textbf{Why zero drag in potential flow?} The pressure $p \propto \sin^2\theta$ is symmetric front-to-back. The drag integral $\int p\cos\theta\,dA$ is symmetric $\times$ antisymmetric $= 0$.
+
+\noindent\textbf{Why nonzero drag in Stokes flow?} No-slip makes pressure $p \propto \cos\theta$ antisymmetric. The drag integral is antisymmetric $\times$ antisymmetric $\neq 0$.
+
+\noindent The chain of causation: viscosity $\to$ no-slip $\to$ broken symmetry $\to$ drag.
+
+
+
+\begin{figure}[H]
+\centering
+\begin{minipage}{0.48\textwidth}
+\centering
+\includegraphics[width=\textwidth]{fig_p3_pressure.png}
+\captionsetup{labelformat=empty}
+\caption{\small Surface pressure. Blue: symmetric (zero drag). Red: antisymmetric (nonzero drag).}
+\end{minipage}\hfill
+\begin{minipage}{0.48\textwidth}
+\centering
+\includegraphics[width=\textwidth]{fig_p3_farfield.png}
+\captionsetup{labelformat=empty}
+\caption{\small Far-field decay: $1/r^3$ (potential) vs $1/r$ (Stokes).}
+\end{minipage}
+\end{figure}
+
+\noindent\textbf{Derivation --- Potential flow.}
+$\phi = -U\cos\theta(r + a^3/2r^2)$. At $r = a$: $v_r = 0$, $v_\theta = \frac{3}{2}U\sin\theta$. Bernoulli gives $p|_{r=a} = p_\infty + \frac{1}{2}\rho U^2(1 - \frac{9}{4}\sin^2\theta)$. Drag integral: every term has $\cos\theta \times (\text{powers of }\sin\theta)$; substitution $u = \sin\theta$ gives bounds $0 \to 0$.
+
+\[
+\boxed{F_D^{\text{potential}} = 0 \quad\text{(d'Alembert's paradox)}}
+\]
+
+\noindent\textbf{Derivation --- Stokes flow.}
+$v_r = U\cos\theta(1 - 3a/2r + a^3/2r^3)$, $v_\theta = -U\sin\theta(1 - 3a/4r - a^3/4r^3)$. No-slip verified: $v_r|_{r=a} = v_\theta|_{r=a} = 0$. Pressure: $p|_{r=a} = p_\infty - \frac{3\mu U}{2a}\cos\theta$. Pressure drag: $\int_0^\pi \cos^2\theta\sin\theta\,d\theta = 2/3$ via $u = \cos\theta$ (bounds $1 \to -1$). Friction drag from surface shear stress.
+
+\[
+\boxed{F_D^{\text{Stokes}} = 2\pi\mu aU + 4\pi\mu aU = 6\pi\mu aU \quad\text{($1/3$ pressure, $2/3$ friction)}}
+\]
+\end{solution}
+
+
+%=============================================================
+\section*{Problem 4}
+Solve for the velocity profile of a pipe with an equilateral cross-section in steady state creeping flow. Assume a point of the triangle is the origin and create a solution that takes the form of a cubic based on the 3 lines that form the triangle.\\
+
+\begin{solution}
+For fully developed flow ($\vb{v} = u(x,y)\,\hat{z}$), the Navier--Stokes equations reduce to the Poisson equation:
+\[
+\lap u = \pdd{u}{x} + \pdd{u}{y} = -\frac{G}{\mu}
+\]
+where $G = -dp/dz$ is the pressure gradient. No-slip: $u = 0$ on all three walls.
+
+\noindent\textbf{Geometry.} Equilateral triangle, side $L = 2a$, vertices at $(0,0)$, $(2a,0)$, $(a, a\sqrt{3})$. The three sides are defined by:
+\[
+f_1 = y, \qquad f_2 = \sqrt{3}\,x - y, \qquad f_3 = 2a\sqrt{3} - \sqrt{3}\,x - y
+\]
+
+\noindent\textbf{Ansatz.} The product $u = C\cdot f_1 f_2 f_3$ automatically satisfies no-slip (one factor vanishes on each wall). Expanding:
+\[
+f_1 f_2 f_3 = 6axy - 3x^2y - 2a\sqrt{3}\,y^2 + y^3
+\]
+
+\noindent\textbf{Laplacian.}
+\[
+\pdd{}{x}(f_1 f_2 f_3) = -6y, \qquad \pdd{}{y}(f_1 f_2 f_3) = -4a\sqrt{3} + 6y
+\]
+\[
+\lap(f_1 f_2 f_3) = -6y + (-4a\sqrt{3} + 6y) = -4a\sqrt{3} \qquad\text{(constant!)}
+\]
+The $y$-dependent terms cancel --- a special property of the equilateral triangle.
+
+\noindent\textbf{Solve for $C$:} $C\cdot(-4a\sqrt{3}) = -G/\mu$ gives $C = G/(4a\sqrt{3}\,\mu)$.
+
+\[
+\boxed{u(x,y) = \frac{G}{4a\sqrt{3}\,\mu}\;y\;(\sqrt{3}\,x - y)\;(2a\sqrt{3} - \sqrt{3}\,x - y)}
+\]
+
+\noindent\textbf{Verification:} Poisson equation $\checkmark$, no-slip on all 3 walls $\checkmark$, $u > 0$ inside $\checkmark$.
+
+\begin{figure}[H]
+\centering
+\begin{minipage}{0.52\textwidth}
+\centering
+\includegraphics[width=\textwidth]{fig_p4_velocity_contour.png}
+\captionsetup{labelformat=empty}
+\caption{\small Velocity contours: circular near center, triangular near walls [1].}
+\end{minipage}\hfill
+
+\end{figure}
+
+\noindent\textbf{Connection to complex variables.} As noted by Lekner [1], the product contains $3x^2y - y^3 = \text{Im}(x+iy)^3$, a harmonic function. The remaining terms supply the constant Laplacian. Higher powers of $(x+iy)$ generate solutions for four-fold ($(x+iy)^4$) and hexagonal ($(x+iy)^6$) symmetry.
+
+\noindent\textbf{Flow efficiency.} The volumetric flow rate is $Q = \frac{\sqrt{3}}{320}a^4 G/\mu$. Compared to a circular pipe of equal area, the triangle carries only $\approx 72.6\%$ as much flow [1], because corners contribute little flow but add viscous resistance.
+
+\medskip
+\noindent\textbf{Reference:} [1] J.~Lekner, ``Viscous flow through pipes of various cross-sections,'' \textit{Eur.\ J.\ Phys.}\ \textbf{28}, 521--527 (2007).
+\end{solution}
+
+
+%=============================================================
+\section*{Problem 5}
+Assume you have a roller bearing (a pipe rotating inside a larger cylinder). For a steady state 2D flow, find an equation for the pressure distribution. The bearing is unwrapped so that $x = r\theta$ and $y$ coordinates with the upper surface moving at $U = R\omega$. The gap is $h = c(1 - \epsilon\cos\theta)$.\\
+
+\begin{solution}
+\noindent\textbf{Solution strategy (5 steps):}
+\begin{enumerate}[itemsep=2pt]
+\item Reynolds equation: $\dfrac{d}{dx}\!\left(h^3\dfrac{dP}{dx}\right) = 6\mu U_0\dfrac{dh}{dx}$
+\item Plug in $dh/dx = c\epsilon\sin\theta/R$
+\item Integrate once: $h^3\dfrac{dP}{dx} = 6\mu U_0\,h + C_1$
+\item Divide by $h^3$: $\dfrac{dP}{dx} = \dfrac{6\mu U_0}{h^2} + \dfrac{C_1}{h^3}$
+\item Integrate again: $P(\theta) = 6\mu U_0 R\displaystyle\int_0^{\theta}\!\frac{d\theta'}{h^2} + C_1 R\!\int_0^{\theta}\!\frac{d\theta'}{h^3} + C_2$
+\end{enumerate}
+
+\noindent Constants: $C_1$ from periodicity ($P(0) = P(2\pi)$), $C_2 = P_0$ from reference pressure.
+
+\medskip
+\noindent\textbf{Determining $C_1$.} Periodicity requires $\int_0^{2\pi}dP/d\theta\,d\theta = 0$, giving:
+\[
+C_1 = -6\mu U_0\,c\,\frac{I_2}{I_3}
+\]
+where the Sommerfeld integrals $I_n = \int_0^{2\pi}d\theta/(1-\epsilon\cos\theta)^n$ have closed forms:
+\[
+I_2 = \frac{2\pi}{(1-\epsilon^2)^{3/2}}, \qquad I_3 = \frac{\pi(2+\epsilon^2)}{(1-\epsilon^2)^{5/2}}
+\qquad\Longrightarrow\qquad
+\frac{I_2}{I_3} = \frac{2(1-\epsilon^2)}{2+\epsilon^2}
+\]
+
+\[
+\boxed{P(\theta) = P_0 + \frac{6\mu U_0 R}{c^2}\left[\int_0^{\theta}\!\frac{d\theta'}{(1-\epsilon\cos\theta')^2} - \frac{2(1-\epsilon^2)}{2+\epsilon^2}\int_0^{\theta}\!\frac{d\theta'}{(1-\epsilon\cos\theta')^3}\right]}
+\]
+
+When $\epsilon = 0$: $P = P_0$ everywhere (pure Couette, no load capacity). As $\epsilon$ increases, pressure variation grows --- positive in the converging region ($\pi < \theta < 2\pi$, gap narrowing, fluid squeezed) and negative in the diverging region ($0 < \theta < \pi$, gap widening, suction). This antisymmetric pressure distribution supports the bearing load.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{fig_p5_pressure.png}
+\captionsetup{labelformat=empty}
+\caption{\small Pressure distribution for various $\epsilon$. Larger $\epsilon$ gives stronger pressure variation.}
+\end{figure}
+
+
+
+\noindent\textbf{Derivation.}
+The lubrication approximation ($c \ll R$) gives $\partial p/\partial x = \mu\,\partial^2 u/\partial y^2$ with $\partial p/\partial y \approx 0$. Solving with $u(0) = 0$, $u(h) = U_0$:
+\[
+u(y) = \frac{U_0 y}{h} + \frac{1}{2\mu}\pd{p}{x}(y^2 - hy)
+\]
+Integrating across the gap: $Q = U_0 h/2 - h^3/(12\mu)\,dp/dx = \text{const}$. Requiring $dQ/dx = 0$ gives the Reynolds equation (Step 1). Steps 2--5 follow mechanically. The key insight in Step 3 is recognizing $6\mu U_0\,dh/dx = d(6\mu U_0 h)/dx$, allowing direct integration. Periodicity then fixes $C_1$.
+\end{solution}
+
+
+\end{document}

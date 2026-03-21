@@ -1,0 +1,117 @@
+\documentclass[12pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{bm}
+
+\title{Homework 1 Solutions}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section*{Problem 1}
+\textbf{Question:} What is a unit vector that is perpendicular to $V = \langle 1, 2, 3 \rangle$?
+
+\textbf{Solution:}
+Let the given vector be $\mathbf{V} = \langle 1, 2, 3 \rangle$. We seek a unit vector $\mathbf{u} = \langle u_1, u_2, u_3 \rangle$ such that $\mathbf{V} \cdot \mathbf{u} = 0$ and $|\mathbf{u}| = 1$.
+The dot product condition is:
+\[ 1u_1 + 2u_2 + 3u_3 = 0 \]
+There are infinitely many solutions (any vector in the plane perpendicular to $\mathbf{V}$). We can choose a simple non-zero vector by setting one component to 0. Let $u_3 = 0$.
+\[ u_1 + 2u_2 = 0 \implies u_1 = -2u_2 \]
+Let $u_2 = 1$, then $u_1 = -2$. A perpendicular vector is $\mathbf{w} = \langle -2, 1, 0 \rangle$.
+To make it a unit vector, we divide by its magnitude $|\mathbf{w}| = \sqrt{(-2)^2 + 1^2 + 0^2} = \sqrt{5}$.
+\[ \mathbf{u} = \frac{\mathbf{w}}{|\mathbf{w}|} = \left\langle \frac{-2}{\sqrt{5}}, \frac{1}{\sqrt{5}}, 0 \right\rangle \]
+
+\section*{Problem 2}
+\textbf{Question:} Describe the difference between a matrix and a vector.
+
+\textbf{Solution:}
+\begin{itemize}
+    \item \textbf{Vector:} A vector is typically a rank-1 tensor. It is an object defined by a magnitude and a direction (in physics) or an element of a vector space. In linear algebra, it is typically represented as a column of numbers ($n \times 1$ dimension).
+    \item \textbf{Matrix:} A matrix is a rectangular array of numbers ($m \times n$ dimension) often representing a rank-2 tensor. It represents a linear transformation that maps vectors to vectors.
+\end{itemize}
+
+\section*{Problem 3}
+\textbf{Question:} What is the component of $\mathbf{v} \cdot \mathbf{A} \cdot \mathbf{cd}$ in the 2 direction?
+
+\textbf{Solution:}
+Assuming index notation where $\mathbf{v}$ is a vector, $\mathbf{A}$ is a tensor, and $\mathbf{cd}$ represents the dyadic product of vectors $\mathbf{c}$ and $\mathbf{d}$ (a rank-2 tensor), the expression is:
+\[ \mathbf{T} = \mathbf{v} \cdot \mathbf{A} \cdot (\mathbf{c}\mathbf{d}) \]
+In Einstein index notation:
+\[ T_k = v_i A_{ij} (c_j d_k) \]
+Grouping the terms, we get:
+\[ T_k = (v_i A_{ij} c_j) d_k \]
+The component in the 2-direction ($k=2$) is:
+\[ T_2 = (v_i A_{ij} c_j) d_2 \]
+In vector notation, this is the scalar $(\mathbf{v} \cdot \mathbf{A} \cdot \mathbf{c})$ multiplied by the 2nd component of $\mathbf{d}$.
+
+\section*{Problem 4}
+\textbf{Question:} Show that $(A^T + B)^T = A + B^T$.
+
+\textbf{Solution:}
+Using the properties of the transpose operation, specifically $(X + Y)^T = X^T + Y^T$ and $(X^T)^T = X$:
+\[ \text{LHS} = (A^T + B)^T \]
+Distribute the transpose:
+\[ = (A^T)^T + B^T \]
+Apply the property that the transpose of a transpose is the original matrix:
+\[ = A + B^T = \text{RHS} \]
+
+\section*{Problem 5}
+\textbf{Question:} What is $\nabla \cdot (\mathbf{c}\mathbf{d})$?
+
+\textbf{Solution:}
+Assuming $\mathbf{c}$ and $\mathbf{d}$ are vector fields and $\mathbf{c}\mathbf{d}$ is their dyadic product (a tensor), the divergence is given by the identity:
+\[ \nabla \cdot (\mathbf{c}\mathbf{d}) = (\nabla \cdot \mathbf{c})\mathbf{d} + (\mathbf{c} \cdot \nabla)\mathbf{d} \]
+In index notation:
+\[ \partial_i (c_i d_j) = (\partial_i c_i)d_j + c_i (\partial_i d_j) \]
+
+\section*{Problem 6}
+\textbf{Question:} Show that the trace of $\nabla \mathbf{x}$ is equivalent to $\text{Div}(\mathbf{x})$.
+
+\textbf{Solution:}
+Let $\mathbf{x}$ be a vector field. The gradient of the vector field, $\nabla \mathbf{x}$, is a second-order tensor with components:
+\[ (\nabla \mathbf{x})_{ij} = \frac{\partial x_i}{\partial x_j} \]
+The trace of a tensor is the sum of its diagonal elements ($i=j$):
+\[ \text{Trace}(\nabla \mathbf{x}) = \sum_{i} \frac{\partial x_i}{\partial x_i} \]
+The divergence of $\mathbf{x}$ is defined as:
+\[ \text{Div}(\mathbf{x}) = \nabla \cdot \mathbf{x} = \sum_{i} \frac{\partial x_i}{\partial x_i} \]
+Therefore:
+\[ \text{Trace}(\nabla \mathbf{x}) = \text{Div}(\mathbf{x}) \]
+
+\section*{Problem 7}
+\textbf{Question:} Show that streamlines and particle paths coincide for the flow $V_i = \frac{X_i}{1+t}$.
+
+\textbf{Solution:}
+The velocity field is unsteady (depends on time $t$), but the direction of the velocity vector at any point is radial (proportional to position $X_i$).
+
+\textbf{Streamlines} (at fixed time $t$):
+\[ \frac{dX_i}{d\lambda} = \frac{X_i}{1+t} \implies \frac{dX_1}{X_1} = \frac{dX_2}{X_2} = \frac{dX_3}{X_3} \]
+This implies the streamlines are straight lines passing through the origin.
+
+\textbf{Particle Paths} (trajectories):
+\[ \frac{dX_i}{dt} = V_i = \frac{X_i}{1+t} \]
+Separating variables:
+\[ \frac{dX_i}{X_i} = \frac{dt}{1+t} \]
+Integrating:
+\[ \ln X_i = \ln(1+t) + C_i \]
+\[ X_i(t) = k_i (1+t) \]
+This equation describes a particle moving along a straight line passing through the origin.
+
+Since the geometric curves for both streamlines and particle paths are radial straight lines from the origin, they coincide. This occurs because the direction of the velocity field $\mathbf{V}$ does not change with time, only its magnitude.
+
+\section*{Problem 8}
+\textbf{Question:} Find the dilatation for the flow $V_i = \frac{X_i}{1+at}$ where $a$ is a scalar constant.
+
+\textbf{Solution:}
+The dilatation (or volumetric strain rate) is the divergence of the velocity field, $\Theta = \nabla \cdot \mathbf{V}$.
+\[ \Theta = \frac{\partial V_i}{\partial X_i} \]
+Substitute $V_i = \frac{X_i}{1+at}$:
+\[ \Theta = \frac{\partial}{\partial X_i} \left( \frac{X_i}{1+at} \right) \]
+Since $(1+at)$ does not depend on position $X$, it is treated as a constant during differentiation:
+\[ \Theta = \frac{1}{1+at} \frac{\partial X_i}{\partial X_i} \]
+In 3D space, $\frac{\partial X_i}{\partial X_i} = \delta_{ii} = 1 + 1 + 1 = 3$.
+\[ \Theta = \frac{3}{1+at} \]
+
+\end{document}

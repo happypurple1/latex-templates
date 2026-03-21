@@ -1,0 +1,217 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.75in]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{array}
+\usepackage{tikz}
+
+% Colors
+\definecolor{mathpurple}{RGB}{112,48,160}
+\definecolor{processbox}{RGB}{250,250,250}
+% For Advanced (purple theme)
+%\definecolor{mathpurple}{RGB}{112,48,160}
+\definecolor{checkgreen}{RGB}{0,128,0}
+\definecolor{answerred}{RGB}{200,0,0}
+
+% For On-Level (blue theme)
+\definecolor{mathblue}{RGB}{68,114,196}
+\definecolor{warningbox}{RGB}{255,242,204}  % pale yellow
+%\definecolor{processbox}{RGB}{242,242,242} 
+% Header/Footer
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{\textit{Advanced Challenge: Solving Radical Equations}}
+%\cfoot{\small 2025 Goforth Algebra 2}
+
+% Remove paragraph indent
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{8pt}
+
+\begin{document}
+
+\textbf{Name:} \underline{\hspace{3in}} \hfill \textbf{Date:} \underline{\hspace{1.5in}}
+
+\begin{center}
+{\LARGE \textbf{Radical Equations: Challenge Problems}}
+
+\textit{Show all work. Justify your reasoning completely.}
+\end{center}
+
+\vspace{0.3cm}
+
+%==================== PROBLEM 1: ERROR ANALYSIS ====================
+\begin{tcolorbox}[colback=processbox, colframe=mathpurple, title=\textbf{Problem 1: Error Analysis (6 points)}]
+A student was asked to solve the equation $\sqrt{x + 5} + \sqrt{x} = 5$ and produced the following work:
+
+\begin{center}
+\begin{tabular}{|l|}
+\hline
+\textbf{Jordan's Solution:} \\
+\hline
+$\sqrt{x + 5} + \sqrt{x} = 5$ \\
+$\sqrt{x + 5} = 5 - \sqrt{x}$ \\
+$\left(\sqrt{x + 5}\right)^2 = \left(5 - \sqrt{x}\right)^2$ \\
+$x + 5 = 25 - x$ \\
+$2x = 20$ \\
+$x = 10$ \\
+\\
+Check: $\sqrt{10 + 5} + \sqrt{10} = \sqrt{25} + \sqrt{10} = 5 + 3.16 \approx 8.16 \neq 5$ \\
+\\
+\textbf{``There is no solution.''} \\
+\hline
+\end{tabular}
+\end{center}
+\end{tcolorbox}
+
+\textbf{Part A:} Identify the specific error in Jordan's work. Explain what Jordan did incorrectly.
+
+\vspace{1.2in}
+
+\textbf{Part B:} Solve the equation correctly. Show all steps and check your answer.
+
+\vspace{2in}
+
+\textbf{Part C:} Explain why Jordan's error is a common mistake when solving radical equations.
+
+\vspace{1in}
+
+\newpage
+
+%==================== PROBLEM 2: CREATE YOUR OWN ====================
+\begin{tcolorbox}[colback=processbox, colframe=mathpurple, title=\textbf{Problem 2: Construct an Equation (6 points)}]
+\textbf{Part A:} Write a radical equation of the form $\sqrt{ax + b} = x + c$ (where $a$, $b$, and $c$ are integers) such that:
+\begin{itemize}
+    \item $x = 5$ is a \textbf{valid solution}, AND
+    \item $x = -1$ is an \textbf{extraneous solution}
+\end{itemize}
+
+\end{tcolorbox}
+
+
+Show the algebraic work that verifies both conditions are met.
+
+\vspace{3 in}
+
+\textbf{Part B:} Is it possible to write a radical equation of the form $\sqrt{ax + b} = cx + d$ that has \textbf{two valid solutions}? If yes, provide an example and verify. If no, explain why not.
+
+\vspace{2.5in}
+
+\newpage
+
+%==================== PROBLEM 3: GEOMETRIC APPLICATION ====================
+\begin{tcolorbox}[colback=processbox, colframe=mathpurple, title=\textbf{Problem 3: Geometric Application (6 points)}]
+\end{tcolorbox}
+
+A support cable is attached from the top of a vertical antenna to an anchor point on the ground. The situation can be modeled as shown:
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+    % Ground
+    \draw[thick] (-1,0) -- (5,0);
+    
+    % Antenna (vertical pole)
+    \draw[very thick] (0,0) -- (0,4);
+    \draw[fill=black] (0,4) circle (0.08);
+    
+    % Cable
+    \draw[thick, dashed] (0,4) -- (4,0);
+    \draw[fill=black] (4,0) circle (0.08);
+    
+    % Labels
+    \node[left] at (0,2) {$h$};
+    \node[below] at (2,0) {$d$};
+    \node[above right] at (2,2.2) {cable};
+    
+    % Right angle
+    \draw (0,0.3) -- (0.3,0.3) -- (0.3,0);
+    
+    % Antenna label
+    \node[above] at (0,4.2) {Antenna};
+    \node[below] at (4,-0.3) {Anchor};
+\end{tikzpicture}
+\end{center}
+
+The cable length can be expressed as $\sqrt{h^2 + d^2}$, where $h$ is the height of the antenna in feet and $d$ is the horizontal distance from the base to the anchor point.
+
+\textbf{Given information:}
+\begin{itemize}
+    \item The cable is 8 feet longer than the horizontal distance $d$.
+    \item The height of the antenna is 4 feet less than the horizontal distance $d$.
+\end{itemize}
+
+\textbf{Part A:} Write an equation in terms of $d$ that models this situation.
+
+\vspace{1in}
+
+\textbf{Part B:} Solve the equation algebraically to find the horizontal distance $d$.
+
+\vspace{1in}
+
+\textbf{Part C:} Find the height of the antenna and the length of the cable. Verify that your answer makes sense in the context of the problem.
+
+\vspace{1.5in}
+
+\newpage
+
+%==================== PROBLEM 4: PHYSICS APPLICATION ====================
+\begin{tcolorbox}[colback=processbox, colframe=mathpurple, title=\textbf{Problem 4: Physics Application (6 points)}]
+In physics, the time $T$ (in seconds) for a pendulum to complete one full swing is given by:
+$$T = 2\pi\sqrt{\frac{L}{g}}$$
+where $L$ is the length of the pendulum (in meters) and $g$ is the acceleration due to gravity.
+
+On Earth, $g \approx 9.8$ m/s$^2$. On the Moon, $g \approx 1.6$ m/s$^2$.
+\end{tcolorbox}
+
+
+
+\textbf{Part A:} Solve the formula for $L$ in terms of $T$ and $g$.
+
+\vspace{1.8in}
+
+\textbf{Part B:} A grandfather clock uses a pendulum with a period of exactly 2 seconds (called a ``seconds pendulum'' because each half-swing takes 1 second). Find the exact length of this pendulum on Earth. Then express your answer as a decimal rounded to the nearest centimeter.
+
+\vspace{2in}
+
+\textbf{Part C:} An astronaut brings a pendulum clock to the Moon. If the pendulum length stays the same as on Earth (from Part B), will the clock run faster or slower on the Moon? Calculate the new period and determine how many seconds the clock would gain or lose per minute.
+
+\vspace{2.5in}
+
+\newpage
+
+%==================== PROBLEM 5: PARAMETER ANALYSIS ====================
+\begin{tcolorbox}[colback=processbox, colframe=mathpurple, title=\textbf{Problem 5: Parameter Analysis (6 points) -- BONUS}]
+\end{tcolorbox}
+
+Consider the equation $\sqrt{x - k} = x - 4$, where $k$ is a constant.
+
+\textbf{Part A:} Solve the equation for $x$ in terms of $k$. (You should get two expressions involving $k$.)
+
+\vspace{1.in}
+
+\textbf{Part B:} For the solutions to be \textit{real numbers}, what restriction must be placed on $k$? (Hint: Consider what's under the square root in your solutions from Part A.)
+
+\vspace{1.in}
+
+\textbf{Part C:} Complete the analysis:
+
+\begin{itemize}
+    \item For what value(s) of $k$ does the equation have \textbf{exactly one valid solution}?
+    
+    \vspace{1.in}
+    
+    \item For what value(s) of $k$ does the equation have \textbf{two valid solutions}?
+    
+    \vspace{1.in}
+    
+    \item For what value(s) of $k$ does the equation have \textbf{no valid solutions}?
+    
+    \vspace{1.in}
+\end{itemize}
+
+\textbf{Part D:} Verify your analysis by testing one specific value of $k$ from each category above.
+
+\vspace{1in}
+
+\end{document}

@@ -1,0 +1,1245 @@
+\documentclass[12pt]{article}
+\usepackage[letterpaper, margin=0.65in, top=0.6in, bottom=0.6in]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{tcolorbox}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{multicol}
+\usepackage{pifont}
+\usepackage{colortbl}
+\renewcommand{\familydefault}{\sfdefault}
+
+\tcbset{
+  cheatbox/.style={colback=white, colframe=black, fonttitle=\bfseries, left=4pt, right=4pt, top=2pt, bottom=2pt, boxrule=0.7pt},
+  exbox/.style={colback=white, colframe=black, left=4pt, right=4pt, top=2pt, bottom=2pt, boxrule=0.4pt},
+  alertbox/.style={colback=white, colframe=black, left=4pt, right=4pt, top=2pt, bottom=2pt, boxrule=1pt},
+  dayheader/.style={colback=black, colframe=black, colupper=white, left=6pt, right=6pt, top=3pt, bottom=3pt, boxrule=0pt, sharp corners},
+  desmosbox/.style={colback=white, colframe=black, left=4pt, right=4pt, top=2pt, bottom=2pt, boxrule=0.4pt},
+  activitybox/.style={colback=white, colframe=black, boxrule=0.7pt, left=4pt, right=4pt, top=3pt, bottom=3pt},
+  problembox/.style={colback=white, colframe=black, boxrule=0.4pt, left=4pt, right=4pt, top=4pt, bottom=4pt},
+  stratbox/.style={colback=white, colframe=black, fonttitle=\bfseries, left=4pt, right=4pt, top=2pt, bottom=2pt, boxrule=0.7pt},
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{\footnotesize\textit{SAT Math Prep Sprint \textbullet\ 530+ Target}}
+\cfoot{\footnotesize Page \thepage}
+\renewcommand{\headrulewidth}{0pt}
+
+\newcommand{\namedate}{%
+  \noindent\begin{tabularx}{\textwidth}{@{}X X@{}}
+  Name: \hrulefill & Date: \underline{\hspace{0.9in}} \; Period: \underline{\hspace{0.35in}}
+  \end{tabularx}
+  \vspace{0.03cm}
+}
+
+\newcommand{\sectiontitle}[1]{%
+  \vspace{0.12cm}
+  {\noindent\bfseries\normalsize #1\par}
+  \vspace{1pt}
+  {\noindent\rule{\linewidth}{0.7pt}\par}
+  \vspace{0.06cm}
+}
+
+\newcommand{\workspace}[1][1in]{%
+  \par\noindent\hspace{0.25in}{\scriptsize\textit{Work:}}
+  \vspace{#1}
+  \par\noindent\textcolor{gray!35}{\dotfill}
+  \vspace{0.03cm}
+}
+
+\newcommand{\workspacens}[1][1in]{%
+  \par\noindent\hspace{0.25in}{\scriptsize\textit{Work:}}
+  \vspace{#1}
+}
+
+\newcommand{\choices}[4]{%
+  \par\vspace{0.02cm}
+  \begin{tabular}{@{\hspace{0.35in}}l@{\hspace{0.45in}}l}
+  \textbf{A)} #1 & \textbf{B)} #2 \\[1pt]
+  \textbf{C)} #3 & \textbf{D)} #4
+  \end{tabular}
+  \par\vspace{0.02cm}
+}
+
+\newcommand{\prob}[2]{\par\vspace{0.08cm}\noindent\textbf{#1.}\quad #2}
+
+\newcommand{\hint}[1]{\par\hspace{0.25in}{\scriptsize\textit{[Hint: #1]}}}
+
+\newcommand{\destag}{\par\hspace{0.25in}{\small\textbf{[Desmos \checkmark]}}}
+\newcommand{\nodestag}{\par\hspace{0.25in}{\small\textbf{[No Desmos needed]}}}
+\newcommand{\sprtag}{\par\hspace{0.25in}{\small\textit{[Student-Produced Response]}}}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+\begin{document}
+
+% ============================================================
+%  DAY 1 --- PAGE 1 of 3
+% ============================================================
+\begin{tcolorbox}[dayheader]
+{\Large\bfseries DAY 1: THE CHEATS} \hfill {\itshape You like to cheat? Good. Let's cheat BIG.}
+\end{tcolorbox}
+\vspace{0.02cm}
+\namedate
+
+\begin{tcolorbox}[alertbox]
+\textbf{REAL TALK:} The SAT doesn't give extra points for solving things the ``right'' way. You get points for the right \textbf{ANSWER}. Here are 4 legal cheats that get you answers when you're stuck.
+\end{tcolorbox}
+
+\vspace{0.08cm}
+\begin{minipage}[t]{0.48\textwidth}
+\begin{tcolorbox}[cheatbox, title={CHEAT \#1: Plug In Your Own Numbers}]
+{\small \textbf{When:} Answers have \textbf{variables}.\\
+Pick a number $\rightarrow$ plug in $\rightarrow$ test each choice.}
+\end{tcolorbox}
+\vspace{0.08cm}
+\begin{tcolorbox}[cheatbox, title={CHEAT \#3: Eliminate \& Skip}]
+{\small \textbf{30-sec rule:} Can't start? \textbf{Skip it.}\\
+Cross out 1--2 wrong answers, then guess. No penalty. 4$\rightarrow$2 = double your odds.}
+\end{tcolorbox}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\begin{tcolorbox}[cheatbox, title={CHEAT \#2: Back-Solve from Answers}]
+{\small \textbf{When:} Answers are \textbf{numbers}.\\
+Plug answers INTO the problem. Start with B or C.}
+\end{tcolorbox}
+\vspace{0.08cm}
+\begin{tcolorbox}[cheatbox, title={CHEAT \#4: Literal Equations}]
+{\small \textbf{When:} Rearranging formulas with \textbf{lots of variables}. Pick numbers for everything except what you're solving for. Test choices.}
+\end{tcolorbox}
+\end{minipage}
+
+\sectiontitle{Worked Examples --- Watch These, Then Practice Below}
+
+\begin{tcolorbox}[exbox]
+\textbf{Cheat \#1:} Coaches:athletes = 1:26. If $x$ coaches, which gives \# athletes? \; A) $x/26$ \; B) $26x$ \; C) $x+26$ \; D) $26/x$\\[1pt]
+\textbf{Pick} $x = 2 \rightarrow$ should be 52. \quad B) $26(2) = 52$ \checkmark \quad \textbf{Answer: B}
+\end{tcolorbox}
+\vspace{0.04cm}
+\begin{tcolorbox}[exbox]
+\textbf{Cheat \#4:} $A = P(1+rt)$. Solve for $P$. \;\; A) $A - 1 - rt$ \;\; B) $\frac{A}{1+rt}$ \;\; C) $A(1+rt)$ \;\; D) $A - rt$\\[1pt]
+\textbf{Pick} $P=100$, $r=0.05$, $t=2$. Then $A = 100(1.1) = 110$. Which gives $P=100$ back? \; B) $\frac{110}{1.1} = 100$ \checkmark \quad \textbf{Answer: B}
+\end{tcolorbox}
+
+\sectiontitle{Your Turn --- Use the Cheats}
+
+\prob{1}{\textit{(Cheat \#1)} A vet recommends a rabbit eat 25 calories per pound of body weight, plus 11 extra calories daily. If the rabbit weighs $x$ pounds, which gives total daily calories $c$?}
+\choices{$c = 25x$}{$c = 36x$}{$c = 11x + 25$}{$c = 25x + 11$}
+\workspace[0.65in]
+
+\prob{2}{\textit{(Cheat \#2)} A customer buys 10 items. Cupcakes \$2 each, cookies \$1.50 each. Total: \$17. How many cupcakes?}
+\choices{3}{4}{6}{7}
+\workspace[0.7in]
+
+\prob{3}{\textit{(Cheat \#3)} Snowstorm: min rate 0.6 in/hr, max 1.8 in/hr. Which inequality holds for all rates $s$?}
+\choices{$s \geq 2.4$}{$s \geq 1.8$}{$0 \leq s \leq 0.6$}{$0.6 \leq s \leq 1.8$}
+
+{\small\hspace{0.25in} Which choices can you eliminate FIRST? \underline{\hspace{0.4in}} and \underline{\hspace{0.4in}} \; Why? \underline{\hspace{2.5in}}}
+\workspacens[0.5in]
+
+\newpage
+
+\prob{4}{\textit{(Cheat \#4)} $V = \dfrac{1}{3}\pi r^2 h$. Which equation gives $h$ in terms of $V$ and $r$?}
+\choices{$h = \dfrac{3V}{\pi r^2}$}{$h = \dfrac{V}{3\pi r^2}$}{$h = 3V\pi r^2$}{$h = \dfrac{V\pi r^2}{3}$}
+
+{\small\hspace{0.25in} I picked: $r =$ \underline{\hspace{0.35in}}, $h =$ \underline{\hspace{0.35in}}, so $V =$ \underline{\hspace{0.5in}}. Tested choice \underline{\hspace{0.2in}}: \underline{\hspace{1.5in}}}
+\workspace[0.8in]
+
+\prob{5}{\textit{(Cheat \#4)} $C = \dfrac{5}{9}(F - 32)$ converts Fahrenheit to Celsius. Which gives $F$ in terms of $C$?}
+\choices{$F = \dfrac{9}{5}C + 32$}{$F = \dfrac{5}{9}C + 32$}{$F = \dfrac{9C}{5} - 32$}{$F = \dfrac{(C+32) \cdot 9}{5}$}
+
+{\small\hspace{0.25in} I picked: $F =$ \underline{\hspace{0.35in}}, so $C =$ \underline{\hspace{0.5in}}. Tested choice \underline{\hspace{0.2in}}: \underline{\hspace{1.5in}}}
+\workspace[0.8in]
+
+\begin{tcolorbox}[desmosbox]
+\textbf{DESMOS TIP:} After picking numbers, type each answer choice into Desmos to check. Faster than hand-calculating!
+\end{tcolorbox}
+
+\vfill
+
+% ---- DAY 1 ACTIVITY ----
+\newpage
+\sectiontitle{DAY 1 ACTIVITY: ``Cheat Check''}
+
+\begin{tcolorbox}[activitybox]
+\textbf{Part A --- Error Analysis (partners, 8 min):} Each problem was ``solved'' using a cheat, but \textbf{every one has a mistake}. Circle the error. Write the correct answer.
+\end{tcolorbox}
+\vspace{0.06cm}
+
+\begin{minipage}[t]{0.48\textwidth}
+\begin{tcolorbox}[problembox]
+\textbf{1.} \textit{(Cheat \#1)}\\[1pt]
+Store marks up price $p$ by 40\%.\\
+Student picked $p = 100$.\\
+Step 1: 40\% of 100 = 40\\
+Step 2: Retail price = \$40\\
+Step 3: Chose A) $0.40p$\\[2pt]
+Error at Step: \underline{\hspace{0.4in}}\\
+Correct answer: \underline{\hspace{0.6in}}\\
+Why:\vspace{0.35in}
+\end{tcolorbox}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\begin{tcolorbox}[problembox]
+\textbf{2.} \textit{(Cheat \#2)}\\[1pt]
+10 items: cupcakes \$2, cookies \$1.50.\\
+Total = \$17. Tried C) 6 cupcakes:\\
+Step 1: 6 cupcakes = \$12\\
+Step 2: 6 cookies left = \$9\\
+Step 3: \$12 + \$9 = \$21 \ding{55}\\[2pt]
+Error at Step: \underline{\hspace{0.4in}}\\
+Correct \# cupcakes: \underline{\hspace{0.4in}}\\
+Why:\vspace{0.35in}
+\end{tcolorbox}
+\end{minipage}
+
+\vspace{0.12cm}
+
+\begin{minipage}[t]{0.48\textwidth}
+\begin{tcolorbox}[problembox]
+\textbf{3.} \textit{(Cheat \#4)}\\[1pt]
+$C = \frac{5}{9}(F-32)$. Solve for $F$.\\
+Picked $F = 212$, got $C = 100$.\\
+Test A) $F = \frac{9}{5}C + 32$\\
+$\;\;\; = \frac{9}{5}(100) + 32 = 45 + 32 = 77$ \ding{55}\\
+``A doesn't work!''\\[2pt]
+Error: \underline{\hspace{1.2in}}\\
+Correct answer: \underline{\hspace{0.6in}}
+\vspace{0.2in}
+\end{tcolorbox}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\begin{tcolorbox}[problembox]
+\textbf{4.} \textit{(Cheat \#3)}\\[1pt]
+$x + y = 1440$. Daylight $x = 670$.\\
+Find non-daylight $y$.\\
+A) 670 \;\; B) 770 \;\; C) 1,373 \;\; D) 1,440\\[2pt]
+Student eliminated D (too big).\\
+Then guessed A) 670.\\[2pt]
+What \textbf{else} should they eliminate?\\
+\underline{\hspace{1.6in}}\\
+Correct answer: \underline{\hspace{0.6in}}\\
+Work:\vspace{0.2in}
+\end{tcolorbox}
+\end{minipage}
+
+\vspace{0.15cm}
+\noindent\rule{\linewidth}{0.8pt}
+\vspace{0.08cm}
+
+\begin{tcolorbox}[activitybox]
+\textbf{Part B --- On Your Own (7 min):} Solve using \textbf{Cheat \#4}. Write the numbers you picked.
+\end{tcolorbox}
+\vspace{0.04cm}
+
+\prob{5}{$S = 4\pi r^2$ gives the surface area of a sphere. Which equation gives $r$ in terms of $S$?}
+\choices{$r = \dfrac{S}{4\pi}$}{$r = \sqrt{\dfrac{S}{4\pi}}$}{$r = \dfrac{4\pi}{S}$}{$r = \dfrac{S}{2\pi}$}
+
+{\scriptsize\hspace{0.25in} Picked $r =$ \underline{\hspace{0.3in}}, so $S =$ \underline{\hspace{0.4in}}. Tested choice \underline{\hspace{0.15in}}: \underline{\hspace{1.3in}}}
+\workspace[0.5in]
+
+\prob{6}{$d = rt$ gives distance. Which gives $t$ in terms of $d$ and $r$?}
+\choices{$t = dr$}{$t = d - r$}{$t = \dfrac{r}{d}$}{$t = \dfrac{d}{r}$}
+
+{\scriptsize\hspace{0.25in} Picked $r =$ \underline{\hspace{0.3in}}, $t =$ \underline{\hspace{0.3in}}, so $d =$ \underline{\hspace{0.4in}}. Tested choice \underline{\hspace{0.15in}}: \underline{\hspace{1.1in}}}
+\workspace[0.5in]
+
+\prob{7}{$A = \dfrac{1}{2}(b_1 + b_2)h$ gives the area of a trapezoid. Which gives $h$?}
+\choices{$h = \dfrac{2A}{b_1 + b_2}$}{$h = \dfrac{A}{2(b_1 + b_2)}$}{$h = 2A(b_1 + b_2)$}{$h = \dfrac{A(b_1 + b_2)}{2}$}
+
+{\scriptsize\hspace{0.25in} Picked $b_1 =$ \underline{\hspace{0.25in}}, $b_2 =$ \underline{\hspace{0.25in}}, $h =$ \underline{\hspace{0.25in}}, so $A =$ \underline{\hspace{0.35in}}. Tested choice \underline{\hspace{0.15in}}: \underline{\hspace{0.7in}}}
+\workspacens[0.5in]
+
+
+% ============================================================
+%  DAY 1 ANSWER KEY
+% ============================================================
+\newpage
+\begin{center}
+{\Large\bfseries ANSWER KEY --- DAY 1 --- TEACHER COPY}
+\end{center}
+\vspace{0.08cm}
+
+\sectiontitle{Guided Practice}
+
+\begin{enumerate}[leftmargin=0.35in, itemsep=2pt]
+\item \textbf{D) $c = 25x + 11$} --- Pick $x = 2$ lbs. $25(2) + 11 = 61$. A) 50 \ding{55} \; B) 72 \ding{55} \; C) 47 \ding{55} \; D) 61 \checkmark
+\item \textbf{B) 4 cupcakes} --- Try B: 4 cupcakes = \$8, 6 cookies = \$9, total = \$17. \checkmark
+\item \textbf{D) $0.6 \leq s \leq 1.8$} --- Eliminate A (2.4 $>$ max), B (excludes rates below 1.8), C (excludes rates above 0.6).
+\item \textbf{A) $h = 3V/(\pi r^2)$} --- Pick $r=3$, $h=2$: $V = \frac{1}{3}\pi(9)(2) = 6\pi$. Test A: $\frac{3(6\pi)}{\pi(9)} = 2$. \checkmark
+\item \textbf{A) $F = \frac{9}{5}C + 32$} --- Pick $F=212$: $C=100$. Test A: $\frac{9}{5}(100)+32 = 180+32 = 212$. \checkmark
+\end{enumerate}
+
+\sectiontitle{Activity Part A --- Error Analysis}
+
+\begin{enumerate}[leftmargin=0.35in, itemsep=2pt]
+\item \textbf{Error at Step 2.} Retail = wholesale + markup = \$100 + \$40 = \$140, not just \$40. Answer: C) $1.40p$.
+\item \textbf{Error at Step 2.} 10 total $-$ 6 cupcakes = 4 cookies, not 6. Try B) 4 cupcakes: \$8 + 6(\$1.50) = \$17. \checkmark
+\item \textbf{Error: $\frac{9}{5} \times 100 = 180$, not 45.} Student computed the fraction wrong. $180 + 32 = 212$ \checkmark. Answer: A.
+\item Eliminate \textbf{A} ($670+670=1340 \neq 1440$) and \textbf{C} ($670+1373=2043 \neq 1440$). Only B left. Answer: B) 770.
+\end{enumerate}
+
+\sectiontitle{Activity Part B --- Independent Literal Equations}
+
+\begin{enumerate}[leftmargin=0.35in, itemsep=2pt, start=5]
+\item \textbf{B) $r = \sqrt{S/(4\pi)}$} --- Pick $r=3$: $S = 36\pi$. Test B: $\sqrt{36\pi/(4\pi)} = \sqrt{9} = 3$. \checkmark \\ \textit{Common trap: A gives $r^2$, not $r$.}
+\item \textbf{D) $t = d/r$} --- Pick $r=60$, $t=2$: $d=120$. Test D: $120/60=2$. \checkmark
+\item \textbf{A) $h = 2A/(b_1+b_2)$} --- Pick $b_1=4$, $b_2=6$, $h=5$: $A=25$. Test A: $\frac{2(25)}{10}=5$. \checkmark \\ \textit{Common trap: B confuses $\times 2$ vs.\ $\div 2$.}
+\end{enumerate}
+
+\vspace{0.15cm}
+\sectiontitle{Pacing Guide --- Day 1 (50 min)}
+
+\textbf{0--3 min:} Hook. ``You guys like to cheat? Good. Today I'm teaching you 4 legal cheats for the SAT.''
+
+\textbf{3--10 min:} Walk through the cheat grid. Quick overview of all 4. Work \textbf{Example 1} (coaches) on the board. Then \textbf{\#1} (rabbit) together.
+
+\textbf{10--16 min:} Cheat \#2. Work \textbf{\#2} (cupcakes) together. Try C first (fails), then B (works).
+
+\textbf{16--22 min:} Cheat \#3. On \textbf{\#3} (snowstorm), force students to cross out 2 choices BEFORE solving.
+
+\textbf{22--34 min:} Cheat \#4. \textbf{Spend the most time here.} Walk through \textbf{Example 2} ($A=P(1+rt)$) slowly. Then \textbf{\#4} (cone). Then \textbf{\#5} (Fahrenheit)---give 2 min to try, then show.
+
+\textbf{34--36 min:} Transition to activity.
+
+\textbf{36--44 min:} \textbf{Part A} (partners). Walk the room. Listen for arguments---that's the learning.
+
+\textbf{44--50 min:} \textbf{Part B} (independent). Watch for \#5 square root trap.
+
+\textit{Short on time?} Cut Part B to \#5--6 only. Assign \#7 as homework.
+
+
+% ============================================================
+% ============================================================
+%  DAY 2: FREE POINTS
+% ============================================================
+% ============================================================
+\newpage
+\begin{tcolorbox}[dayheader]
+{\Large\bfseries DAY 2: FREE POINTS} \hfill {\itshape Every one of these is worth the same as the hard ones.}
+\end{tcolorbox}
+\vspace{0.02cm}
+\namedate
+
+\begin{tcolorbox}[alertbox]
+\textbf{REAL TALK:} These problems don't need Desmos, fancy algebra, or tricks. They need you to READ carefully and do basic arithmetic. These are the points most students leave on the table. Slow is fast.
+\end{tcolorbox}
+
+\vspace{0.06cm}
+\begin{minipage}[t]{0.48\textwidth}
+\begin{tcolorbox}[stratbox, title={STRATEGY: Reading the Question}]
+{\small Before you touch your pencil:\\
+1. What is it \textbf{actually asking}?\\
+2. What info do I \textbf{need}?\\
+3. What info is \textbf{extra/distraction}?}
+\end{tcolorbox}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\begin{tcolorbox}[stratbox, title={STRATEGY: Weighted Mean}]
+{\small You CANNOT average two averages.\\
+Step 1: Total = mean $\times$ count\\
+Step 2: Add all totals\\
+Step 3: Divide by ALL items}
+\end{tcolorbox}
+\end{minipage}
+
+\sectiontitle{Warm-Up: 2 Minutes Each, Max (8 min)}
+
+\prob{1}{What is the y-intercept of the graph of $y = -3x + 8$?}
+\choices{$(-3,\, 0)$}{$(0,\, -3)$}{$(0,\, 8)$}{$(8,\, 0)$}
+\nodestag
+\workspace[0.4in]
+
+\prob{2}{The table below shows the average number of employees by store type:}
+
+\begin{center}
+\begin{tabular}{|l|c|}
+\hline
+\textbf{Store Type} & \textbf{Avg Employees} \\ \hline
+Warehouse & 365 \\ \hline
+Department & 213 \\ \hline
+Supermarket & 130 \\ \hline
+\end{tabular}
+\end{center}
+
+How much greater was the average number of employees in warehouse stores than in supermarkets?
+\choices{83}{152}{235}{495}
+\workspace[0.35in]
+
+\prob{3}{For a machine that produces beads, 29 out of every 100 have a defect. What is the probability of randomly selecting a defective bead?}
+\choices{$\dfrac{1}{2{,}900}$}{$\dfrac{1}{29}$}{$\dfrac{29}{100}$}{$\dfrac{29}{10}$}
+\workspace[0.35in]
+
+\sectiontitle{Percent: The Traps (10 min)}
+
+\prob{4}{What is 20\% of 440?}
+\choices{44}{88}{880}{1,760}
+\workspace[0.35in]
+
+\prob{5}{The result of increasing the quantity $x$ by 400\% is 60. What is the value of $x$?}
+\choices{12}{15}{240}{340}
+\hint{``Increase BY 400\%'' means $x + 4x = 5x$. NOT $4x$. The word BY is the trap.}
+\workspace[0.55in]
+
+\prob{6}{An analyst found the mean price was \$4.23 with margin of error \$0.08. Which statement about the true population mean is plausible?}
+\choices{Between \$4.15 and \$4.31}{Either $<$ \$4.15 or $>$ \$4.31}{Less than \$4.15}{Greater than \$4.31}
+\hint{Mean $\pm$ margin of error = range. $4.23 - 0.08 = $ ?\; and $4.23 + 0.08 = $ ?}
+\workspace[0.35in]
+
+\newpage
+
+\sectiontitle{Angles: Free Points If You Know the Rules (8 min)}
+
+\prob{7}{Line $m$ is parallel to line $n$. A transversal crosses both, making a $33^\circ$ angle at line $m$. What is the same-side interior angle at line $n$?}
+\choices{$33$}{$57$}{$123$}{$147$}
+\hint{Same-side interior angles add to $180^\circ$.}
+\workspace[0.5in]
+
+\prob{8}{Right triangles LMN and PQR are similar. L corresponds to P, M corresponds to Q. Angle M $= 53^\circ$. What is angle Q?}
+\choices{$37^\circ$}{$53^\circ$}{$127^\circ$}{$143^\circ$}
+\hint{Similar triangles = corresponding angles are EQUAL.}
+\workspace[0.35in]
+
+\prob{9}{In $\triangle RST$, $\angle R = 63^\circ$. Which could be the measure of $\angle S$?}
+\choices{$116^\circ$}{$118^\circ$}{$126^\circ$}{$180^\circ$}
+\hint{Triangle angles add to $180^\circ$. So $\angle S + \angle T = 117^\circ$. Both must be positive.}
+\workspace[0.4in]
+
+\sectiontitle{Data \& Weighted Mean: This Exact Problem Type Is on the SAT (14 min)}
+
+\begin{tcolorbox}[exbox]
+\textbf{Worked Example:} The mean of 5 test scores is 80. The mean of 3 other scores is 90. What is the combined mean?\\[2pt]
+Total A = $5 \times 80 = 400$. \quad Total B = $3 \times 90 = 270$. \quad Combined $= \frac{400 + 270}{5 + 3} = \frac{670}{8} = 83.75$.\\[2pt]
+\textbf{NOT} $\frac{80+90}{2} = 85$. The groups have different sizes!
+\end{tcolorbox}
+
+\prob{10}{The data set is: 23, 27, 27, 32, 35, 36, 52. What is the range?}
+\hint{Range = max $-$ min.}
+\workspace[0.35in]
+
+\prob{11}{The mean height of 12 buildings in City A is 67 feet. The mean height of 6 buildings in City B is 78 feet. What is the mean height of all 18 buildings?}
+\sprtag
+\hint{Total A $= 12 \times 67 =$ ?. \; Total B $= 6 \times 78 =$ ?. \; Combined mean $= \frac{\text{Total A + Total B}}{18}$.}
+\workspace[0.7in]
+
+\prob{12}{At a movie theater with 350 customers, the probability of selecting someone in Theater A is 0.48 and Theater B is 0.24. How many customers are in Theater C?}
+\choices{28}{40}{84}{98}
+\hint{Probabilities must add to 1. Find P(C), then multiply by 350.}
+\workspace[0.55in]
+
+\newpage
+
+\prob{13}{Five sea turtle nests had eggs: 149, 144, 148, 136, 139. A sixth nest with 121 eggs is added. Which compares the means?}
+\choices{Original mean $>$ new mean}{Original mean $<$ new mean}{Means are equal}{Not enough info}
+\hint{121 is below all the others. Adding a low value always PULLS the mean down.}
+\workspace[0.45in]
+
+\prob{14}{A frequency table shows weights of 71 tortoises (range 13--20 lbs). A weight of 39 lbs is added. Which compares the new data set to the original?}
+\choices{Mean increases, median increases}{Mean increases, median stays the same}{Mean decreases, median decreases}{Mean decreases, median stays the same}
+\hint{39 is an outlier above. Outliers affect the mean a LOT but barely affect the median.}
+\workspace[0.5in]
+
+\sectiontitle{Interpretation: What Does the Variable MEAN? (8 min)}
+
+\begin{tcolorbox}[exbox]
+\textbf{Strategy:} When the SAT asks ``What does $x$ represent?'' --- look at the \textbf{coefficient} in front of $x$. If $5x$ appears and 5 is hectares, then $x$ must be ``something per hectare'' so that $5 \times x$ = total things.
+\end{tcolorbox}
+
+\prob{15}{$5x + 24y = 4{,}529$ represents total trees in a township with a 5-hectare industrial park and a 24-hectare neighborhood. What does $x$ represent?}
+\choices{Avg trees/hectare in the park}{Avg trees/hectare in the neighborhood}{Total trees in the park}{Total trees in the neighborhood}
+\workspace[0.4in]
+
+\prob{16}{$4.51x + 6.07y = 896.86$ represents a store's blueberry sales, where $x =$ smaller containers and $y =$ larger containers. What is the price of each smaller container?}
+\sprtag \nodestag
+\hint{The coefficient in front of $x$ IS the price per container.}
+\workspace[0.35in]
+
+% ---- DAY 2 ACTIVITY ----
+\newpage
+\sectiontitle{DAY 2 ACTIVITY: ``Free Points Sprint''}
+
+\begin{tcolorbox}[activitybox]
+\textbf{Part A --- Error Check (partners, 6 min):} Each answer has a common student mistake. Find and fix it.
+\end{tcolorbox}
+\vspace{0.06cm}
+
+\begin{minipage}[t]{0.48\textwidth}
+\begin{tcolorbox}[problembox]
+\textbf{1.} Mean of Group A (10 items) = 50.\\
+Mean of Group B (30 items) = 70.\\
+Student says combined mean = 60.\\[2pt]
+Why is this wrong?\\
+\vspace{0.15in}\\
+Correct combined mean: \underline{\hspace{0.6in}}
+\vspace{0.15in}
+\end{tcolorbox}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\begin{tcolorbox}[problembox]
+\textbf{2.} ``Increasing $x$ by 300\% gives 120.''\\
+Student writes: $3x = 120$, so $x = 40$.\\[2pt]
+What did the student forget?\\
+\vspace{0.15in}\\
+Correct equation: \underline{\hspace{0.8in}}\\
+Correct $x$: \underline{\hspace{0.6in}}
+\vspace{0.1in}
+\end{tcolorbox}
+\end{minipage}
+
+\vspace{0.12cm}
+\noindent\rule{\linewidth}{0.8pt}
+\vspace{0.08cm}
+
+\begin{tcolorbox}[activitybox]
+\textbf{Part B --- On Your Own (10 min):} No hints. Use what you've learned.
+\end{tcolorbox}
+\vspace{0.04cm}
+
+\prob{3}{On day 1, a film club has 90 members. Each day, 10 new members join. How many total members after 4 days?}
+\choices{400}{130}{94}{90}
+\workspace[0.45in]
+
+\prob{4}{A bowl contains 20 oz of water. Uncovered, it loses 1 oz every 4 days. If 9 oz remain, how many days has it been uncovered?}
+\choices{3}{7}{36}{44}
+\workspace[0.55in]
+
+\prob{5}{The ratio of coaches to athletes is 1:26. If there are $x$ coaches, which gives the number of athletes?}
+\choices{$x/26$}{$26x$}{$x + 26$}{$26/x$}
+\workspace[0.4in]
+
+\prob{6}{$6n = 12$. What is $n + 4$?}
+\sprtag
+\workspace[0.4in]
+
+
+% ============================================================
+%  DAY 2 ANSWER KEY
+% ============================================================
+\newpage
+\begin{center}
+{\Large\bfseries ANSWER KEY --- DAY 2 --- TEACHER COPY}
+\end{center}
+\vspace{0.08cm}
+
+\sectiontitle{Guided Practice}
+
+\begin{enumerate}[leftmargin=0.35in, itemsep=2pt]
+\item \textbf{C) $(0, 8)$} --- Set $x=0$: $y = -3(0)+8 = 8$.
+\item \textbf{C) 235} --- $365 - 130 = 235$.
+\item \textbf{C) $29/100$} --- 29 defective per 100.
+\item \textbf{B) 88} --- $0.20 \times 440 = 88$.
+\item \textbf{A) 12} --- $5x = 60 \rightarrow x = 12$.
+\item \textbf{A) Between \$4.15 and \$4.31} --- $4.23 \pm 0.08$.
+\item \textbf{D) 147} --- $180 - 33 = 147$.
+\item \textbf{B) $53^\circ$} --- Corresponding angles in similar triangles are equal.
+\item \textbf{A) $116^\circ$} --- $\angle S + \angle T = 117$. $\angle S = 116$ leaves $\angle T = 1$. Valid.
+\item \textbf{29} --- $52 - 23 = 29$.
+\item \textbf{70.67 ft} --- $\frac{12(67) + 6(78)}{18} = \frac{804 + 468}{18} = \frac{1272}{18} \approx 70.67$.
+\item \textbf{D) 98} --- $P(C) = 1 - 0.48 - 0.24 = 0.28$. $350(0.28) = 98$.
+\item \textbf{A) Original mean $>$ new mean} --- 121 pulls the mean down.
+\item \textbf{B) Mean increases, median stays same} --- 39 is high outlier. Raises mean, barely moves median.
+\item \textbf{A) Avg trees/hectare in park} --- 5 hectares $\times$ $x$ trees/hectare.
+\item \textbf{\$4.51} --- Coefficient of $x$.
+\end{enumerate}
+
+\sectiontitle{Activity}
+
+\begin{enumerate}[leftmargin=0.35in, itemsep=2pt]
+\item[\textbf{A1.}] Can't average averages when groups differ. $\frac{10(50)+30(70)}{40} = \frac{500+2100}{40} = 65$, not 60.
+\item[\textbf{A2.}] ``Increase BY 300\%'' means $x + 3x = 4x$, not $3x$. So $4x = 120 \rightarrow x = 30$.
+\item[\textbf{B3.}] \textbf{B) 130} --- $90 + 4(10) = 130$.
+\item[\textbf{B4.}] \textbf{D) 44} --- Lost $20-9=11$ oz. $11 \times 4 = 44$ days.
+\item[\textbf{B5.}] \textbf{B) $26x$} --- 1:26 ratio. $x$ coaches $\rightarrow$ $26x$ athletes.
+\item[\textbf{B6.}] \textbf{6} --- $n = 2$, $n+4 = 6$.
+\end{enumerate}
+
+\sectiontitle{Pacing Guide --- Day 2 (50 min)}
+
+\textbf{0--2 min:} ``Yesterday was cheats. Today is free points. These are the easiest questions on the SAT, and most students miss them because they rush.''
+
+\textbf{2--10 min:} Warm-up \#1--3 together. Emphasize: y-intercept = where $x$ is 0. Probability = part/whole.
+
+\textbf{10--20 min:} Percents \#4--6. \textbf{Spend time on \#5.} Draw it out: ``increase BY 400\%'' $\neq$ ``400\% OF.'' Have students vote before revealing.
+
+\textbf{20--28 min:} Angles \#7--9. Quick rules on board: parallel lines, similar triangles, triangle sum. Then practice.
+
+\textbf{28--38 min:} Weighted mean. \textbf{Work the example on the board first.} Then \#11 together. Give \#12--14 for independent practice. Walk the room.
+
+\textbf{38--42 min:} Interpretation \#15--16 together. Point out: ``the coefficient IS the answer.''
+
+\textbf{42--50 min:} Activity. Part A in partners, Part B independent.
+
+\textit{Short on time?} Combine angles into 1 problem. Cut Activity Part B to \#3--4 only.
+
+
+% ============================================================
+% ============================================================
+%  DAY 3: DESMOS POWER DAY
+% ============================================================
+% ============================================================
+\newpage
+\begin{tcolorbox}[dayheader]
+{\Large\bfseries DAY 3: DESMOS POWER DAY} \hfill {\itshape Learn 3 moves. Cover $\sim$20 test questions.}
+\end{tcolorbox}
+\vspace{0.02cm}
+\namedate
+
+\begin{tcolorbox}[alertbox]
+\textbf{REAL TALK:} Today you learn 3 Desmos tricks. Each one works on a specific type of problem. By the end of today, you can answer roughly 20 of the 44 questions on the SAT using just these moves.
+\end{tcolorbox}
+
+\vspace{0.06cm}
+\begin{minipage}[t]{0.31\textwidth}
+\begin{tcolorbox}[stratbox, title={MOVE 1: Graph + Tap}]
+{\small \textbf{For:} Systems of equations\\
+Type both equations.\\
+Tap the intersection dot.\\
+Read the answer.}
+\end{tcolorbox}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.31\textwidth}
+\begin{tcolorbox}[stratbox, title={MOVE 2: Table Check}]
+{\small \textbf{For:} ``Which is equivalent?''\\
+$y_1 =$ original expression.\\
+$y_2, y_3 \ldots =$ each choice.\\
+Open table. Match columns.}
+\end{tcolorbox}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.31\textwidth}
+\begin{tcolorbox}[stratbox, title={MOVE 3: Stats Functions}]
+{\small \textbf{For:} Mean, median questions\\
+Type: \texttt{mean(23,27,32...)}\\
+or: \texttt{median(23,27,32...)}\\
+Desmos does the math.}
+\end{tcolorbox}
+\end{minipage}
+
+\sectiontitle{MOVE 1: Graph Both $\rightarrow$ Tap the Intersection (Systems)}
+
+\begin{tcolorbox}[exbox]
+\textbf{Worked Example:} $y = 2x + 1$ and $y = -x + 7$. Find the intersection.\\
+Type both into Desmos. Tap the dot where the lines cross. Answer: $(2, 5)$. Done in 15 seconds.
+\end{tcolorbox}
+
+\prob{1}{$y = -3x$ and $4x + y = 15$. What is the value of $x$?}
+\choices{1}{5}{15}{45}
+\destag
+\workspace[0.5in]
+
+\prob{2}{$y = 4x$ and $y = x^2 - 12$. A solution is $(x, y)$ where $x > 0$. What is $x$?}
+\sprtag \destag
+\hint{Two intersection points. Pick the one where $x$ is positive.}
+\workspace[0.55in]
+
+\prob{3}{$5y = 10x + 11$ and $-5y = 5x - 21$. The solution is $(x, y)$. What is $30x$?}
+\sprtag \destag
+\hint{Find $x$ from the intersection, then multiply by 30.}
+\workspace[0.55in]
+
+\prob{4}{$2a + 8b = 198$ and $2a + 4b = 98$. What is $b$?}
+\sprtag \destag
+\hint{Desmos uses $x$ and $y$. Type: $2x + 8y = 198$ and $2x + 4y = 98$. Read the $y$-value.}
+\workspace[0.5in]
+
+\prob{5}{$y = 6x + 18$. A system with this equation has no solution. Which could be the second equation?}
+\choices{$-6x + y = 18$}{$-6x + y = 22$}{$-12x + y = 36$}{$-12x + y = 18$}
+\destag
+\hint{Graph $y = 6x + 18$ and each choice. No solution = lines NEVER touch (parallel).}
+\workspace[0.55in]
+
+\newpage
+
+\sectiontitle{MOVE 2: Table Check $\rightarrow$ Which Column Matches? (Equivalence)}
+
+\begin{tcolorbox}[exbox]
+\textbf{Worked Example:} Which is equivalent to $(x^2 + 3x) + (2x^2 - x)$?\\
+In Desmos: $y_1 = (x^2+3x)+(2x^2-x)$. Then $y_2 = 3x^2 + 4x$, $y_3 = 3x^2 + 2x$, etc.\\
+Open the table. $y_2$ matches $y_1$ at every $x$-value $\rightarrow$ \textbf{Answer: $3x^2 + 2x$}.
+\end{tcolorbox}
+
+\prob{6}{Which expression is equivalent to $(2x^2 + x - 9) + (x^2 + 6x + 1)$?}
+\choices{$2x^2 + 7x + 10$}{$2x^2 + 6x - 8$}{$3x^2 + 7x - 10$}{$3x^2 + 7x - 8$}
+\destag
+\workspace[0.5in]
+
+\prob{7}{Which expression is equivalent to $(8x^3 + 8) - (x^3 - 2)$?}
+\choices{$8x^3 + 6$}{$7x^3 + 10$}{$8x^3 + 10$}{$7x^3 + 6$}
+\destag
+\workspace[0.45in]
+
+\prob{8}{Which expression is equivalent to $16x^3y^2 + 14xy$?}
+\choices{$2xy(8xy + 7)$}{$2xy(8x^2y + 7)$}{$14xy(2x^2y + 1)$}{$14xy(8x^2y + 1)$}
+\destag
+\hint{Two variables? Add a slider for $y$ (try $y = 2$), then compare tables.}
+\workspace[0.55in]
+
+\prob{9}{$90y^5 - 54y^4$ is equivalent to $ry^4(15y - 9)$. What is $r$?}
+\sprtag \destag
+\hint{Set $y = 2$. Left: $90(32) - 54(16) = 2880 - 864 = 2016$. Right: $r(16)(21) = 336r$. Solve.}
+\workspace[0.55in]
+
+\sectiontitle{MOVE 3: Let Desmos Do the Stats}
+
+\begin{tcolorbox}[exbox]
+\textbf{How:} Type \texttt{mean(23, 27, 27, 32, 35, 36, 52)} into Desmos. It gives you the answer instantly. Same with \texttt{median()}.
+\end{tcolorbox}
+
+\prob{10}{The data set is: 23, 27, 27, 32, 35, 36, 52.}
+\destag
+
+\hspace{0.3in} Mean: \underline{\hspace{1in}} \qquad Median: \underline{\hspace{1in}}
+\workspace[0.3in]
+
+\prob{11}{If $4^{2x} = 16$, what is $6x$?}
+\sprtag \destag
+\hint{Graph $y = 4^{2x}$ and $y = 16$. Read $x$ at intersection. Multiply by 6.}
+\workspace[0.5in]
+
+\newpage
+
+% ---- DAY 3 ACTIVITY ----
+\sectiontitle{DAY 3 ACTIVITY: ``Which Move?'' (partners)}
+
+\begin{tcolorbox}[activitybox]
+\textbf{Directions:} For each problem, FIRST write which Desmos move to use (1, 2, 3, or ``None''). THEN solve it.
+\end{tcolorbox}
+\vspace{0.06cm}
+
+\prob{12}{A scatterplot shows data with a line of best fit. For how many of the 10 data points is the actual $y$-value greater than the predicted value?}
+\choices{3}{4}{6}{7}
+\hspace{0.3in} Move: \underline{\hspace{0.6in}}
+\hint{Points ABOVE the line have actual $>$ predicted. Just count them.}
+\workspace[0.3in]
+
+\prob{13}{Which is the most appropriate linear model for a scatterplot with positive slope and $y$-intercept near 10?}
+\choices{$y = -1.9x - 10.1$}{$y = -1.9x + 10.1$}{$y = 1.9x - 10.1$}{$y = 1.9x + 10.1$}
+\hspace{0.3in} Move: \underline{\hspace{0.6in}}
+\workspace[0.35in]
+
+\prob{14}{$3x + 2y = 10$ and $x - y = 1$. What is $x + y$?}
+\sprtag
+\hspace{0.3in} Move: \underline{\hspace{0.6in}}
+\hint{Graph both. Find the intersection. Then compute $x + y$.}
+\workspace[0.55in]
+
+\prob{15}{Which expression is equivalent to $3(x^2 - 4x + 1) - (x^2 + 2x)$?}
+\choices{$2x^2 - 14x + 3$}{$2x^2 - 10x + 3$}{$4x^2 - 14x + 3$}{$4x^2 - 10x + 1$}
+\hspace{0.3in} Move: \underline{\hspace{0.6in}}
+\workspace[0.55in]
+
+\vspace{0.08cm}
+\noindent\rule{\linewidth}{0.8pt}
+\vspace{0.08cm}
+
+\begin{tcolorbox}[activitybox]
+\textbf{BOSS LEVEL:} This is from Module 2 of the real practice test. It looks impossible. It takes 30 seconds in Desmos.
+\end{tcolorbox}
+\vspace{0.04cm}
+
+\prob{16}{In the given equation, $c$ is a positive constant. Which is one of the solutions?}
+
+\[\frac{x^2}{\sqrt{x^2 - c^2}} = \frac{c^2}{\sqrt{x^2 - c^2}} + 39\]
+
+\choices{$-c$}{$-c^2 - 39^2$}{$-\sqrt{39^2 - c^2}$}{$-\sqrt{c^2 + 39^2}$}
+\hspace{0.3in} Move: \underline{\hspace{0.6in}}
+
+{\scriptsize\hspace{0.25in} \textbf{Desmos steps:} (1) Add slider $c = 5$. \; (2) Graph left side as $y = $. \; (3) Graph right side as $y = $. \; (4) Tap intersection.}
+
+{\scriptsize\hspace{0.25in} (5) Test each choice with $c = 5$: \; A) $-5$ \;\; B) $-25 - 1521$ \;\; C) $-\sqrt{1521-25}$ \;\; D) $-\sqrt{25+1521}$. Which matches?}
+\workspace[0.7in]
+
+
+% ============================================================
+%  DAY 3 ANSWER KEY
+% ============================================================
+\newpage
+\begin{center}
+{\Large\bfseries ANSWER KEY --- DAY 3 --- TEACHER COPY}
+\end{center}
+\vspace{0.08cm}
+
+\sectiontitle{Guided Practice}
+
+\begin{enumerate}[leftmargin=0.35in, itemsep=2pt]
+\item \textbf{C) $x = 15$} --- Sub: $4x + (-3x) = 15 \rightarrow x = 15$.
+\item \textbf{$x = 6$} --- $x^2 - 4x - 12 = 0 \rightarrow (x-6)(x+2) = 0$. $x > 0 \rightarrow x = 6$.
+\item \textbf{$30x = 20$} --- Add eqs: $15x = 10$, $x = 2/3$, $30(2/3) = 20$.
+\item \textbf{$b = 25$} --- Subtract: $4b = 100$.
+\item \textbf{B) $-6x + y = 22$} --- Rearranges to $y = 6x + 22$. Same slope, different intercept $=$ parallel.
+\item \textbf{D) $3x^2 + 7x - 8$} --- Combine: $2x^2+x^2=3x^2$, $x+6x=7x$, $-9+1=-8$.
+\item \textbf{B) $7x^3 + 10$} --- $8x^3 - x^3 = 7x^3$, $8-(-2) = 10$.
+\item \textbf{B) $2xy(8x^2y + 7)$} --- GCF is $2xy$.
+\item \textbf{$r = 6$} --- $336r = 2016 \rightarrow r = 6$. Or: GCF of 90 and 54 is 6.
+\item \textbf{Mean $\approx$ 33.14, Median = 32} --- Desmos confirms.
+\item \textbf{6} --- $4^{2x} = 4^2 \rightarrow 2x = 2 \rightarrow x = 1 \rightarrow 6x = 6$.
+\end{enumerate}
+
+\sectiontitle{Activity}
+
+\begin{enumerate}[leftmargin=0.35in, itemsep=2pt, start=12]
+\item \textbf{None.} Count points above the line. Answer depends on the specific graph shown.
+\item \textbf{None.} Positive slope $\rightarrow$ positive coefficient on $x$. $y$-int near +10. \textbf{D) $y = 1.9x + 10.1$}.
+\item \textbf{Move 1.} Graph both, intersection at $(2.4, 1.4)$. $x + y = 3.8$. Or: add eqs $4x+y = 11$, sub $x-y=1$, $5x=12$, etc.
+\item \textbf{Move 2.} Table check. \textbf{A) $2x^2 - 14x + 3$}. Distribute: $3x^2 - 12x + 3 - x^2 - 2x = 2x^2 - 14x + 3$.
+\item \textbf{Move 1 (BOSS).} \textbf{D) $-\sqrt{c^2 + 39^2}$}. With $c=5$: graph both sides, intersection at $x \approx -39.32$. Test D: $-\sqrt{25+1521} = -\sqrt{1546} \approx -39.32$. \checkmark \; \textit{This is a Module 2 hard problem that becomes a 30-second Desmos problem. Show this to the class.}
+\end{enumerate}
+
+\sectiontitle{Pacing Guide --- Day 3 (50 min)}
+
+\textbf{0--2 min:} ``Today = 3 Desmos moves that cover about 20 questions on the real SAT.''
+
+\textbf{2--5 min:} Walk through the 3-card reference at top. Everyone opens Desmos on their device.
+
+\textbf{5--18 min:} \textbf{Move 1.} Work \#1 together live on the projector. Students do \#2--3 on their own, then check. Do \#4--5 together (no-solution concept is new for many).
+
+\textbf{18--30 min:} \textbf{Move 2.} Walk through the worked example on projector. \textbf{This is the big one---show the table.} Students do \#6--7 independently. Work \#8 (two-variable slider) together. \#9 is the stretch.
+
+\textbf{30--36 min:} \textbf{Move 3.} Quick demo: type \texttt{mean(...)} into Desmos. Do \#10 together. Then \#11 (exponent problem using graph).
+
+\textbf{36--48 min:} Activity. ``Which Move?'' in partners. Walk the room.
+
+\textbf{48--50 min:} \textbf{Boss Level.} Do \#16 together on the projector. Let them see the equation first---enjoy the panic---then show how Desmos solves it in 30 seconds. This is the mic-drop moment: ``If Desmos can solve THAT, imagine what it can do on the easy ones.''
+
+\textit{Short on time?} Cut \#8--9 from Move 2. Move 3 can be a 3-min demo with no practice. Boss Level is worth keeping---it's a 2-min demo that sells the whole week.
+
+
+% ============================================================
+% ============================================================
+%  DAY 4: QUADRATICS & GROWTH
+% ============================================================
+% ============================================================
+\newpage
+\begin{tcolorbox}[dayheader]
+{\Large\bfseries DAY 4: QUADRATICS \& GROWTH MODELS} \hfill {\itshape The other 35\% of the test.}
+\end{tcolorbox}
+\vspace{0.02cm}
+\namedate
+
+\begin{tcolorbox}[alertbox]
+\textbf{REAL TALK:} Advanced Math is 35\% of the SAT. Half of it is quadratics. If you can find a vertex and recognize a growth model, that's 5--7 questions right there.
+\end{tcolorbox}
+
+\vspace{0.06cm}
+\begin{minipage}[t]{0.48\textwidth}
+\begin{tcolorbox}[stratbox, title={VERTEX CHEAT}]
+{\small For $y = ax^2 + bx + c$:\\
+$x$-coordinate of vertex $= \dfrac{-b}{2a}$\\[4pt]
+OR just graph it in Desmos and\\
+tap the highest/lowest point.}
+\end{tcolorbox}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\begin{tcolorbox}[stratbox, title={GROWTH/DECAY TEMPLATE}]
+{\small $y = (\text{start})(1 + \text{rate})^{\text{time}}$\\[2pt]
+Growth $\rightarrow$ rate is \textbf{positive} (1.04 = 4\% growth)\\
+Decay $\rightarrow$ rate is \textbf{negative} (0.96 = 4\% decay)\\
+Start value is ALWAYS the coefficient.}
+\end{tcolorbox}
+\end{minipage}
+
+\sectiontitle{Warm-Up: Function Evaluation (5 min)}
+
+\prob{1}{$f(x) = 4x - 3$. What is $f(10)$?}
+\choices{$-30$}{$37$}{$40$}{$43$}
+\nodestag
+\workspace[0.35in]
+
+\prob{2}{$g(x) = 6x$. For what value of $x$ is $g(x) = 54$?}
+\sprtag \nodestag
+\workspace[0.35in]
+
+\sectiontitle{Quadratics: Finding the Vertex (15 min)}
+
+\begin{tcolorbox}[exbox]
+\textbf{Worked Example:} $y = x^2 - 6x + 5$. Find the minimum.\\
+$x = \frac{-(-6)}{2(1)} = 3$. Then $y = 9 - 18 + 5 = -4$. Vertex: $(3, -4)$. Minimum $y = -4$.\\
+\textbf{Or:} Graph it in Desmos. Tap the bottom of the parabola. Same answer, 10 seconds.
+\end{tcolorbox}
+
+\prob{3}{$y = x^2 - 14x + 22$. For what value of $x$ does $y$ reach its minimum?}
+\sprtag \destag
+\hint{$x = \frac{-(-14)}{2(1)} = \frac{14}{2} = $ ?. Or graph it.}
+\workspace[0.5in]
+
+\prob{4}{A ball's height is modeled by $h(t) = -16t^2 + 64t + 5$. What is the maximum height?}
+\sprtag \destag
+\hint{Graph it. Tap the top of the parabola. Read the $y$-value.}
+\workspace[0.55in]
+
+\prob{5}{$y = -x^2 + 9x - 100$ intersects $y = c$ at exactly one point. What is $c$?}
+\choices{$-481/4$}{$-100$}{$-319/4$}{$-9/2$}
+\destag
+\hint{``Exactly one point'' means $c =$ the vertex's $y$-value. Graph it!}
+\workspace[0.55in]
+
+\prob{6}{The area of a cutting board is $w(w+9)$ where $w$ is width in cm. Which is the length?}
+\choices{$w(w + 9)$}{$w$}{9}{$(w + 9)$}
+\nodestag
+\hint{Area $= L \times W$. If area $= w(w+9)$ and width $= w$, then length $=$ ?}
+\workspace[0.35in]
+
+\newpage
+
+\sectiontitle{Exponential Growth Models (10 min)}
+
+\begin{tcolorbox}[exbox]
+\textbf{Worked Example:} A town has 8,000 people. Population grows 3\% per year. Model?\\
+$p = 8{,}000(1.03)^x$. Start $\times$ $(1 + \text{rate})^{\text{time}}$. Growth = 1.03 (NOT 0.03 or 3).
+\end{tcolorbox}
+
+\prob{7}{Bergen's population was 15,000 in 2005. Each year for 5 years it increased by 4\%. Which equation models this, where $x$ = years after 2005?}
+\choices{$p = 0.96(15{,}000)^x$}{$p = 1.04(15{,}000)^x$}{$p = 15{,}000(0.96)^x$}{$p = 15{,}000(1.04)^x$}
+\nodestag
+\workspace[0.45in]
+
+\prob{8}{$f(x) = 18(1.25)^x + 41$ and $g(x) = 9(0.73)^x$ for $x \geq 0$. Which displays its maximum value as a constant or coefficient?}
+\choices{I only}{II only}{I and II}{Neither}
+\hint{$f$ grows forever (1.25 $>$ 1), no max. $g$ decays toward 0 (0.73 $<$ 1), so max is at $x=0$: $g(0)=9$.}
+\workspace[0.5in]
+
+\sectiontitle{Graph Transformations (10 min)}
+
+\begin{tcolorbox}[exbox]
+\textbf{Cheat Sheet:} $f(x) + k$ shifts \textbf{UP} $k$. \quad $f(x) - k$ shifts \textbf{DOWN} $k$.\\
+$f(x-h)$ shifts \textbf{RIGHT} $h$. \quad $f(x+h)$ shifts \textbf{LEFT} $h$.\\
+\textit{Inside} the function = horizontal (and backwards). \textit{Outside} = vertical (and normal).
+\end{tcolorbox}
+
+\prob{9}{$f(x) = 7x^3$. The graph of $g(x)$ is $f(x)$ shifted down 2. Which defines $g$?}
+\choices{$g(x) = (7x^3)/2$}{$g(x) = 7(x/2)^3$}{$g(x) = 7x^3 + 2$}{$g(x) = 7x^3 - 2$}
+\nodestag
+\workspace[0.4in]
+
+\prob{10}{The graph of $y = f(x)$ is a decreasing curve. Which describes $y = f(x) + 5$?}
+\choices{Same shape, shifted UP 5}{Same shape, shifted DOWN 5}{Same shape, shifted RIGHT 5}{Same shape, shifted LEFT 5}
+\nodestag
+\workspace[0.35in]
+
+\sectiontitle{Context \& Ratios (8 min)}
+
+\prob{11}{$K(v) = \frac{9}{2}v^2$ gives kinetic energy (joules) at speed $v$ (m/s). What does $K(34) = 5{,}202$ mean?}
+\choices{At 34 m/s, energy is 5,202 J}{At 340 m/s, energy is 5,202 J}{At 5,202 m/s, energy is 34 J}{At 23,409 m/s, energy is 34 J}
+\nodestag
+\workspace[0.35in]
+
+\prob{12}{Circle A: radius $3n$. Circle B: radius $129n$. Area of B is how many times area of A?}
+\choices{43}{86}{129}{1,849}
+\nodestag
+\hint{$\frac{\pi(129n)^2}{\pi(3n)^2}$. The $\pi$ and $n^2$ cancel: $\frac{129^2}{3^2} = $ ?}
+\workspace[0.55in]
+
+% ---- DAY 4 ACTIVITY ----
+\newpage
+\sectiontitle{DAY 4 ACTIVITY: ``Vertex Races \& Growth Sort''}
+
+\begin{tcolorbox}[activitybox]
+\textbf{Part A --- Vertex Race (pairs, 8 min):} Find the $x$-value of the vertex. Race your partner. Desmos allowed!
+\end{tcolorbox}
+
+\begin{multicols}{2}
+\prob{A1}{$y = x^2 - 10x + 16$}
+\vspace{0.25in}
+\par $x = $ \underline{\hspace{0.5in}}
+
+\prob{A2}{$y = 2x^2 + 12x + 1$}
+\vspace{0.25in}
+\par $x = $ \underline{\hspace{0.5in}}
+
+\prob{A3}{$y = -x^2 + 8x - 3$}
+\vspace{0.25in}
+\par $x = $ \underline{\hspace{0.5in}}
+
+\prob{A4}{$y = 3x^2 - 18x + 5$}
+\vspace{0.25in}
+\par $x = $ \underline{\hspace{0.5in}}
+\end{multicols}
+
+\vspace{0.1cm}
+\noindent\rule{\linewidth}{0.8pt}
+\vspace{0.08cm}
+
+\begin{tcolorbox}[activitybox]
+\textbf{Part B --- Growth or Decay? (5 min):} Circle \textbf{Growth} or \textbf{Decay}, then identify the starting value and rate.
+\end{tcolorbox}
+\vspace{0.04cm}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{|p{3in}|c|c|c|}
+\hline
+\textbf{Equation} & \textbf{Growth / Decay} & \textbf{Start Value} & \textbf{Rate} \\ \hline
+$p = 500(1.07)^t$ & Growth \;\; / \;\; Decay & & \\ \hline
+$y = 12{,}000(0.85)^t$ & Growth \;\; / \;\; Decay & & \\ \hline
+$f(x) = 250(1.12)^x$ & Growth \;\; / \;\; Decay & & \\ \hline
+$A = 1{,}000(0.92)^t$ & Growth \;\; / \;\; Decay & & \\ \hline
+\end{tabular}
+\end{center}
+
+\vspace{0.1cm}
+\noindent\rule{\linewidth}{0.8pt}
+\vspace{0.08cm}
+
+\begin{tcolorbox}[activitybox]
+\textbf{Part C --- Independent (7 min):} No hints.
+\end{tcolorbox}
+
+\prob{C1}{A car worth \$24,000 loses 12\% of its value each year. Which models its value $V$ after $t$ years?}
+\choices{$V = 24{,}000(0.12)^t$}{$V = 24{,}000(0.88)^t$}{$V = 24{,}000(1.12)^t$}{$V = 0.88(24{,}000)^t$}
+\workspace[0.45in]
+
+\prob{C2}{$y = x^2 + 6x - 16$. What are the $x$-intercepts? (Factor or graph.)}
+\sprtag \destag
+\workspace[0.6in]
+
+
+% ============================================================
+%  DAY 4 ANSWER KEY
+% ============================================================
+\newpage
+\begin{center}
+{\Large\bfseries ANSWER KEY --- DAY 4 --- TEACHER COPY}
+\end{center}
+\vspace{0.08cm}
+
+\sectiontitle{Guided Practice}
+
+\begin{enumerate}[leftmargin=0.35in, itemsep=2pt]
+\item \textbf{B) 37} --- $4(10) - 3 = 37$.
+\item \textbf{$x = 9$} --- $6(9) = 54$.
+\item \textbf{$x = 7$} --- $\frac{-(-14)}{2(1)} = 7$.
+\item \textbf{69} --- $t = \frac{-64}{2(-16)} = 2$. $h(2) = -64 + 128 + 5 = 69$.
+\item \textbf{C) $-319/4$} --- Vertex at $x = 9/2$. $y = -(81/4) + 81/2 - 100 = -319/4$.
+\item \textbf{D) $(w+9)$} --- $A = L \times W \rightarrow L = w + 9$.
+\item \textbf{D) $p = 15{,}000(1.04)^x$} --- Start $\times (1 + \text{rate})^{\text{time}}$.
+\item \textbf{B) II only} --- $g(0) = 9$ is the max. $f$ grows forever.
+\item \textbf{D) $7x^3 - 2$} --- Down 2 = subtract 2.
+\item \textbf{A) Shifted UP 5} --- $f(x) + 5$ shifts every point up.
+\item \textbf{A)} --- Input = speed = 34, output = energy = 5,202.
+\item \textbf{D) 1,849} --- $129^2/3^2 = 16641/9 = 1849$.
+\end{enumerate}
+
+\sectiontitle{Activity}
+
+\textbf{Part A:} A1) $x=5$ \;\; A2) $x=-3$ \;\; A3) $x=4$ \;\; A4) $x=3$
+
+\textbf{Part B:}
+\begin{itemize}[leftmargin=0.35in, itemsep=0pt]
+\item $500(1.07)^t$: Growth, start = 500, rate = 7\%
+\item $12{,}000(0.85)^t$: Decay, start = 12,000, rate = 15\% decrease
+\item $250(1.12)^x$: Growth, start = 250, rate = 12\%
+\item $1{,}000(0.92)^t$: Decay, start = 1,000, rate = 8\% decrease
+\end{itemize}
+
+\textbf{Part C:}
+\begin{enumerate}[leftmargin=0.35in, itemsep=0pt]
+\item[\textbf{C1.}] \textbf{B) $V = 24{,}000(0.88)^t$} --- 12\% loss $\rightarrow$ multiply by $1 - 0.12 = 0.88$.
+\item[\textbf{C2.}] $x = -8$ and $x = 2$ --- Factor: $(x+8)(x-2)=0$. Or graph and read $x$-intercepts.
+\end{enumerate}
+
+\sectiontitle{Pacing Guide --- Day 4 (50 min)}
+
+\textbf{0--2 min:} ``Monday was cheats. Tuesday was free points. Wednesday was Desmos. Today is the content that makes up 35\% of the test.''
+
+\textbf{2--7 min:} Warm-up \#1--2. Quick function evaluation. Build confidence.
+
+\textbf{7--22 min:} Vertex section. \textbf{Work the example first.} Show both methods (formula AND Desmos graph). Do \#3 together. Give \#4--5 as Try It, then show. \#6 is conceptual---talk through it.
+
+\textbf{22--32 min:} Growth models. Work the example. Emphasize: ``start $\times (1 + \text{rate})^{\text{time}}$'' template. Do \#7 together. \#8 is tricky---talk through max vs.\ no max.
+
+\textbf{32--38 min:} Transformations. Cheat sheet on board. \#9--10 are quick.
+
+\textbf{38--42 min:} Context \#11--12. Read-and-think problems.
+
+\textbf{42--50 min:} Activity. Part A is high-energy (race). Part B is sorting (low stress). Part C independent if time.
+
+\textit{Short on time?} Cut \#11--12 and Part C. The vertex and growth sections are the priority.
+
+
+% ============================================================
+% ============================================================
+%  DAY 5: GAME DAY SIMULATION
+% ============================================================
+% ============================================================
+\newpage
+\begin{tcolorbox}[dayheader]
+{\Large\bfseries DAY 5: GAME DAY SIMULATION} \hfill {\itshape 22 questions. 35 minutes. Just like Saturday.}
+\end{tcolorbox}
+\vspace{0.02cm}
+\namedate
+
+\begin{tcolorbox}[alertbox]
+\textbf{DIRECTIONS:} You have \textbf{35 minutes} for 22 questions. Use Desmos when it helps. If you can't start a problem in 30 seconds, \textbf{STAR it} \ding{72} and move on. Come back with remaining time. Do NOT get stuck on one problem.
+\end{tcolorbox}
+
+\vspace{0.06cm}
+
+\prob{1}{On day 1, a film club has 90 members. Each day, 10 new members join. How many total members after 4 days?}
+\choices{400}{130}{94}{90}
+\workspace[0.3in]
+
+\prob{2}{What is the slope of $y = \dfrac{1}{3}(29x + 10) + 5x$?}
+\sprtag
+\workspace[0.45in]
+
+\prob{3}{$s + 7r = 27$ and $r = 3$. What is the solution $(r, s)$?}
+\choices{$(6, 3)$}{$(3, 6)$}{$(3, 27)$}{$(27, 3)$}
+\workspace[0.3in]
+
+\prob{4}{$y = -3x$ and $4x + y = 15$. What is $x$?}
+\choices{1}{5}{15}{45}
+\workspace[0.35in]
+
+\prob{5}{What is the equation of the line through $(0, 5)$ parallel to $y = 7x + 4$?}
+\choices{$y = 5x$}{$y = 7x + 5$}{$y = 7x$}{$y = 5x + 7$}
+\workspace[0.3in]
+
+\prob{6}{$y - 5x = 6$ relates suits $x$ to total fabric $y$ (yards). What does the 6 represent?}
+\choices{She made 6 suits}{She bought 6 total yards}{She used 6 yards for suits}{She bought 6 yards more than used}
+\workspace[0.3in]
+
+\prob{7}{$6n = 12$. What is $n + 4$?}
+\sprtag
+\workspace[0.25in]
+
+\prob{8}{Line $r$ has slope 4 and passes through $(0, 6)$. Which equation defines it?}
+\choices{$y = -6x + 4$}{$y = 6x + 4$}{$y = 4x - 6$}{$y = 4x + 6$}
+\workspace[0.25in]
+
+\newpage
+
+\prob{9}{$2x - y > 883$. For which table are ALL $(x, y)$ values solutions?}
+
+{\small
+\begin{center}
+\begin{tabular}{|l|c|c|c|}
+\hline
+& Row 1 & Row 2 & Row 3 \\ \hline
+\textbf{A)} $x$: 440, 441, 442 & $y$: 0, $-2$, $-4$ & & \\ \hline
+\textbf{B)} $x$: 440, 442, 441 & $y$: 0, $-2$, $-4$ & & \\ \hline
+\textbf{C)} $x$: 442, 440, 441 & $y$: 0, $-2$, $-4$ & & \\ \hline
+\textbf{D)} $x$: 442, 441, 440 & $y$: 0, $-2$, $-4$ & & \\ \hline
+\end{tabular}
+\end{center}
+}
+\workspace[0.45in]
+
+\prob{10}{$f(x) = 7x^3$. Shifting $f(x)$ down 2 gives $g(x)$. Which defines $g$?}
+\choices{$g(x) = (7x^3)/2$}{$g(x) = 7(x/2)^3$}{$g(x) = 7x^3 + 2$}{$g(x) = 7x^3 - 2$}
+\workspace[0.25in]
+
+\prob{11}{$(2x^2 + x - 9) + (x^2 + 6x + 1) = $ ?}
+\choices{$2x^2 + 7x + 10$}{$2x^2 + 6x - 8$}{$3x^2 + 7x - 10$}{$3x^2 + 7x - 8$}
+\workspace[0.3in]
+
+\prob{12}{$p = 15{,}000(1.04)^x$ models population. What was the population in 2005, and what is the annual growth rate?}
+
+\hspace{0.3in} Population in 2005: \underline{\hspace{1in}} \qquad Growth rate: \underline{\hspace{0.8in}}
+\workspace[0.25in]
+
+\prob{13}{The mean of 12 values is 50. The mean of 8 values is 65. What is the combined mean of all 20?}
+\sprtag
+\workspace[0.5in]
+
+\prob{14}{A box has edges of 29 inches. Each face is a square. No lid. What is the exterior surface area (sq in)?}
+\sprtag
+\workspace[0.5in]
+
+\prob{15}{$y = x^2 - 14x + 22$. What value of $x$ gives the minimum $y$?}
+\sprtag
+\workspace[0.4in]
+
+\prob{16}{$2a + 8b = 198$ and $2a + 4b = 98$. What is $b$?}
+\sprtag
+\workspace[0.4in]
+
+\prob{17}{$f(x) = 4x - 3$. What is $f(10)$?}
+\choices{$-30$}{37}{40}{43}
+\workspace[0.25in]
+
+\newpage
+
+\prob{18}{Circle A: radius $3n$. Circle B: radius $129n$. Area of B is how many times area of A?}
+\choices{43}{86}{129}{1,849}
+\workspace[0.35in]
+
+\prob{19}{Five turtle nests: 149, 144, 148, 136, 139 eggs. A 6th with 121 eggs is added. How do the means compare?}
+\choices{Original $>$ new}{Original $<$ new}{Means are equal}{Not enough info}
+\workspace[0.3in]
+
+\prob{20}{71 tortoises weigh 13--20 lbs. A 39-lb tortoise is added. What happens?}
+\choices{Mean $\uparrow$, median $\uparrow$}{Mean $\uparrow$, median same}{Mean $\downarrow$, median $\downarrow$}{Mean $\downarrow$, median same}
+\workspace[0.3in]
+
+\prob{21}{$y = -x^2 + 9x - 100$ intersects $y = c$ at exactly one point. What is $c$?}
+\choices{$-481/4$}{$-100$}{$-319/4$}{$-9/2$}
+\workspace[0.4in]
+
+\prob{22}{A car is worth \$24,000 and loses 12\% of its value per year. Which models value $V$ after $t$ years?}
+\choices{$V = 24{,}000(0.12)^t$}{$V = 24{,}000(0.88)^t$}{$V = 24{,}000(1.12)^t$}{$V = 0.88(24{,}000)^t$}
+\workspace[0.35in]
+
+
+% ============================================================
+%  DAY 5 ANSWER KEY
+% ============================================================
+\newpage
+\begin{center}
+{\Large\bfseries ANSWER KEY --- DAY 5 --- TEACHER COPY}
+\end{center}
+\vspace{0.08cm}
+
+\sectiontitle{Timed Simulation Answers}
+
+\begin{enumerate}[leftmargin=0.35in, itemsep=1pt]
+\item \textbf{B) 130} --- $90 + 4(10) = 130$.
+\item \textbf{44/3} --- $y = \frac{29}{3}x + \frac{10}{3} + 5x = \frac{44}{3}x + \frac{10}{3}$. Slope $= 44/3$.
+\item \textbf{B) $(3, 6)$} --- $s + 21 = 27 \rightarrow s = 6$.
+\item \textbf{C) 15} --- $4x + (-3x) = 15 \rightarrow x = 15$.
+\item \textbf{B) $y = 7x + 5$} --- Parallel = same slope (7), through $(0,5)$.
+\item \textbf{D)} --- Rearrange: $y = 5x + 6$. The 6 is fabric beyond what's used for suits.
+\item \textbf{6} --- $n = 2$, $n + 4 = 6$.
+\item \textbf{D) $y = 4x + 6$} --- Slope 4, $y$-intercept 6.
+\item \textbf{D)} --- Test each row: $2(442)-0=884>883$ \checkmark, $2(441)-(-2)=884>883$ \checkmark, $2(440)-(-4)=884>883$ \checkmark.
+\item \textbf{D) $7x^3 - 2$} --- Down 2 = subtract 2.
+\item \textbf{D) $3x^2 + 7x - 8$} --- Combine like terms.
+\item \textbf{15,000 and 4\%} --- Starting value is the coefficient; rate is $1.04 - 1 = 0.04$.
+\item \textbf{56} --- $\frac{12(50) + 8(65)}{20} = \frac{600+520}{20} = \frac{1120}{20} = 56$.
+\item \textbf{4,205 sq in} --- 5 faces (no lid) $\times 29^2 = 5(841) = 4{,}205$.
+\item \textbf{$x = 7$} --- $\frac{-(-14)}{2(1)} = 7$.
+\item \textbf{$b = 25$} --- Subtract equations: $4b = 100$.
+\item \textbf{B) 37} --- $4(10) - 3 = 37$.
+\item \textbf{D) 1,849} --- $129^2/3^2 = 1849$.
+\item \textbf{A) Original $>$ new} --- 121 pulls the mean down.
+\item \textbf{B) Mean $\uparrow$, median same} --- 39 is a high outlier.
+\item \textbf{C) $-319/4$} --- Vertex $y$-value.
+\item \textbf{B) $V = 24{,}000(0.88)^t$} --- 12\% loss $\rightarrow 1 - 0.12 = 0.88$.
+\end{enumerate}
+
+\sectiontitle{Pacing Guide --- Day 5 (50 min)}
+
+\textbf{0--2 min:} ``This is a simulation. Treat it like the real test. 35 minutes, 22 questions. When I say stop, pencils down.''
+
+\textbf{2--37 min:} \textbf{Students work independently.} Timer visible. Walk the room silently. Note who's stuck, who's skipping, who's using Desmos.
+
+\textbf{37--38 min:} ``Pencils down. How many did you attempt? How many did you star?''
+
+\textbf{38--48 min:} \textbf{Review the 5 most-missed problems} (you'll know from walking the room). Go through answers quickly. Ask: ``What cheat/move would you use here?'' Connect back to Days 1--4.
+
+\textbf{48--50 min:} ``The SAT is [date]. You've practiced 5 days. You know 4 cheats, 3 Desmos moves, free-point strategies, vertex formula, and growth models. Trust the prep. You're ready.''
+
+\textit{Scoring guide for students:} 18+ attempted = on track for 530+. 14--17 = need to use skip-and-return better. Under 14 = focus on speed with the Desmos tricks.
+
+\end{document}

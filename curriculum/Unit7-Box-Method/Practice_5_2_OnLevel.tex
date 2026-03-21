@@ -1,0 +1,209 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.75in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{colortbl}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{tcolorbox}
+
+% Define colors
+\definecolor{lightgray}{RGB}{232,232,232}
+\definecolor{lightyellow}{RGB}{255,249,230}
+
+% Header setup
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{Algebra 2}
+\rhead{Name: \underline{\hspace{2.5in}} Period: \underline{\hspace{0.5in}}}
+\renewcommand{\headrulewidth}{0pt}
+
+% Custom commands
+\newcommand{\sectionbox}[1]{\colorbox{lightgray}{\parbox{\dimexpr\textwidth-2\fboxsep}{\textbf{#1}}}}
+\newcommand{\blank}{\underline{\hspace{1.25in}}}
+\newcommand{\shortblank}{\underline{\hspace{0.6in}}}
+
+\begin{document}
+
+\begin{center}
+{\Large \textbf{5.2 Practice: Inverse Functions}}
+\end{center}
+
+\vspace{0.15in}
+
+%% PART 1
+\sectionbox{Part 1: Warm-Up --- Finding Inverses of Linear Functions}
+
+\vspace{0.1in}
+
+\textit{Find the inverse of each function. Show your steps!}
+
+\vspace{0.1in}
+
+\begin{center}
+\begin{tabular}{|p{3.1in}|p{3.1in}|}
+\hline
+\textbf{1.} $f(x) = x + 7$ & \textbf{2.} $f(x) = 4x$ \\[0.1in]
+{\small\color{gray} $y = x + 7$} & \\[0.5in]
+$f^{-1}(x) =$ \blank & $f^{-1}(x) =$ \blank \\[0.1in]
+\hline
+\textbf{3.} $f(x) = 2x - 8$ & \textbf{4.} $f(x) = \dfrac{x+3}{5}$ \\[0.15in]
+& \\[0.5in]
+$f^{-1}(x) =$ \blank & $f^{-1}(x) =$ \blank \\[0.1in]
+\hline
+\end{tabular}
+\end{center}
+
+\vspace{0.15in}
+
+%% PART 2
+\sectionbox{Part 2: Quadratic $\to$ Square Root Inverses}
+
+\vspace{0.1in}
+
+\textit{Find the inverse of each quadratic function. Remember: the inverse will be a square root function!}
+
+\vspace{0.1in}
+
+\begin{center}
+\begin{tabular}{|p{6.5in}|}
+\hline
+\textbf{5.} $f(x) = x^2 - 4$, \quad where $x \geq 0$ \\[0.1in]
+Step 1: $y = x^2 - 4$ \\[0.1in]
+Step 2: $x = y^2 - 4$ \hspace{0.25in} (switch $x$ and $y$) \\[0.1in]
+Step 3: $x + 4 = y^2$ \hspace{0.25in} (add 4 to both sides) \\[0.1in]
+\hspace{0.55in} \blank $= y$ \hspace{0.25in} (take square root) \\[0.15in]
+Step 4: $f^{-1}(x) =$ \blank \\[0.1in]
+\hline
+\end{tabular}
+\end{center}
+
+\vspace{0.1in}
+
+\begin{center}
+\begin{tabular}{|p{3.1in}|p{3.1in}|}
+\hline
+\textbf{6.} $f(x) = x^2 + 1$, \quad $x \geq 0$ & \textbf{7.} $f(x) = x^2 - 9$, \quad $x \geq 0$ \\[0.55in]
+$f^{-1}(x) =$ \blank & $f^{-1}(x) =$ \blank \\[0.1in]
+\hline
+\end{tabular}
+\end{center}
+
+\vspace{0.1in}
+
+\begin{center}
+\begin{tabular}{|p{6.5in}|}
+\hline
+\textbf{8.} $f(x) = (x-3)^2 + 2$, \quad where $x \geq 3$ \\[0.1in]
+Step 1: $y = (x-3)^2 + 2$ \\[0.1in]
+Step 2: \blank \hspace{0.25in} (switch $x$ and $y$) \\[0.1in]
+Step 3: \blank \hspace{0.25in} (subtract 2) \\[0.1in]
+\hspace{0.55in} \blank \hspace{0.25in} (take square root) \\[0.1in]
+\hspace{0.55in} \blank \hspace{0.25in} (add 3) \\[0.15in]
+Step 4: $f^{-1}(x) =$ \blank \\[0.1in]
+\hline
+\end{tabular}
+\end{center}
+
+\vspace{0.1in}
+
+\begin{center}
+\begin{tabular}{|p{3.1in}|p{3.1in}|}
+\hline
+\textbf{9.} $f(x) = (x+2)^2 - 5$, \quad $x \geq -2$ & \textbf{10.} $f(x) = (x-1)^2 + 4$, \quad $x \geq 1$ \\[0.55in]
+$f^{-1}(x) =$ \blank & $f^{-1}(x) =$ \blank \\[0.1in]
+\hline
+\end{tabular}
+\end{center}
+
+\newpage
+
+%% PART 3
+\sectionbox{Part 3: Square Root $\to$ Quadratic Inverses}
+
+\vspace{0.1in}
+
+\textit{Find the inverse of each square root function. The inverse will be a quadratic function with a domain restriction!}
+
+\vspace{0.1in}
+
+\begin{center}
+\begin{tabular}{|p{6.5in}|}
+\hline
+\textbf{11.} $f(x) = \sqrt{x} + 3$ \\[0.1in]
+Step 1: $y = \sqrt{x} + 3$ \\[0.1in]
+Step 2: $x = \sqrt{y} + 3$ \hspace{0.25in} (switch $x$ and $y$) \\[0.1in]
+Step 3: $x - 3 = \sqrt{y}$ \hspace{0.25in} (subtract 3) \\[0.1in]
+\hspace{0.55in} \blank $= y$ \hspace{0.25in} (square both sides) \\[0.15in]
+Step 4: $f^{-1}(x) =$ \blank, where $x \geq$ \shortblank \\[0.1in]
+\textit{\small (Hint: The domain restriction comes from the range of $f(x)$. What's the smallest output of $\sqrt{x} + 3$?)} \\[0.1in]
+\hline
+\end{tabular}
+\end{center}
+
+\vspace{0.1in}
+
+\begin{center}
+\begin{tabular}{|p{3.1in}|p{3.1in}|}
+\hline
+\textbf{12.} $f(x) = \sqrt{x} - 2$ & \textbf{13.} $f(x) = 2\sqrt{x}$ \\[0.5in]
+$f^{-1}(x) =$ \blank, $x \geq$ \shortblank & $f^{-1}(x) =$ \blank, $x \geq$ \shortblank \\[0.1in]
+\hline
+\textbf{14.} $f(x) = \sqrt{x-4}$ & \textbf{15.} $f(x) = \sqrt{x+1} - 3$ \\[0.5in]
+$f^{-1}(x) =$ \blank, $x \geq$ \shortblank & $f^{-1}(x) =$ \blank, $x \geq$ \shortblank \\[0.1in]
+\hline
+\end{tabular}
+\end{center}
+
+\vspace{0.15in}
+
+%% PART 4
+\sectionbox{Part 4: Domain and Range of Functions and Their Inverses}
+
+\vspace{0.1in}
+
+\textit{Complete the table. Remember: the domain and range swap for inverse functions!}
+
+\vspace{0.1in}
+
+\begin{center}
+\begin{tabular}{|p{1.6in}|c|c|c|c|}
+\hline
+\rowcolor{lightgray}
+\textbf{Function} & \textbf{Domain of $f$} & \textbf{Range of $f$} & \textbf{Domain of $f^{-1}$} & \textbf{Range of $f^{-1}$} \\
+\hline
+\textbf{16.} $f(x) = \sqrt{x}$ & $x \geq 0$ & $y \geq 0$ & & \\[0.25in]
+\hline
+\textbf{17.} $f(x) = x^2$, $x \geq 0$ & & & & \\[0.25in]
+\hline
+\textbf{18.} $f(x) = \sqrt{x-2}+1$ & & & & \\[0.25in]
+\hline
+\end{tabular}
+\end{center}
+
+\vspace{0.15in}
+
+%% PART 5
+\sectionbox{Part 5: Mixed Practice}
+
+\vspace{0.1in}
+
+\textit{Find the inverse of each function.}
+
+\vspace{0.1in}
+
+\begin{center}
+\begin{tabular}{|p{3.1in}|p{3.1in}|}
+\hline
+\textbf{19.} $f(x) = x^2 + 6$, \quad $x \geq 0$ & \textbf{20.} $f(x) = \sqrt{x+5} - 2$ \\[0.5in]
+$f^{-1}(x) =$ \blank & $f^{-1}(x) =$ \blank, $x \geq$ \shortblank \\[0.1in]
+\hline
+\textbf{21.} $f(x) = (x+4)^2 - 1$, \quad $x \geq -4$ & \textbf{22.} $f(x) = \sqrt{x-3} + 5$ \\[0.5in]
+$f^{-1}(x) =$ \blank & $f^{-1}(x) =$ \blank, $x \geq$ \shortblank \\[0.1in]
+\hline
+\end{tabular}
+\end{center}
+
+\end{document}

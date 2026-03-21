@@ -1,0 +1,418 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{setspace}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{HW1 --- Elasticity / Continuum Mechanics}
+\rhead{Due: 02/23}
+\cfoot{\thepage}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\onehalfspacing
+
+\begin{document}
+
+\begin{center}
+{\Large\bfseries HW1 Solutions}\\[4pt]
+Elasticity / Continuum Mechanics
+\end{center}
+
+\hrule
+\vspace{12pt}
+
+%==============================================================================
+% PROBLEM 1
+%==============================================================================
+\section*{Problem 1}
+
+\textbf{Given displacement components:}
+\[
+u_1 = 2x_1 + x_2, \qquad u_2 = x_3, \qquad u_3 = x_3 - x_2
+\]
+
+%---------- Part (a) ----------
+\subsection*{(a) Verify physically possible for a continuously deformed body}
+
+The deformed coordinates are $y_i = x_i + u_i$:
+\[
+y_1 = 3x_1 + x_2, \qquad y_2 = x_2 + x_3, \qquad y_3 = -x_2 + 2x_3
+\]
+
+The deformation gradient $F = \dfrac{\partial y_i}{\partial x_j}$:
+\[
+F = \begin{pmatrix} 3 & 1 & 0 \\ 0 & 1 & 1 \\ 0 & -1 & 2 \end{pmatrix}
+\]
+
+Compute the Jacobian (expanding along the first column):
+\[
+J = \det(F) = 3\bigl[(1)(2) - (1)(-1)\bigr] = 3(3) = 9
+\]
+
+Since $J = 9 > 0$ and the displacements are continuous and single-valued (linear in $x_i$), this displacement field is \textbf{physically possible} for a continuously deformed body. \qed
+
+%---------- Part (b) ----------
+\subsection*{(b) Magnification factor in the direction $\bigl(\tfrac{1}{\sqrt{3}},\;\tfrac{1}{\sqrt{3}},\;\tfrac{1}{\sqrt{3}}\bigr)$}
+
+The magnification factor is given by:
+\[
+M_F = E_{\alpha\beta}\,N_\alpha\,N_\beta
+\]
+where $E$ is the Green--Lagrange strain tensor and $\mathbf{N}$ is the unit direction vector.
+
+\medskip
+\textbf{Step 1: Displacement gradient matrix $D$.}
+\[
+D = \frac{\partial u_i}{\partial x_j} = \begin{pmatrix} 2 & 1 & 0 \\ 0 & 0 & 1 \\ 0 & -1 & 1 \end{pmatrix}
+\]
+
+\textbf{Step 2: Build the Green--Lagrange strain tensor.}
+
+Using the formula:
+\[
+E_{ij} = \frac{1}{2}\!\left(\frac{\partial u_i}{\partial x_j} + \frac{\partial u_j}{\partial x_i} + \sum_k \frac{\partial u_k}{\partial x_i}\frac{\partial u_k}{\partial x_j}\right)
+\]
+which in matrix form is $E = \tfrac{1}{2}(D + D^T + D^T D)$.
+
+\medskip
+Compute $D + D^T$:
+\[
+D + D^T = \begin{pmatrix} 2 & 1 & 0 \\ 0 & 0 & 1 \\ 0 & -1 & 1 \end{pmatrix}
++ \begin{pmatrix} 2 & 0 & 0 \\ 1 & 0 & -1 \\ 0 & 1 & 1 \end{pmatrix}
+= \begin{pmatrix} 4 & 1 & 0 \\ 1 & 0 & 0 \\ 0 & 0 & 2 \end{pmatrix}
+\]
+
+Compute $D^T D$:
+\[
+D^T D = \begin{pmatrix} 2 & 0 & 0 \\ 1 & 0 & -1 \\ 0 & 1 & 1 \end{pmatrix}
+\begin{pmatrix} 2 & 1 & 0 \\ 0 & 0 & 1 \\ 0 & -1 & 1 \end{pmatrix}
+= \begin{pmatrix} 4 & 2 & 0 \\ 2 & 2 & -1 \\ 0 & -1 & 2 \end{pmatrix}
+\]
+
+Combine:
+\[
+E = \frac{1}{2}\begin{pmatrix} 4+4 & 1+2 & 0+0 \\ 1+2 & 0+2 & 0+(-1) \\ 0+0 & 0+(-1) & 2+2 \end{pmatrix}
+= \begin{pmatrix} 4 & \frac{3}{2} & 0 \\[4pt] \frac{3}{2} & 1 & -\frac{1}{2} \\[4pt] 0 & -\frac{1}{2} & 2 \end{pmatrix}
+\]
+
+\textbf{Step 3: Compute $M_F = \mathbf{N}^T E\,\mathbf{N}$.}
+
+With $\mathbf{N} = \bigl(\tfrac{1}{\sqrt{3}},\;\tfrac{1}{\sqrt{3}},\;\tfrac{1}{\sqrt{3}}\bigr)$, every product $N_i N_j = \tfrac{1}{3}$, so:
+\[
+M_F = \frac{1}{3}\bigl(\text{sum of all entries of } E\bigr)
+= \frac{1}{3}\Bigl(4 + \tfrac{3}{2} + 0 + \tfrac{3}{2} + 1 - \tfrac{1}{2} + 0 - \tfrac{1}{2} + 2\Bigr)
+= \frac{1}{3}(9) = \boxed{3}
+\]
+
+From the definition of $M_F$:
+\[
+\left(\frac{ds'}{ds}\right)^2 = 1 + 2M_F = 7 \implies \frac{ds'}{ds} \approx 2.65
+\]
+
+Relative elongation: $e_i = \dfrac{ds' - ds}{ds} \approx 1.65$
+
+%---------- Part (c) ----------
+\subsection*{(c) Direction cosines of the element that ends up in the $x_3$ direction}
+
+A deformed element pointing in the $x_3$ direction has $\eta_1 = \eta_2 = 0$, $\eta_3 = 1$. Using the formula:
+\[
+\eta_a\sqrt{1 + 2M_F} = (\delta_{a\beta} + u_{a,\beta})\,N_\beta
+\]
+which in matrix form is $\boldsymbol{\eta}\sqrt{1+2M_F} = (I+D)\,\mathbf{N}$, we invert to find $\mathbf{N}$:
+\[
+\mathbf{N}\sqrt{1+2M_F} = (I+D)^{-1}\,\boldsymbol{\eta}
+\]
+
+We have:
+\[
+I + D = \begin{pmatrix} 3 & 1 & 0 \\ 0 & 1 & 1 \\ 0 & -1 & 2 \end{pmatrix}
+\]
+
+Compute $(I+D)^{-1}$ with $\det(I+D) = 9$:
+\[
+(I+D)^{-1} = \frac{1}{9}\begin{pmatrix} 3 & -2 & 1 \\ 0 & 6 & -3 \\ 0 & 3 & 3 \end{pmatrix}
+\]
+
+\textit{Verification:}
+\[
+(I+D)(I+D)^{-1} = \frac{1}{9}\begin{pmatrix} 3 & 1 & 0 \\ 0 & 1 & 1 \\ 0 & -1 & 2 \end{pmatrix}\begin{pmatrix} 3 & -2 & 1 \\ 0 & 6 & -3 \\ 0 & 3 & 3 \end{pmatrix}
+= \frac{1}{9}\begin{pmatrix} 9 & 0 & 0 \\ 0 & 9 & 0 \\ 0 & 0 & 9 \end{pmatrix} = I \;\checkmark
+\]
+
+Apply to $\boldsymbol{\eta} = (0,\,0,\,1)$:
+\[
+(I+D)^{-1}\begin{pmatrix}0\\0\\1\end{pmatrix} = \frac{1}{9}\begin{pmatrix}1\\-3\\3\end{pmatrix}
+\]
+
+The direction is proportional to $(1,\,-3,\,3)$. Normalizing:
+\[
+|\mathbf{N}| = \sqrt{1 + 9 + 9} = \sqrt{19}
+\]
+\[
+\boxed{N_1 = \frac{1}{\sqrt{19}},\quad N_2 = \frac{-3}{\sqrt{19}},\quad N_3 = \frac{3}{\sqrt{19}}}
+\quad\approx\; (0.2294,\;-0.6882,\;0.6882)
+\]
+
+\textit{Verification:} $(I+D)(1,\,-3,\,3)^T = (3-3,\;0-3+3,\;0+3+6)^T = (0,\,0,\,9)^T$, which points purely in $x_3$. $\checkmark$
+
+As a bonus, the magnitude gives:
+\[
+\sqrt{1+2M_F} = \frac{\sqrt{19}}{9} \implies M_F = \frac{1}{2}\!\left(\frac{19}{81} - 1\right) = -\frac{31}{81} \approx -0.383
+\]
+The negative $M_F$ indicates this line element shrinks during deformation.
+
+%---------- Part (d) ----------
+\subsection*{(d) Change in angle between directions $(1,\,0,\,0)$ and $\bigl(\tfrac{1}{\sqrt{3}},\;\tfrac{1}{\sqrt{3}},\;\tfrac{1}{\sqrt{3}}\bigr)$}
+
+\textbf{Original angle:}
+\[
+\cos\theta_0 = \mathbf{N}^{(1)} \cdot \mathbf{N}^{(2)} = (1)\!\left(\frac{1}{\sqrt{3}}\right) + 0 + 0 = \frac{1}{\sqrt{3}}
+\implies \theta_0 = 54.74^\circ
+\]
+
+\textbf{Magnification factors:}
+
+$M_F^{(1)}$ for $\mathbf{N}^{(1)} = (1,\,0,\,0)$: only $E_{11}$ survives, so $M_F^{(1)} = E_{11} = 4$.
+
+$M_F^{(2)} = 3$ from part (b).
+
+\textbf{Apply the angle formula (Eq.~2-8.3):}
+\[
+\sqrt{(1+2M_F^{(1)})(1+2M_F^{(2)})}\;\cos\theta' = \cos\theta_0 + 2E_{\alpha\beta}\,N_\alpha^{(1)}\,N_\beta^{(2)}
+\]
+
+Since $\mathbf{N}^{(1)} = (1,0,0)$, only $\alpha = 1$ terms survive on the right:
+\[
+2E_{\alpha\beta}\,N_\alpha^{(1)}\,N_\beta^{(2)} = \frac{2}{\sqrt{3}}\Bigl[E_{11} + E_{12} + E_{13}\Bigr]
+= \frac{2}{\sqrt{3}}\Bigl[4 + \tfrac{3}{2} + 0\Bigr] = \frac{11}{\sqrt{3}}
+\]
+
+Right-hand side:
+\[
+\frac{1}{\sqrt{3}} + \frac{11}{\sqrt{3}} = \frac{12}{\sqrt{3}} = 4\sqrt{3}
+\]
+
+Left-hand side coefficient:
+\[
+\sqrt{(1+8)(1+6)} = \sqrt{9 \cdot 7} = 3\sqrt{7}
+\]
+
+Solve for $\theta'$:
+\[
+\cos\theta' = \frac{4\sqrt{3}}{3\sqrt{7}} = \frac{4}{\sqrt{21}} \approx 0.8729
+\implies \theta' \approx 29.21^\circ
+\]
+
+\textbf{Change in angle:}
+\[
+\boxed{\Delta\theta = \theta' - \theta_0 \approx 29.21^\circ - 54.74^\circ = -25.53^\circ}
+\]
+The angle between the two line elements \textbf{decreased by approximately $25.5^\circ$}.
+
+\newpage
+
+%==============================================================================
+% PROBLEM 2
+%==============================================================================
+\section*{Problem 2}
+
+\textbf{Given displacement components:}
+\[
+u_1 = x_1 - 2x_2, \qquad u_2 = 3x_1 + 2x_2, \qquad u_3 = 5x_3
+\]
+
+%---------- Verify ----------
+\subsection*{Verify physically possible}
+
+Deformed coordinates $y_i = x_i + u_i$:
+\[
+y_1 = 2x_1 - 2x_2, \qquad y_2 = 3x_1 + 3x_2, \qquad y_3 = 6x_3
+\]
+
+\[
+F = \begin{pmatrix} 2 & -2 & 0 \\ 3 & 3 & 0 \\ 0 & 0 & 6 \end{pmatrix}
+\]
+
+\[
+J = \det(F) = 6\bigl[(2)(3) - (-2)(3)\bigr] = 6(12) = 72
+\]
+
+Since $J = 72 > 0$ and the displacements are continuous (linear), the displacement is \textbf{physically possible}. \qed
+
+%---------- Strain Tensor ----------
+\subsection*{Determine the Green--Lagrange Strain Tensor}
+
+The displacement gradient is:
+\[
+\frac{\partial u_i}{\partial x_j} = \begin{pmatrix} 1 & -2 & 0 \\ 3 & 2 & 0 \\ 0 & 0 & 5 \end{pmatrix}
+\]
+
+The partial derivatives are:
+\begin{align*}
+&u_{1,1} = 1,\quad u_{1,2} = -2,\quad u_{1,3} = 0 \\
+&u_{2,1} = 3,\quad u_{2,2} = 2,\quad u_{2,3} = 0 \\
+&u_{3,1} = 0,\quad u_{3,2} = 0,\quad u_{3,3} = 5
+\end{align*}
+
+Using the component formula $E_{ij} = \dfrac{1}{2}\!\left(\dfrac{\partial u_i}{\partial x_j} + \dfrac{\partial u_j}{\partial x_i} + \displaystyle\sum_k \dfrac{\partial u_k}{\partial x_i}\dfrac{\partial u_k}{\partial x_j}\right)$:
+
+\bigskip
+\textbf{Diagonal components:}
+
+\begin{align*}
+E_{11} &= \tfrac{1}{2}\bigl(u_{1,1} + u_{1,1} + u_{1,1}^2 + u_{2,1}^2 + u_{3,1}^2\bigr)
+= \tfrac{1}{2}\bigl(1 + 1 + 1 + 9 + 0\bigr) = 6 \\[6pt]
+E_{22} &= \tfrac{1}{2}\bigl(u_{2,2} + u_{2,2} + u_{1,2}^2 + u_{2,2}^2 + u_{3,2}^2\bigr)
+= \tfrac{1}{2}\bigl(2 + 2 + 4 + 4 + 0\bigr) = 6 \\[6pt]
+E_{33} &= \tfrac{1}{2}\bigl(u_{3,3} + u_{3,3} + u_{1,3}^2 + u_{2,3}^2 + u_{3,3}^2\bigr)
+= \tfrac{1}{2}\bigl(5 + 5 + 0 + 0 + 25\bigr) = \tfrac{35}{2}
+\end{align*}
+
+\textbf{Off-diagonal components:}
+
+\begin{align*}
+E_{12} &= \tfrac{1}{2}\bigl(u_{1,2} + u_{2,1} + u_{1,1}\,u_{1,2} + u_{2,1}\,u_{2,2} + u_{3,1}\,u_{3,2}\bigr) \\
+&= \tfrac{1}{2}\bigl(-2 + 3 + (1)(-2) + (3)(2) + 0\bigr)
+= \tfrac{1}{2}(5) = \tfrac{5}{2} \\[6pt]
+E_{13} &= \tfrac{1}{2}\bigl(u_{1,3} + u_{3,1} + u_{1,1}\,u_{1,3} + u_{2,1}\,u_{2,3} + u_{3,1}\,u_{3,3}\bigr) \\
+&= \tfrac{1}{2}\bigl(0 + 0 + 0 + 0 + 0\bigr) = 0 \\[6pt]
+E_{23} &= \tfrac{1}{2}\bigl(u_{2,3} + u_{3,2} + u_{1,2}\,u_{1,3} + u_{2,2}\,u_{2,3} + u_{3,2}\,u_{3,3}\bigr) \\
+&= \tfrac{1}{2}\bigl(0 + 0 + 0 + 0 + 0\bigr) = 0
+\end{align*}
+
+\textbf{Strain tensor:}
+\[
+E = \begin{pmatrix} 6 & \frac{5}{2} & 0 \\[4pt] \frac{5}{2} & 6 & 0 \\[4pt] 0 & 0 & \frac{35}{2} \end{pmatrix}
+\]
+
+%---------- Principal Strains ----------
+\subsection*{Principal Strains}
+
+Since $E_{13} = E_{23} = 0$, the tensor is block-diagonal. One principal strain is immediately:
+\[
+M_F^{(3)} = \frac{35}{2} = 17.5
+\]
+
+For the $1$--$2$ block, solve $\det(E' - \lambda I) = 0$:
+\[
+\begin{vmatrix} 6 - \lambda & 5/2 \\ 5/2 & 6 - \lambda \end{vmatrix} = 0
+\implies (6 - \lambda)^2 - \frac{25}{4} = 0
+\]
+\[
+6 - \lambda = \pm\frac{5}{2}
+\implies \lambda_1 = \frac{17}{2} = 8.5,\qquad \lambda_2 = \frac{7}{2} = 3.5
+\]
+
+\textbf{Principal strains:}
+\[
+\boxed{M_F^{(1)} = \frac{17}{2} = 8.5,\qquad M_F^{(2)} = \frac{7}{2} = 3.5,\qquad M_F^{(3)} = \frac{35}{2} = 17.5}
+\]
+
+%---------- Principal Axes (Undeformed) ----------
+\subsection*{Principal Axes in the Undeformed Medium}
+
+These are the eigenvectors of $E$.
+
+\textbf{For $\lambda = 17/2$:}
+\[
+(6 - \tfrac{17}{2})\,v_1 + \tfrac{5}{2}\,v_2 = 0 \implies -\tfrac{5}{2}\,v_1 + \tfrac{5}{2}\,v_2 = 0 \implies v_1 = v_2
+\]
+\[
+\mathbf{N}^{(1)} = \frac{1}{\sqrt{2}}(1,\;1,\;0)
+\]
+
+\textbf{For $\lambda = 7/2$:}
+\[
+(6 - \tfrac{7}{2})\,v_1 + \tfrac{5}{2}\,v_2 = 0 \implies \tfrac{5}{2}\,v_1 + \tfrac{5}{2}\,v_2 = 0 \implies v_1 = -v_2
+\]
+\[
+\mathbf{N}^{(2)} = \frac{1}{\sqrt{2}}(1,\;-1,\;0)
+\]
+
+\textbf{For $\lambda = 35/2$:}
+\[
+\mathbf{N}^{(3)} = (0,\;0,\;1)
+\]
+
+%---------- Principal Axes (Deformed) ----------
+\subsection*{Principal Axes in the Deformed Medium}
+
+Map each eigenvector through $F$ and normalize: $\mathbf{n}^{(k)} = F\mathbf{N}^{(k)} / |F\mathbf{N}^{(k)}|$.
+
+\textbf{For $\mathbf{N}^{(1)} = \tfrac{1}{\sqrt{2}}(1,\,1,\,0)$:}
+\[
+F\begin{pmatrix}1\\1\\0\end{pmatrix} = \begin{pmatrix}2-2\\3+3\\0\end{pmatrix} = \begin{pmatrix}0\\6\\0\end{pmatrix}
+\implies \mathbf{n}^{(1)} = (0,\;1,\;0)
+\]
+
+\textbf{For $\mathbf{N}^{(2)} = \tfrac{1}{\sqrt{2}}(1,\,-1,\,0)$:}
+\[
+F\begin{pmatrix}1\\-1\\0\end{pmatrix} = \begin{pmatrix}2+2\\3-3\\0\end{pmatrix} = \begin{pmatrix}4\\0\\0\end{pmatrix}
+\implies \mathbf{n}^{(2)} = (1,\;0,\;0)
+\]
+
+\textbf{For $\mathbf{N}^{(3)} = (0,\,0,\,1)$:}
+\[
+F\begin{pmatrix}0\\0\\1\end{pmatrix} = \begin{pmatrix}0\\0\\6\end{pmatrix}
+\implies \mathbf{n}^{(3)} = (0,\;0,\;1)
+\]
+
+The principal axes in the deformed medium align with the coordinate axes.
+
+\newpage
+
+%==============================================================================
+% PROBLEM 3
+%==============================================================================
+\section*{Problem 3}
+
+\textbf{Given small strain components:}
+\[
+e_{11} = x_1^2, \quad e_{12} = x_1 x_2, \quad e_{13} = x_1 x_3, \quad e_{22} = x_2^2, \quad e_{23} = x_2 x_3, \quad e_{33} = x_3^2
+\]
+
+\textbf{Determine whether they are compatible.}
+
+\subsection*{Compatibility (Saint-Venant) Equations}
+
+For a strain field to be compatible, the six Saint-Venant compatibility equations must all be satisfied. It suffices to show one fails to prove incompatibility.
+
+\textbf{Check the first equation:}
+\[
+\frac{\partial^2 e_{11}}{\partial x_2^2} + \frac{\partial^2 e_{22}}{\partial x_1^2} = 2\frac{\partial^2 e_{12}}{\partial x_1\,\partial x_2}
+\]
+
+\textbf{Left-hand side:}
+\[
+\frac{\partial^2(x_1^2)}{\partial x_2^2} = 0, \qquad
+\frac{\partial^2(x_2^2)}{\partial x_1^2} = 0
+\qquad\implies\qquad \text{LHS} = 0
+\]
+
+\textbf{Right-hand side:}
+
+Take $e_{12} = x_1 x_2$ and differentiate twice:
+\[
+\frac{\partial(x_1 x_2)}{\partial x_1} = x_2, \qquad
+\frac{\partial(x_2)}{\partial x_2} = 1
+\qquad\implies\qquad \text{RHS} = 2(1) = 2
+\]
+
+Since $\text{LHS} = 0 \neq 2 = \text{RHS}$, the first compatibility equation is violated.
+
+\bigskip
+\textbf{For completeness, check a second equation:}
+\[
+\frac{\partial^2 e_{11}}{\partial x_3^2} + \frac{\partial^2 e_{33}}{\partial x_1^2} = 2\frac{\partial^2 e_{13}}{\partial x_1\,\partial x_3}
+\]
+
+LHS: $0 + 0 = 0$. \quad RHS: $2(1) = 2$. \quad Also fails.
+
+\bigskip
+The given strain components are \textbf{NOT compatible} in this region. No single-valued continuous displacement field can produce this strain field. \qed
+
+\end{document}

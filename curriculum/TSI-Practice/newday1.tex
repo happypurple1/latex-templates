@@ -1,0 +1,323 @@
+\documentclass[10pt]{article}
+\usepackage[letterpaper, margin=0.65in, top=0.6in, bottom=0.6in]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{tcolorbox}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{multicol}
+\usepackage{pifont}
+\usepackage{colortbl}
+\renewcommand{\familydefault}{\sfdefault}
+
+% ---- ALL BOXES: black-and-white, print-friendly ----
+\tcbset{
+  cheatbox/.style={colback=white, colframe=black, fonttitle=\bfseries, left=4pt, right=4pt, top=2pt, bottom=2pt, boxrule=0.7pt},
+  exbox/.style={colback=white, colframe=black, left=4pt, right=4pt, top=2pt, bottom=2pt, boxrule=0.4pt},
+  alertbox/.style={colback=white, colframe=black, left=4pt, right=4pt, top=2pt, bottom=2pt, boxrule=1pt},
+  dayheader/.style={colback=black, colframe=black, colupper=white, left=6pt, right=6pt, top=3pt, bottom=3pt, boxrule=0pt, sharp corners},
+  desmosbox/.style={colback=white, colframe=black, left=4pt, right=4pt, top=2pt, bottom=2pt, boxrule=0.4pt},
+  activitybox/.style={colback=white, colframe=black, boxrule=0.7pt, left=4pt, right=4pt, top=3pt, bottom=3pt},
+  problembox/.style={colback=white, colframe=black, boxrule=0.4pt, left=4pt, right=4pt, top=4pt, bottom=4pt},
+}
+
+% Headers/Footers
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{\footnotesize\textit{SAT Math Cheats \textbullet\ 530+ Target}}
+\cfoot{\footnotesize Page \thepage}
+\renewcommand{\headrulewidth}{0pt}
+
+% Custom commands
+\newcommand{\namedate}{%
+  \noindent\begin{tabularx}{\textwidth}{@{}X X@{}}
+  Name: \hrulefill & Date: \underline{\hspace{0.9in}} \; Period: \underline{\hspace{0.35in}}
+  \end{tabularx}
+  \vspace{0.03cm}
+}
+
+\newcommand{\sectiontitle}[1]{%
+  \vspace{0.12cm}
+  {\noindent\bfseries\normalsize #1\par}
+  \vspace{1pt}
+  {\noindent\rule{\linewidth}{0.7pt}\par}
+  \vspace{0.06cm}
+}
+
+\newcommand{\workspace}[1][1in]{%
+  \par\noindent\hspace{0.25in}{\scriptsize\textit{Work:}}
+  \vspace{#1}
+  \par\noindent\textcolor{gray!35}{\dotfill}
+  \vspace{0.03cm}
+}
+
+\newcommand{\workspacens}[1][1in]{%
+  \par\noindent\hspace{0.25in}{\scriptsize\textit{Work:}}
+  \vspace{#1}
+}
+
+\newcommand{\choices}[4]{%
+  \par\vspace{0.02cm}
+  \begin{tabular}{@{\hspace{0.35in}}l@{\hspace{0.45in}}l}
+  \textbf{A)} #1 & \textbf{B)} #2 \\[1pt]
+  \textbf{C)} #3 & \textbf{D)} #4
+  \end{tabular}
+  \par\vspace{0.02cm}
+}
+
+\newcommand{\prob}[2]{\par\vspace{0.08cm}\noindent\textbf{#1.}\quad #2}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+\begin{document}
+
+% ============================================================
+%  DAY 1 --- PAGE 1 of 2
+% ============================================================
+\begin{tcolorbox}[dayheader]
+{\Large\bfseries DAY 1: THE CHEATS} \hfill {\itshape You like to cheat? Good. Let's cheat BIG.}
+\end{tcolorbox}
+\vspace{0.02cm}
+\namedate
+
+\begin{tcolorbox}[alertbox]
+\textbf{REAL TALK:} The SAT doesn't give extra points for solving things the ``right'' way. You get points for the right \textbf{ANSWER}. Here are 4 legal cheats that get you answers when you're stuck.
+\end{tcolorbox}
+
+% ---- 4 CHEATS REFERENCE GRID ----
+\vspace{0.08cm}
+\begin{minipage}[t]{0.48\textwidth}
+\begin{tcolorbox}[cheatbox, title={CHEAT \#1: Plug In Your Own Numbers}]
+{\small \textbf{When:} Answers have \textbf{variables}.\\
+Pick a number $\rightarrow$ plug in $\rightarrow$ test each choice.}
+\end{tcolorbox}
+\vspace{0.08cm}
+\begin{tcolorbox}[cheatbox, title={CHEAT \#3: Eliminate \& Skip}]
+{\small \textbf{30-sec rule:} Can't start? \textbf{Skip it.}\\
+Cross out 1--2 wrong answers, then guess. No penalty. 4$\rightarrow$2 = double your odds.}
+\end{tcolorbox}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\begin{tcolorbox}[cheatbox, title={CHEAT \#2: Back-Solve from Answers}]
+{\small \textbf{When:} Answers are \textbf{numbers}.\\
+Plug answers INTO the problem. Start with B or C.}
+\end{tcolorbox}
+\vspace{0.08cm}
+\begin{tcolorbox}[cheatbox, title={CHEAT \#4: Literal Equations}]
+{\small \textbf{When:} Rearranging formulas with \textbf{lots of variables}. Pick numbers for everything except what you're solving for. Test choices.}
+\end{tcolorbox}
+\end{minipage}
+
+% ---- WORKED EXAMPLES ----
+\sectiontitle{Worked Examples --- Watch These, Then Practice Below}
+
+\begin{tcolorbox}[exbox]
+\textbf{Cheat \#1:} Coaches:athletes = 1:26. If $x$ coaches, which gives \# athletes? \; A) $x/26$ \; B) $26x$ \; C) $x+26$ \; D) $26/x$\\[1pt]
+\textbf{Pick} $x = 2 \rightarrow$ should be 52. \quad B) $26(2) = 52$ \checkmark \quad \textbf{Answer: B}
+\end{tcolorbox}
+\vspace{0.04cm}
+\begin{tcolorbox}[exbox]
+\textbf{Cheat \#4:} $A = P(1+rt)$. Solve for $P$. \;\; A) $A - 1 - rt$ \;\; B) $\frac{A}{1+rt}$ \;\; C) $A(1+rt)$ \;\; D) $A - rt$\\[1pt]
+\textbf{Pick} $P=100$, $r=0.05$, $t=2$. Then $A = 100(1.1) = 110$. Which gives $P=100$ back? \; B) $\frac{110}{1.1} = 100$ \checkmark \quad \textbf{Answer: B}
+\end{tcolorbox}
+
+% ---- PRACTICE ----
+\sectiontitle{Your Turn --- Use the Cheats}
+
+\prob{1}{\textit{(Cheat \#1)} A vet recommends a rabbit eat 25 calories per pound of body weight, plus 11 extra calories daily. If the rabbit weighs $x$ pounds, which gives total daily calories $c$?}
+\choices{$c = 25x$}{$c = 36x$}{$c = 11x + 25$}{$c = 25x + 11$}
+\workspace[0.65in]
+
+\prob{2}{\textit{(Cheat \#2)} A customer buys 10 items. Cupcakes \$2 each, cookies \$1.50 each. Total: \$17. How many cupcakes?}
+\choices{3}{4}{6}{7}
+\workspace[0.7in]
+
+\prob{3}{\textit{(Cheat \#3)} Snowstorm: min rate 0.6 in/hr, max 1.8 in/hr. Which inequality holds for all rates $s$?}
+\choices{$s \geq 2.4$}{$s \geq 1.8$}{$0 \leq s \leq 0.6$}{$0.6 \leq s \leq 1.8$}
+
+{\small\hspace{0.25in} Which choices can you eliminate FIRST? \underline{\hspace{0.4in}} and \underline{\hspace{0.4in}} \; Why? \underline{\hspace{2.5in}}}
+\workspacens[0.5in]
+
+% ============================================================
+%  DAY 1 --- PAGE 2 of 2
+% ============================================================
+\newpage
+
+\prob{4}{\textit{(Cheat \#4)} $V = \dfrac{1}{3}\pi r^2 h$. Which equation gives $h$ in terms of $V$ and $r$?}
+\choices{$h = \dfrac{3V}{\pi r^2}$}{$h = \dfrac{V}{3\pi r^2}$}{$h = 3V\pi r^2$}{$h = \dfrac{V\pi r^2}{3}$}
+
+{\small\hspace{0.25in} I picked: $r =$ \underline{\hspace{0.35in}}, $h =$ \underline{\hspace{0.35in}}, so $V =$ \underline{\hspace{0.5in}}. Tested choice \underline{\hspace{0.2in}}: \underline{\hspace{1.5in}}}
+\workspace[0.8in]
+
+\prob{5}{\textit{(Cheat \#4)} $C = \dfrac{5}{9}(F - 32)$ converts Fahrenheit to Celsius. Which gives $F$ in terms of $C$?}
+\choices{$F = \dfrac{9}{5}C + 32$}{$F = \dfrac{5}{9}C + 32$}{$F = \dfrac{9C}{5} - 32$}{$F = \dfrac{(C+32) \cdot 9}{5}$}
+
+{\small\hspace{0.25in} I picked: $F =$ \underline{\hspace{0.35in}}, so $C =$ \underline{\hspace{0.5in}}. Tested choice \underline{\hspace{0.2in}}: \underline{\hspace{1.5in}}}
+\workspace[0.8in]
+
+\begin{tcolorbox}[desmosbox]
+\textbf{DESMOS TIP:} After picking numbers, type each answer choice into Desmos to check. Faster than hand-calculating!
+\end{tcolorbox}
+
+\vfill
+
+% ============================================================
+%  DAY 1 ACTIVITY
+% ============================================================
+\newpage
+\sectiontitle{DAY 1 ACTIVITY: ``Cheat Check''}
+
+\begin{tcolorbox}[activitybox]
+\textbf{Part A --- Error Analysis (partners, 8 min):} Each problem was ``solved'' using a cheat, but \textbf{every one has a mistake}. Circle the error. Write the correct answer.
+\end{tcolorbox}
+\vspace{0.06cm}
+
+\begin{minipage}[t]{0.48\textwidth}
+\begin{tcolorbox}[problembox]
+\textbf{1.} \textit{(Cheat \#1)}\\[1pt]
+Store marks up price $p$ by 40\%.\\
+Student picked $p = 100$.\\
+Step 1: 40\% of 100 = 40\\
+Step 2: Retail price = \$40\\
+Step 3: Chose A) $0.40p$\\[2pt]
+Error at Step: \underline{\hspace{0.4in}}\\
+Correct answer: \underline{\hspace{0.6in}}\\
+Why:\vspace{0.35in}
+\end{tcolorbox}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\begin{tcolorbox}[problembox]
+\textbf{2.} \textit{(Cheat \#2)}\\[1pt]
+10 items: cupcakes \$2, cookies \$1.50.\\
+Total = \$17. Tried C) 6 cupcakes:\\
+Step 1: 6 cupcakes = \$12\\
+Step 2: 6 cookies left = \$9\\
+Step 3: \$12 + \$9 = \$21 \ding{55}\\[2pt]
+Error at Step: \underline{\hspace{0.4in}}\\
+Correct \# cupcakes: \underline{\hspace{0.4in}}\\
+Why:\vspace{0.35in}
+\end{tcolorbox}
+\end{minipage}
+
+\vspace{0.12cm}
+
+\begin{minipage}[t]{0.48\textwidth}
+\begin{tcolorbox}[problembox]
+\textbf{3.} \textit{(Cheat \#4)}\\[1pt]
+$C = \frac{5}{9}(F-32)$. Solve for $F$.\\
+Picked $F = 212$, got $C = 100$.\\
+Test A) $F = \frac{9}{5}C + 32$\\
+$\;\;\; = \frac{9}{5}(100) + 32 = 45 + 32 = 77$ \ding{55}\\
+``A doesn't work!''\\[2pt]
+Error: \underline{\hspace{1.2in}}\\
+Correct answer: \underline{\hspace{0.6in}}
+\vspace{0.2in}
+\end{tcolorbox}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\begin{tcolorbox}[problembox]
+\textbf{4.} \textit{(Cheat \#3)}\\[1pt]
+$x + y = 1440$. Daylight $x = 670$.\\
+Find non-daylight $y$.\\
+A) 670 \;\; B) 770 \;\; C) 1,373 \;\; D) 1,440\\[2pt]
+Student eliminated D (too big).\\
+Then guessed A) 670.\\[2pt]
+What \textbf{else} should they eliminate?\\
+\underline{\hspace{1.6in}}\\
+Correct answer: \underline{\hspace{0.6in}}\\
+Work:\vspace{0.2in}
+\end{tcolorbox}
+\end{minipage}
+
+\vspace{0.15cm}
+\noindent\rule{\linewidth}{0.8pt}
+\vspace{0.08cm}
+
+\begin{tcolorbox}[activitybox]
+\textbf{Part B --- On Your Own (7 min):} Solve using \textbf{Cheat \#4}. Write the numbers you picked.
+\end{tcolorbox}
+\vspace{0.04cm}
+
+\prob{5}{$S = 4\pi r^2$ gives the surface area of a sphere. Which equation gives $r$ in terms of $S$?}
+\choices{$r = \dfrac{S}{4\pi}$}{$r = \sqrt{\dfrac{S}{4\pi}}$}{$r = \dfrac{4\pi}{S}$}{$r = \dfrac{S}{2\pi}$}
+
+{\scriptsize\hspace{0.25in} Picked $r =$ \underline{\hspace{0.3in}}, so $S =$ \underline{\hspace{0.4in}}. Tested choice \underline{\hspace{0.15in}}: \underline{\hspace{1.3in}}}
+\workspace[0.5in]
+
+\prob{6}{$d = rt$ gives distance. Which gives $t$ in terms of $d$ and $r$?}
+\choices{$t = dr$}{$t = d - r$}{$t = \dfrac{r}{d}$}{$t = \dfrac{d}{r}$}
+
+{\scriptsize\hspace{0.25in} Picked $r =$ \underline{\hspace{0.3in}}, $t =$ \underline{\hspace{0.3in}}, so $d =$ \underline{\hspace{0.4in}}. Tested choice \underline{\hspace{0.15in}}: \underline{\hspace{1.1in}}}
+\workspace[0.5in]
+
+\prob{7}{$A = \dfrac{1}{2}(b_1 + b_2)h$ gives the area of a trapezoid. Which gives $h$?}
+\choices{$h = \dfrac{2A}{b_1 + b_2}$}{$h = \dfrac{A}{2(b_1 + b_2)}$}{$h = 2A(b_1 + b_2)$}{$h = \dfrac{A(b_1 + b_2)}{2}$}
+
+{\scriptsize\hspace{0.25in} Picked $b_1 =$ \underline{\hspace{0.25in}}, $b_2 =$ \underline{\hspace{0.25in}}, $h =$ \underline{\hspace{0.25in}}, so $A =$ \underline{\hspace{0.35in}}. Tested choice \underline{\hspace{0.15in}}: \underline{\hspace{0.7in}}}
+\workspacens[0.5in]
+
+
+% ============================================================
+%  ANSWER KEY
+% ============================================================
+\newpage
+\begin{center}
+{\Large\bfseries ANSWER KEY --- DAY 1 --- TEACHER COPY}
+\end{center}
+\vspace{0.08cm}
+
+\sectiontitle{Guided Practice (work these with students)}
+
+\begin{enumerate}[leftmargin=0.35in, itemsep=2pt]
+\item \textbf{D) $c = 25x + 11$} --- Pick $x = 2$ lbs. $25(2) + 11 = 61$. A) 50 \ding{55} \; B) 72 \ding{55} \; C) 47 \ding{55} \; D) 61 \checkmark
+\item \textbf{B) 4 cupcakes} --- Try B: 4 cupcakes = \$8, 6 cookies = \$9, total = \$17. \checkmark
+\item \textbf{D) $0.6 \leq s \leq 1.8$} --- Eliminate A (2.4 $>$ max), B (excludes rates below 1.8), C (excludes rates above 0.6).
+\item \textbf{A) $h = 3V/(\pi r^2)$} --- Pick $r=3$, $h=2$: $V = \frac{1}{3}\pi(9)(2) = 6\pi$. Test A: $\frac{3(6\pi)}{\pi(9)} = 2$. \checkmark
+\item \textbf{A) $F = \frac{9}{5}C + 32$} --- Pick $F=212$: $C=100$. Test A: $\frac{9}{5}(100)+32 = 180+32 = 212$. \checkmark
+\end{enumerate}
+
+\sectiontitle{Activity Part A --- Error Analysis}
+
+\begin{enumerate}[leftmargin=0.35in, itemsep=2pt]
+\item \textbf{Error at Step 2.} Retail = wholesale + markup = $\$100 + \$40 = \$140$, not just \$40. Answer: C) $1.40p$.
+\item \textbf{Error at Step 2.} 10 total $-$ 6 cupcakes = 4 cookies, not 6. Try B) 4 cupcakes: $\$8 + 6(\$1.50) = \$17$. \checkmark
+\item \textbf{Error: $\frac{9}{5} \times 100 = 180$, not 45.} Student computed the fraction wrong. $180 + 32 = 212$ \checkmark. Answer: A.
+\item Eliminate \textbf{A} ($670+670=1340 \neq 1440$) and \textbf{C} ($670+1373=2043 \neq 1440$). Only B left. Answer: B) 770.
+\end{enumerate}
+
+\sectiontitle{Activity Part B --- Independent Literal Equations}
+
+\begin{enumerate}[leftmargin=0.35in, itemsep=2pt, start=5]
+\item \textbf{B) $r = \sqrt{S/(4\pi)}$} --- Pick $r=3$: $S = 36\pi$. Test B: $\sqrt{36\pi/(4\pi)} = \sqrt{9} = 3$. \checkmark \\ \textit{Common trap: A gives $r^2$, not $r$. Students forget the square root.}
+\item \textbf{D) $t = d/r$} --- Pick $r=60$, $t=2$: $d=120$. Test D: $120/60=2$. \checkmark \\ \textit{Easiest one---builds confidence.}
+\item \textbf{A) $h = 2A/(b_1+b_2)$} --- Pick $b_1=4$, $b_2=6$, $h=5$: $A=25$. Test A: $\frac{2(25)}{10}=5$. \checkmark \\ \textit{Common trap: B confuses $\times 2$ vs.\ $\div 2$.}
+\end{enumerate}
+
+\vspace{0.2cm}
+\sectiontitle{Pacing Guide --- Day 1 (50 min)}
+
+\textbf{0--3 min:} Hook. ``You guys like to cheat? Good. Today I'm teaching you 4 legal cheats for the SAT.''
+
+\textbf{3--10 min:} Walk through the cheat grid at the top. Quick overview of all 4. Then work \textbf{Example 1} (Cheat \#1: coaches) on the board. Then work \textbf{\#1} (rabbit calories) together.
+
+\textbf{10--16 min:} Cheat \#2. Work \textbf{\#2} (cupcakes) together. Try C first (fails), then B (works). Show the process.
+
+\textbf{16--22 min:} Cheat \#3. On \textbf{\#3} (snowstorm), force students to cross out 2 choices BEFORE solving. Ask: ``Which are obviously wrong?''
+
+\textbf{22--34 min:} Cheat \#4. \textbf{Spend the most time here---highest payoff.} Walk through \textbf{Example 2} ($A=P(1+rt)$) slowly. Then work \textbf{\#4} (cone) together. Then \textbf{\#5} (Fahrenheit)---give 2 min to try, then show.
+
+\textbf{34--36 min:} Transition to activity.
+
+\textbf{36--44 min:} \textbf{Part A} (partners). Walk the room. Listen for arguments---that's the learning.
+
+\textbf{44--50 min:} \textbf{Part B} (independent). Watch for \#5 square root trap. Quick answer check if time.
+
+\textit{Short on time?} Cut Part B to \#5--6 only. Assign \#7 as homework.
+
+\end{document}

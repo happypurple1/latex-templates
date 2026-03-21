@@ -1,0 +1,319 @@
+\documentclass[handout]{beamer}
+
+% ===== PACKAGES =====
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tikz}
+
+% ===== CUSTOM SANDIES COLORS =====
+\definecolor{SandiesGold}{HTML}{CBA24A}
+\definecolor{SandiesBlack}{HTML}{000000}
+\definecolor{SandiesWhite}{HTML}{FFFFFF}
+\definecolor{SandiesGoldLight}{HTML}{E8D5A3}  % Lighter gold for backgrounds
+\definecolor{SandiesGoldDark}{HTML}{9A7A38}   % Darker gold for accents
+
+% ===== APPLY COLORS TO THEME =====
+\usetheme{Madrid}
+
+% Title page
+\setbeamercolor{title}{fg=SandiesWhite}
+\setbeamercolor{subtitle}{fg=SandiesWhite}
+\setbeamercolor{author}{fg=SandiesWhite}
+\setbeamercolor{institute}{fg=SandiesGoldLight}
+\setbeamercolor{date}{fg=SandiesGoldLight}
+\setbeamercolor{title page}{bg=SandiesBlack}
+
+% Frame titles
+\setbeamercolor{frametitle}{fg=SandiesWhite, bg=SandiesBlack}
+\setbeamercolor{framesubtitle}{fg=SandiesGold}
+
+% Header/footer
+\setbeamercolor{section in head/foot}{fg=SandiesWhite, bg=SandiesBlack}
+\setbeamercolor{subsection in head/foot}{fg=SandiesBlack, bg=SandiesGold}
+\setbeamercolor{author in head/foot}{fg=SandiesWhite, bg=SandiesBlack}
+\setbeamercolor{title in head/foot}{fg=SandiesBlack, bg=SandiesGold}
+\setbeamercolor{date in head/foot}{fg=SandiesWhite, bg=SandiesBlack}
+
+% Structure elements
+\setbeamercolor{structure}{fg=SandiesGold}
+\setbeamercolor{normal text}{fg=SandiesBlack}
+\setbeamercolor{alerted text}{fg=SandiesGoldDark}
+\setbeamercolor{example text}{fg=SandiesBlack}
+
+% Blocks
+\setbeamercolor{block title}{fg=SandiesWhite, bg=SandiesBlack}
+\setbeamercolor{block body}{fg=SandiesBlack, bg=SandiesGoldLight}
+\setbeamercolor{block title alerted}{fg=SandiesWhite, bg=SandiesGoldDark}
+\setbeamercolor{block body alerted}{fg=SandiesBlack, bg=SandiesGoldLight}
+\setbeamercolor{block title example}{fg=SandiesWhite, bg=SandiesGold}
+\setbeamercolor{block body example}{fg=SandiesBlack, bg=SandiesGoldLight}
+
+% Items/bullets
+\setbeamercolor{item}{fg=SandiesGold}
+\setbeamercolor{subitem}{fg=SandiesGoldDark}
+\setbeamercolor{itemize item}{fg=SandiesGold}
+\setbeamercolor{enumerate item}{fg=SandiesGold}
+
+% Navigation
+\setbeamercolor{navigation symbols}{fg=SandiesGold}
+\setbeamercolor{navigation symbols dimmed}{fg=SandiesGoldLight}
+
+% ===== FONTS (optional - makes it bolder) =====
+\setbeamerfont{frametitle}{series=\bfseries}
+\setbeamerfont{title}{series=\bfseries}
+
+% ===== TITLE INFO =====
+\title{Rational Expressions}
+\subtitle{Unit 8.1: Main Points\\I can simplify, multiply, and divide rational expressions by factoring and canceling common factors.}
+\author{Ms. Goforth}
+\institute{Amarillo High School}
+\date{Algebra 2 \textbullet{} 2026}
+
+% Logo on all slides (except title)
+\logo{\includegraphics[height=0.8cm]{LOGO_Amarillo-ISD-2.png}}
+
+% ===== DOCUMENT =====
+\begin{document}
+
+% ===== TITLE SLIDE =====
+% --------------------------------------------------
+% TITLE SLIDE
+% --------------------------------------------------
+{
+\setbeamercolor{background canvas}{bg=SandiesBlack}
+\logo{}  % Hide automatic logo on title slide
+\begin{frame}
+    \begin{center}
+        % White circle behind the logo so it's visible on black background
+        \begin{tikzpicture}
+            \fill[white] (0,0) circle (1.4cm);
+            \node at (0,0) {\includegraphics[height=2.5cm]{Amarillo-Sandies-large.png}};
+        \end{tikzpicture}
+    \end{center}
+    \vspace{-0.5em}
+    \titlepage
+\end{frame}
+}
+
+% ===== VOCABULARY SLIDE 1 =====
+\begin{frame}{Key Vocabulary}
+
+\begin{description}
+\item[Rational Expression] A fraction with polynomials in the numerator and/or denominator
+$$\frac{x+3}{x-2}$$
+
+\vspace{0.1in}
+
+\item[Factor] A number or expression that divides evenly into another
+$$12 = 2 \times 2 \times 3$$
+
+\vspace{0.1in}
+
+\item[Simplify] Reduce to lowest terms by canceling common factors
+$$\frac{6}{8} = \frac{3}{4}$$
+\end{description}
+
+\end{frame}
+
+% ===== VOCABULARY SLIDE 2 =====
+\begin{frame}{Key Vocabulary (continued)}
+
+\begin{description}
+\item[Undefined] When the denominator equals zero
+$$\frac{5}{0} = \text{undefined}$$
+
+\vspace{0.1in}
+
+\item[Excluded Value] A value that makes the denominator zero
+$$\frac{x}{x-3} \quad \Rightarrow \quad x \neq 3$$
+
+\vspace{0.1in}
+
+\item[Reciprocal] The ``flipped'' fraction
+$$\text{Reciprocal of } \frac{3}{4} \text{ is } \frac{4}{3}$$
+\end{description}
+
+\end{frame}
+
+% ===== SIMPLIFYING SLIDE =====
+\begin{frame}{Simplifying Fractions}
+
+\begin{alertblock}{Key Idea}
+Cancel common \textbf{factors} (not terms!) because $\dfrac{a}{a} = 1$
+\end{alertblock}
+
+\vspace{0.15in}
+
+\textbf{Example:} Simplify $\dfrac{6}{8}$
+
+\begin{align*}
+\frac{6}{8} &= \frac{2 \times 3}{2 \times 4} \\[8pt]
+&= \frac{\cancel{2} \times 3}{\cancel{2} \times 4} \\[8pt]
+&= \frac{3}{4}
+\end{align*}
+
+\end{frame}
+
+% ===== MULTIPLYING SLIDE =====
+\begin{frame}{Multiplying Fractions}
+
+\begin{alertblock}{Key Idea}
+Multiply straight across, then simplify (or cancel first!)
+\end{alertblock}
+
+\vspace{0.15in}
+
+\textbf{Example:} Multiply $\dfrac{3}{4} \times \dfrac{2}{9}$
+
+\begin{align*}
+\frac{3}{4} \times \frac{2}{9} &= \frac{3 \times 2}{4 \times 9} = \frac{6}{36} = \frac{1}{6}
+\end{align*}
+
+\vspace{0.1in}
+
+\textbf{Or cancel first:}
+$$\frac{\cancel{3}^1}{\cancel{4}^2} \times \frac{\cancel{2}^1}{\cancel{9}^3} = \frac{1}{2} \times \frac{1}{3} = \frac{1}{6}$$
+
+\end{frame}
+
+% ===== DIVIDING SLIDE =====
+\begin{frame}{Dividing Fractions}
+
+\begin{alertblock}{Key Idea}
+\textbf{Keep, Change, Flip} -- then multiply!
+\end{alertblock}
+
+\vspace{0.15in}
+
+\textbf{Example:} Divide $\dfrac{3}{4} \div \dfrac{2}{5}$
+
+\begin{align*}
+\frac{3}{4} \div \frac{2}{5} &= \frac{3}{4} \times \frac{5}{2} \\[10pt]
+&= \frac{15}{8}
+\end{align*}
+
+\end{frame}
+
+% ===== VARIABLES SLIDE =====
+\begin{frame}{Adding Variables (Monomials)}
+
+\begin{alertblock}{Key Idea}
+Same rules -- just include variables when you cancel!
+\end{alertblock}
+
+\vspace{0.15in}
+
+\textbf{Examples:}
+
+\begin{columns}
+\column{0.3\textwidth}
+$$\frac{6x}{3} = 2x$$
+
+\column{0.35\textwidth}
+$$\frac{4x^2}{2x} = 2x$$
+
+\column{0.35\textwidth}
+$$\frac{15x^3}{5x^2} = 3x$$
+\end{columns}
+
+\vspace{0.2in}
+
+\textbf{Excluded Values:} Set denominator $= 0$ and solve
+
+$$\frac{5}{x-3} \quad \Rightarrow \quad x - 3 = 0 \quad \Rightarrow \quad x \neq 3$$
+
+\end{frame}
+
+% ===== FACTORED EXPRESSIONS SLIDE =====
+\begin{frame}{Already-Factored Rational Expressions}
+
+\begin{alertblock}{Key Idea}
+Look for matching factors in numerator and denominator -- then cancel!
+\end{alertblock}
+
+\vspace{0.1in}
+
+\textbf{Example:} Simplify $\dfrac{(x+2)(x-3)}{(x+2)(x+5)}$
+
+\vspace{0.1in}
+
+\textbf{Step 1:} Find excluded values FIRST
+$$x + 2 = 0 \Rightarrow x = -2 \qquad x + 5 = 0 \Rightarrow x = -5$$
+
+\textbf{Step 2:} Cancel common factors
+$$\frac{\cancel{(x+2)}(x-3)}{\cancel{(x+2)}(x+5)} = \frac{x-3}{x+5}$$
+
+\textbf{Answer:} $\dfrac{x-3}{x+5}$, \quad $x \neq -2, -5$
+
+\end{frame}
+
+% ===== MULTIPLY FACTORED SLIDE =====
+\begin{frame}{Multiplying Factored Expressions}
+
+\textbf{Example:} $\dfrac{x+1}{x-2} \times \dfrac{x-2}{x+4}$
+
+\vspace{0.15in}
+
+\textbf{Step 1:} Multiply across
+$$= \frac{(x+1)(x-2)}{(x-2)(x+4)}$$
+
+\textbf{Step 2:} Cancel $(x-2)$
+$$= \frac{(x+1)\cancel{(x-2)}}{\cancel{(x-2)}(x+4)} = \frac{x+1}{x+4}$$
+
+\textbf{Step 3:} State excluded values
+
+\vspace{0.1in}
+
+\textbf{Answer:} $\dfrac{x+1}{x+4}$, \quad $x \neq 2, -4$
+
+\end{frame}
+
+% ===== DIVIDE FACTORED SLIDE =====
+\begin{frame}{Dividing Factored Expressions}
+
+\textbf{Example:} $\dfrac{x+3}{x-4} \div \dfrac{x+3}{x+1}$
+
+\vspace{0.1in}
+
+\textbf{Step 1:} Keep, Change, Flip
+$$= \frac{x+3}{x-4} \times \frac{x+1}{x+3}$$
+
+\textbf{Step 2:} Multiply and cancel
+$$= \frac{\cancel{(x+3)}(x+1)}{(x-4)\cancel{(x+3)}} = \frac{x+1}{x-4}$$
+
+\textbf{Step 3:} State excluded values
+
+\vspace{0.1in}
+
+\textbf{Answer:} $\dfrac{x+1}{x-4}$, \quad $x \neq 4, -3, -1$
+
+\end{frame}
+
+% ===== SUMMARY SLIDE =====
+\begin{frame}{Key Takeaways}
+
+\begin{enumerate}
+\item \textbf{Simplifying} = cancel common FACTORS (not terms!)
+
+\vspace{0.15in}
+
+\item \textbf{Multiplying} = multiply across, then cancel
+
+\vspace{0.15in}
+
+\item \textbf{Dividing} = Keep, Change, Flip, then multiply
+
+\vspace{0.15in}
+
+\item \textbf{ALWAYS} find excluded values BEFORE canceling
+
+\vspace{0.15in}
+
+\item \textbf{Tomorrow:} We'll learn to FACTOR first, then apply these steps!
+\end{enumerate}
+
+\end{frame}
+
+\end{document}

@@ -1,0 +1,149 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.5in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{array}
+\usepackage{colortbl}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage{helvet}
+\usepackage{multicol}
+\usepackage{wrapfig}
+\renewcommand{\familydefault}{\sfdefault}
+% Define colors
+\definecolor{lightblue}{RGB}{230,243,255}
+\definecolor{lightyellow}{RGB}{255,242,204}
+\definecolor{lightgreen}{RGB}{226,239,218}
+\definecolor{lightgray}{RGB}{240,240,240}
+\definecolor{lightpurple}{RGB}{230,220,240}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+
+\newcommand{\cuberoot}[1]{\sqrt[3]{#1}}
+
+\begin{document}
+{\LARGE \textbf{Algebra 2 (Advanced)}}
+
+{\Large \textbf{Unit 6: Solving Cube Root Equations}}
+
+\medskip
+Day 1: Multi-Step \& Polynomial Equations \hfill Name: \underline{\hspace{2.5in}}\\
+\textit{I can solve complex cube root equations and equations leading to polynomials.}
+
+\bigskip
+\begin{tcolorbox}[colback=lightyellow, colframe=black, title={\textbf{Key Concepts}}]
+\begin{itemize}[leftmargin=*]
+\item Cube roots can output \textbf{any real number} — no extraneous solutions!
+\item $\cuberoot{x} = x^{\frac{1}{3}}$ — same thing, different notation
+\item When both sides have cube roots with polynomials inside, cubing creates a polynomial equation
+\end{itemize}
+\end{tcolorbox}
+
+\bigskip
+{\large \textbf{Part 1: Multi-Step Cube Root Equations}}
+
+\textit{Isolate the radical, then cube both sides.}
+
+\begin{multicols}{2}
+\textbf{1.} $4\cuberoot{x + 2} - 3 = 9$
+
+\vspace{1.1in}
+
+\textbf{2.} $5\cuberoot{2x - 1} + 7 = 22$
+
+\vspace{1.1in}
+
+\textbf{3.} $3(x + 5)^{\frac{1}{3}} - 4 = 8$
+
+\vspace{1.1in}
+
+\textbf{4.} $2(3x - 2)^{\frac{1}{3}} + 5 = 9$
+
+\vspace{1.1in}
+
+\textbf{5.} $\dfrac{1}{2}\cuberoot{4x + 4} + 1 = 3$
+
+\vspace{1.1in}
+
+\textbf{6.} $3\cuberoot{x + 29} - 7 = 5$
+
+\vspace{1.1in}
+\end{multicols}
+
+\vspace{0.3in}
+
+{\large \textbf{Part 2: Cube Roots on Both Sides}}
+
+\textit{Get coefficients to match (or equal 1), then cube both sides.}
+
+\begin{multicols}{2}
+\textbf{7.} $2\cuberoot{x + 5} = 4\cuberoot{x - 1}$
+
+\vspace{1.3in}
+
+\textbf{8.} $2\cuberoot{x - 1} = \cuberoot{7x + 1}$
+
+\vspace{1.3in}
+\end{multicols}
+
+\newpage
+
+{\large \textbf{Part 3: Cube Root = Cube Root (Polynomial)}}
+
+\textit{Cube both sides, then solve the resulting polynomial equation by factoring.}
+
+\begin{tcolorbox}[colback=lightpurple, colframe=purple!50!black]
+\textbf{Strategy:} When you have $\cuberoot{\text{polynomial}} = \cuberoot{\text{polynomial}}$, cube both sides to get a polynomial equation. Then move everything to one side and factor.
+\end{tcolorbox}
+
+\medskip
+
+\begin{multicols}{2}
+\textbf{9.} $(3x^3 + 3x^2 - 4x)^{\frac{1}{3}} = \cuberoot{x^2 + x}$
+
+\vspace{2in}
+
+\textbf{10.} $\cuberoot{2x^3 - x^2} = (x^2 + 2x)^{\frac{1}{3}}$
+
+\vspace{2in}
+
+\textbf{11.} $\cuberoot{x^3 + 4x^2 + 3x} = \cuberoot{2x^2 + 6x}$
+
+\vspace{2in}
+
+\textbf{12.} $(4x^3 - x)^{\frac{1}{3}} = \cuberoot{3x^2}$
+
+\vspace{2in}
+\end{multicols}
+
+\vspace{0.2in}
+
+\hrule
+
+\vspace{0.15in}
+
+{\large \textbf{Part 4: Cube Root = Variable Expression}}
+
+\textit{Cube both sides to create a polynomial, then factor or test integers.}
+
+\begin{tcolorbox}[colback=lightgreen, colframe=black]
+\textbf{Example:} $\cuberoot{x} = x$ \quad Cube both sides: $x = x^3$ \quad Rearrange: $x^3 - x = 0$ \quad Factor: $x(x^2 - 1) = x(x-1)(x+1) = 0$
+
+Solutions: $x = 0, 1, -1$ \quad \textit{(Check all three work in original equation!)}
+\end{tcolorbox}
+
+\medskip
+
+\begin{multicols}{2}
+\textbf{13.} $\cuberoot{4x} = x$
+
+\vspace{1.8in}
+
+\textbf{14.} $\cuberoot{x + 6} = x$
+
+\vspace{1.8in}
+\end{multicols}
+
+\end{document}

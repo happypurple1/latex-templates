@@ -1,0 +1,298 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{enumitem}
+
+\definecolor{headblue}{HTML}{1B3A5C}
+\definecolor{secblue}{HTML}{2E5984}
+\definecolor{fillgray}{HTML}{E8E8E8}
+
+\titleformat{\section}{\Large\bfseries\color{headblue}}{}{0em}{}
+\titleformat{\subsection}{\large\bfseries\color{secblue}}{}{0em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{gray} Problem 2 --- BC Walkthrough Worksheet}
+\fancyfoot[C]{\small\color{gray} Page \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+% Blank line for student to fill in
+\newcommand{\blankline}{\par\vspace{8pt}\noindent\colorbox{fillgray}{\makebox[\linewidth-2\fboxsep][l]{\phantom{Xy}}}\vspace{8pt}}
+\newcommand{\bigblank}{\par\vspace{8pt}\noindent\colorbox{fillgray}{\makebox[\linewidth-2\fboxsep][l]{\rule{0pt}{24pt}}}\vspace{8pt}}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries\color{headblue} Problem 2 --- Walkthrough Worksheet}\\[8pt]
+{\Large\color{secblue} Two-Layer Gravity Waves: Boundary Condition Derivation}\\[6pt]
+{\normalsize Work through each step by hand. Answers are at the end.}
+\end{center}
+
+\vspace{0.3cm}
+
+% ================================================================
+\section{Review: Single-Layer Deep Water ($z < 0$, free surface at $z = 0$)}
+% ================================================================
+
+\textbf{Guess:} $\phi = ae^{kz}\cos(kx - \omega t)$. \quad Satisfies $\nabla^2\phi = 0$ because $(-k^2 + k^2) = 0$. \checkmark
+
+\textbf{BC 1 (kinematic):} Fluid on the surface stays on it.
+\begin{equation}
+\frac{\partial\phi}{\partial z}\bigg|_{z=0} = \frac{\partial\zeta}{\partial t}
+\tag{K}
+\end{equation}
+
+Compute $\partial\phi/\partial z|_{z=0}$:
+\begin{equation}
+\frac{\partial\phi}{\partial z}\bigg|_{z=0} = ak\cos(kx - \omega t)
+\end{equation}
+
+Integrate to get $\zeta$:
+\begin{equation}
+\zeta = \frac{-ak}{\omega}\sin(kx - \omega t)
+\tag{K result}
+\end{equation}
+
+\textbf{BC 2 (dynamic):} Pressure at surface equals atmospheric (zero).
+\begin{equation}
+\frac{\partial\phi}{\partial t}\bigg|_{z=0} + g\zeta = 0
+\tag{D}
+\end{equation}
+
+Compute $\partial\phi/\partial t|_{z=0}$:
+\begin{equation}
+\frac{\partial\phi}{\partial t}\bigg|_{z=0} = a\omega\sin(kx - \omega t)
+\end{equation}
+
+Solve for $\zeta$:
+\begin{equation}
+\zeta = \frac{-a\omega}{g}\sin(kx - \omega t)
+\tag{D result}
+\end{equation}
+
+\textbf{Eliminate $\zeta$:} Set (K result) = (D result):
+\begin{equation}
+\frac{ak}{\omega} = \frac{a\omega}{g} \qquad\Longrightarrow\qquad \boxed{\omega^2 = gk}
+\end{equation}
+
+\bigskip
+\hrule
+\bigskip
+
+% ================================================================
+\section{Two-Layer Problem: Setup}
+% ================================================================
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{Upper fluid} ($\rho_1$): region $0 < z < h$, free surface at $z = h$
+\item \textbf{Lower fluid} ($\rho_2 > \rho_1$): region $z < 0$, extends to $z \to -\infty$
+\item \textbf{Interface} at $z = 0$ (undisturbed), displacement $\zeta_i(x,t)$
+\item \textbf{Free surface} at $z = h$ (undisturbed), displacement $\zeta_s(x,t)$
+\end{itemize}
+
+\textbf{Potentials} (all satisfy $\nabla^2\phi = 0$):
+\begin{align}
+\phi_1 &= \bigl[De^{kz} + Ee^{-kz}\bigr]\cos(kx - \omega t) \qquad \text{(upper fluid, two exponentials needed)} \\[6pt]
+\phi_2 &= Ce^{kz}\cos(kx - \omega t) \qquad \text{(lower fluid, only $e^{kz}$ survives as $z \to -\infty$)}
+\end{align}
+
+\textbf{Unknowns:} $C$, $D$, $E$, $\zeta_s$, $\zeta_i$ \quad (5 unknowns, need 5 equations)
+
+\bigskip
+\hrule
+\bigskip
+
+% ================================================================
+\section{BC 1 --- Kinematic at the Free Surface ($z = h$)}
+% ================================================================
+
+$$\frac{\partial\phi_1}{\partial z}\bigg|_{z=h} = \frac{\partial\zeta_s}{\partial t}$$
+
+\textbf{Your turn:} Compute $\partial\phi_1/\partial z$ and evaluate at $z = h$.
+
+\bigblank
+
+You should get:
+\begin{equation}
+\frac{\partial\phi_1}{\partial z}\bigg|_{z=h} = k\bigl[De^{kh} - Ee^{-kh}\bigr]\cos(kx - \omega t)
+\tag{1a}
+\end{equation}
+
+Integrate to get $\zeta_s$:
+\begin{equation}
+\zeta_s = \frac{-k}{\omega}\bigl[De^{kh} - Ee^{-kh}\bigr]\sin(kx - \omega t)
+\tag{1b}
+\end{equation}
+
+
+% ================================================================
+\section{BC 2 --- Dynamic at the Free Surface ($z = h$)}
+% ================================================================
+
+$$\frac{\partial\phi_1}{\partial t}\bigg|_{z=h} + g\zeta_s = 0$$
+
+\textbf{Your turn:} Compute $\partial\phi_1/\partial t$ at $z = h$.
+
+\bigblank
+
+You should get:
+\begin{equation}
+\frac{\partial\phi_1}{\partial t}\bigg|_{z=h} = \omega\bigl[De^{kh} + Ee^{-kh}\bigr]\sin(kx - \omega t)
+\tag{2a}
+\end{equation}
+
+Solve for $\zeta_s$:
+\begin{equation}
+\zeta_s = \frac{-\omega}{g}\bigl[De^{kh} + Ee^{-kh}\bigr]\sin(kx - \omega t)
+\tag{2b}
+\end{equation}
+
+\textbf{Eliminate $\zeta_s$:} Set the amplitudes in (1b) and (2b) equal:
+\begin{equation}
+\frac{k}{\omega}\bigl[De^{kh} - Ee^{-kh}\bigr] = \frac{\omega}{g}\bigl[De^{kh} + Ee^{-kh}\bigr]
+\end{equation}
+
+\textbf{Your turn:} Rearrange this. Define $\xi = \omega^2/(gk)$ for shorthand.
+
+\bigblank
+
+You should get:
+\begin{equation}
+\boxed{De^{kh}(1 - \xi) = Ee^{-kh}(1 + \xi)}
+\tag{Eq.~I}
+\end{equation}
+
+This links $D$ and $E$. (If there were no lower fluid, setting $D = 0$ and solving gives $\xi = 1$, i.e., $\omega^2 = gk$ --- the single-layer result!)
+
+
+% ================================================================
+\section{BC 3 \& 4 --- Kinematic at the Interface ($z = 0$)}
+% ================================================================
+
+Both fluids track the same interface:
+$$\frac{\partial\phi_1}{\partial z}\bigg|_{z=0} = \frac{\partial\zeta_i}{\partial t} = \frac{\partial\phi_2}{\partial z}\bigg|_{z=0}$$
+
+\textbf{Your turn:} Evaluate both $z$-derivatives at $z = 0$.
+
+\bigblank
+
+Left side ($\phi_1$ at $z = 0$, note $e^0 = 1$):
+\begin{equation}
+\frac{\partial\phi_1}{\partial z}\bigg|_{z=0} = k(D - E)\cos(kx - \omega t)
+\tag{3a}
+\end{equation}
+
+Right side ($\phi_2$ at $z = 0$):
+\begin{equation}
+\frac{\partial\phi_2}{\partial z}\bigg|_{z=0} = Ck\cos(kx - \omega t)
+\tag{3b}
+\end{equation}
+
+Set equal, cancel $k\cos(kx - \omega t)$:
+\begin{equation}
+\boxed{D - E = C}
+\tag{Eq.~II}
+\end{equation}
+
+Also, from (3b), integrate to get $\zeta_i$ (we'll need this for BC 5):
+\begin{equation}
+\zeta_i = \frac{-Ck}{\omega}\sin(kx - \omega t)
+\tag{3c}
+\end{equation}
+
+
+% ================================================================
+\section{BC 5 --- Dynamic at the Interface ($z = 0$)}
+% ================================================================
+
+Pressure is continuous across the interface. Each fluid has its own linearized Bernoulli:
+\begin{equation}
+\rho_1\!\left(\frac{\partial\phi_1}{\partial t}\bigg|_{z=0} + g\zeta_i\right) = \rho_2\!\left(\frac{\partial\phi_2}{\partial t}\bigg|_{z=0} + g\zeta_i\right)
+\tag{P}
+\end{equation}
+
+\textbf{Your turn:} Evaluate $\partial\phi_1/\partial t$ and $\partial\phi_2/\partial t$ at $z = 0$.
+
+\bigblank
+
+You should get:
+\begin{align}
+\frac{\partial\phi_1}{\partial t}\bigg|_{z=0} &= \omega(D + E)\sin(kx - \omega t) \tag{5a}\\[6pt]
+\frac{\partial\phi_2}{\partial t}\bigg|_{z=0} &= C\omega\sin(kx - \omega t) \tag{5b}
+\end{align}
+
+Substitute (5a), (5b), and $\zeta_i$ from (3c) into (P). The $\sin(kx - \omega t)$ cancels:
+\begin{equation}
+\rho_1\!\left[\omega(D + E) - \frac{gCk}{\omega}\right] = \rho_2\!\left[C\omega - \frac{gCk}{\omega}\right]
+\end{equation}
+
+\textbf{Your turn:} Multiply through by $1/\omega$, use $\xi = \omega^2/(gk)$, simplify.
+
+\bigblank
+
+You should get:
+\begin{equation}
+\boxed{\rho_1\bigl[(D+E) - C/\xi\bigr] = \rho_2\,C\bigl[1 - 1/\xi\bigr]}
+\tag{Eq.~III}
+\end{equation}
+
+
+% ================================================================
+\section{Putting It Together}
+% ================================================================
+
+We have three equations (I, II, III) for three unknowns ($C$, $D$, $E$).
+
+\textbf{Strategy:}
+\begin{enumerate}
+\item From Eq.~II: $C = D - E$
+\item From Eq.~I: solve for $D/E$ in terms of $\xi$
+\item Substitute both into Eq.~III
+\item Everything cancels except a relation between $\xi$ and $kh$ and $\rho_1/\rho_2$
+\end{enumerate}
+
+The result is a \textbf{quadratic in $\xi = \omega^2/(gk)$}:
+\begin{equation}
+\boxed{\xi^2 - \xi\bigl[1 + \tanh(kh)(1 - r)\bigr] + \bigl[\tanh(kh) - r\bigr] = 0}
+\end{equation}
+where $r = \rho_1/\rho_2$.
+
+Two roots $\xi_+$ and $\xi_-$ give two dispersion relations:
+\begin{equation}
+\omega_+^2 = gk\,\xi_+ \quad\text{(fast surface mode)}, \qquad \omega_-^2 = gk\,\xi_- \quad\text{(slow interfacial mode)}
+\end{equation}
+
+\bigskip
+\hrule
+\bigskip
+
+% ================================================================
+\section{Limiting Cases (Check Your Answer)}
+% ================================================================
+
+\textbf{1. Single layer ($\rho_1 \to 0$, $r \to 0$):}
+
+The quadratic becomes $\xi^2 - \xi(1 + T) + T = 0$ where $T = \tanh(kh)$.
+
+This factors as $(\xi - T)(\xi - 1) = 0$... wait, let's check: expanding gives $\xi^2 - \xi - \xi T + T$. That doesn't factor as simply. But with $r = 0$ and deep upper layer ($T \to 1$): $\xi^2 - 2\xi + 1 = (\xi - 1)^2 = 0$, so $\xi = 1$, meaning $\omega^2 = gk$. \checkmark
+
+\textbf{2. Deep upper layer ($kh \gg 1$, $\tanh(kh) \to 1$):}
+
+$\xi^2 - \xi(2 - r) + (1 - r) = 0$
+
+Roots: $\xi = 1$ and $\xi = 1 - r = 1 - \rho_1/\rho_2 = (\rho_2 - \rho_1)/\rho_2$.
+\begin{itemize}
+\item Surface mode: $\omega^2 = gk$ (standard deep water). \checkmark
+\item Interfacial mode: $\omega^2 = gk\,\dfrac{\rho_2 - \rho_1}{\rho_2}$ (slow wave driven by density difference). \checkmark
+\end{itemize}
+
+\textbf{3. Equal densities ($\rho_1 = \rho_2$, $r = 1$):}
+
+Interfacial root gives $\xi = 0$, so $\omega = 0$ --- no interfacial wave. Makes sense: if the densities are equal, there's no restoring force at the interface. \checkmark
+
+\end{document}

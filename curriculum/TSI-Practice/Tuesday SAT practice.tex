@@ -1,0 +1,384 @@
+\documentclass[12pt]{article}
+\usepackage[letterpaper, margin=0.6in, top=0.55in, bottom=0.55in]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{tcolorbox}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{multicol}
+\usepackage{pifont}
+\usepackage{colortbl}
+\renewcommand{\familydefault}{\sfdefault}
+
+\tcbset{
+  cheatbox/.style={colback=white, colframe=black, fonttitle=\bfseries, left=4pt, right=4pt, top=2pt, bottom=2pt, boxrule=0.7pt},
+  exbox/.style={colback=white, colframe=black, left=4pt, right=4pt, top=2pt, bottom=2pt, boxrule=0.4pt},
+  alertbox/.style={colback=white, colframe=black, left=4pt, right=4pt, top=2pt, bottom=2pt, boxrule=1pt},
+  dayheader/.style={colback=black, colframe=black, colupper=white, left=6pt, right=6pt, top=3pt, bottom=3pt, boxrule=0pt, sharp corners},
+  desmosbox/.style={colback=white, colframe=black, left=4pt, right=4pt, top=2pt, bottom=2pt, boxrule=0.4pt},
+  activitybox/.style={colback=white, colframe=black, boxrule=0.7pt, left=4pt, right=4pt, top=3pt, bottom=3pt},
+  stratbox/.style={colback=white, colframe=black, fonttitle=\bfseries, left=4pt, right=4pt, top=2pt, bottom=2pt, boxrule=0.7pt},
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{\footnotesize\textit{SAT Math Prep \textbullet\ Day 2 \textbullet\ 530+ Target}}
+\cfoot{\footnotesize Page \thepage}
+\renewcommand{\headrulewidth}{0pt}
+
+\newcommand{\namedate}{%
+  \noindent\begin{tabularx}{\textwidth}{@{}X X@{}}
+  Name: \hrulefill & Date: \underline{\hspace{0.9in}} \; Period: \underline{\hspace{0.35in}}
+  \end{tabularx}
+  \vspace{0.02cm}
+}
+
+\newcommand{\sectiontitle}[1]{%
+  \vspace{0.06cm}
+  {\noindent\bfseries\large #1\par}
+  \vspace{1pt}
+  {\noindent\rule{\linewidth}{0.7pt}\par}
+  \vspace{0.04cm}
+}
+
+\newcommand{\workspace}[1][1in]{%
+  \par\noindent\hspace{0.25in}{\scriptsize\textit{Work:}}
+  \vspace{#1}
+  \par\noindent\textcolor{gray!35}{\dotfill}
+  \vspace{0.02cm}
+}
+
+\newcommand{\workspacens}[1][1in]{%
+  \par\noindent\hspace{0.25in}{\scriptsize\textit{Work:}}
+  \vspace{#1}
+}
+
+\newcommand{\choices}[4]{%
+  \par\vspace{0.02cm}
+  \begin{tabular}{@{\hspace{0.35in}}l@{\hspace{0.5in}}l}
+  \textbf{A)} #1 & \textbf{B)} #2 \\[2pt]
+  \textbf{C)} #3 & \textbf{D)} #4
+  \end{tabular}
+  \par\vspace{0.02cm}
+}
+
+\newcommand{\prob}[2]{\par\vspace{0.06cm}\noindent\textbf{#1.}\quad #2}
+
+\newcommand{\hint}[1]{\par\hspace{0.25in}{\scriptsize\textit{[Hint: #1]}}}
+
+\newcommand{\nodestag}{\par\hspace{0.25in}{\small\textbf{[No Desmos needed]}}}
+\newcommand{\sprtag}{\par\hspace{0.25in}{\small\textit{[Student-Produced Response]}}}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+\begin{document}
+
+% ============================================================
+%  DAY 2 --- PAGE 1
+% ============================================================
+\begin{tcolorbox}[dayheader]
+{\Large\bfseries DAY 2: FREE POINTS} \hfill {\itshape Every one of these is worth the same as the hard ones.}
+\end{tcolorbox}
+\vspace{0.01cm}
+\namedate
+
+\begin{tcolorbox}[alertbox]
+\textbf{REAL TALK:} Yesterday = 4 cheats. Today = quick review, then we grab the \textbf{easiest points on the SAT}.
+\end{tcolorbox}
+
+% ---- CHEAT REVIEW WARM-UP ----
+\sectiontitle{Warm-Up: Yesterday's Cheats (8 min) --- one of each}
+
+\begin{tcolorbox}[exbox]
+{\footnotesize \textbf{Which cheat?} \; Variables in answers $\rightarrow$ \textbf{\#1 Plug In}. \; Numbers in answers $\rightarrow$ \textbf{\#2 Back-Solve}. \; Totally stuck $\rightarrow$ \textbf{\#3 Eliminate}. \; Rearranging formulas $\rightarrow$ \textbf{\#4 Literal Eq}.}
+\end{tcolorbox}
+
+\prob{W1}{\textit{(Cheat \#1)} \; The area $A$ of a rectangular cutting board is $w(w + 9)$, where $w$ is the width in cm. Which expression represents the \textbf{length}?}
+\choices{$w(w + 9)$}{$w$}{$9$}{$(w + 9)$}
+{\small\hspace{0.25in} Pick $w = 3$: Area $= 3(12) = $ \underline{\hspace{0.4in}}. Length $=$ Area $\div$ width $= $ \underline{\hspace{0.3in}} $\div\, 3 = $ \underline{\hspace{0.4in}}. Which choice?}
+\vspace{0.15in}
+\par\noindent\textcolor{gray!35}{\dotfill}
+
+\prob{W2}{\textit{(Cheat \#2)} \; $y = -3x$ and $4x + y = 15$. What is the value of $x$?}
+\choices{1}{5}{15}{45}
+{\small\hspace{0.25in} Try C) $x = 15$: $y = -45$. Check: $4(15) + (-45) = $ \underline{\hspace{0.35in}} $= 15$? \underline{\hspace{0.2in}} \quad Try B) $x = 5$: $y = -15$. Check: $4(5) - 15 = $ \underline{\hspace{0.35in}}}
+\vspace{0.15in}
+\par\noindent\textcolor{gray!35}{\dotfill}
+
+\prob{W3}{\textit{(Cheat \#3)} \; Circle with center O. Points R, S on circle. In $\triangle ORS$, $\angle ROS = 88^\circ$. What is $\angle RSO$?}
+\sprtag
+{\small\hspace{0.25in} OR $=$ OS (radii) $\rightarrow$ isosceles. $88 + 2(\angle RSO) = 180$. \quad $\angle RSO = $ \underline{\hspace{0.5in}}}
+\vspace{0.15in}
+\par\noindent\textcolor{gray!35}{\dotfill}
+
+\prob{W4}{\textit{(Cheat \#4)} \; $K = \dfrac{1}{2}mv^2$. Which gives $m$ in terms of $K$ and $v$?}
+\choices{$m = \dfrac{2K}{v^2}$}{$m = \dfrac{K}{2v^2}$}{$m = 2Kv^2$}{$m = \dfrac{Kv^2}{2}$}
+{\small\hspace{0.25in} I picked $m =$ \underline{\hspace{0.3in}}, $v =$ \underline{\hspace{0.3in}}, so $K =$ \underline{\hspace{0.4in}}. Tested choice \underline{\hspace{0.15in}}: \underline{\hspace{1in}}}
+\vspace{0.15in}
+
+
+% ============================================================
+%  FREE POINTS SECTION
+% ============================================================
+\newpage
+
+\vspace{0.04cm}
+\begin{minipage}[t]{0.48\textwidth}
+\begin{tcolorbox}[stratbox, title={STRATEGY: Reading the Question}]
+{\small Before you touch your pencil:\\
+1. What is it \textbf{actually asking}?\\
+2. What info do I \textbf{need}?\\
+3. What info is \textbf{extra/distraction}?}
+\end{tcolorbox}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\begin{tcolorbox}[stratbox, title={STRATEGY: Weighted Mean}]
+{\small You CANNOT average two averages.\\
+Step 1: Total = mean $\times$ count\\
+Step 2: Add all totals\\
+Step 3: Divide by ALL items}
+\end{tcolorbox}
+\end{minipage}
+
+\sectiontitle{Graph Reading \& Probability (6 min)}
+
+\prob{1}{What is the y-intercept of the graph of $y = -3x + 8$?}
+\choices{$(-3,\, 0)$}{$(0,\, -3)$}{$(0,\, 8)$}{$(8,\, 0)$}
+\workspace[0.15in]
+
+\prob{2}{The table shows the average number of employees by store type: Warehouse 365, Department 213, Supermarket 130. How much greater was the warehouse average than supermarket?}
+\choices{83}{152}{235}{495}
+\workspace[0.15in]
+
+\prob{3}{A machine produces beads. 29 out of every 100 have a defect. What is the probability of selecting a defective bead?}
+\choices{$\dfrac{1}{2{,}900}$}{$\dfrac{1}{29}$}{$\dfrac{29}{100}$}{$\dfrac{29}{10}$}
+\workspace[0.15in]
+
+\sectiontitle{Percent: The Traps (8 min)}
+
+\prob{4}{What is 20\% of 440?}
+\choices{44}{88}{880}{1,760}
+\workspace[0.15in]
+
+\prob{5}{The result of increasing the quantity $x$ by 400\% is 60. What is the value of $x$?}
+\choices{12}{15}{240}{340}
+\hint{``Increase BY 400\%'' means $x + 4x = 5x$. NOT $4x$. The word BY is the trap.}
+\workspace[0.1in]
+
+\prob{6}{An analyst found the mean price was \$4.23 with margin of error \$0.08. Which statement about the true mean is plausible?}
+\choices{Between \$4.15 and \$4.31}{Either $<$ \$4.15 or $>$ \$4.31}{Less than \$4.15}{Greater than \$4.31}
+\hint{Mean $\pm$ margin of error $=$ range.}
+
+
+\sectiontitle{Angles }
+
+\begin{tcolorbox}[exbox]
+{\small \textbf{Rules:} \; (1) Parallel lines + transversal: same-side interior angles add to $180^\circ$. \; (2) Similar triangles: corresponding angles are equal. \; (3) Triangle angles add to $180^\circ$.}
+\end{tcolorbox}
+
+\prob{7}{Line $m \parallel$ line $n$. A transversal makes a $33^\circ$ angle at $m$. What is the same-side interior angle at $n$?}
+\choices{33}{57}{123}{147}
+\workspace[0.15in]
+
+\prob{8}{Similar right triangles: $\angle M = 53^\circ$, M corresponds to Q. What is $\angle Q$?}
+\choices{$37^\circ$}{$53^\circ$}{$127^\circ$}{$143^\circ$}
+\workspace[0.15in]
+
+\prob{9}{In $\triangle RST$, $\angle R = 63^\circ$. Which could be $\angle S$?}
+\choices{$116^\circ$}{$118^\circ$}{$126^\circ$}{$180^\circ$}
+\hint{$\angle S + \angle T = 117^\circ$. Both must be positive.}
+\workspace[0.15in]
+
+% ============================================================
+%  DATA & WEIGHTED MEAN
+% ============================================================
+
+\sectiontitle{Data \& Weighted Mean (12 min)}
+
+\begin{tcolorbox}[exbox]
+\textbf{Worked Example:} The mean of 5 scores is 80. The mean of 3 other scores is 90. Combined mean?\\[2pt]
+Total A $= 5 \times 80 = 400$. \; Total B $= 3 \times 90 = 270$. \; Combined $= \frac{400 + 270}{8} = 83.75$.  \textbf{NOT} $\frac{80+90}{2} = 85$.
+\end{tcolorbox}
+
+\prob{10}{Data set: 23, 27, 27, 32, 35, 36, 52. What is the range?}
+\workspace[0.15in]
+
+\prob{11}{The mean height of 12 buildings in City A is 67 ft. The mean height of 6 buildings in City B is 78 ft. What is the mean height of all 18 buildings?}
+\sprtag
+\hint{Total A $= 12 \times 67$. \; Total B $= 6 \times 78$. \; Combined $= \frac{\text{Total A + Total B}}{18}$.}
+\workspace[0.15in]
+
+\prob{12}{A theater has 350 customers. P(Theater A) $= 0.48$, P(Theater B) $= 0.24$. How many are in Theater C?}
+\choices{28}{40}{84}{98}
+\hint{Probabilities add to 1. Find P(C), then multiply by 350.}
+\workspace[0.15in]
+
+\prob{13}{Five turtle nests: 149, 144, 148, 136, 139 eggs. A sixth nest with 121 eggs is added. Which compares the means?}
+\choices{Original $>$ new}{Original $<$ new}{Means are equal}{Not enough info}
+\hint{121 is below all the others. A low value always PULLS the mean down.}
+\workspace[0.15in]
+
+\prob{14}{71 tortoises weigh 13--20 lbs. A 39-lb tortoise is added. What happens?}
+\choices{Mean $\uparrow$, median $\uparrow$}{Mean $\uparrow$, median same}{Mean $\downarrow$, median $\downarrow$}{Mean $\downarrow$, median same}
+\hint{39 is an outlier above. Outliers affect the mean but barely move the median.}
+\workspace[0.15in]
+
+\sectiontitle{Interpretation: What Does the Variable MEAN? (6 min)}
+
+\begin{tcolorbox}[exbox]
+{\small \textbf{Strategy:} ``What does $x$ represent?'' $\rightarrow$ Look at the \textbf{coefficient}. If $5x$ appears and 5 is hectares, then $x =$ ``per hectare.''}
+\end{tcolorbox}
+
+\prob{15}{$5x + 24y = 4{,}529$ represents trees in a township: 5-hectare park, 24-hectare neighborhood. What does $x$ represent?}
+\choices{Avg trees/hectare in park}{Avg trees/hectare in neighborhood}{Total trees in park}{Total trees in neighborhood}
+\workspace[0.15in]
+
+\prob{16}{$4.51x + 6.07y = 896.86$ represents blueberry sales. $x =$ smaller containers, $y =$ larger. What is the price of each smaller container?}
+\sprtag
+\hint{The coefficient in front of $x$ IS the price per container.}
+\workspace[0.15in]
+
+% ============================================================
+%  ON YOUR OWN + BOSS
+% ============================================================
+
+\sectiontitle{On Your Own --- No Hints (10 min)}
+
+\prob{17}{On day 1, a film club has 90 members. Each day, 10 new members join. How many total members after 4 days?}
+\choices{400}{130}{94}{90}
+\workspace[0.15in]
+
+\prob{18}{A bowl has 20 oz of water. Uncovered, it loses 1 oz every 4 days. If 9 oz remain, how many days uncovered?}
+\choices{3}{7}{36}{44}
+\workspace[0.15in]
+
+\prob{19}{Out of 300 seeds planted, 80\% sprouted. How many sprouted?}
+\sprtag
+\workspace[0.15in]
+
+\prob{20}{$6n = 12$. What is $n + 4$?}
+\sprtag
+\workspace[0.15in]
+
+\prob{21}{$2.6 + x = 2.8$. What is $x$?}
+\sprtag
+\workspace[0.15in]
+
+% ---- BOSS LEVEL ----
+\vspace{0.06cm}
+\noindent\rule{\linewidth}{0.8pt}
+\vspace{0.06cm}
+
+\begin{tcolorbox}[activitybox]
+\textbf{BOSS LEVEL:} This is from the harder module. Two-step percent. Read it twice.
+\end{tcolorbox}
+
+\prob{22}{The regular price of a shirt is \$11.70. The sale price is 80\% \textbf{less than} the regular price, and the sale price is 30\% \textbf{greater than} the store's cost. What was the store's cost?}
+\sprtag
+
+{\small\hspace{0.25in} Step 1: Sale price $= 11.70 - 0.80(11.70) = $ \underline{\hspace{0.8in}}}
+
+{\small\hspace{0.25in} Step 2: Sale price $= 1.30 \times (\text{cost})$. \; So cost $= \frac{\text{sale price}}{1.30} = $ \underline{\hspace{0.8in}}}
+\workspace[0.15in]
+
+
+% ============================================================
+%  ANSWER KEY
+% ============================================================
+\newpage
+\begin{center}
+{\Large\bfseries ANSWER KEY --- DAY 2 --- TEACHER COPY}
+\end{center}
+\vspace{0.06cm}
+
+\sectiontitle{Cheat Review Warm-Up}
+
+\begin{enumerate}[leftmargin=0.35in, itemsep=1pt, label=\textbf{W\arabic*.}]
+\item \textbf{D) $(w + 9)$} --- Pick $w=3$: Area $= 3(12) = 36$. Length $= 36/3 = 12$. D) $3+9=12$ \checkmark. \textit{Area $=$ length $\times$ width. Since area $= w(w+9)$ and width $= w$, length must be $(w+9)$.}
+\item \textbf{C) $x = 15$} --- $y = -3(15) = -45$. Check: $4(15) + (-45) = 60 - 45 = 15$ \checkmark. \textit{Students who try B first: $4(5)-15 = 5 \neq 15$. Too small, go bigger.}
+\item \textbf{46} --- Isosceles triangle (OR $=$ OS $=$ radii). $\frac{180-88}{2} = 46$. \textit{This is Practice Test 8, Module 2 \#20.}
+\item \textbf{A) $m = 2K/v^2$} --- Pick $m=4$, $v=3$: $K = \frac{1}{2}(4)(9) = 18$. Test A: $\frac{2(18)}{9} = 4$ \checkmark. \textit{Trap: B confuses $\times 2$ and $\div 2$.}
+\end{enumerate}
+
+\sectiontitle{Graph Reading, Probability, Percent}
+
+\begin{enumerate}[leftmargin=0.35in, itemsep=1pt]
+\item \textbf{C) $(0, 8)$} --- Set $x=0$. Traps: A/D are x-intercept ideas.
+\item \textbf{C) 235} --- $365 - 130 = 235$.
+\item \textbf{C) $29/100$} --- 29 per 100. Just a fraction.
+\item \textbf{B) 88} --- $0.20 \times 440 = 88$. Trap: A is 10\%.
+\item \textbf{A) 12} --- $5x = 60 \rightarrow x = 12$. \textit{``Increase BY 400\%'' $= x + 4x = 5x$. \#1 percent trap on SAT.}
+\item \textbf{A) Between \$4.15 and \$4.31} --- $4.23 \pm 0.08$.
+\end{enumerate}
+
+\sectiontitle{Angles}
+
+\begin{enumerate}[leftmargin=0.35in, itemsep=1pt, start=7]
+\item \textbf{D) 147} --- $180 - 33 = 147$.
+\item \textbf{B) $53^\circ$} --- Corresponding angles equal in similar triangles.
+\item \textbf{A) $116^\circ$} --- $\angle S + \angle T = 117$. Max $\angle S < 117$. Only A works.
+\end{enumerate}
+
+\sectiontitle{Data \& Weighted Mean}
+
+\begin{enumerate}[leftmargin=0.35in, itemsep=1pt, start=10]
+\item \textbf{29} --- $52 - 23 = 29$.
+\item \textbf{70.67 ft} --- $\frac{804 + 468}{18} = \frac{1272}{18} \approx 70.67$. NOT $\frac{67+78}{2}$.
+\item \textbf{D) 98} --- $P(C) = 0.28$. $350(0.28) = 98$.
+\item \textbf{A) Original $>$ new} --- 121 pulls mean down.
+\item \textbf{B) Mean $\uparrow$, median same} --- 39 is high outlier.
+\end{enumerate}
+
+\sectiontitle{Interpretation}
+
+\begin{enumerate}[leftmargin=0.35in, itemsep=1pt, start=15]
+\item \textbf{A) Avg trees/hectare in park} --- $5 \times x = 5x$ trees.
+\item \textbf{\$4.51} --- Coefficient of $x$.
+\end{enumerate}
+
+\sectiontitle{On Your Own}
+
+\begin{enumerate}[leftmargin=0.35in, itemsep=1pt, start=17]
+\item \textbf{B) 130} --- $90 + 4(10) = 130$.
+\item \textbf{D) 44} --- Lost 11 oz $\times$ 4 days/oz $= 44$.
+\item \textbf{240} --- $0.80 \times 300 = 240$.
+\item \textbf{6} --- $n = 2$, $n+4 = 6$.
+\item \textbf{0.2} --- $x = 2.8 - 2.6 = 0.2$.
+\end{enumerate}
+
+\sectiontitle{Boss Level}
+
+\begin{enumerate}[leftmargin=0.35in, itemsep=1pt, start=22]
+\item \textbf{\$1.80} --- Sale $= 11.70 - 9.36 = 2.34$. Cost $= 2.34/1.30 = 1.80$. \textit{Walk through both steps on board.}
+\end{enumerate}
+
+% ============================================================
+%  PACING GUIDE
+% ============================================================
+\sectiontitle{Pacing Guide --- Day 2 (50 min)}
+
+\textbf{0--2 min:} ``Yesterday you learned 4 cheats. Quick show of hands---who can name one? Today starts with a warm-up to lock them in, then we move to the easiest points on the SAT.''
+
+\textbf{2--10 min:} \textbf{Cheat Review W1--W4.} W1 together---``Area $=$ length $\times$ width, what's left after you divide?'' W2---show that a system with two equations looks scary but you can just plug in answer choices. Start with C, doesn't work, try B, nope, try... etc. W3---``What kind of triangle?'' Let them figure out isosceles. W4---``Pick numbers. Go.'' Give 2 min, then show.
+
+\textbf{10--16 min:} Graph reading \& probability \#1--3. Quick. ``Y-intercept means $x = 0$. Probability means part over whole. These are free.''
+
+\textbf{16--24 min:} Percents \#4--6. \textbf{Spend time on \#5.} Write on the board: ``increase BY 400\%'' $\neq$ ``400\% OF.'' Have students vote before revealing.
+
+\textbf{24--30 min:} Angles \#7--9. Rules on board. Pattern recognition---know the rule or you don't. Teach it once, practice once.
+
+\textbf{30--40 min:} \textbf{Data \& weighted mean.} Work the example first. Then \#11 together. ``You cannot average averages.'' Give \#12--14 independent. Walk the room. Debrief \#14 (outlier problem).
+
+\textbf{40--43 min:} Interpretation \#15--16. ``The coefficient IS the answer.''
+
+\textbf{43--48 min:} On Your Own \#17--21. Independent. Quick confidence builders.
+
+\textbf{48--50 min:} \textbf{Boss Level \#22.} On the board. ``80\% less'' means keep 20\%. ``30\% greater'' means divide by 1.30. Two steps, two minutes.
+
+\textit{Short on time?} Cut \#8--9 (do \#7 only for angles). Cut \#19 and \#21 from On Your Own. Keep the Boss Level---it's a 2-min demo.
+
+\end{document}

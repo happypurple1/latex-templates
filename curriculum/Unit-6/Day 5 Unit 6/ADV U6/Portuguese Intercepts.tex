@@ -1,0 +1,205 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.5in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{fancyhdr}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\setlength{\parindent}{0pt}
+
+% Shortcut for cube root
+\newcommand{\cuberoot}[1]{\sqrt[3]{#1}}
+
+\begin{document}
+
+% ==================== PAGE 1: NOTES & EXAMPLES ====================
+
+% --- HEADER ---
+\begin{flushleft}
+\textbf{Intervenção: Encontrando Interceptos} \hfill Nome: \underline{\hspace{2in}}
+\end{flushleft}
+
+% --- THE GOLDEN RULES ---
+\begin{tcolorbox}[colback=white,colframe=black]
+\textbf{\large As Regras de Ouro dos Interceptos}
+
+\vspace{0.1in}
+
+\begin{minipage}{0.48\textwidth}
+    \textbf{1. O Intercepto-y (Valor Inicial)}
+    \begin{itemize}
+        \item Onde o gráfico cruza a linha vertical.
+        \item \textbf{Regra:} Defina $\mathbf{x=0}$ e simplifique.
+    \end{itemize}
+\end{minipage}
+\hfill
+\begin{minipage}{0.48\textwidth}
+    \textbf{2. O Intercepto-x (Solução)}
+    \begin{itemize}
+        \item Onde o gráfico toca o chão (altura é 0).
+        \item \textbf{Regra:} Defina $\mathbf{y=0}$ e resolva para $x$.
+    \end{itemize}
+\end{minipage}
+\end{tcolorbox}
+
+\vspace{0.1in}
+
+% --- SIDE BY SIDE NOTES ---
+\noindent
+\begin{minipage}[t]{0.48\textwidth}
+    % CUBIC COLUMN
+    \begin{tcolorbox}[colback=white, colframe=black]
+    \textbf{Tipo A: Cúbica} $( \dots )^3$
+    
+    \vspace{0.05in}
+    Para resolver para $x$, isole os parênteses e tire a \textbf{Raiz Cúbica}.
+    
+    \vspace{0.1in}
+    \textbf{Exemplo:} $y = 2(x-1)^3 + 16$
+    
+    \textbf{1. Ache int-y (Faça $x=0$):}
+    \begin{align*}
+         & \\
+        &  \\
+         & 
+    \end{align*}
+    
+    \textbf{2. Ache int-x (Faça $y=0$):}
+    \begin{align*}
+        &\\
+         &\\
+         &\\
+         &  \\
+        & \\
+         &\\
+    \end{align*}
+    \end{tcolorbox}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+    % CUBE ROOT COLUMN
+    \begin{tcolorbox}[colback=white, colframe=black]
+    \textbf{Tipo B: Raiz Cúbica} $\cuberoot{\dots}$
+    
+    \vspace{0.05in}
+    Para resolver para $x$, isole a raiz e eleve à \textbf{Potência de 3}.
+    
+    \vspace{0.1in}
+    \textbf{Exemplo:} $y = \cuberoot{x-5} + 2$
+    
+    \textbf{1. Ache int-y (Faça $x=0$):}
+    \begin{align*}
+        & \\
+        & \\
+        & 
+    \end{align*}
+    
+    \textbf{2. Ache int-x (Faça $y=0$):}
+    \begin{align*}
+         & \\
+       & \\
+         &  \\
+        & \\
+        & \\
+        &
+    \end{align*}
+    \end{tcolorbox}
+\end{minipage}
+
+\vspace{0.2in}
+
+% --- CHEAT SHEET AT BOTTOM ---
+\begin{tcolorbox}[colback=white,colframe=black]
+\textbf{Tabela de "Inversão":}
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{l c l}
+Se você vir uma \textbf{Cúbica} $(\dots)^3$ & $\xrightarrow{\text{desfaça com}}$ & \textbf{Raiz Cúbica} $\sqrt[3]{\dots}$ \\
+Se você vir uma \textbf{Raiz Cúbica} $\sqrt[3]{\dots}$ & $\xrightarrow{\text{desfaça com}}$ & \textbf{Potência de 3} $(\dots)^3$
+\end{tabular}
+\end{center}
+\end{tcolorbox}
+
+% ==================== PAGE 2: PRACTICE ====================
+\newpage
+
+\begin{center}
+\textbf{\large Prática: Encontrando Interceptos}
+\end{center}
+
+\textbf{Instruções:} Determine se a função é Cúbica ou Raiz Cúbica, depois encontre os interceptos $x$ e $y$.
+
+\vspace{0.1in}
+
+% --- PROBLEM 1 (CUBIC) ---
+\begin{tcolorbox}[colback=white, colframe=black]
+\textbf{1. Função Cúbica:} $f(x) = (x - 4)^3 - 8$
+
+\vspace{0.1in}
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{A) Encontre o intercepto-y ($x=0$)}
+\vspace{1.8in} % Adjusted space
+
+\hfill Resposta: $( \quad, \quad )$
+\end{minipage}
+\vline
+\hspace{0.1in}
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{B) Encontre o intercepto-x ($y=0$)}
+\vspace{1.8in} % Adjusted space
+
+\hfill Resposta: $( \quad, \quad )$
+\end{minipage}
+\end{tcolorbox}
+
+\vspace{0.15in}
+
+% --- PROBLEM 2 (CUBE ROOT) ---
+\begin{tcolorbox}[colback=white, colframe=black]
+\textbf{2. Função Raiz Cúbica:} $f(x) = \cuberoot{x + 4} - 2$
+
+\vspace{0.1in}
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{A) Encontre o intercepto-y ($x=0$)}
+\vspace{1.8in} % Adjusted space
+
+\hfill Resposta: $( \quad, \quad )$
+\end{minipage}
+\vline
+\hspace{0.1in}
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{B) Encontre o intercepto-x ($y=0$)}
+\vspace{1.8in} % Adjusted space
+
+\hfill Resposta: $( \quad, \quad )$
+\end{minipage}
+\end{tcolorbox}
+
+\vspace{0.15in}
+
+% --- PROBLEM 3 (CHALLENGE) ---
+\begin{tcolorbox}[colback=white, colframe=black]
+\textbf{3. Desafio:} $f(x) = -2(x+1)^3 + 54$
+
+\vspace{0.1in}
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{A) Encontre o intercepto-y ($x=0$)}
+\vspace{1.8in} % Adjusted space
+
+\hfill Resposta: $( \quad, \quad )$
+\end{minipage}
+\vline
+\hspace{0.1in}
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{B) Encontre o intercepto-x ($y=0$)}
+\vspace{1.8in} % Adjusted space
+
+\hfill Resposta: $( \quad, \quad )$
+\end{minipage}
+\end{tcolorbox}
+
+\end{document}

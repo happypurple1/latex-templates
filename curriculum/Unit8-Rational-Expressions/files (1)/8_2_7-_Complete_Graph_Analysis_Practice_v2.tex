@@ -1,0 +1,320 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.5in]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{array}
+\usepackage{colortbl}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{tcolorbox}
+\usepackage{multicol}
+\usepackage{tikz}
+
+% Define colors
+\definecolor{lightgreen}{RGB}{226,239,217}
+\definecolor{lightgray}{RGB}{217,217,217}
+\definecolor{lightyellow}{RGB}{255,242,204}
+\definecolor{lightblue}{RGB}{222,234,246}
+\definecolor{lightred}{RGB}{255,199,206}
+\definecolor{lightpurple}{RGB}{228,223,236}
+
+% Remove paragraph indent
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+
+\begin{document}
+
+% ===== HEADER =====
+{\Large \textbf{8.2.7 -- Complete Graph Analysis}} \hfill \textbf{Practice}\\
+On-Level Algebra 2
+
+\vspace{0.08in}
+
+\begin{tabular}{|p{4.2in}|p{2.5in}|}
+\hline
+\cellcolor{lightpurple} \textbf{I can} analyze a rational function and sketch its graph. & 
+Name: \underline{\hspace{1.5in}} \\
+& Period: \underline{\hspace{0.5in}} \\
+\hline
+\end{tabular}
+
+\vspace{0.1in}
+
+% ===== CHECKLIST BOX =====
+\begin{tcolorbox}[colback=lightyellow!30, colframe=orange!50!black, title=\textbf{Analysis Checklist}]
+\begin{multicols}{2}
+\begin{enumerate}[itemsep=0pt]
+\item Factor (if needed)
+\item VA: Denominator $= 0$ $\rightarrow$ $x = $
+\item HA: Compare degrees $\rightarrow$ $y = $
+\item x-int: Numerator $= 0$ $\rightarrow$ $(x, 0)$
+\item y-int: Plug in $x = 0$ $\rightarrow$ $(0, y)$
+\item Sketch: Asymptotes $\rightarrow$ points $\rightarrow$ curves
+\end{enumerate}
+\end{multicols}
+\end{tcolorbox}
+
+\vspace{0.1in}
+
+% ===== PROBLEM 1 =====
+\colorbox{lightblue}{\parbox{\textwidth}{\textbf{Problem 1:} Analyze and sketch $f(x) = \dfrac{x + 4}{x - 1}$}}
+
+\vspace{0.08in}
+
+\begin{minipage}{0.48\textwidth}
+\begin{tabular}{|p{2.8in}|}
+\hline
+\textbf{VA:} $x = $ \underline{\hspace{1in}} \\[0.15in]
+\hline
+\textbf{HA:} $y = $ \underline{\hspace{1in}} \\[0.15in]
+\hline
+\textbf{x-intercept:} \underline{\hspace{1.2in}} \\[0.15in]
+\hline
+\textbf{y-intercept:} \underline{\hspace{1.2in}} \\[0.15in]
+\hline
+\textbf{Domain:} \underline{\hspace{1.5in}} \\[0.15in]
+\hline
+\end{tabular}
+\end{minipage}
+\hfill
+\begin{minipage}{0.48\textwidth}
+\begin{center}
+\begin{tikzpicture}[scale=0.42]
+\draw[gray!40, thin] (-6,-6) grid (6,6);
+\draw[thick, ->] (-6,0) -- (6,0) node[right] {$x$};
+\draw[thick, ->] (0,-6) -- (0,6) node[above] {$y$};
+\foreach \x in {-5,-4,-3,-2,-1,1,2,3,4,5} \draw (\x,0.15) -- (\x,-0.15) node[below] {\tiny \x};
+\foreach \y in {-5,-4,-3,-2,-1,1,2,3,4,5} \draw (0.15,\y) -- (-0.15,\y) node[left] {\tiny \y};
+\end{tikzpicture}
+\end{center}
+\end{minipage}
+
+\vspace{0.15in}
+
+% ===== PROBLEM 2 =====
+\colorbox{lightblue}{\parbox{\textwidth}{\textbf{Problem 2:} Analyze and sketch $f(x) = \dfrac{3}{x + 2}$}}
+
+\vspace{0.08in}
+
+\begin{minipage}{0.48\textwidth}
+\begin{tabular}{|p{2.8in}|}
+\hline
+\textbf{VA:} $x = $ \underline{\hspace{1in}} \\[0.15in]
+\hline
+\textbf{HA:} $y = $ \underline{\hspace{1in}} \\[0.15in]
+\hline
+\textbf{x-intercept:} \underline{\hspace{1.2in}} \\[0.15in]
+\hline
+\textbf{y-intercept:} \underline{\hspace{1.2in}} \\[0.15in]
+\hline
+\textbf{Domain:} \underline{\hspace{1.5in}} \\[0.15in]
+\hline
+\end{tabular}
+\end{minipage}
+\hfill
+\begin{minipage}{0.48\textwidth}
+\begin{center}
+\begin{tikzpicture}[scale=0.42]
+\draw[gray!40, thin] (-6,-6) grid (6,6);
+\draw[thick, ->] (-6,0) -- (6,0) node[right] {$x$};
+\draw[thick, ->] (0,-6) -- (0,6) node[above] {$y$};
+\foreach \x in {-5,-4,-3,-2,-1,1,2,3,4,5} \draw (\x,0.15) -- (\x,-0.15) node[below] {\tiny \x};
+\foreach \y in {-5,-4,-3,-2,-1,1,2,3,4,5} \draw (0.15,\y) -- (-0.15,\y) node[left] {\tiny \y};
+\end{tikzpicture}
+\end{center}
+\end{minipage}
+
+\vspace{0.15in}
+
+% ===== PROBLEM 3 =====
+\colorbox{lightblue}{\parbox{\textwidth}{\textbf{Problem 3:} Analyze and sketch $f(x) = \dfrac{2x - 6}{x + 3}$ \quad \textit{(Factor numerator first!)}}}
+
+\vspace{0.08in}
+
+\textbf{Factor:} $2x - 6 = $ \underline{\hspace{1.2in}}
+
+\vspace{0.06in}
+
+\begin{minipage}{0.48\textwidth}
+\begin{tabular}{|p{2.8in}|}
+\hline
+\textbf{VA:} $x = $ \underline{\hspace{1in}} \\[0.15in]
+\hline
+\textbf{HA:} $y = $ \underline{\hspace{1in}} \\[0.15in]
+\hline
+\textbf{x-intercept:} \underline{\hspace{1.2in}} \\[0.15in]
+\hline
+\textbf{y-intercept:} \underline{\hspace{1.2in}} \\[0.15in]
+\hline
+\textbf{Domain:} \underline{\hspace{1.5in}} \\[0.15in]
+\hline
+\end{tabular}
+\end{minipage}
+\hfill
+\begin{minipage}{0.48\textwidth}
+\begin{center}
+\begin{tikzpicture}[scale=0.42]
+\draw[gray!40, thin] (-6,-6) grid (6,6);
+\draw[thick, ->] (-6,0) -- (6,0) node[right] {$x$};
+\draw[thick, ->] (0,-6) -- (0,6) node[above] {$y$};
+\foreach \x in {-5,-4,-3,-2,-1,1,2,3,4,5} \draw (\x,0.15) -- (\x,-0.15) node[below] {\tiny \x};
+\foreach \y in {-5,-4,-3,-2,-1,1,2,3,4,5} \draw (0.15,\y) -- (-0.15,\y) node[left] {\tiny \y};
+\end{tikzpicture}
+\end{center}
+\end{minipage}
+
+\vspace{0.15in}
+
+% ===== PROBLEM 4 =====
+\colorbox{lightblue}{\parbox{\textwidth}{\textbf{Problem 4:} Analyze and sketch $f(x) = \dfrac{x - 3}{x + 1}$}}
+
+\vspace{0.08in}
+
+\begin{minipage}{0.48\textwidth}
+\begin{tabular}{|p{2.8in}|}
+\hline
+\textbf{VA:} $x = $ \underline{\hspace{1in}} \\[0.15in]
+\hline
+\textbf{HA:} $y = $ \underline{\hspace{1in}} \\[0.15in]
+\hline
+\textbf{x-intercept:} \underline{\hspace{1.2in}} \\[0.15in]
+\hline
+\textbf{y-intercept:} \underline{\hspace{1.2in}} \\[0.15in]
+\hline
+\textbf{Domain:} \underline{\hspace{1.5in}} \\[0.15in]
+\hline
+\end{tabular}
+\end{minipage}
+\hfill
+\begin{minipage}{0.48\textwidth}
+\begin{center}
+\begin{tikzpicture}[scale=0.42]
+\draw[gray!40, thin] (-6,-6) grid (6,6);
+\draw[thick, ->] (-6,0) -- (6,0) node[right] {$x$};
+\draw[thick, ->] (0,-6) -- (0,6) node[above] {$y$};
+\foreach \x in {-5,-4,-3,-2,-1,1,2,3,4,5} \draw (\x,0.15) -- (\x,-0.15) node[below] {\tiny \x};
+\foreach \y in {-5,-4,-3,-2,-1,1,2,3,4,5} \draw (0.15,\y) -- (-0.15,\y) node[left] {\tiny \y};
+\end{tikzpicture}
+\end{center}
+\end{minipage}
+
+\vspace{0.15in}
+
+% ===== PROBLEM 5: TRANSFORMATION FORM =====
+\colorbox{lightgreen!50}{\parbox{\textwidth}{\textbf{Problem 5:} Analyze and sketch $f(x) = \dfrac{1}{x - 2} + 3$ \quad \textit{(Transformation form!)}}}
+
+\vspace{0.08in}
+
+\begin{minipage}{0.48\textwidth}
+\begin{tabular}{|p{2.8in}|}
+\hline
+\textbf{VA:} $x = $ \underline{\hspace{1in}} \\[0.15in]
+\hline
+\textbf{HA:} $y = $ \underline{\hspace{1in}} \\[0.15in]
+\hline
+\textbf{x-intercept:} \underline{\hspace{1.2in}} \\[0.15in]
+\hline
+\textbf{y-intercept:} \underline{\hspace{1.2in}} \\[0.15in]
+\hline
+\textbf{Transformations from $\frac{1}{x}$:} \\[0.25in]
+\hline
+\end{tabular}
+\end{minipage}
+\hfill
+\begin{minipage}{0.48\textwidth}
+\begin{center}
+\begin{tikzpicture}[scale=0.42]
+\draw[gray!40, thin] (-6,-6) grid (6,6);
+\draw[thick, ->] (-6,0) -- (6,0) node[right] {$x$};
+\draw[thick, ->] (0,-6) -- (0,6) node[above] {$y$};
+\foreach \x in {-5,-4,-3,-2,-1,1,2,3,4,5} \draw (\x,0.15) -- (\x,-0.15) node[below] {\tiny \x};
+\foreach \y in {-5,-4,-3,-2,-1,1,2,3,4,5} \draw (0.15,\y) -- (-0.15,\y) node[left] {\tiny \y};
+\end{tikzpicture}
+\end{center}
+\end{minipage}
+
+\vspace{0.1in}
+
+% ===== REFLECTION =====
+\colorbox{lightgray}{\parbox{\textwidth}{\textbf{Reflection}}}
+
+\vspace{0.05in}
+
+\begin{tabular}{|p{6.3in}|}
+\hline
+What's the first thing you should draw when sketching a rational function? Why? \\
+\\
+\hline
+\end{tabular}
+
+\newpage
+
+% ===== ANSWER KEY =====
+{\Large \textbf{8.2.7 -- Complete Graph Analysis}} \hfill \textbf{ANSWER KEY}
+
+\vspace{0.15in}
+
+\textbf{Problem 1:} $f(x) = \dfrac{x + 4}{x - 1}$
+
+\begin{itemize}[itemsep=1pt]
+\item VA: $x = 1$
+\item HA: $y = 1$ (same degree, $\frac{1}{1}$)
+\item x-int: $(-4, 0)$
+\item y-int: $f(0) = \frac{4}{-1} = -4$ $\Rightarrow$ $(0, -4)$
+\item Domain: All real except $x = 1$
+\end{itemize}
+
+\vspace{0.1in}
+
+\textbf{Problem 2:} $f(x) = \dfrac{3}{x + 2}$
+
+\begin{itemize}[itemsep=1pt]
+\item VA: $x = -2$
+\item HA: $y = 0$ (bottom wins)
+\item x-int: None (constant numerator)
+\item y-int: $f(0) = \frac{3}{2}$ $\Rightarrow$ $(0, \frac{3}{2})$
+\item Domain: All real except $x = -2$
+\end{itemize}
+
+\vspace{0.1in}
+
+\textbf{Problem 3:} $f(x) = \dfrac{2x - 6}{x + 3}$
+
+Factor: $2x - 6 = 2(x - 3)$
+
+\begin{itemize}[itemsep=1pt]
+\item VA: $x = -3$
+\item HA: $y = 2$ (same degree, $\frac{2}{1}$)
+\item x-int: $(3, 0)$
+\item y-int: $f(0) = \frac{-6}{3} = -2$ $\Rightarrow$ $(0, -2)$
+\item Domain: All real except $x = -3$
+\end{itemize}
+
+\vspace{0.1in}
+
+\textbf{Problem 4:} $f(x) = \dfrac{x - 3}{x + 1}$
+
+\begin{itemize}[itemsep=1pt]
+\item VA: $x = -1$
+\item HA: $y = 1$ (same degree, $\frac{1}{1}$)
+\item x-int: $(3, 0)$
+\item y-int: $f(0) = \frac{-3}{1} = -3$ $\Rightarrow$ $(0, -3)$
+\item Domain: All real except $x = -1$
+\end{itemize}
+
+\vspace{0.1in}
+
+\textbf{Problem 5:} $f(x) = \dfrac{1}{x - 2} + 3$
+
+\begin{itemize}[itemsep=1pt]
+\item VA: $x = 2$ (from $h = 2$)
+\item HA: $y = 3$ (from $k = 3$)
+\item x-int: Set $\frac{1}{x-2} + 3 = 0 \Rightarrow \frac{1}{x-2} = -3 \Rightarrow 1 = -3(x-2) \Rightarrow x = \frac{5}{3}$ $\Rightarrow$ $(\frac{5}{3}, 0)$
+\item y-int: $f(0) = \frac{1}{-2} + 3 = -\frac{1}{2} + 3 = \frac{5}{2}$ $\Rightarrow$ $(0, \frac{5}{2})$
+\item Transformations: Shift right 2, shift up 3
+\end{itemize}
+
+\vspace{0.1in}
+
+\textbf{Reflection:} Draw the asymptotes first (as dashed lines) because they show where the graph CAN'T go and help guide the shape of the curves. The graph will approach but never cross the vertical asymptote.
+
+\end{document}

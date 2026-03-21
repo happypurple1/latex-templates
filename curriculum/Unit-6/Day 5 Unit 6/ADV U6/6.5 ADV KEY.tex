@@ -1,0 +1,555 @@
+\documentclass[12pt]{article}
+\usepackage[margin=0.4in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{array}
+\usepackage{fancyhdr}
+
+\definecolor{tip}{RGB}{230,243,255}
+\definecolor{ans}{RGB}{200,0,0} % Red color for answers
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+
+\setlength{\parindent}{0pt}
+
+\newcommand{\cuberoot}[1]{\sqrt[3]{#1}}
+\newcommand{\key}[1]{\textcolor{ans}{#1}} % Command for key text
+
+\begin{document}
+
+\begin{flushleft}
+\textbf{Unit 6.6: Cubic \& Cube Root Functions} \hfill Name: \underline{\hspace{0.5in}\textbf{\key{KEY}}\hspace{1in}}
+
+\textbf{Mixed Transformations Practice — Advanced} \hfill Period: \underline{\hspace{0.8in}}
+\end{flushleft}
+
+\vspace{-0.15in}
+
+\begin{tcolorbox}[colback=tip,colframe=blue!50!black,boxsep=2pt,left=3pt,right=3pt,top=2pt,bottom=2pt]
+\small\textbf{Reminder:} $f(x) = a(b(x - h))^3 + k$ or $f(x) = a\cuberoot{b(x - h)} + k$ \quad where $b$ controls horizontal stretch/compression
+\end{tcolorbox}
+
+\vspace{0.1in}
+
+%% ROW 1: Problems 1 and 2 %%
+\noindent
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{1.} $f(x) = 3\left(\frac{1}{2}(x - 2)\right)^3 - 1$
+
+\vspace{0.05in}
+\small
+$a = \key{3}$ \hspace{0.2in} $b = \key{0.5}$ \hspace{0.2in} $h = \key{2}$ \hspace{0.2in} $k = \key{-1}$
+
+Center: $\key{(2 , -1)}$
+
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Parent} $x^3$ & \textbf{New} \\
+\hline
+$(-1, -1)$ & $\key{(0, -4)}$ \\
+\hline
+$(0, 0)$ & $\key{(2, -1)}$ \\
+\hline
+$(1, 1)$ & $\key{(4, 2)}$ \\
+\hline
+$(2, 8)$ & $\key{(6, 23)}$ \\
+\hline
+$(-2, -8)$ & $\key{(-2, -25)}$ \\
+\hline
+\end{tabular}
+\hspace{.2 in}
+\begin{tikzpicture}[scale=0.45, baseline=(current bounding box.center)]
+\draw[gray!50, thin] (-4,-6) grid (8,6);
+\draw[thick, ->] (-4,0) -- (8.3,0) node[right] {\tiny$x$};
+\draw[thick, ->] (0,-6) -- (0,6.3) node[above] {\tiny$y$};
+\foreach \x in {-3,-2,-1,1,2,3,4,5,6,7}
+    \draw (\x,0.08) -- (\x,-0.08) node[below, font=\tiny] {\x};
+\foreach \y in {-4,-2,2,4}
+    \draw (0.08,\y) -- (-0.08,\y) node[left, font=\tiny] {\y};
+% Answer Graph
+\draw[ans, thick, domain=-0.4:4.6, samples=50] plot (\x, {3*(0.5*(\x-2))^3 - 1});
+\fill[ans] (2,-1) circle (3pt);
+\fill[ans] (0,-4) circle (3pt);
+\fill[ans] (4,2) circle (3pt);
+\end{tikzpicture}
+
+\vspace{0.05in}
+$x$-int: \key{$\approx 3.38$}
+
+$y$-int: \key{$(0, -4)$}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{2.} $f(x) = \cuberoot{2(x - 4)} - 1$
+
+\vspace{0.05in}
+\small
+$a = \key{1}$ \hspace{0.2in} $b = \key{2}$ \hspace{0.2in} $h = \key{4}$ \hspace{0.2in} $k = \key{-1}$
+
+Center: $\key{(4 , -1)}$
+
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Parent} $\cuberoot{x}$ & \textbf{New} \\
+\hline
+$(-8, -2)$ & $\key{(0, -3)}$ \\
+\hline
+$(-1, -1)$ & $\key{(3.5, -2)}$ \\
+\hline
+$(0, 0)$ & $\key{(4, -1)}$ \\
+\hline
+$(1, 1)$ & $\key{(4.5, 0)}$ \\
+\hline
+$(8, 2)$ & $\key{(8, 1)}$ \\
+\hline
+\end{tabular}\\
+%\hfill
+\begin{tikzpicture}[scale=0.45, baseline=(current bounding box.center)]
+\draw[gray!50, thin] (-2,-4) grid (10,3);
+\draw[thick, ->] (-2,0) -- (10.3,0) node[right] {\tiny$x$};
+\draw[thick, ->] (0,-4) -- (0,3.3) node[above] {\tiny$y$};
+\foreach \x in {-1,1,2,3,4,5,6,7,8,9}
+    \draw (\x,0.08) -- (\x,-0.08) node[below, font=\tiny] {\x};
+\foreach \y in {-3,-2,-1,1,2}
+    \draw (0.08,\y) -- (-0.08,\y) node[left, font=\tiny] {\y};
+% Answer Graph
+% FIX: Use sign() and abs() to avoid log error
+\draw[ans, thick, domain=0:9, samples=100] plot (\x, { sign(2*(\x-4)) * pow(abs(2*(\x-4)), 1/3) - 1 });
+\fill[ans] (4,-1) circle (3pt);
+\fill[ans] (4.5,0) circle (3pt);
+\fill[ans] (0,-3) circle (3pt);
+\end{tikzpicture}
+
+\vspace{0.05in}
+$x$-int: \key{$(4.5, 0)$}
+
+$y$-int: \key{$(0, -3)$}
+\end{minipage}
+
+\vspace{0.75in}
+\hrule
+\vspace{0.15in}
+
+%% ROW 2: Problems 3 and 4 %%
+\noindent
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{3.} $f(x) = \frac{1}{2}(2x)^3 - 2 = \key{4x^3 - 2}$
+
+\vspace{0.05in}
+\small
+$a = \key{0.5}$ \hspace{0.1in} $b = \key{2}$ \hspace{0.1in} $h = \key{0}$ \hspace{0.1in} $k = \key{-2}$
+
+Center: $\key{(0 , -2)}$
+
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Parent} $x^3$ & \textbf{New} \\
+\hline
+$(-2, -8)$ & $\key{(-1, -6)}$ \\
+\hline
+$(-1, -1)$ & $\key{(-0.5, -2.5)}$ \\
+\hline
+$(0, 0)$ & $\key{(0, -2)}$ \\
+\hline
+$(1, 1)$ & $\key{(0.5, -1.5)}$ \\
+\hline
+$(2, 8)$ & $\key{(1, 2)}$ \\
+\hline
+\end{tabular}
+\hspace{.2in}
+\begin{tikzpicture}[scale=0.45, baseline=(current bounding box.center)]
+\draw[gray!50, thin] (-3,-8) grid (3,6);
+\draw[thick, ->] (-3,0) -- (3.3,0) node[right] {\tiny$x$};
+\draw[thick, ->] (0,-8) -- (0,6.3) node[above] {\tiny$y$};
+\foreach \x in {-2,-1,1,2}
+    \draw (\x,0.08) -- (\x,-0.08) node[below, font=\tiny] {\x};
+\foreach \y in {-6,-4,-2,2,4}
+    \draw (0.08,\y) -- (-0.08,\y) node[left, font=\tiny] {\y};
+% Answer Graph
+\draw[ans, thick, domain=-1.2:1.2, samples=50] plot (\x, {4*(\x)^3 - 2});
+\fill[ans] (0,-2) circle (3pt);
+\fill[ans] (1,2) circle (3pt);
+\fill[ans] (-1,-6) circle (3pt);
+\end{tikzpicture}
+
+\vspace{0.05in}
+$x$-int: \key{$\approx 0.79$}
+
+$y$-int: \key{$(0, -2)$}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{4.} $f(x) = -\cuberoot{\frac{1}{2}(x + 8)} + 2$
+
+\vspace{0.05in}
+\small
+$a = \key{-1}$ \hspace{0.1in} $b = \key{0.5}$ \hspace{0.1in} $h = \key{-8}$ \hspace{0.1in} $k = \key{2}$
+
+Center: $\key{(-8 , 2)}$
+
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Parent} $\cuberoot{x}$ & \textbf{New} \\
+\hline
+$(-8, -2)$ & $\key{(-24, 4)}$ \\
+\hline
+$(-1, -1)$ & $\key{(-10, 3)}$ \\
+\hline
+$(0, 0)$ & $\key{(-8, 2)}$ \\
+\hline
+$(1, 1)$ & $\key{(-6, 1)}$ \\
+\hline
+$(8, 2)$ & $\key{(8, 0)}$ \\
+\hline
+\end{tabular}
+
+\vspace{0.15in}
+\begin{tikzpicture}[scale=0.4, baseline=(current bounding box.center)]
+\draw[gray!50, thin] (-12,-2) grid (10,5);
+\draw[thick, ->] (-12,0) -- (10.3,0) node[right] {\tiny$x$};
+\draw[thick, ->] (0,-2) -- (0,5.3) node[above] {\tiny$y$};
+\foreach \x in {-10,-6,-2,2,6}
+    \draw (\x,0.08) -- (\x,-0.08) node[below, font=\tiny] {\x};
+\foreach \y in {-1,1,2,3,4}
+    \draw (0.08,\y) -- (-0.08,\y) node[left, font=\tiny] {\y};
+% Answer Graph
+% FIX: Use sign() and abs()
+\draw[ans, thick, domain=-12:10, samples=100] plot (\x, { -1 * sign(0.5*(\x+8)) * pow(abs(0.5*(\x+8)), 1/3) + 2 });
+\fill[ans] (-8,2) circle (3pt);
+\fill[ans] (-6,1) circle (3pt);
+\fill[ans] (8,0) circle (3pt);
+\end{tikzpicture}
+
+\vspace{0.05in}
+$x$-int: \key{$(8, 0)$}
+
+$y$-int: \key{$\approx (0, 0.41)$}
+\end{minipage}
+
+\vspace{0.15in}
+%\hrule
+\vspace{0.15in}
+
+%% ROW 3: Problems 5 (tall) and 6 %%
+\noindent
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{5.} $f(x) = -2(x + 1)^3 + 4$
+
+\vspace{0.05in}
+\small
+$a = \key{-2}$ \hspace{0.15in} $b = \key{1}$ \hspace{0.15in} $h = \key{-1}$ \hspace{0.15in} $k = \key{4}$
+
+Center: $\key{(-1 , 4)}$
+
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Parent} $x^3$ & \textbf{New} \\
+\hline
+$(-2, -8)$ & $\key{(-3, 20)}$ \\
+\hline
+$(-1, -1)$ & $\key{(-2, 6)}$ \\
+\hline
+$(0, 0)$ & $\key{(-1, 4)}$ \\
+\hline
+$(1, 1)$ & $\key{(0, 2)}$ \\
+\hline
+$(2, 8)$ & $\key{(1, -12)}$ \\
+\hline
+\end{tabular}
+\hfill
+\begin{tikzpicture}[scale=0.35, baseline=(current bounding box.center)]
+\draw[gray!50, thin] (-4,-14) grid (4,18);
+\draw[thick, ->] (-4,0) -- (4.3,0) node[right] {\tiny$x$};
+\draw[thick, ->] (0,-14) -- (0,18.3) node[above] {\tiny$y$};
+\foreach \x in {-3,-2,-1,1,2,3}
+    \draw (\x,0.08) -- (\x,-0.08) node[below, font=\tiny] {\x};
+\foreach \y in {-12,-8,-4,4,8,12,16}
+    \draw (0.08,\y) -- (-0.08,\y) node[left, font=\tiny] {\y};
+% Answer Graph
+\draw[ans, thick, domain=-3.:1.1, samples=50] plot (\x, {-2*(\x+1)^3 + 4});
+\fill[ans] (-1,4) circle (4pt);
+\fill[ans] (0,2) circle (4pt);
+\fill[ans] (-2,6) circle (4pt);
+\end{tikzpicture}
+
+\vspace{0.05in}
+$x$-int: \key{$\approx 0.26$}
+
+$y$-int: \key{$(0, 2)$}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{6.} $f(x) = 2\cuberoot{3x} + 1$
+
+\vspace{0.05in}
+\small
+$a = \key{2}$ \hspace{0.2in} $b = \key{3}$ \hspace{0.2in} $h = \key{0}$ \hspace{0.2in} $k = \key{1}$
+
+Center: $\key{(0 , 1)}$
+
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Parent} $\cuberoot{x}$ & \textbf{New} \\
+\hline
+$(-8, -2)$ & $\key{(-2.6, -3)}$ \\
+\hline
+$(-1, -1)$ & $\key{(-0.3, -1)}$ \\
+\hline
+$(0, 0)$ & $\key{(0, 1)}$ \\
+\hline
+$(1, 1)$ & $\key{(0.3, 3)}$ \\
+\hline
+$(8, 2)$ & $\key{(2.6, 5)}$ \\
+\hline
+\end{tabular}
+\hfill
+\begin{tikzpicture}[scale=0.5, baseline=(current bounding box.center)]
+\draw[gray!50, thin] (-4,-5) grid (4,6);
+\draw[thick, ->] (-4,0) -- (4.3,0) node[right] {\tiny$x$};
+\draw[thick, ->] (0,-5) -- (0,6.3) node[above] {\tiny$y$};
+\foreach \x in {-3,-2,-1,1,2,3}
+    \draw (\x,0.08) -- (\x,-0.08) node[below, font=\tiny] {\x};
+\foreach \y in {-4,-2,2,4}
+    \draw (0.08,\y) -- (-0.08,\y) node[left, font=\tiny] {\y};
+% Answer Graph
+% FIX: Use sign() and abs()
+\draw[ans, thick, domain=-4:4, samples=100] plot (\x, { 2 * sign(3*\x) * pow(abs(3*\x), 1/3) + 1 });
+\fill[ans] (0,1) circle (3pt);
+\fill[ans] (0.33,3) circle (3pt);
+\fill[ans] (-0.33,-1) circle (3pt);
+\end{tikzpicture}
+
+\vspace{0.05in}
+$x$-int: \key{$\approx -0.04$}
+
+$y$-int: \key{$(0, 1)$}
+\end{minipage}
+
+\vspace{0.75in}
+\hrule
+\vspace{0.15in}
+
+%% WRITE EQUATIONS FROM GRAPHS %%
+\textbf{Write the equation from each graph:}
+
+\vspace{0.1in}
+
+\noindent
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{7.}
+
+\begin{tikzpicture}[scale=0.5]
+\draw[gray!50, thin] (-5,-5) grid (5,5);
+\draw[thick, ->] (-5,0) -- (5.3,0) node[right] {\tiny$x$};
+\draw[thick, ->] (0,-5) -- (0,5.3) node[above] {\tiny$y$};
+\foreach \x in {-4,-3,-2,-1,1,2,3,4}
+    \draw (\x,0.08) -- (\x,-0.08) node[below, font=\tiny] {\x};
+\foreach \y in {-4,-3,-2,-1,1,2,3,4}
+    \draw (0.08,\y) -- (-0.08,\y) node[left, font=\tiny] {\y};
+% Cubic: f(x) = -(x-1)^3 + 2, center at (1,2)
+\draw[blue, very thick, domain=-0.6:2.9, samples=50] plot (\x, {-((\x-1)^3) + 2});
+\fill[blue] (1,2) circle (4pt);
+\fill[blue] (0,3) circle (3pt);
+\fill[blue] (2,1) circle (3pt);
+\end{tikzpicture}
+
+\vspace{0.1in}
+$f(x) = \key{-(x-1)^3 + 2}$
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{8.}
+
+\begin{tikzpicture}[scale=0.6]
+\draw[gray!50, thin] (-6,-4) grid (4,4);
+\draw[thick, ->] (-6,0) -- (4.3,0) node[right] {\tiny$x$};
+\draw[thick, ->] (0,-4) -- (0,4.3) node[above] {\tiny$y$};
+\foreach \x in {-5,-4,-3,-2,-1,1,2,3}
+    \draw (\x,0.08) -- (\x,-0.08) node[below, font=\tiny] {\x};
+\foreach \y in {-3,-2,-1,1,2,3}
+    \draw (0.08,\y) -- (-0.08,\y) node[left, font=\tiny] {\y};
+% Cube root: f(x) = cbrt(x+3) - 1, center at (-3,-1)
+% Unified plot using abs/sign
+\draw[blue, very thick, domain=-6:4, samples=100] plot (\x, {sign(\x+3) * pow(abs(\x+3), 1/3) - 1});
+\fill[blue] (-3,-1) circle (4pt);
+\fill[blue] (-2,0) circle (3pt);
+\fill[blue] (-4,-2) circle (3pt);
+\end{tikzpicture}
+
+\vspace{0.1in}
+$f(x) = \key{\cuberoot{x+3} - 1}$
+\end{minipage}
+
+\newpage
+
+\begin{flushleft}
+\textbf{Mixed Transformations Practice — Advanced (continued)} \hfill Name: \underline{\hspace{0.5in}\textbf{\key{KEY}}\hspace{1in}}
+\end{flushleft}
+
+\vspace{0.1in}
+
+%% MORE GRAPH TO EQUATION %%
+\noindent
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{9.}
+
+\begin{tikzpicture}[scale=0.6]
+\draw[gray!50, thin] (-3,-6) grid (7,4);
+\draw[thick, ->] (-3,0) -- (7.3,0) node[right] {\tiny$x$};
+\draw[thick, ->] (0,-6) -- (0,4.3) node[above] {\tiny$y$};
+\foreach \x in {-2,-1,1,2,3,4,5,6}
+    \draw (\x,0.08) -- (\x,-0.08) node[below, font=\tiny] {\x};
+\foreach \y in {-5,-4,-3,-2,-1,1,2,3}
+    \draw (0.08,\y) -- (-0.08,\y) node[left, font=\tiny] {\y};
+% Cubic: f(x) = 2(x-3)^3 - 2, center at (3,-2)
+\draw[blue, very thick, domain=1.6:4.4, samples=50] plot (\x, {2*((\x-3)^3) - 2});
+\fill[blue] (3,-2) circle (4pt);
+\fill[blue] (4,0) circle (3pt);
+\fill[blue] (2,-4) circle (3pt);
+\end{tikzpicture}
+
+\vspace{0.1in}
+$f(x) = \key{2(x-3)^3 - 2}$
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{10.}
+
+\begin{tikzpicture}[scale=0.6]
+\draw[gray!50, thin] (-4,-5) grid (6,5);
+\draw[thick, ->] (-4,0) -- (6.3,0) node[right] {\tiny$x$};
+\draw[thick, ->] (0,-5) -- (0,5.3) node[above] {\tiny$y$};
+\foreach \x in {-3,-2,-1,1,2,3,4,5}
+    \draw (\x,0.08) -- (\x,-0.08) node[below, font=\tiny] {\x};
+\foreach \y in {-4,-3,-2,-1,1,2,3,4}
+    \draw (0.08,\y) -- (-0.08,\y) node[left, font=\tiny] {\y};
+% Cube root: f(x) = -2*cbrt(x-2) + 1, center at (2,1)
+% Unified plot using abs/sign
+\draw[blue, very thick, domain=-4:6, samples=100] plot (\x, {-2 * sign(\x-2) * pow(abs(\x-2), 1/3) + 1});
+\fill[blue] (2,1) circle (4pt);
+\fill[blue] (3,-1) circle (3pt);
+\fill[blue] (1,3) circle (3pt);
+\end{tikzpicture}
+
+\vspace{0.1in}
+$f(x) = \key{-2\cuberoot{x-2} + 1}$
+\end{minipage}
+
+\vspace{0.2in}
+\hrule
+\vspace{0.15in}
+
+%% WRITE EQUATIONS FROM DESCRIPTIONS %%
+\textbf{Write the equation from the description:}
+
+\vspace{0.15in}
+\textbf{11.} A cubic function that is vertically stretched by a factor of 2, horizontally compressed by a factor of $\frac{1}{3}$, reflected over the $x$-axis, shifted left 4, and shifted up 5.
+
+\vspace{0.3in}
+$f(x) = \key{-2(3(x+4))^3 + 5}$
+
+\vspace{0.15in}
+\textbf{12.} A cube root function that is vertically compressed by a factor of $\frac{1}{2}$, horizontally stretched by a factor of 2, shifted right 6, and shifted down 3.
+
+\vspace{0.3in}
+$f(x) = \key{\frac{1}{2}\cuberoot{\frac{1}{2}(x-6)} - 3}$
+
+\vspace{0.2in}
+\hrule
+\vspace{0.15in}
+
+%% ERROR ANALYSIS %%
+\textbf{Error Analysis:}
+
+\vspace{0.1in}
+\textbf{13.} Marcus says the function $f(x) = \cuberoot{2(x - 3)} + 1$ has a horizontal stretch by a factor of 2. Explain his error and give the correct transformation.
+
+\vspace{0.1in}
+\key{Marcus confused $b$ with the scale factor. Since $b=2$ and $|b| > 1$, it is a horizontal \textbf{compression} by a factor of $\frac{1}{2}$.}
+\vspace{0.3in}
+
+
+\textbf{14.} Destiny graphed $f(x) = (x + 4)^3 - 2$ with a center point at $(4, -2)$. What mistake did she make?
+
+\vspace{0.1in}
+\key{Destiny forgot to flip the sign of $h$. The term $(x+4)$ means $h = -4$. The center should be at $(-4, -2)$.}
+\vspace{0.3in}
+
+\newpage
+\vspace{0.15in}
+
+%% COMPARISON %%
+\textbf{Compare and Contrast:}
+
+\vspace{0.1in}
+\textbf{15.} Without graphing, explain how $f(x) = 2x^3$ and $g(x) = (2x)^3$ are different. Which one is steeper? Justify your answer.
+
+\vspace{0.1in}
+\key{$g(x) = (2x)^3 = 8x^3$. Since $8 > 2$, $g(x)$ has a larger vertical stretch factor, making it much steeper/narrower than $f(x)$.}
+\vspace{0.4in}
+
+\textbf{16.} The functions $f(x) = 8x^3$ and $g(x) = (2x)^3$ produce identical graphs. Explain why this is true algebraically.
+
+\vspace{0.1in}
+\key{Using exponent rules, $(2x)^3 = 2^3 \cdot x^3 = 8x^3$. Therefore, a horizontal compression by $1/2$ (inside the cube) is equivalent to a vertical stretch by 8.}
+\vspace{0.4in}
+
+\hrule
+\vspace{0.15in}
+
+\begin{tcolorbox}[colback=yellow!15,colframe=orange!70!black,boxsep=2pt,left=3pt,right=3pt,top=2pt,bottom=2pt]
+\textbf{Challenge Problems} — For students who finish early
+\end{tcolorbox}
+
+\vspace{0.1in}
+
+\textbf{17.} A cubic function has its center point at $(1, 3)$ and passes through the point $(2, 5)$. Write the equation of the function.
+
+\vspace{0.1in}
+\key{$y = a(x-1)^3 + 3 \implies 5 = a(2-1)^3 + 3 \implies 5 = a(1) + 3 \implies a = 2$.}
+
+\key{$f(x) = 2(x-1)^3 + 3$}
+\vspace{0.3in}
+
+\textbf{18.} A cube root function has its center point at $(-2, 4)$. If $f(6) = 8$, find the value of $a$ and write the equation.
+
+\vspace{0.1in}
+\key{$y = a\cuberoot{x+2} + 4 \implies 8 = a\cuberoot{6+2} + 4 \implies 4 = a\cuberoot{8} \implies 4 = 2a \implies a = 2$.}
+
+\key{$f(x) = 2\cuberoot{x+2} + 4$}
+\vspace{0.3in}
+
+\textbf{19.} A cubic function satisfies $f(0) = 1$ and \textcolor{red}{$f(2) = -15$} with a center point at $(1, 3)$. 
+
+\vspace{0.05in}
+\begin{enumerate}
+    \item[(a)] Use one of the points to find the value of $a$.
+    
+    \vspace{0.05in}
+    \key{Using $(0,1)$ and center $(1,3)$: $1 = a(0-1)^3 + 3 \implies 1 = -a + 3 \implies a = 2$.}
+    
+    \vspace{0.2in}
+    
+    \item[(b)] Verify your answer using the other point. Show your work.
+    
+    \vspace{0.05in}
+    \key{Check $(2, -15)$: $-15 = 2(2-1)^3 + 3 \implies -15 = 2(1) + 3 \implies -15 \neq 5$.}
+    
+    \key{\textbf{Note to Teacher:} The problem text contains a typo. For symmetry with center $(1,3)$ and point $(0,1)$, $f(2)$ should be $5$, not $-15$.}
+    
+    \vspace{0.2in}
+    
+    \item[(c)] Write the final equation: $f(x) = \key{2(x-1)^3 + 3}$
+\end{enumerate}
+
+\end{document}

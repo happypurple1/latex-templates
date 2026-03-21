@@ -1,0 +1,354 @@
+\documentclass[10pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath, amssymb}
+\usepackage{geometry}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{array}
+\usepackage{colortbl}
+\usepackage{xcolor}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins, breakable}
+
+\geometry{letterpaper, margin=0.5in}
+
+% Colors
+\definecolor{darkblue}{HTML}{2B579A}
+\definecolor{lightblue}{HTML}{E8F0FE}
+\definecolor{darkgreen}{HTML}{2E7D32}
+\definecolor{lightgreen}{HTML}{E8F5E9}
+\definecolor{darkred}{HTML}{C62828}
+\definecolor{lightred}{HTML}{FFEBEE}
+\definecolor{accentred}{HTML}{C00000}
+\definecolor{warmyellow}{HTML}{FFF3E0}
+\definecolor{warmyellowborder}{HTML}{E65100}
+\definecolor{stepblue}{HTML}{2B579A}
+\definecolor{stepbg}{HTML}{E8F0FE}
+\definecolor{graytext}{HTML}{888888}
+
+% Header
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\textbf{Notes 7.X}}
+\rhead{Name: \underline{\hspace{4cm}} \quad Period: \underline{\hspace{1cm}} \quad Date: \underline{\hspace{2cm}}}
+\cfoot{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+
+% Remove paragraph indent, tight spacing
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\setlength{\abovedisplayskip}{2pt}
+\setlength{\belowdisplayskip}{2pt}
+
+% Compact section headings
+\usepackage{titlesec}
+\titlespacing*{\subsection}{0pt}{8pt}{2pt}
+
+\begin{document}
+
+% ==============================================================================
+% PAGE 1: REFERENCE + WORKED EXAMPLES
+% ==============================================================================
+
+\begin{center}
+{\LARGE \textbf{Factoring Sum \& Difference of Cubes}}
+\end{center}
+
+\vspace{-8pt}
+
+% --- STEP 0: PERFECT CUBES ---
+\subsection*{STEP 0: Know Your Perfect Cubes}
+\vspace{-4pt}
+\textit{Before you can factor cubes, you have to SEE cubes. Memorize this row:}
+
+\vspace{4pt}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|>{\centering\arraybackslash\columncolor{darkblue}\color{white}\bfseries}p{0.85cm}
+                |>{\centering\arraybackslash\columncolor{darkblue}\color{white}\bfseries}p{0.85cm}
+                |>{\centering\arraybackslash\columncolor{darkblue}\color{white}\bfseries}p{0.85cm}
+                |>{\centering\arraybackslash\columncolor{darkblue}\color{white}\bfseries}p{0.85cm}
+                |>{\centering\arraybackslash\columncolor{darkblue}\color{white}\bfseries}p{0.85cm}
+                |>{\centering\arraybackslash\columncolor{darkblue}\color{white}\bfseries}p{0.85cm}
+                |>{\centering\arraybackslash\columncolor{darkblue}\color{white}\bfseries}p{0.85cm}
+                |>{\centering\arraybackslash\columncolor{darkblue}\color{white}\bfseries}p{0.85cm}
+                |>{\centering\arraybackslash\columncolor{darkblue}\color{white}\bfseries}p{0.85cm}
+                |>{\centering\arraybackslash\columncolor{darkblue}\color{white}\bfseries}p{0.85cm}|}
+\hline
+1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 \\
+\hline
+\rowcolor{lightblue}
+\multicolumn{1}{|>{\centering\arraybackslash\columncolor{lightblue}\color{darkblue}}p{0.85cm}}{$1^3$} &
+\multicolumn{1}{>{\centering\arraybackslash\columncolor{lightblue}\color{darkblue}}p{0.85cm}}{$2^3$} &
+\multicolumn{1}{>{\centering\arraybackslash\columncolor{lightblue}\color{darkblue}}p{0.85cm}}{$3^3$} &
+\multicolumn{1}{>{\centering\arraybackslash\columncolor{lightblue}\color{darkblue}}p{0.85cm}}{$4^3$} &
+\multicolumn{1}{>{\centering\arraybackslash\columncolor{lightblue}\color{darkblue}}p{0.85cm}}{$5^3$} &
+\multicolumn{1}{>{\centering\arraybackslash\columncolor{lightblue}\color{darkblue}}p{0.85cm}}{$6^3$} &
+\multicolumn{1}{>{\centering\arraybackslash\columncolor{lightblue}\color{darkblue}}p{0.85cm}}{$7^3$} &
+\multicolumn{1}{>{\centering\arraybackslash\columncolor{lightblue}\color{darkblue}}p{0.85cm}}{$8^3$} &
+\multicolumn{1}{>{\centering\arraybackslash\columncolor{lightblue}\color{darkblue}}p{0.85cm}}{$9^3$} &
+\multicolumn{1}{>{\centering\arraybackslash\columncolor{lightblue}\color{darkblue}}p{0.85cm}|}{$10^3$} \\
+\hline
+\textbf{\color{black}1} & \textbf{\color{black}8} & \textbf{\color{black}27} & \textbf{\color{black}64} & \textbf{\color{black}125} & \textbf{\color{black}216} & \textbf{\color{black}343} & \textbf{\color{black}512} & \textbf{\color{black}729} & \textbf{\color{black}1000} \\
+\hline
+\end{tabular}
+\end{center}
+
+\vspace{2pt}
+Also remember: variables can be cubes too! \;
+$\textcolor{accentred}{\mathbf{x^3}}$, \;
+$\textcolor{accentred}{\mathbf{8x^3 = (2x)^3}}$, \;
+$\textcolor{accentred}{\mathbf{27x^3 = (3x)^3}}$, \;
+$\textcolor{accentred}{\mathbf{64x^3 = (4x)^3}}$
+
+\vspace{4pt}
+
+% --- THE FORMULAS ---
+\subsection*{THE FORMULAS}
+
+\vspace{2pt}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|p{0.46\textwidth}|p{0.46\textwidth}|}
+\hline
+\rowcolor{darkgreen} \centering\textcolor{white}{\textbf{SUM of Cubes}} & \centering\arraybackslash\textcolor{white}{\textbf{DIFFERENCE of Cubes}} \\
+\hline
+\rowcolor{lightgreen} \centering $\mathbf{a^3 + b^3 = (a + b)(a^2 - ab + b^2)}$ & \centering\arraybackslash\cellcolor{lightred} $\mathbf{a^3 - b^3 = (a - b)(a^2 + ab + b^2)}$ \\
+\hline
+\rowcolor{lightgreen} \centering Signs: \textbf{\textcolor{darkgreen}{+}} \;,\; \textbf{\textcolor{darkred}{--}} \;,\; \textbf{\textcolor{darkgreen}{+}} &
+\centering\arraybackslash\cellcolor{lightred} Signs: \textbf{\textcolor{darkred}{--}} \;,\; \textbf{\textcolor{darkgreen}{+}} \;,\; \textbf{\textcolor{darkgreen}{+}} \\
+\hline
+\end{tabular}
+\end{center}
+
+\vspace{3pt}
+
+\textbf{\textcolor{darkblue}{SOAP:}} \;
+\textbf{\textcolor{accentred}{S}}ame sign \;\;$\bullet$\;\;
+\textbf{\textcolor{accentred}{O}}pposite sign \;\;$\bullet$\;\;
+\textbf{\textcolor{accentred}{A}}lways \;
+\textbf{\textcolor{accentred}{P}}ositive
+
+\vspace{2pt}
+The first sign in the binomial is the \textbf{\textcolor{accentred}{SAME}} as the problem. The first sign in the trinomial is the \textbf{\textcolor{accentred}{OPPOSITE}}. The last sign is \textbf{\textcolor{accentred}{ALWAYS POSITIVE}}.
+
+\vspace{4pt}
+
+% --- THE 4-STEP PROCESS ---
+\subsection*{THE PROCESS: 4 Steps Every Time}
+
+\vspace{2pt}
+
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|>{\centering\arraybackslash\cellcolor{stepblue}\color{white}\bfseries\large}p{0.5cm}
+                |>{\cellcolor{stepbg}\bfseries}p{2.8cm}
+                |p{11.5cm}|}
+\hline
+1 & IS IT CUBES? & Are there exactly TWO terms? Is the operation $+$ or $-$\,? Is each term a perfect cube? If YES to all three $\to$ keep going. If not, this isn't a cubes problem. \\
+\hline
+2 & FIND a AND b & Take the cube root of each term. These are your $a$ and $b$. Write them down and circle them --- you'll use them for everything. \\
+\hline
+3 & BUILD THE PIECES & Binomial: $(a \;\_\_\; b)$ \quad Trinomial: $(a^2 \;\_\_\; ab \;\_\_\; b^2)$. Square $a$. Multiply $a$ times $b$. Square $b$. Write them in order. \\
+\hline
+4 & SOAP THE SIGNS & Same $\bullet$ Opposite $\bullet$ Always Positive. Look at the original problem's sign ($+$ or $-$) and apply SOAP to fill in the three blanks. \\
+\hline
+\end{tabular}
+
+\vspace{3pt}
+
+\textcolor{accentred}{\textbf{$\triangle$ \;The trinomial from a cubes problem does NOT factor further (over the reals). Don't try.}}
+
+\vspace{3pt}
+
+% --- WORKED EXAMPLES ---
+\subsection*{WORKED EXAMPLES}
+
+\textbf{\textcolor{darkblue}{Example 1:}} Factor $\;\mathbf{x^3 - 27}$
+
+\vspace{2pt}
+
+\begin{tabular}{@{\hspace{12pt}}r@{\;\;}l}
+\textcolor{gray}{\textbf{Step 1:}} & Two terms? \checkmark \quad Subtraction? \checkmark \quad Both cubes? $x^3$ = cube, $27 = 3^3$ \checkmark \;$\to$\; It's a DIFFERENCE of cubes. \\[1pt]
+\textcolor{gray}{\textbf{Step 2:}} & $a = x$ \qquad $b = 3$ \qquad (cube root of each term) \\[1pt]
+\textcolor{gray}{\textbf{Step 3:}} & Binomial: $(x \;\_\_\; 3)$ \qquad Trinomial: $(x^2 \;\_\_\; 3x \;\_\_\; 9)$ \quad [square $a$, multiply $a \cdot b$, square $b$] \\[1pt]
+\textcolor{gray}{\textbf{Step 4:}} & Original sign is ``$-$'' \;$\to$\; SOAP: Same$(-)$, Opposite$(+)$, Always Positive$(+)$ \\[1pt]
+\textcolor{darkgreen}{\textbf{Answer:}} & \textcolor{darkgreen}{$\mathbf{(x - 3)(x^2 + 3x + 9)}$} \\
+\end{tabular}
+
+\vspace{3pt}
+
+\textbf{\textcolor{darkblue}{Example 2:}} Factor $\;\mathbf{8x^3 + 125}$
+
+\vspace{2pt}
+
+\begin{tabular}{@{\hspace{12pt}}r@{\;\;}l}
+\textcolor{gray}{\textbf{Step 1:}} & Two terms? \checkmark \quad Addition? \checkmark \quad Both cubes? $8x^3 = (2x)^3$, $125 = 5^3$ \checkmark \;$\to$\; It's a SUM of cubes. \\[1pt]
+\textcolor{gray}{\textbf{Step 2:}} & $a = 2x$ \qquad $b = 5$ \\[1pt]
+\textcolor{gray}{\textbf{Step 3:}} & Binomial: $(2x \;\_\_\; 5)$ \quad Trinomial: $(4x^2 \;\_\_\; 10x \;\_\_\; 25)$ \quad [$(2x)^2\!=\!4x^2$, $(2x)(5)\!=\!10x$, $5^2\!=\!25$] \\[1pt]
+\textcolor{gray}{\textbf{Step 4:}} & Original sign is ``$+$'' \;$\to$\; SOAP: Same$(+)$, Opposite$(-)$, Always Positive$(+)$ \\[1pt]
+\textcolor{darkgreen}{\textbf{Answer:}} & \textcolor{darkgreen}{$\mathbf{(2x + 5)(4x^2 - 10x + 25)}$} \\
+\end{tabular}
+
+\newpage
+
+% ==============================================================================
+% PAGE 2: GUIDED + INDEPENDENT PRACTICE
+% ==============================================================================
+
+\subsection*{GUIDED PRACTICE --- Follow the Steps}
+
+\vspace{4pt}
+
+% --- Guided Problem 1 ---
+\textbf{1. \; Factor $\;\mathbf{x^3 + 64}$}
+
+\vspace{3pt}
+
+\begin{tabular}{@{\hspace{12pt}}r@{\;\;}l}
+\textcolor{darkblue}{\textbf{Step 1:}} & Two terms? \underline{\hspace{1cm}} \quad Operation? \underline{\hspace{1cm}} \quad Both cubes? \underline{\hspace{1cm}} $=$ \underline{\hspace{1cm}}$^3$ \;and\; \underline{\hspace{1cm}} $=$ \underline{\hspace{1cm}}$^3$ \\[4pt]
+\textcolor{darkblue}{\textbf{Step 2:}} & $a =$ \underline{\hspace{2cm}} \qquad $b =$ \underline{\hspace{2cm}} \\[4pt]
+\textcolor{darkblue}{\textbf{Step 3:}} & Binomial: $(\;$\underline{\hspace{1.2cm}} \underline{\hspace{0.6cm}} \underline{\hspace{1.2cm}}$\;)$ \qquad Trinomial: $(\;$\underline{\hspace{1.5cm}} \underline{\hspace{0.6cm}} \underline{\hspace{1.5cm}} \underline{\hspace{0.6cm}} \underline{\hspace{1.5cm}}$\;)$ \\[2pt]
+ & \hspace{17.5em} $a^2$ \hspace{3em} $a \cdot b$ \hspace{3em} $b^2$ \\[4pt]
+\textcolor{darkblue}{\textbf{Step 4:}} & Original sign: \underline{\hspace{1cm}} \;$\to$\; SOAP: \underline{\hspace{1cm}} , \underline{\hspace{1cm}} , \underline{\hspace{1cm}} \\[4pt]
+\textbf{Answer:} & $(\;$\underline{\hspace{3.5cm}}$\;)(\;$\underline{\hspace{6.5cm}}$\;)$ \\
+\end{tabular}
+
+\vspace{10pt}
+
+% --- Guided Problem 2 ---
+\textbf{2. \; Factor $\;\mathbf{64x^3 - 125}$} \quad \textcolor{graytext}{\textit{(This is Question 5 on your test!)}}
+
+\vspace{3pt}
+
+\begin{tabular}{@{\hspace{12pt}}r@{\;\;}l}
+\textcolor{darkblue}{\textbf{Step 1:}} & Two terms? \underline{\hspace{1cm}} \quad Operation? \underline{\hspace{1cm}} \quad Both cubes? \underline{\hspace{1cm}} $=$ \underline{\hspace{1cm}}$^3$ \;and\; \underline{\hspace{1cm}} $=$ \underline{\hspace{1cm}}$^3$ \\[4pt]
+\textcolor{darkblue}{\textbf{Step 2:}} & $a =$ \underline{\hspace{2cm}} \qquad $b =$ \underline{\hspace{2cm}} \\[4pt]
+\textcolor{darkblue}{\textbf{Step 3:}} & Binomial: $(\;$\underline{\hspace{1.2cm}} \underline{\hspace{0.6cm}} \underline{\hspace{1.2cm}}$\;)$ \qquad Trinomial: $(\;$\underline{\hspace{1.5cm}} \underline{\hspace{0.6cm}} \underline{\hspace{1.5cm}} \underline{\hspace{0.6cm}} \underline{\hspace{1.5cm}}$\;)$ \\[2pt]
+ & \hspace{17.5em} $a^2$ \hspace{3em} $a \cdot b$ \hspace{3em} $b^2$ \\[4pt]
+\textcolor{darkblue}{\textbf{Step 4:}} & Original sign: \underline{\hspace{1cm}} \;$\to$\; SOAP: \underline{\hspace{1cm}} , \underline{\hspace{1cm}} , \underline{\hspace{1cm}} \\[4pt]
+\textbf{Answer:} & $(\;$\underline{\hspace{3.5cm}}$\;)(\;$\underline{\hspace{6.5cm}}$\;)$ \\
+\end{tabular}
+
+\vspace{10pt}
+
+% --- Guided Problem 3 ---
+\textbf{3. \; Factor $\;\mathbf{27x^3 + 8}$}
+
+\vspace{3pt}
+
+\begin{tabular}{@{\hspace{12pt}}r@{\;\;}l}
+\textcolor{darkblue}{\textbf{Step 1:}} & Two terms? \underline{\hspace{1cm}} \quad Operation? \underline{\hspace{1cm}} \quad Both cubes? \underline{\hspace{1cm}} $=$ \underline{\hspace{1cm}}$^3$ \;and\; \underline{\hspace{1cm}} $=$ \underline{\hspace{1cm}}$^3$ \\[4pt]
+\textcolor{darkblue}{\textbf{Step 2:}} & $a =$ \underline{\hspace{2cm}} \qquad $b =$ \underline{\hspace{2cm}} \\[4pt]
+\textcolor{darkblue}{\textbf{Step 3:}} & Binomial: $(\;$\underline{\hspace{1.2cm}} \underline{\hspace{0.6cm}} \underline{\hspace{1.2cm}}$\;)$ \qquad Trinomial: $(\;$\underline{\hspace{1.5cm}} \underline{\hspace{0.6cm}} \underline{\hspace{1.5cm}} \underline{\hspace{0.6cm}} \underline{\hspace{1.5cm}}$\;)$ \\[4pt]
+\textcolor{darkblue}{\textbf{Step 4:}} & Original sign: \underline{\hspace{1cm}} \;$\to$\; SOAP: \underline{\hspace{1cm}} , \underline{\hspace{1cm}} , \underline{\hspace{1cm}} \\[4pt]
+\textbf{Answer:} & $(\;$\underline{\hspace{3.5cm}}$\;)(\;$\underline{\hspace{6.5cm}}$\;)$ \\
+\end{tabular}
+
+\vspace{6pt}
+
+% --- INDEPENDENT PRACTICE ---
+\subsection*{ON YOUR OWN --- Factor Completely}
+
+\vspace{4pt}
+
+\renewcommand{\arraystretch}{1.2}
+
+\textbf{4.} \; $x^3 - 8$
+
+\vspace{4pt}
+
+Answer: $(\;$\underline{\hspace{3.5cm}}$\;)(\;$\underline{\hspace{6.5cm}}$\;)$
+
+\vspace{4pt}
+
+\textbf{5.} \; $x^3 + 125$
+
+\vspace{4pt}
+
+Answer: $(\;$\underline{\hspace{3.5cm}}$\;)(\;$\underline{\hspace{6.5cm}}$\;)$
+
+\vspace{4pt}
+
+\textbf{6.} \; $216x^3 - 1$
+
+\vspace{4pt}
+
+Answer: $(\;$\underline{\hspace{3.5cm}}$\;)(\;$\underline{\hspace{6.5cm}}$\;)$
+
+\vspace{4pt}
+
+\textbf{7.} \; $x^3 + 343$
+
+\vspace{4pt}
+
+Answer: $(\;$\underline{\hspace{3.5cm}}$\;)(\;$\underline{\hspace{6.5cm}}$\;)$
+
+\vspace{4pt}
+
+\textbf{8.} \; $1000x^3 - 27$
+
+\vspace{4pt}
+
+Answer: $(\;$\underline{\hspace{3.5cm}}$\;)(\;$\underline{\hspace{6.5cm}}$\;)$
+
+\newpage
+
+% ==============================================================================
+% PAGE 3: ANSWER KEY + COMMON MISTAKES
+% ==============================================================================
+
+% --- COMMON MISTAKES BOX ---
+\begin{tcolorbox}[
+  colback=warmyellow,
+  colframe=warmyellowborder,
+  coltitle=accentred,
+  title={\textbf{$\triangle$ \; COMMON MISTAKES TO AVOID --- Review with students before practice}},
+  fonttitle=\bfseries,
+  boxrule=1.5pt,
+  arc=4pt,
+  top=2pt, bottom=2pt
+]
+\begin{itemize}[leftmargin=1.5em, itemsep=1pt]
+  \item Forgetting that $x^2 + 9$ is NOT the same as $x^3 + 9$. Check the exponent! Must be degree 3.
+  \item Getting the trinomial's middle term wrong. It's $a \times b$, NOT $2ab$. This is NOT a perfect square trinomial.
+  \item Trying to factor the trinomial further. \textbf{STOP after one step. The trinomial doesn't factor.}
+  \item Mixing up the SOAP signs. When in doubt: the LAST sign in the trinomial is ALWAYS $+$.
+\end{itemize}
+\end{tcolorbox}
+
+\vspace{6pt}
+
+\subsection*{ANSWER KEY --- Teacher Use Only}
+
+\vspace{4pt}
+
+\textbf{\textcolor{darkblue}{Guided Practice}}
+
+\vspace{3pt}
+
+\begin{enumerate}[leftmargin=2em, itemsep=6pt]
+  \item $x^3 + 64 = \mathbf{(x + 4)(x^2 - 4x + 16)}$ \qquad \textit{\textcolor{gray}{$a = x$, $b = 4$. Sum of cubes.}}
+  \item $64x^3 - 125 = \mathbf{(4x - 5)(16x^2 + 20x + 25)}$ \qquad \textit{\textcolor{gray}{$a = 4x$, $b = 5$. Difference of cubes.}}
+  \item $27x^3 + 8 = \mathbf{(3x + 2)(9x^2 - 6x + 4)}$ \qquad \textit{\textcolor{gray}{$a = 3x$, $b = 2$. Sum of cubes.}}
+\end{enumerate}
+
+\vspace{6pt}
+
+\textbf{\textcolor{darkblue}{On Your Own}}
+
+\vspace{3pt}
+
+\begin{enumerate}[leftmargin=2em, itemsep=6pt, start=4]
+  \item $x^3 - 8 = \mathbf{(x - 2)(x^2 + 2x + 4)}$ \qquad \textit{\textcolor{gray}{$a = x$, $b = 2$}}
+  \item $x^3 + 125 = \mathbf{(x + 5)(x^2 - 5x + 25)}$ \qquad \textit{\textcolor{gray}{$a = x$, $b = 5$}}
+  \item $216x^3 - 1 = \mathbf{(6x - 1)(36x^2 + 6x + 1)}$ \qquad \textit{\textcolor{gray}{$a = 6x$, $b = 1$}}
+  \item $x^3 + 343 = \mathbf{(x + 7)(x^2 - 7x + 49)}$ \qquad \textit{\textcolor{gray}{$a = x$, $b = 7$}}
+  \item $1000x^3 - 27 = \mathbf{(10x - 3)(100x^2 + 30x + 9)}$ \qquad \textit{\textcolor{gray}{$a = 10x$, $b = 3$}}
+\end{enumerate}
+
+\end{document}

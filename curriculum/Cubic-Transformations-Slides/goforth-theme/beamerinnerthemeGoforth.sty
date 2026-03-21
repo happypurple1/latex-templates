@@ -1,0 +1,47 @@
+% ============================================================
+% beamerinnerthemeGoforth.sty
+% Inner theme for the Goforth Beamer theme
+% Handles: title page, blocks, itemize, enumerate, etc.
+% ============================================================
+
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{beamerinnerthemeGoforth}[2026/01/01 Goforth Inner Theme]
+
+% ===== ITEMIZE STYLING =====
+\setbeamertemplate{itemize item}{\textbullet}
+\setbeamertemplate{itemize subitem}{--}
+\setbeamertemplate{itemize subsubitem}{\tiny$\blacksquare$}
+
+% ===== ENUMERATE STYLING =====
+\setbeamertemplate{enumerate item}{\insertenumlabel.}
+\setbeamertemplate{enumerate subitem}{\insertsubenumlabel.}
+
+% ===== BLOCK STYLING =====
+% Rounded blocks with slight shadow effect
+\setbeamertemplate{blocks}[rounded][shadow=true]
+
+% ===== SECTIONS/SUBSECTIONS IN TOC =====
+\setbeamertemplate{section in toc}[circle]
+\setbeamertemplate{subsection in toc}[square]
+
+% ===== BIBLIOGRAPHY =====
+\setbeamertemplate{bibliography item}[text]
+
+% ===== CAPTIONS =====
+\setbeamertemplate{caption}[numbered]
+
+% ===== THEOREM ENVIRONMENTS =====
+% These are useful for math classes!
+\setbeamertemplate{theorems}[numbered]
+
+% Define theorem-like environments with Sandies styling
+\makeatletter
+\ifx\theorem\undefined
+    % Only define if not already defined
+\else
+    \setbeamercolor{theorem}{bg=SandiesGoldLight, fg=SandiesBlack}
+    \setbeamercolor{theorem title}{bg=SandiesGold, fg=SandiesBlack}
+\fi
+\makeatother
+
+\endinput

@@ -1,0 +1,208 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.6in]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{array}
+\usepackage{colortbl}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{tcolorbox}
+\usepackage{multicol}
+
+% Define colors
+\definecolor{lightgreen}{RGB}{226,239,217}
+\definecolor{lightgray}{RGB}{217,217,217}
+\definecolor{lightyellow}{RGB}{255,242,204}
+\definecolor{lightblue}{RGB}{222,234,246}
+\definecolor{lightred}{RGB}{255,199,206}
+
+% Remove paragraph indent
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+\begin{document}
+
+% ===== HEADER =====
+{\Large \textbf{8.1.6 -- Solving Rational Equations}} \hfill \textbf{Notes}\\
+On-Level Algebra 2
+
+\vspace{0.08in}
+
+\begin{tabular}{|p{4.2in}|p{2.5in}|}
+\hline
+\cellcolor{lightgreen} \textbf{I can} solve rational equations using cross multiplication and the LCD method, and identify extraneous solutions. & 
+Name: \underline{\hspace{1.5in}} \\
+& Period: \underline{\hspace{0.5in}} \\
+\hline
+\end{tabular}
+
+\vspace{0.03in}
+
+\textbf{TEKS 2A.6I:} \textit{Solve rational equations that have real solutions}
+
+\vspace{0.1in}
+
+% ===== TWO METHODS =====
+\colorbox{lightgray}{\parbox{\textwidth}{\textbf{Two Methods for Solving Rational Equations}}}
+
+\vspace{0.08in}
+
+\begin{tabular}{|p{3.3in}|p{3.3in}|}
+\hline
+\cellcolor{lightblue}\textbf{Method 1: Cross Multiplication} & \cellcolor{lightyellow}\textbf{Method 2: Multiply by LCD} \\
+\hline
+\textbf{Use when:} One fraction = One fraction & \textbf{Use when:} More than 2 terms, OR \\
+$\dfrac{a}{b} = \dfrac{c}{d}$ & terms that aren't fractions \\[0.15in]
+\textbf{Process:} $ad = bc$ & \textbf{Process:} Multiply ALL terms by LCD \\
+\hline
+\end{tabular}
+
+\vspace{0.08in}
+
+\begin{tcolorbox}[colback=lightred!50, colframe=red!50!black, title=\textbf{ALWAYS CHECK FOR EXTRANEOUS SOLUTIONS!}]
+A solution is \textbf{extraneous} if it makes any denominator equal to zero. These values are NOT valid solutions because you can't divide by zero!
+\end{tcolorbox}
+
+\vspace{0.1in}
+
+% ===== METHOD 1: CROSS MULTIPLICATION =====
+\colorbox{lightgray}{\parbox{\textwidth}{\textbf{Method 1: Cross Multiplication}}}
+
+\vspace{0.08in}
+
+\textbf{Example 1:} Solve $\dfrac{3}{x+2} = \dfrac{6}{x+5}$
+
+\vspace{0.08in}
+
+\textbf{Step 1: Identify restrictions}
+\begin{itemize}[itemsep=0pt, topsep=0pt]
+\item $x + 2 \neq 0 \Rightarrow x \neq -2$
+\item $x + 5 \neq 0 \Rightarrow x \neq -5$
+\end{itemize}
+
+\textbf{Step 2: Cross multiply}
+$$3(x + 5) = 6(x + 2)$$
+
+\textbf{Step 3: Solve}
+$$3x + 15 = 6x + 12$$
+$$15 - 12 = 6x - 3x$$
+$$3 = 3x$$
+$$x = 1$$
+
+\textbf{Step 4: Check} -- Is $x = 1$ a restricted value? No! $\checkmark$
+
+\textbf{Answer:} $x = 1$
+
+\vspace{0.1in}
+
+\colorbox{lightyellow}{\parbox{\textwidth}{\textbf{You Try \#1:} Solve: $\dfrac{4}{x-3} = \dfrac{8}{x+1}$ \hfill $x = $ \underline{\hspace{0.8in}}}}
+
+\vspace{0.15in}
+
+% ===== METHOD 2: LCD =====
+\colorbox{lightgray}{\parbox{\textwidth}{\textbf{Method 2: Multiply by LCD}}}
+
+\vspace{0.08in}
+
+\textbf{Example 2:} Solve $\dfrac{2}{x} + \dfrac{3}{x+1} = 1$
+
+\vspace{0.08in}
+
+\textbf{Step 1: Identify restrictions}
+\begin{itemize}[itemsep=0pt, topsep=0pt]
+\item $x \neq 0$
+\item $x + 1 \neq 0 \Rightarrow x \neq -1$
+\end{itemize}
+
+\textbf{Step 2: Find LCD} = $x(x+1)$
+
+\textbf{Step 3: Multiply every term by LCD}
+$$x(x+1) \cdot \frac{2}{x} + x(x+1) \cdot \frac{3}{x+1} = x(x+1) \cdot 1$$
+$$2(x+1) + 3x = x(x+1)$$
+
+\textbf{Step 4: Solve}
+$$2x + 2 + 3x = x^2 + x$$
+$$5x + 2 = x^2 + x$$
+$$0 = x^2 - 4x - 2$$
+
+Using quadratic formula: $x = \dfrac{4 \pm \sqrt{16 + 8}}{2} = \dfrac{4 \pm \sqrt{24}}{2} = 2 \pm \sqrt{6}$
+
+\textbf{Step 5: Check} -- Neither $2 + \sqrt{6}$ nor $2 - \sqrt{6}$ equals 0 or $-1$. $\checkmark$
+
+\textbf{Answer:} $x = 2 + \sqrt{6}$ or $x = 2 - \sqrt{6}$
+
+\vspace{0.15in}
+
+% ===== EXTRANEOUS SOLUTION EXAMPLE =====
+\colorbox{lightgray}{\parbox{\textwidth}{\textbf{Example 3: Watch for Extraneous Solutions!}}}
+
+\vspace{0.08in}
+
+Solve: $\dfrac{x}{x-3} = \dfrac{3}{x-3} + 2$
+
+\vspace{0.08in}
+
+\textbf{Step 1: Restriction:} $x \neq 3$
+
+\textbf{Step 2: LCD} = $x - 3$
+
+\textbf{Step 3: Multiply all terms by $(x-3)$}
+$$(x-3) \cdot \frac{x}{x-3} = (x-3) \cdot \frac{3}{x-3} + (x-3) \cdot 2$$
+$$x = 3 + 2(x-3)$$
+
+\textbf{Step 4: Solve}
+$$x = 3 + 2x - 6$$
+$$x = 2x - 3$$
+$$3 = x$$
+
+\textbf{Step 5: Check} -- Is $x = 3$ a restricted value? \textbf{YES!}
+
+\begin{tcolorbox}[colback=lightred!30, colframe=red!50!black]
+$x = 3$ makes the denominator zero, so it's \textbf{EXTRANEOUS}!
+\end{tcolorbox}
+
+\textbf{Answer:} No solution (or $\emptyset$)
+
+\vspace{0.1in}
+
+\colorbox{lightyellow}{\parbox{\textwidth}{\textbf{You Try \#2:} Solve: $\dfrac{5}{x+2} + 3 = \dfrac{7}{x+2}$ \hfill $x = $ \underline{\hspace{0.8in}}}}
+
+\vspace{0.15in}
+
+% ===== EXAMPLE 4: SIMPLER LCD =====
+\colorbox{lightgray}{\parbox{\textwidth}{\textbf{Example 4: Simpler LCD Problem}}}
+
+\vspace{0.08in}
+
+Solve: $\dfrac{5}{x} - 2 = \dfrac{3}{x}$
+
+\vspace{0.08in}
+
+\textbf{Step 1: Restriction:} $x \neq 0$
+
+\textbf{Step 2: LCD} = $x$
+
+\textbf{Step 3: Multiply all terms by $x$}
+$$5 - 2x = 3$$
+
+\textbf{Step 4: Solve}
+$$-2x = -2$$
+$$x = 1$$
+
+\textbf{Step 5: Check} -- Is $x = 1$ restricted? No! $\checkmark$
+
+\textbf{Answer:} $x = 1$
+
+\vspace{0.15in}
+
+% ===== KEY TAKEAWAYS =====
+\begin{tcolorbox}[colback=lightgreen!50, colframe=green!50!black, title=\textbf{Key Takeaways}]
+\begin{itemize}[itemsep=2pt, topsep=2pt]
+\item \textbf{Cross multiply} when you have $\dfrac{a}{b} = \dfrac{c}{d}$
+\item \textbf{Multiply by LCD} when you have more terms or a mix of fractions and non-fractions
+\item \textbf{ALWAYS find restrictions FIRST} by setting each denominator $= 0$
+\item \textbf{ALWAYS check your answer} -- if it's a restricted value, it's extraneous!
+\item \textbf{No solution} is a valid answer if all solutions are extraneous
+\end{itemize}
+\end{tcolorbox}
+
+\end{document}

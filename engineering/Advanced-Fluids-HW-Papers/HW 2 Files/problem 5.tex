@@ -1,0 +1,240 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{hyperref}
+\usepackage{caption}
+
+\definecolor{headblue}{HTML}{1B3A5C}
+\definecolor{secblue}{HTML}{2E5984}
+
+\titleformat{\section}{\Large\bfseries\color{headblue}}{}{0em}{}
+\titleformat{\subsection}{\large\bfseries\color{secblue}}{}{0em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{gray} Advanced Fluid Mechanics --- Homework 2, Problem 5}
+\fancyfoot[C]{\small\color{gray} Page \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries\color{headblue} Homework 2 --- Problem 5}\\[8pt]
+{\Large\color{secblue} Journal Bearing Pressure Distribution (Lubrication Theory)}\\[6pt]
+{\normalsize\itshape Advanced Fluid Mechanics}
+\end{center}
+
+\vspace{0.3cm}
+
+% ================================================================
+\section{Problem Statement}
+% ================================================================
+
+A roller bearing consists of a pipe (inner cylinder of radius $R$) rotating at angular velocity $\omega$ inside a larger, stationary cylinder. For steady-state 2D flow, find the pressure distribution in the gap. The bearing is ``unwrapped'' so that the angular coordinate becomes $x = R\theta$ and the gap coordinate is $y$. The upper surface moves with velocity $U = R\omega$. The gap thickness is:
+\begin{equation}
+h(\theta) = c(1 - \epsilon\cos\theta)
+\end{equation}
+where $c$ is the mean clearance and $\epsilon$ is the eccentricity ratio ($0 \leq \epsilon < 1$).
+
+
+% ================================================================
+\section{Setup: Unwrapping the Bearing}
+% ================================================================
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{fig_p5_schematic.png}
+\caption{\textbf{Left:} Cross-section of the journal bearing showing the inner cylinder (blue) offset from the outer cylinder (black). \textbf{Right:} The unwrapped gap, with the upper surface moving at $U = R\omega$ and the lower surface stationary. The gap varies from $h_{\min} = c(1-\epsilon)$ at $\theta = 0$ to $h_{\max} = c(1+\epsilon)$ at $\theta = \pi$.}
+\label{fig:schematic}
+\end{figure}
+
+When the gap $c$ is much smaller than $R$ ($c \ll R$), we can ``unwrap'' the annular gap into a nearly-Cartesian channel with:
+\begin{itemize}
+\item $x = R\theta$ as the streamwise coordinate (along the gap)
+\item $y$ as the cross-gap coordinate ($0 \leq y \leq h$)
+\item The upper wall (inner cylinder) moves at $U = R\omega$
+\item The lower wall (outer cylinder) is stationary
+\end{itemize}
+
+
+% ================================================================
+\section{Lubrication Approximation}
+% ================================================================
+
+Since $c \ll R$, the Reynolds number based on the gap is small and the flow is nearly parallel. The \textbf{lubrication approximation} simplifies the Navier--Stokes equations to:
+
+\textbf{$x$-momentum} (along the gap):
+\begin{equation}
+\frac{\partial p}{\partial x} = \mu\frac{\partial^2 u}{\partial y^2}
+\label{eq:x_mom}
+\end{equation}
+
+\textbf{$y$-momentum} (across the gap):
+\begin{equation}
+\frac{\partial p}{\partial y} \approx 0
+\label{eq:y_mom}
+\end{equation}
+
+Equation~\eqref{eq:y_mom} means pressure is constant across the gap at any given $x$ (or $\theta$). So $p = p(\theta)$ only.
+
+\textbf{Continuity:}
+\begin{equation}
+\frac{\partial u}{\partial x} + \frac{\partial v}{\partial y} = 0
+\label{eq:cont}
+\end{equation}
+
+
+% ================================================================
+\section{Step 1: Solve for the Velocity Profile $u(y)$}
+% ================================================================
+
+At a given $\theta$ (given $x$), $\partial p/\partial x$ is independent of $y$. Equation~\eqref{eq:x_mom} is then a simple ODE in $y$:
+\begin{equation}
+\mu\frac{\partial^2 u}{\partial y^2} = \frac{dp}{dx}
+\end{equation}
+
+Integrating twice with boundary conditions $u(0) = 0$ (stationary lower wall) and $u(h) = U$ (moving upper wall):
+\begin{equation}
+\boxed{u(y) = \frac{U\,y}{h} + \frac{1}{2\mu}\frac{dp}{dx}\left(y^2 - h\,y\right)}
+\label{eq:velocity}
+\end{equation}
+
+This is a \textbf{Couette--Poiseuille} profile: the first term is linear (Couette, driven by wall motion) and the second is parabolic (Poiseuille, driven by pressure gradient).
+
+
+% ================================================================
+\section{Step 2: Apply Continuity --- The Reynolds Equation}
+% ================================================================
+
+For incompressible flow, the volume flow rate per unit width must be the same at every cross-section (conservation of mass):
+\begin{equation}
+Q = \int_0^{h} u(y)\,dy = \text{constant (independent of } \theta\text{)}
+\end{equation}
+
+Substituting Eq.~\eqref{eq:velocity} and integrating:
+\begin{equation}
+Q = \frac{Uh}{2} - \frac{h^3}{12\mu}\frac{dp}{dx}
+\label{eq:Q}
+\end{equation}
+
+Since $Q$ is constant, we can solve for the pressure gradient:
+\begin{equation}
+\frac{dp}{dx} = \frac{6\mu U}{h^3}\left(h - \frac{2Q}{U}\right)
+\end{equation}
+
+Define $h_0 \equiv 2Q/U$, the gap height at which $dp/dx = 0$. Then, switching from $x = R\theta$ back to $\theta$:
+\begin{equation}
+\boxed{\frac{dp}{d\theta} = \frac{6\mu U R}{h^3}\left(h - h_0\right) = \frac{6\mu R^2\omega}{c^3}\,\frac{(1 - \epsilon\cos\theta) - h_0/c}{(1 - \epsilon\cos\theta)^3}}
+\label{eq:reynolds}
+\end{equation}
+
+This is the \textbf{Reynolds equation} for the journal bearing.
+
+
+% ================================================================
+\section{Step 3: Determine $h_0$ from Periodicity}
+% ================================================================
+
+The pressure must be periodic: $p(0) = p(2\pi)$. This requires:
+\begin{equation}
+\int_0^{2\pi} \frac{dp}{d\theta}\,d\theta = 0 \qquad\Longrightarrow\qquad \int_0^{2\pi}\frac{h - h_0}{h^3}\,d\theta = 0
+\end{equation}
+
+\begin{equation}
+\int_0^{2\pi}\frac{d\theta}{h^2} = h_0\int_0^{2\pi}\frac{d\theta}{h^3}
+\qquad\Longrightarrow\qquad
+\boxed{h_0 = \frac{\displaystyle\int_0^{2\pi}\frac{d\theta}{h^2}}{\displaystyle\int_0^{2\pi}\frac{d\theta}{h^3}} = c\,\frac{I_2}{I_3}}
+\label{eq:h0}
+\end{equation}
+
+where we define the \textbf{Sommerfeld integrals}:
+\begin{equation}
+I_n = \int_0^{2\pi}\frac{d\theta}{[1 - \epsilon\cos\theta]^n}
+\end{equation}
+
+These have known closed-form results:
+\begin{align}
+I_1 &= \frac{2\pi}{(1-\epsilon^2)^{1/2}} \label{eq:I1}\\[6pt]
+I_2 &= \frac{2\pi}{(1-\epsilon^2)^{3/2}} \label{eq:I2}\\[6pt]
+I_3 &= \frac{2\pi(1 + \epsilon^2/2)}{(1-\epsilon^2)^{5/2}} = \frac{\pi(2 + \epsilon^2)}{(1-\epsilon^2)^{5/2}} \label{eq:I3}
+\end{align}
+
+Therefore:
+\begin{equation}
+\boxed{h_0 = c\,\frac{I_2}{I_3} = c\,\frac{2(1 - \epsilon^2)}{2 + \epsilon^2}}
+\label{eq:h0_result}
+\end{equation}
+
+
+% ================================================================
+\section{Step 4: Integrate for the Pressure Distribution}
+% ================================================================
+
+The pressure at any angle $\theta$ is obtained by integrating the Reynolds equation~\eqref{eq:reynolds}:
+\begin{equation}
+p(\theta) - p(0) = \frac{6\mu R^2\omega}{c^2}\int_0^{\theta}\frac{(1 - \epsilon\cos\theta') - h_0/c}{(1-\epsilon\cos\theta')^3}\,d\theta'
+\label{eq:p_integral}
+\end{equation}
+
+This can be written compactly as:
+\begin{equation}
+\boxed{p(\theta) = p_0 + \frac{6\mu R^2\omega}{c^2}\left[\int_0^{\theta}\frac{d\theta'}{(1-\epsilon\cos\theta')^2} - \frac{h_0}{c}\int_0^{\theta}\frac{d\theta'}{(1-\epsilon\cos\theta')^3}\right]}
+\label{eq:pressure_final}
+\end{equation}
+
+where $p_0 = p(0)$ is the reference pressure and $h_0/c = 2(1-\epsilon^2)/(2+\epsilon^2)$.
+
+The integrals in Eq.~\eqref{eq:pressure_final} can be evaluated using the \textbf{Sommerfeld substitution}. Defining $\gamma = (1-\epsilon^2)^{1/2}$ and $\tan(\psi/2) = \gamma\tan(\theta/2)/(1+\epsilon)$ (or equivalently $\cos\theta = (\cos\psi - \epsilon)/(1 - \epsilon\cos\psi)$), these integrals reduce to rational functions of $\psi$ that can be evaluated analytically, though the expressions are lengthy. In practice, numerical integration of Eq.~\eqref{eq:p_integral} is straightforward.
+
+
+% ================================================================
+\section{Plots}
+% ================================================================
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{fig_p5_pressure.png}
+\caption{Normalized pressure distribution $p(\theta)$ for various eccentricity ratios $\epsilon$. As $\epsilon$ increases, the pressure variations become larger and more asymmetric, with a strong negative peak in the converging region and a positive peak in the diverging region. The antisymmetric pressure profile generates the load-carrying capacity of the bearing.}
+\label{fig:pressure}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{fig_p5_velocity_profiles.png}
+\caption{Velocity profiles across the gap at four angular positions ($\epsilon = 0.5$). The profiles are a superposition of linear Couette flow (wall-driven) and parabolic Poiseuille flow (pressure-driven). In the converging region ($\theta \approx 0$), the adverse pressure gradient creates backflow near the stationary wall. In the diverging region ($\theta \approx \pi$), the favorable pressure gradient enhances the flow.}
+\label{fig:velocity}
+\end{figure}
+
+
+% ================================================================
+\section{Discussion}
+% ================================================================
+
+\subsection{Physical Interpretation}
+
+The journal bearing works because the rotating inner cylinder drags viscous fluid into a converging gap, building up pressure. This pressure distribution has two key features:
+
+\begin{itemize}
+\item \textbf{Converging gap} ($0 < \theta < \pi$, gap decreasing): fluid is squeezed, building positive pressure that pushes the journal away from the wall.
+\item \textbf{Diverging gap} ($\pi < \theta < 2\pi$, gap increasing): fluid expands, creating negative (sub-ambient) pressure.
+\end{itemize}
+
+The net result is that the asymmetric pressure distribution generates a \textbf{load-carrying force} that supports the weight of the shaft---this is the principle behind hydrodynamic lubrication.
+
+\subsection{Role of Eccentricity $\epsilon$}
+
+When $\epsilon = 0$ (concentric cylinders), $h$ is constant, $dp/d\theta = 0$, and the flow is pure Couette with no pressure variation and no load capacity. As $\epsilon$ increases toward 1, the gap variations become extreme and the pressure peaks grow dramatically, increasing the load capacity. This is consistent with the physical intuition that a more eccentric bearing can support a heavier load.
+
+\subsection{Limitations}
+
+The Sommerfeld solution predicts large negative pressures in the diverging region. In reality, lubricating fluids cannot sustain large tensile stresses, so the fluid \textbf{cavitates} when $p$ drops below the vapor pressure. The practical solution is to apply the \textbf{half-Sommerfeld} (or G\"umbel) boundary condition, setting $p = p_{\text{cav}}$ wherever the full Sommerfeld solution predicts $p < p_{\text{cav}}$. This modifies the load capacity calculation but does not change the derivation of the Reynolds equation itself.
+
+\end{document}

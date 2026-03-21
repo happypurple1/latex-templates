@@ -1,0 +1,28 @@
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=9cm,
+    height=5.5cm,
+    xlabel={$x$},
+    ylabel={$T(x,t)$},
+    ymin=0, ymax=1.05,
+    xmin=0, xmax=4,
+    xtick=\empty, ytick=\empty,
+    domain=0:4,
+    samples=100,
+    thick,
+    axis lines=left,
+    clip=false,
+]
+\addplot[blue] {erfc(x/1)} node[pos=0.05,above right] {$t_1$};
+\addplot[blue,dashed] {erfc(x/1.6)} node[pos=0.25,above right] {$t_2>t_1$};
+\addplot[blue,dotted] {erfc(x/2.3)} node[pos=0.4,above right] {$t_3>t_2$};
+
+\draw[->, thick] (axis cs:0,1.05) -- (axis cs:0,1.1) node[above]{$T_s$};
+\draw[->, thick] (axis cs:4,0) -- (axis cs:4.2,0) node[right]{$T_\infty$};
+
+\end{axis}
+\end{tikzpicture}
+\caption{Temperature profiles $T(x,t)$ at successive times. The thermal front thickens with $\sqrt{t}$.}
+\end{figure}

@@ -1,0 +1,1028 @@
+\documentclass[12pt]{article}
+\usepackage[margin=0.5in,top=0.6in,bottom=0.45in]{geometry}
+\usepackage{multicol}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{enumitem}
+\usepackage{amsmath,amssymb}
+\usepackage{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\headheight}{16pt}
+\lhead{\small\textbf{SAT Weekend Practice}}
+\rhead{\small Name: \underline{\hspace{2.8in}}\quad Period: \underline{\hspace{0.6in}}}
+\cfoot{\small\thepage}
+
+\setlength{\columnsep}{0.3in}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1pt}
+
+\newcommand{\choicerow}[4]{%
+  \par\vspace{2pt}%
+  \begin{tabular}{@{}llll@{}}
+  A)~#1 & B)~#2 & C)~#3 & D)~#4
+  \end{tabular}\par
+}
+\newcommand{\choicecol}[4]{%
+  \par\vspace{2pt}%
+  \begin{tabular}{@{}l@{}}
+  A)~#1 \\[1pt] B)~#2 \\[1pt] C)~#3 \\[1pt] D)~#4
+  \end{tabular}\par
+}
+
+\newcounter{prob}
+\newcommand{\prob}{\stepcounter{prob}\vspace{14pt}\textbf{\theprob.}~}
+\newcommand{\ws}{\par\vspace{0.55in}\noindent\dotfill\par}
+
+\begin{document}
+
+\begin{center}
+\begin{tcolorbox}[colback=black!8,colframe=black,boxrule=0.8pt,
+  left=4pt,right=4pt,top=3pt,bottom=3pt]
+\centering\textbf{\large WEEKEND PRACTICE --- Graphs \& Data}\quad
+{\small(30 problems \,$\bullet$\, 530+ target)}\\[2pt]
+\small\textit{Tip \#1: Read the axis labels FIRST, every time.\quad
+Tip \#2: On scatterplots, read the LINE, not the dots.}
+\end{tcolorbox}
+\end{center}
+\vspace{-2pt}
+
+\begin{multicols}{2}
+
+%% ===================== SECTION A =====================
+\begin{tcolorbox}[colback=black!5,colframe=black,boxrule=0.5pt,
+  left=3pt,right=3pt,top=2pt,bottom=2pt]
+\centering\textbf{Part A --- Just Read It}~~{\small\textit{(free points!)}}
+\end{tcolorbox}
+
+\prob The bar graph summarizes the charge, in kilowatt-hours (kWh), a battery received each day for 15~days.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+\begin{axis}[
+    ybar, bar width=13pt,
+    ylabel={\small Number of days},
+    xlabel={\small Charge (kWh)},
+    ymin=0, ymax=8,
+    xtick={0,6,9,11,16,23},
+    ytick={0,1,2,3,4,5,6,7},
+    ymajorgrids=true,
+    grid style={solid,gray!50},
+    width=7.5cm, height=5cm,
+    tick label style={font=\scriptsize},
+    label style={font=\small},
+    axis lines*=left,
+    enlarge x limits=0.12,
+]
+\addplot[fill=black!35,draw=black] coordinates {
+    (0,1) (6,2) (9,4) (11,1) (16,1) (23,6)
+};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+For how many of these 15 days did the battery receive a charge of \textbf{0\,kWh}?
+\choicerow{0}{1}{4}{6}
+\ws
+
+\prob The line graph shows the percent of cars for sale at a used car lot by model year.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.2]
+\begin{axis}[
+    ylabel={\small Percent of cars for sale},
+    xlabel={\small Model year},
+    ymin=0, ymax=18,
+    xmin=2009.5, xmax=2019.5,
+    xtick={2010,2012,2014,2016,2018},
+    xticklabel style={font=\scriptsize},
+    ytick={0,5,10,15},
+    yticklabel={\pgfmathprintnumber{\tick}\%},
+    ymajorgrids=true,
+    grid style={solid,gray!90},
+    width=7.5cm, height=4.5cm,
+    tick label style={font=\scriptsize},
+    label style={font=\small},
+    axis lines*=left,
+]
+\addplot[mark=*,mark size=1.5pt,thick,black] coordinates {
+    (2010,11) (2011,8) (2012,10) (2013,5) (2014,4)
+    (2015,7) (2016,9) (2017,12) (2018,15) (2019,10)
+};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+For what model year is the percent of cars for sale the \textbf{smallest}?
+\choicerow{2012}{2013}{2014}{2015}
+\ws
+\columnbreak
+\prob The graph models the number of active projects $x$ months after the end of November 2012, where $0 \le x \le 6$.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.2]
+\begin{axis}[
+    xlabel={\small $x$ (months after Nov 2012)},
+    ylabel={\small Active projects},
+    xmin=0, xmax=6.5,
+    ymin=0, ymax=14,
+    ytick={0,3,6,9,12},
+    xtick={0,1,2,3,4,5,6},
+    ymajorgrids=true,
+    grid style={solid,gray!99},
+    width=7.5cm, height=4.5cm,
+    tick label style={font=\scriptsize},
+    label style={font=\small},
+    axis lines*=left,
+]
+\addplot[thick,black,smooth,domain=0:6,samples=40] {9 - 1.2*x + 0.5*x^2 - 0.02*x^3};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+What is the predicted number of active projects at the end of November 2012?
+\choicerow{0}{5}{8}{9}
+\ws
+
+\prob The graph gives the estimated value, in dollars, of a tablet as a function of months since purchase.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.2]
+\begin{axis}[
+    xlabel={\small Months after purchase},
+    ylabel={\small Value (dollars)},
+    xmin=0, xmax=26,
+    ymin=0, ymax=260,
+    xtick={0,4,8,12,16,20,24},
+    ytick={0,50,100,150,200,250},
+    ymajorgrids=true,
+    grid style={dotted,gray!50},
+    width=7.5cm, height=4.5cm,
+    tick label style={font=\scriptsize},
+    label style={font=\small},
+    axis lines*=left,
+]
+\addplot[thick,black,domain=0:24] {225 - 225/24*x};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+What is the best interpretation of the $y$-intercept?
+\choicecol{The tablet was worth \$225 when purchased.}{The tablet was worth \$225 after 24 months.}{Value decreased by \$225 over 24 months.}{Value decreased $\approx 2.25\%$ each year.}
+\ws
+
+\prob A diver dives from a platform. The graph gives the height above water $y$ (meters), $x$ seconds after diving.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.2]
+\begin{axis}[
+    xlabel={\small Time (seconds)},
+    ylabel={\small Height (m)},
+    xmin=0, xmax=1.9,
+    ymin=-1, ymax=13,
+    xtick={0,0.4,0.8,1.2,1.6},
+    ytick={0,3,6,9,12},
+    ymajorgrids=true,
+    grid style={dotted,gray!50},
+    width=7.5cm, height=4.5cm,
+    tick label style={font=\scriptsize},
+    label style={font=\small},
+    axis lines*=left,
+]
+\addplot[thick,black,smooth,domain=0:1.62,samples=50] {-5.1*(x-0.15)^2 + 12.1};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+What is the best interpretation of the $x$-intercept?
+\choicecol{Max height at 1.6\,s}{Diver hits water at 1.6\,s}{Max height at 0.2\,s}{Diver hits water at 0.2\,s}
+\ws
+
+%% ===================== SECTION B =====================
+\begin{tcolorbox}[colback=black!5,colframe=black,boxrule=0.5pt,
+  left=3pt,right=3pt,top=2pt,bottom=2pt]
+\centering\textbf{Part B --- Scatterplots \& Lines of Best Fit}\\[-1pt]
+\small\textit{Read the LINE, not the dots.}
+\end{tcolorbox}
+
+\prob The scatterplot shows temperature ($^\circ$F) vs.\ distance above sea level (ft) at 6 locations. A line of best fit is also shown.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.2]
+\begin{axis}[
+    xlabel={\small Distance above sea level (feet)},
+    ylabel={\small Temp ($^\circ$F)},
+    xmin=0, xmax=8500,
+    ymin=0, ymax=80,
+    xtick={0,2000,4000,6000,8000},
+    xticklabel style={font=\scriptsize},
+    ytick={0,10,20,30,40,50,60,70},
+    ymajorgrids=true,
+    grid style={dotted,gray!50},
+    width=7.5cm, height=5cm,
+    tick label style={font=\scriptsize},
+    label style={font=\small},
+    axis lines*=left,
+]
+\addplot[thick,black,dashed,domain=0:8000] {70 - 0.009*x};
+\addplot[only marks,mark=*,mark size=2pt,black] coordinates {
+    (500,68) (2000,50) (3000,47) (4500,32) (6000,20) (7500,5)
+};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+At 4{,}000 feet, what temperature does the \textbf{line of best fit} predict?
+\choicerow{47}{35}{25}{0}
+\ws
+
+\prob In the scatterplot, a line of best fit is shown.
+
+\begin{center}
+\begin{tikzpicture}[scale=1]
+\begin{axis}[
+    xlabel={\small $x$},
+    ylabel={\small $y$},
+    xmin=0, xmax=7.5,
+    ymin=0, ymax=15,
+    xtick={0,1,2,3,4,5,6,7},
+    ytick={0,2,4,6,8,10,12,14},
+    ymajorgrids=true,
+    grid style={dotted,gray!50},
+    width=7.5cm, height=5cm,
+    tick label style={font=\scriptsize},
+    label style={font=\small},
+    axis lines*=left,
+]
+\addplot[thick,black,dashed,domain=0:7] {2*x};
+\addplot[only marks,mark=*,mark size=2pt,black] coordinates {
+    (0.5,2) (1,3) (2,4.5) (2.2,5) (2.5,4) (3,6) (3.2,5.5)
+    (4,9) (4.5,6) (5,10) (5.5,8.5) (6,13) (6.5,14) (7,13)
+};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+Which is closest to the \textbf{slope} of the line of best fit?
+\choicerow{0}{$\frac{1}{2}$}{1}{2}
+\vspace{.5cm}
+
+\prob The scatterplot shows $x$ and $y$. A line of best fit is also shown.
+
+\begin{center}
+\begin{tikzpicture}[scale=1]
+\begin{axis}[
+    xlabel={\small $x$},
+    ylabel={\small $y$},
+    xmin=0, xmax=15,
+    ymin=0, ymax=20,
+    xtick={0,2,4,6,8,10,12,14},
+    ytick={0,4,8,12,16,20},
+    ymajorgrids=true,
+    grid style={dotted,gray!50},
+    width=7.5cm, height=5cm,
+    tick label style={font=\scriptsize},
+    label style={font=\small},
+    axis lines*=left,
+]
+\addplot[thick,black,dashed,domain=0:15] {x + 3.4};
+\addplot[only marks,mark=*,mark size=2pt,black] coordinates {
+    (1,4) (2,6) (3,5.5) (4,8) (5,7) (6,10.5) (7,9)
+    (8,12) (9,11) (10,14.5) (11,13) (12,16) (13,17) (14,18)
+};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+Which equation best represents the line of best fit?
+\choicecol{$y = x + 3.4$}{$y = x - 3.4$}{$y = -x + 3.4$}{$y = -x - 3.4$}
+\vspace{.5cm}
+\pagebreak
+\prob For how many of the 10 data points is the actual $y$-value \textbf{greater than} the value predicted by the line of best fit?
+
+\begin{center}
+\begin{tikzpicture}[scale=.9]
+\begin{axis}[
+    xlabel={\small $x$},
+    ylabel={\small $y$},
+    xmin=0, xmax=10.5,
+    ymin=0, ymax=10.5,
+    xtick={0,2,4,6,8,10},
+    ytick={0,2,4,6,8,10},
+    xmajorgrids=true,ymajorgrids=true,
+    grid style={dotted,gray!50},
+    width=7.5cm, height=5.5cm,
+    tick label style={font=\scriptsize},
+    label style={font=\small},
+    axis lines*=left,
+]
+\addplot[thick,black,dashed,domain=0:10] {x};
+\addplot[only marks,mark=*,mark size=2.2pt,black] coordinates {
+    (2,3) (5,7) (7,8) (9,10)
+    (1,0.5) (3,2) (4,3.5) (6,5) (8,7) (10,8)
+};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\choicerow{3}{4}{6}{7}
+
+
+\prob The scatterplot shows the relationship between $x$ and $y$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.88]
+\begin{axis}[
+    xlabel={\small $x$},
+    ylabel={\small $y$},
+    xmin=0, xmax=7.5,
+    ymin=0, ymax=5500,
+    xtick={1,2,3,4,5,6,7},
+    ytick={0,1000,2000,3000,4000,5000},
+    ymajorgrids=true,
+    grid style={dotted,gray!50},
+    width=7.5cm, height=5cm,
+    tick label style={font=\scriptsize},
+    label style={font=\small},
+    axis lines*=left,
+]
+\addplot[only marks,mark=*,mark size=2.2pt,black] coordinates {
+    (1,100) (2,350) (2.5,400) (3,800) (3.2,900)
+    (4,2100) (4.5,2400) (5,2800) (6,4800)
+};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+Which type of model is most appropriate for the data?
+\choicecol{Linear (straight line going up)}{Quadratic (parabola opening down)}{Exponential (curve getting steeper)}{Linear (straight line going down)}
+\ws
+
+%% ===================== SECTION C =====================
+\begin{tcolorbox}[colback=black!5,colframe=black,boxrule=0.5pt,
+  left=3pt,right=3pt,top=2pt,bottom=2pt]
+\centering\textbf{Part C --- Graph Features}~~{\small\textit{(vertex, intercepts, type)}}
+\end{tcolorbox}
+
+\prob The graph of the quadratic $y = f(x)$ is shown. What is the \textbf{vertex}?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.88]
+\begin{axis}[
+    xlabel={\small $x$},
+    ylabel={\small $y$},
+    xmin=-3, xmax=3,
+    ymin=-4, ymax=13,
+    xtick={-2,-1,0,1,2},
+    ytick={-3,0,3,6,9,12},
+    ymajorgrids=true,
+    grid style={dotted,gray!50},
+    width=7cm, height=5.5cm,
+    tick label style={font=\scriptsize},
+    label style={font=\small},
+    axis lines=middle,
+]
+\addplot[thick,black,smooth,domain=-2.3:2.3,samples=40] {3*x^2 - 3};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\choicerow{$(0,-2)$}{$(0,-3)$}{$(0,2)$}{$(0,3)$}
+\ws
+
+\prob The graph of the linear function $f$ is shown. What is the $y$-intercept?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.88]
+\begin{axis}[
+    xlabel={\small $x$},
+    ylabel={\small $y$},
+    xmin=-2, xmax=7,
+    ymin=-9, ymax=2,
+    xtick={0,2,4,6},
+    ytick={-8,-6,-4,-2,0},
+    ymajorgrids=true,
+    grid style={dotted,gray!50},
+    width=7.5cm, height=5cm,
+    tick label style={font=\scriptsize},
+    label style={font=\small},
+    axis lines=middle,
+]
+\addplot[thick,black,domain=-0.5:6.2] {-8 + (8/5.5)*x};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\choicecol{$(0, 0)$}{$\bigl(0, -\tfrac{16}{11}\bigr)$}{$(0, -8)$}{$(0, 8)$}
+\ws
+
+\prob The graph of function $f$ is shown. Which best describes $f$\,?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.88]
+\begin{axis}[
+    xlabel={\small $x$},
+    ylabel={\small $y$},
+    xmin=-5, xmax=5,
+    ymin=-4, ymax=8,
+    xtick={-4,-2,0,2,4},
+    ytick={-2,0,2,4,6},
+    ymajorgrids=true,
+    grid style={dotted,gray!50},
+    width=7cm, height=5cm,
+    tick label style={font=\scriptsize},
+    label style={font=\small},
+    axis lines=middle,
+]
+\addplot[thick,black,smooth,domain=-4.5:3.5,samples=50] {0.3*2^x - 1};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\choicecol{Increasing linear}{Decreasing linear}{Increasing exponential}{Decreasing exponential}
+\ws
+
+\prob The graph of function $f$ is shown. What is the $y$-intercept?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.88]
+\begin{axis}[
+    xlabel={\small $x$},
+    ylabel={\small $y$},
+    xmin=-3, xmax=5,
+    ymin=-6, ymax=4,
+    xtick={-2,0,2,4},
+    ytick={-4,-2,0,2},
+    ymajorgrids=true,
+    grid style={dotted,gray!50},
+    width=7cm, height=5cm,
+    tick label style={font=\scriptsize},
+    label style={font=\small},
+    axis lines=middle,
+]
+\addplot[thick,black,smooth,domain=-2:4.5,samples=40] {(x-1)^2 - 5};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\choicerow{$(0,-1)$}{$(0,-4)$}{$(0,1)$}{$(0,4)$}
+\ws
+
+\prob The graph of $y = x^2 + bx + c$ is shown, where $b$ and $c$ are constants. What is the value of $bc$\,?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.88]
+\begin{axis}[
+    xlabel={\small $x$},
+    ylabel={\small $y$},
+    xmin=-7, xmax=3,
+    ymin=-10, ymax=6,
+    xtick={-6,-4,-2,0,2},
+    ytick={-8,-4,0,4},
+    xmajorgrids=true,ymajorgrids=true,
+    grid style={dotted,gray!50},
+    width=7.5cm, height=5.5cm,
+    tick label style={font=\scriptsize},
+    label style={font=\small},
+    axis lines=middle,
+]
+\addplot[thick,black,smooth,domain=-6.2:1.8,samples=40] {x^2 + 4*x - 5};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\textit{(Fill-in --- no answer choices.)}\quad $bc = $ \underline{\hspace{1in}}
+\ws
+
+%% ===================== SECTION D =====================
+\begin{tcolorbox}[colback=black!5,colframe=black,boxrule=0.5pt,
+  left=3pt,right=3pt,top=2pt,bottom=2pt]
+\centering\textbf{Part D --- Boss Level}~~{\small\textit{(systems, regions, shifts)}}
+\end{tcolorbox}
+
+\prob The graph of a system of linear equations is shown. What is the solution $(x, y)$?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.88]
+\begin{axis}[
+    xlabel={\small $x$},
+    ylabel={\small $y$},
+    xmin=-6, xmax=7,
+    ymin=-7, ymax=6,
+    xtick={-4,-2,0,2,4,6},
+    ytick={-6,-4,-2,0,2,4},
+    xmajorgrids=true,ymajorgrids=true,
+    grid style={dotted,gray!50},
+    width=7.5cm, height=5.5cm,
+    tick label style={font=\scriptsize},
+    label style={font=\small},
+    axis lines=middle,
+]
+\addplot[thick,black,domain=-1:5.5] {-2*x + 3};
+\addplot[thick,black,domain=-3:6.5] {-0.75*x - 2};
+\addplot[only marks,mark=*,mark size=3pt,black] coordinates {(4,-5)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\choicerow{$(4,-5)$}{$(0,3)$}{$(0,-2)$}{$(-2,3)$}
+\ws
+
+\prob The graph of a linear equation and a nonlinear equation is shown. What is the solution $(x,y)$?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.88]
+\begin{axis}[
+    xlabel={\small $x$},
+    ylabel={\small $y$},
+    xmin=-2, xmax=8,
+    ymin=-2, ymax=8,
+    xtick={0,2,4,6},
+    ytick={0,2,4,6},
+    xmajorgrids=true,ymajorgrids=true,
+    grid style={dotted,gray!50},
+    width=7cm, height=5.5cm,
+    tick label style={font=\scriptsize},
+    label style={font=\small},
+    axis lines=middle,
+]
+\addplot[thick,black,domain=-1:7] {x + 1};
+\addplot[thick,black,smooth,domain=0:7,samples=40] {2.5*sqrt(x)};
+\addplot[only marks,mark=*,mark size=3pt,black] coordinates {(4,5)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\choicerow{$(0,0)$}{$(0,4)$}{$(4,5)$}{$(5,0)$}
+\ws
+
+\prob The shaded region represents all solutions to which inequality?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.88]
+\begin{axis}[
+    xlabel={\small $x$},
+    ylabel={\small $y$},
+    xmin=-15, xmax=15,
+    ymin=0, ymax=60,
+    xtick={-10,-5,0,5,10},
+    ytick={0,12,24,36,48,60},
+    xmajorgrids=true,ymajorgrids=true,
+    grid style={dotted,gray!50},
+    width=7.5cm, height=4.5cm,
+    tick label style={font=\scriptsize},
+    label style={font=\small},
+    axis lines=middle,
+]
+\fill[black!15] (axis cs:-15,36) rectangle (axis cs:15,60);
+\addplot[thick,black,dashed,domain=-15:15] {36};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\choicerow{$x \le 36$}{$x \ge 36$}{$y \le 36$}{$y \ge 36$}
+\ws
+
+\prob The graph shown has vertex $(2, -8)$. If the graph is translated \textbf{up 4 units}, what is the vertex of the new graph?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.88]
+\begin{axis}[
+    xlabel={\small $x$},
+    ylabel={\small $y$},
+    xmin=-3, xmax=7,
+    ymin=-10, ymax=4,
+    xtick={-2,0,2,4,6},
+    ytick={-8,-6,-4,-2,0,2},
+    xmajorgrids=true,ymajorgrids=true,
+    grid style={dotted,gray!50},
+    width=7.5cm, height=5.5cm,
+    tick label style={font=\scriptsize},
+    label style={font=\small},
+    axis lines=middle,
+]
+\addplot[thick,black,smooth,domain=-1.5:5.5,samples=40] {(x-2)^2 - 8};
+\addplot[only marks,mark=*,mark size=2.5pt,black] coordinates {(2,-8)};
+\node[font=\scriptsize,anchor=north west] at (axis cs:2.2,-8) {$(2,-8)$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\choicecol{$(2, -4)$}{$(2, -12)$}{$(6, -8)$}{$(-2, -8)$}
+\ws
+
+%% ===================== SECTION E =====================
+\begin{tcolorbox}[colback=black!5,colframe=black,boxrule=0.5pt,
+  left=3pt,right=3pt,top=2pt,bottom=2pt]
+\centering\textbf{Part E --- Data \& Statistics}\\[-1pt]
+\small\textit{Dot plots, standard deviation, mean \& median}
+\end{tcolorbox}
+
+\vspace{4pt}
+\begin{tcolorbox}[colback=white,colframe=black!60,boxrule=0.4pt,
+  left=4pt,right=4pt,top=3pt,bottom=3pt]
+\small\textbf{What is standard deviation?}\\[2pt]
+Standard deviation measures \textbf{how spread out} the data is.\\[2pt]
+$\bullet$~Data clustered tightly together $\to$ \textbf{small} SD\\
+$\bullet$~Data spread far apart $\to$ \textbf{large} SD\\[2pt]
+\textit{You will NEVER have to calculate it. Just compare the spread.}
+\end{tcolorbox}
+
+\prob The dot plot shows the diameter, to the nearest inch, of each sea star in a group of tide pools.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.88]
+\begin{axis}[
+    xlabel={\small Diameter (inches)},
+    xmin=15.3, xmax=20.7,
+    ymin=0, ymax=7,
+    xtick={16,17,18,19,20},
+    ytick=\empty,
+    width=7.5cm, height=3.5cm,
+    tick label style={font=\small},
+    label style={font=\small},
+    axis lines*=left,
+    axis y line=none,
+    enlarge x limits=0.08,
+]
+% 16: 4 dots
+\addplot[only marks,mark=*,mark size=3pt,black] coordinates {
+    (16,1) (16,2) (16,3) (16,4)
+};
+% 17: 6 dots
+\addplot[only marks,mark=*,mark size=3pt,black] coordinates {
+    (17,1) (17,2) (17,3) (17,4) (17,5) (17,6)
+};
+% 18: 3 dots
+\addplot[only marks,mark=*,mark size=3pt,black] coordinates {
+    (18,1) (18,2) (18,3)
+};
+% 19: 5 dots
+\addplot[only marks,mark=*,mark size=3pt,black] coordinates {
+    (19,1) (19,2) (19,3) (19,4) (19,5)
+};
+% 20: 1 dot
+\addplot[only marks,mark=*,mark size=3pt,black] coordinates {
+    (20,1)
+};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+How many sea stars had a diameter, to the nearest inch, of \textbf{16 inches}?
+\choicerow{16}{6}{4}{1}
+\ws
+
+\prob The dot plots shown represent the number of glue sticks brought in by each student for two classes.
+
+\begin{center}
+\textbf{Class A}\\[2pt]
+\begin{tikzpicture}[scale=0.88]
+\begin{axis}[
+    xmin=0.3, xmax=7.7,
+    ymin=0, ymax=6,
+    xtick={1,2,3,4,5,6,7},
+    ytick=\empty,
+    width=7.5cm, height=2.8cm,
+    tick label style={font=\small},
+    axis lines*=left,
+    axis y line=none,
+    enlarge x limits=0.08,
+]
+% Class A: clustered around 3-5
+\addplot[only marks,mark=*,mark size=3pt,black] coordinates {
+    (2,1)
+    (3,1) (3,2) (3,3)
+    (4,1) (4,2) (4,3) (4,4) (4,5)
+    (5,1) (5,2) (5,3) (5,4)
+    (6,1) (6,2)
+};
+\end{axis}
+\end{tikzpicture}
+
+\vspace{4pt}
+\textbf{Class B}\\[2pt]
+\begin{tikzpicture}[scale=0.88]
+\begin{axis}[
+    xmin=0.3, xmax=7.7,
+    ymin=0, ymax=6,
+    xtick={1,2,3,4,5,6,7},
+    ytick=\empty,
+    width=7.5cm, height=2.8cm,
+    tick label style={font=\small},
+    axis lines*=left,
+    axis y line=none,
+    enlarge x limits=0.08,
+]
+% Class B: spread across 1-7
+\addplot[only marks,mark=*,mark size=3pt,black] coordinates {
+    (1,1) (1,2) (1,3)
+    (2,1) (2,2)
+    (3,1)
+    (4,1) (4,2) (4,3)
+    (5,1)
+    (6,1) (6,2)
+    (7,1) (7,2) (7,3)
+};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\vspace{2pt}
+Which statement best compares the standard deviations?
+\choicecol{SD of Class A $<$ SD of Class B}{SD of Class A $=$ SD of Class B}{SD of Class A $>$ SD of Class B}{Not enough information}
+\ws
+
+\prob A data set of the number of eggs in 5 turtle nests is shown.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\textbf{Nest A} & \textbf{Nest B} & \textbf{Nest C} & \textbf{Nest D} & \textbf{Nest E} \\
+\hline
+149 & 144 & 148 & 136 & 139 \\
+\hline
+\end{tabular}
+\end{center}
+
+A sixth nest with \textbf{121 eggs} is added to the data set. Which of the following is true?
+\choicecol{Mean of original $>$ mean of new data set}{Mean of original $<$ mean of new data set}{The means of both data sets are equal.}{Not enough information to compare.}
+\ws
+
+\prob The frequency table summarizes 57 data values.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Data value} & \textbf{Frequency} \\
+\hline
+6 & 3 \\ 7 & 3 \\ 8 & 8 \\ 9 & 8 \\ 10 & 9 \\ 11 & 11 \\ 12 & 9 \\ 13 & 0 \\ 14 & 6 \\
+\hline
+\end{tabular}
+\end{center}
+
+What is the \textbf{maximum} data value in the data set?
+\choicerow{57}{14}{11}{6}
+\ws
+
+\prob A histogram summarizes points earned by 50 players. Most players earned between 20 and 30 points. A new player who earned \textbf{18 points} is added to create a new data set of 51 values.
+
+Which of the following \textbf{must} be true?
+
+\begin{tabular}{@{}rl@{}}
+I. & The median of the new set is less than\\
+   & the median of the original set.\\[2pt]
+II. & The mean of the new set is less than\\
+   & the mean of the original set.\\
+\end{tabular}
+\choicecol{I only}{II only}{I and II}{Neither I nor II}
+\ws
+
+%% ===================== SECTION F =====================
+\begin{tcolorbox}[colback=black!5,colframe=black,boxrule=0.5pt,
+  left=3pt,right=3pt,top=2pt,bottom=2pt]
+\centering\textbf{Part F --- Bonus Round}~~{\small\textit{(tables \& probability)}}
+\end{tcolorbox}
+
+\prob The table gives the distribution of votes for a new school mascot by grade level for 80 students.
+
+\begin{center}
+\small
+\begin{tabular}{|l|c|c|c|c|}
+\hline
+ & \textbf{6th} & \textbf{7th} & \textbf{8th} & \textbf{Total} \\
+\hline
+Badger & 4 & 9 & 9 & 22 \\
+\hline
+Lion & 9 & 2 & 9 & 20 \\
+\hline
+Longhorn & 4 & 6 & 4 & 14 \\
+\hline
+Tiger & 6 & 9 & 9 & 24 \\
+\hline
+\textbf{Total} & 23 & 26 & 31 & \textbf{80} \\
+\hline
+\end{tabular}
+\end{center}
+
+If one of these students is selected at random, what is the probability of selecting a student whose vote was for a \textbf{lion}?
+\choicerow{$\frac{1}{9}$}{$\frac{1}{5}$}{$\frac{1}{4}$}{$\frac{2}{3}$}
+\ws
+
+\prob Using the same table from Problem 25: if one of these students is selected at random, what is the probability of selecting an \textbf{8th grader who voted for badger}?
+\choicerow{$\frac{9}{80}$}{$\frac{9}{22}$}{$\frac{9}{31}$}{$\frac{22}{80}$}
+\ws
+
+\prob The table shows the number of employees at each of the 17 restaurants in a town.
+
+\begin{center}
+\small
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Number of employees} & \textbf{Number of restaurants} \\
+\hline
+2 to 7 & 2 \\
+\hline
+8 to 13 & 4 \\
+\hline
+14 to 19 & 2 \\
+\hline
+20 to 25 & 7 \\
+\hline
+26 to 31 & 2 \\
+\hline
+\end{tabular}
+\end{center}
+
+Which of the following \textbf{could} be the median number of employees for the restaurants?
+\choicerow{2}{9}{15}{21}
+\ws
+
+\prob A data set has the values: $4, 10, 18, 4, 4, 5, 6, 5$. What is the \textbf{median} of the data set?
+\choicerow{4}{5}{7}{14}
+\ws
+
+\prob The dot plots below show quiz scores for two different class periods.
+
+\begin{center}
+\textbf{Period 2}\\[2pt]
+\begin{tikzpicture}[scale=0.88]
+\begin{axis}[
+    xmin=4.3, xmax=10.7,
+    ymin=0, ymax=5,
+    xtick={5,6,7,8,9,10},
+    ytick=\empty,
+    width=7.5cm, height=2.5cm,
+    tick label style={font=\small},
+    axis lines*=left,
+    axis y line=none,
+    enlarge x limits=0.08,
+]
+\addplot[only marks,mark=*,mark size=3pt,black] coordinates {
+    (7,1) (7,2) (7,3) (7,4)
+    (8,1) (8,2) (8,3) (8,4)
+    (9,1) (9,2) (9,3)
+};
+\end{axis}
+\end{tikzpicture}
+
+\vspace{4pt}
+\textbf{Period 5}\\[2pt]
+\begin{tikzpicture}[scale=0.88]
+\begin{axis}[
+    xmin=4.3, xmax=10.7,
+    ymin=0, ymax=5,
+    xtick={5,6,7,8,9,10},
+    ytick=\empty,
+    width=7.5cm, height=2.5cm,
+    tick label style={font=\small},
+    axis lines*=left,
+    axis y line=none,
+    enlarge x limits=0.08,
+]
+\addplot[only marks,mark=*,mark size=3pt,black] coordinates {
+    (5,1) (5,2)
+    (6,1) (6,2) (6,3)
+    (8,1)
+    (9,1) (9,2)
+    (10,1) (10,2) (10,3)
+};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\vspace{2pt}
+Both classes have the same number of students. Which class has the \textbf{greater} standard deviation?
+\choicecol{Period 2, because the scores are higher.}{Period 5, because the scores are more spread out.}{They have the same standard deviation.}{Not enough information to compare.}
+\ws
+
+\vspace{12pt}
+\begin{tcolorbox}[colback=white,colframe=black!70,boxrule=0.4pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt]
+\centering\small\textbf{Done? Check your work!}\\[2pt]
+Go back to any problems you skipped or guessed on.\\
+On the real test, \textbf{never leave a question blank} --- there is no penalty for guessing.
+\end{tcolorbox}
+
+\end{multicols}
+
+\newpage
+
+%% ===================== ANSWER KEY =====================
+\begin{center}
+\begin{tcolorbox}[colback=black!8,colframe=black,boxrule=0.8pt,
+  left=6pt,right=6pt,top=3pt,bottom=3pt]
+\centering\textbf{\large ANSWER KEY --- Weekend Practice}
+\end{tcolorbox}
+\end{center}
+
+\begin{multicols}{2}
+\normalsize
+
+\textbf{Part A --- Just Read It}
+
+\textbf{1.\ B) 1} --- Bar above 0\,kWh has height~1.
+
+\textbf{2.\ C) 2014} --- Lowest point on graph ($\approx 4\%$).
+
+\textbf{3.\ D) 9} --- ``End of Nov 2012'' = $x = 0$. Read: $y = 9$.
+
+\textbf{4.\ A)} --- $y$-intercept at $x = 0$ months = \$225 at purchase.
+
+\textbf{5.\ B) Diver hits water at 1.6\,s} --- $x$-intercept means $y=0$ (height = 0 = water).
+
+\vspace{4pt}\hrule\vspace{4pt}
+\textbf{Part B --- Scatterplots}
+
+\textbf{6.\ B) 35} --- At $x = 4{,}000$, read the \textit{dashed line}: $\approx 35$.
+
+\textbf{7.\ D) 2} --- Points on line: $(0,0)$ and $(7,14)$. Slope $= 14/7 = 2$.
+
+\textbf{8.\ A) $y = x + 3.4$} --- Positive slope (elim.\ C, D). Slope $\approx 1$, $y$-int $\approx 3.4$.
+
+\textbf{9.\ B) 4} --- Count dots \textit{above} the dashed line: 4.
+
+\textbf{10.\ C) Exponential} --- Data curves up, getting steeper. Not straight.
+
+\vspace{4pt}\hrule\vspace{4pt}
+\textbf{Part C --- Graph Features}
+
+\textbf{11.\ B) $(0, -3)$} --- Vertex = lowest point: $(0, -3)$.
+
+\textbf{12.\ C) $(0, -8)$} --- Where line crosses $y$-axis: $y = -8$.
+
+\textbf{13.\ C) Increasing exponential} --- Gets steeper going right. Linear = straight.
+
+\textbf{14.\ B) $(0, -4)$} --- Plug $x=0$: $(0{-}1)^2 {-} 5 = 1{-}5 = -4$.\\
+\textit{Trap: $(1,-5)$ is the vertex, not the $y$-intercept!}
+
+\textbf{15.\ $bc = -20$} --- Roots from graph: $x = 1$ and $x = -5$.\\
+$y = (x-1)(x+5) = x^2+4x-5$. So $b=4$, $c=-5$, $bc = -20$.
+
+\vspace{4pt}\hrule\vspace{4pt}
+\textbf{Part D --- Boss Level}
+
+\textbf{16.\ A) $(4, -5)$} --- Intersection of the two lines.\\
+\textit{Trap: B and C are $y$-intercepts of individual lines.}
+
+\textbf{17.\ C) $(4, 5)$} --- Where the curve and line cross.
+
+\textbf{18.\ D) $y \ge 36$} --- Horizontal shading above $y = 36$.\\
+\textit{Horizontal band $\to y$ inequality. Vertical $\to x$ inequality.}
+
+\textbf{19.\ A) $(2, -4)$} --- Shift up 4 adds 4 to $y$ only.\\
+$(2, -8) \to (2, -4)$. The $x$-coordinate never changes.
+
+\vspace{4pt}\hrule\vspace{4pt}
+\textbf{Part E --- Data \& Statistics}
+
+\textbf{20.\ C) 4} --- Count the dots stacked above 16: there are 4.\\
+\textit{Trap: Don't pick 16! That's the label, not the count.}
+
+\textbf{21.\ A) SD of Class A $<$ SD of Class B}\\
+Class A dots are clustered tightly (mostly 3--5).\\
+Class B dots are spread across the whole range (1--7).\\
+More spread = bigger SD. So Class B has the larger SD.
+
+\textbf{22.\ A) Original mean $>$ new mean}\\
+Original mean = $(149{+}144{+}148{+}136{+}139)/5 = 143.2$.\\
+Adding 121 (which is below the mean) pulls the mean down. You don't even need to calculate --- \textit{adding a value below the current mean always lowers the mean.}
+
+\textbf{23.\ B) 14} --- The maximum \textit{data value} is 14 (the largest number in the left column with frequency $> 0$). Note that 13 has frequency 0, so 13 never appears.\\
+\textit{Trap: 57 is the number of data points, not a data value. 11 is the highest frequency, not the highest value.}
+
+\textbf{24.\ B) II only} --- Adding 18 points (below the bulk of scores at 20--30) pulls the \textit{mean} down. But the \textit{median} (the middle value) barely shifts --- with 50 values the median was between the 25th and 26th; with 51 it's the 26th. Since most scores are 20--30, the median stays in that range. So II is true but I is not.
+
+\vspace{6pt}\hrule\vspace{6pt}
+\textbf{Part F --- Bonus Round}
+
+\textbf{25.\ C) $\frac{1}{4}$} --- Total lion votes = 20. Total students = 80.\\
+$\frac{20}{80} = \frac{1}{4}$.\\ \textit{Trap: $\frac{1}{9}$ comes from dividing by something in the table that isn't the total.}
+
+\textbf{26.\ A) $\frac{9}{80}$} --- 8th graders who voted badger = 9. Total students = 80. So $\frac{9}{80}$.\\
+\textit{Key: ``selected at random'' from ALL 80 students, so the denominator is always 80.}
+
+\textbf{27.\ D) 21} --- There are 17 restaurants. The median is the 9th value when ordered. Count up: 2 restaurants (values 2--7) + 4 restaurants (8--13) = 6. Then + 2 restaurants (14--19) = 8. The 9th value falls in the 20--25 group. Only D) 21 is in that range.
+
+\textbf{28.\ B) 5} --- First, put in order: $4, 4, 4, 5, 5, 6, 10, 18$. Eight values, so median = average of 4th and 5th: $\frac{5+5}{2} = 5$.
+
+\textbf{29.\ B) Period 5, because scores are more spread out.}\\
+Period 2 scores cluster at 7--9 (tight group). Period 5 scores are scattered from 5 to 10 (wide spread). More spread = bigger SD.\\
+\textit{Trap: A is wrong --- higher scores don't mean more spread. SD is about spread, not about whether the numbers are big or small.}
+
+\end{multicols}
+
+\vspace{8pt}
+\begin{tcolorbox}[colback=black!5,colframe=black,boxrule=0.5pt,
+  left=6pt,right=6pt,top=3pt,bottom=3pt]
+\textbf{Graph \& Data Cheat Sheet --- Tape This to Your Mirror}
+\begin{multicols}{2}
+\small
+\begin{itemize}[leftmargin=10pt,itemsep=2pt,topsep=2pt]
+\item \textbf{Read axis labels first} --- every time.
+\item \textbf{$y$-intercept} = where graph crosses $y$-axis ($x = 0$).
+\item \textbf{$x$-intercept} = where graph crosses $x$-axis ($y = 0$).
+\item \textbf{Vertex} = lowest (or highest) point of a parabola.
+\item \textbf{Line of best fit} --- read the \textit{line}, not the dots.
+\item \textbf{Slope from a graph}: pick 2 points on line, $\dfrac{\text{rise}}{\text{run}}$.
+\item \textbf{System solution} = intersection point.
+\item \textbf{``Above the line''} = actual $>$ predicted.
+\item \textbf{Translate up $k$}: add $k$ to every $y$-value.
+\item \textbf{Horizontal shading} $\to$ $y$\,inequality.
+\item \textbf{Standard deviation} = how spread out.\\
+      Clustered $\to$ small SD. Spread $\to$ big SD.
+\item \textbf{Adding a low value} lowers the mean.\\
+      \textbf{Adding a high value} raises the mean.
+\item \textbf{Median} = middle value. Hard to shift\\
+      unless the new value lands right at the middle.
+\item \textbf{Dot plot}: count the dots, not the label!
+\item \textbf{Probability} = $\dfrac{\text{what you want}}{\text{total}}$. Always check the denominator!
+\item \textbf{Median}: put values in order, find the middle. Even count $\to$ average the two middle values.
+\end{itemize}
+\end{multicols}
+\end{tcolorbox}
+
+\end{document}

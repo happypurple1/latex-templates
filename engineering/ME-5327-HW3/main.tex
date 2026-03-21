@@ -1,0 +1,674 @@
+\documentclass[12pt]{article}
+\usepackage[top=1.5cm,bottom=2cm,left=2cm,right=2cm]{geometry}
+\usepackage{titling}
+
+\setlength{\droptitle}{-3em}   % move title closer to top
+
+\title{Heat Transfer Homework Set 3}
+\author{Cynthia Goforth}
+\date{Due 10-08-2025}
+
+
+\usepackage{cancel}
+
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{bm}
+\usepackage{physics}    % provides \vb{}, \grad, \div, etc.
+\usepackage{enumitem}
+\usepackage{siunitx}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{hyperref}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,angles,quotes}
+\usepackage{graphicx}
+\usepackage{comment}
+\usepackage{float}
+\usepackage{tikz}
+\usetikzlibrary{calc,arrows.meta}
+\usepackage[dvipsnames]{xcolor} % for GreenYellow
+
+
+\usepackage{pgfplots} % Often needed with TikZ figures
+
+\pgfplotsset{compat=1.18} % Recommended for pgfplots compatibility
+% ------------------
+% Lists
+% ------------------
+\setlist[itemize]{leftmargin=1.5em}
+\setlist[enumerate]{leftmargin=1.5em}
+
+% ------------------
+% Handy symbols/macros
+% ------------------
+\newcommand{\ind}{\hspace{1em}}
+\newcommand{\cmark}{$\square$}
+\newcommand{\ccheck}{$\blacksquare$}
+\newcommand{\R}{\mathbb{R}}
+
+% Bold vectors and unit vectors
+% (physics.sty already defines \vb{}, so we just use it)
+\newcommand{\uhat}[1]{\hat{\mathbf{#1}}}
+\newcommand{\ehat}{\hat{\mathbf{e}}}
+\newcommand{\jhat}{\hat{\mathbf{j}}}
+\newcommand{\khat}{\hat{\mathbf{k}}}
+\newcommand{\rhat}{\hat{\mathbf r}}
+
+% Cartesian shortcuts
+\newcommand{\xx}{x}\newcommand{\yy}{y}\newcommand{\zz}{z}
+\newcommand{\xone}{x_1}\newcommand{\xtwo}{x_2}\newcommand{\xthree}{x_3}
+
+% Radial stuff
+\newcommand{\rr}{r}                       % scalar r
+\newcommand{\rvec}{\vb{r}}                % vector r
+
+% Differential operators
+\newcommand{\gradop}{\nabla}              % avoid name clash with physics \grad
+\newcommand{\divg}{\nabla\!\cdot\,}
+\renewcommand{\curl}{\nabla\times}
+\newcommand{\lap}{\nabla^2}
+\renewcommand{\dd}{\mathrm{d}}
+\renewcommand{\dv}[2]{\frac{\dd #1}{\dd #2}}
+
+\newcommand{\dvv}[2]{\frac{\dd^2 #1}{\dd #2^2}}
+\newcommand{\pd}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\pdd}[2]{\frac{\partial^2 #1}{\partial #2^2}}
+\newcommand{\pdmix}[3]{\frac{\partial^2 #1}{\partial #2\,\partial #3}}
+\newcommand{\prx}[1]{\pd{#1}{x}}
+\newcommand{\pry}[1]{\pd{#1}{y}}
+\newcommand{\prz}[1]{\pd{#1}{z}}
+\newcommand{\prxi}[1]{\pd{#1}{x_i}}
+\newcommand{\kt}{\overline{\overline{\boldsymbol{\kappa}}}}
+
+% Evaluation and braces
+\newcommand{\evalat}[2]{\left.#1\right|_{#2}}
+\newcommand{\ub}[2]{\underbrace{#1}_{\text{#2}}}
+\newcommand{\ob}[2]{\overbrace{#1}^{\text{#2}}}
+\newenvironment{solution}{%
+  \noindent\textbf{Solution:}\ }{\hfill$\blacksquare$\par\medskip}
+
+
+% ------------------
+% Title
+% ------------------
+%\title{ME 5327 \; Advanced Heat Transfer \\ Homework Set 3}
+%\author{Cynthia Goforth}
+%\date{Due: Sat, 2025-10-08}
+
+% ------------------
+% Problem Environment
+% ------------------
+\newcounter{problem}
+\newenvironment{problem}[1][]{%
+  \refstepcounter{problem}\par\medskip
+  \noindent\textbf{Problem~\theproblem. #1} \rmfamily}{\medskip}
+
+
+
+% ------------------
+% Document
+% ------------------
+\begin{document}
+\maketitle
+\bigskip
+\section*{Problem 1}
+An anisotropic material with the heat conductivity tensor
+\[
+\kt =
+\begin{bmatrix}
+\kappa_{11} & 0 & 0 \\
+0 & \kappa_{22} & 0 \\
+0 & 0 & \kappa_{33}
+\end{bmatrix}
+\]
+has been rotated by the angle $\phi$ around the axis $x_3$. Find the form of the heat conductivity tensor for the rotated system, $\kt'$.
+
+\begin{solution} \\
+
+\begin{figure}[hbt!]
+    \centering
+    
+    % --- LEFT COLUMN: FIGURE (45% of text width) ---
+    \begin{minipage}[t]{0.45\textwidth}
+        \centering
+        \resizebox{\linewidth}{!}{\input{axes1.tex}} 
+       \captionof{figure}{Rotation about the z-axis} 
+       \label{fig:axes_principal}
+    \end{minipage}%
+    \hfill%
+    % --- RIGHT COLUMN: NOTES (50% of text width) ---
+    \begin{minipage}[c]{0.50\textwidth}
+        \centering
+        \vspace{-7 cm} 
+        \textbf{Notes on the figure}
+        \begin{enumerate}
+            \item The $\mathbf{z}$ stays the same because that's the rotation axis.
+            \item The rotated $x$ components are  $x=\cos\phi$ and $y=\sin\phi$
+            \item For the rotated $y$ components, $x=-\sin\phi$ and $y=\cos\phi$. If it was rotated clockwise, the result would be the same, $-\sin\phi$ would be on $x$ instead of $y$.
+            \item \[
+\text{Rotation Matrix, R} =
+\begin{bmatrix}
+\cos\phi & \sin\phi& 0 \\
+-\sin\phi& \cos\phi & 0 \\
+0 & 0 & 1
+\end{bmatrix}
+\]
+
+        \end{enumerate}
+      
+    \end{minipage}
+\end{figure}
+To find $\kt'$, I need $R\,\kt \,R^T$\\
+\begin{equation*}
+\kt' = 
+\begin{bmatrix}
+\cos\phi & \sin\phi& 0 \\
+-\sin\phi& \cos\phi & 0 \\
+0 & 0 & 1
+\end{bmatrix}
+\quad
+\begin{bmatrix}
+\kappa_{11} & 0 & 0 \\
+0 & \kappa_{22} & 0 \\
+0 & 0 & \kappa_{33}
+\end{bmatrix}
+\quad
+\begin{bmatrix}
+\cos\phi & -\sin\phi& 0 \\
+\sin\phi& \cos\phi & 0 \\
+0 & 0 & 1
+\end{bmatrix}
+\end{equation*}\\
+\pagebreak
+%----------------------#1 continued----------
+First, I do $R\,\kt$
+
+\begin{equation*}
+R\,\kt = 
+\begin{bmatrix}
+\cos\phi & \sin\phi& 0 \\
+-\sin\phi& \cos\phi & 0 \\
+0 & 0 & 1
+\end{bmatrix}
+\quad
+\begin{bmatrix}
+\kappa_{11} & 0 & 0 \\
+0 & \kappa_{22} & 0 \\
+0 & 0 & \kappa_{33}
+\end{bmatrix}
+\quad =
+\begin{bmatrix}
+\cos\phi\kappa_{11} & \sin\phi\kappa_{12}& 0 \\
+-\sin\phi\kappa_{21}& \cos\phi\kappa_{22} & 0 \\
+0 & 0 & \kappa_{33}
+\end{bmatrix}
+\end{equation*}
+
+Now I do $(R\,\kt\,)R^T$
+\begin{align*}
+(R\,\kt)\,R^T
+&=
+\begin{bmatrix}
+\cos\phi\,\kappa_{11} & \sin\phi\,\kappa_{12} & 0 \\
+-\sin\phi\,\kappa_{21} & \cos\phi\,\kappa_{22} & 0 \\
+0 & 0 & \kappa_{33}
+\end{bmatrix}
+\begin{bmatrix}
+\cos\phi & -\sin\phi & 0 \\
+\sin\phi & \cos\phi & 0 \\
+0 & 0 & 1
+\end{bmatrix} \\[1.5em]
+&=
+\begin{bmatrix}
+\cos^2\phi\,\kappa_{11} + \sin^2\phi\,\kappa_{12} &
+-\cos\phi\sin\phi\,\kappa_{11} + \cos\phi\sin\phi\,\kappa_{12} & 0 \\[6pt]
+-\sin\phi\cos\phi\,\kappa_{21} + \cos\phi\sin\phi\,\kappa_{22} &
+\sin^2\phi\,\kappa_{21} + \cos^2\phi\,\kappa_{22} & 0 \\[6pt]
+0 & 0 & \kappa_{33}
+\end{bmatrix}
+\end{align*}
+\end{solution}
+
+
+
+
+
+
+%-------------Problem 2-------------------------------
+\section*{Problem 2}
+Consider an anisotropic material with the heat conductivity tensor
+\[
+\kt =
+\begin{bmatrix}
+\kappa_{11} & 0 & 0 \\
+0 & \kappa_{22} & 0 \\
+0 & 0 & \kappa_{33}
+\end{bmatrix}
+\]
+
+\begin{enumerate}
+\item[(a)] Express the heat flux
+\[
+\mathbf{j}_q = -\kt\cdot\nabla T
+\]
+in terms of the Cartesian components of the temperature gradient $\nabla T$, coefficients $\kappa_{lm}$, and unit vectors $\hat e_i$, where $i,l,m=1,2,3$.\\
+\begin{solution}
+(a) I know:
+\[
+\mathbf{j}_q = -\kt\cdot\nabla T,
+\qquad
+\nabla T =
+\frac{\partial T}{\partial x_1}\,\ehat{1}
++ \frac{\partial T}{\partial x_2}\,\ehat{2}
++ \frac{\partial T}{\partial x_3}\,\ehat{3}
+\]
+
+So:
+\begin{align*}
+\mathbf{j}_q=-\kt\,\nabla T
+&= -\begin{bmatrix}
+\kappa_{11} & 0 & 0 \\
+0 & \kappa_{22} & 0 \\
+0 & 0 & \kappa_{33}
+\end{bmatrix}
+\begin{bmatrix}
+\frac{\partial T}{\partial x_1}\ehat_1 \\
+\frac{\partial T}{\partial x_2}\ehat_2 \\
+\frac{\partial T}{\partial x_3}\ehat_3
+\end{bmatrix} \\
+&=\boxed{ -\kappa_{11}\frac{\partial T}{\partial x_1}\,\ehat_{1}
+   -\kappa_{22}\frac{\partial T}{\partial x_2}\,\ehat_{2}
+   -\kappa_{33}\frac{\partial T}{\partial x_3}\,\ehat_{3}}
+\end{align*}
+\end{solution}
+\pagebreak
+\item[(b)] Express the divergence of the heat flux, $\nabla\cdot \mathbf{j}_q$, in terms of the coefficients $\kappa_{lm}$ and partial derivatives of the temperature field with respect to Cartesian coordinates $x_i$.\\
+
+
+From part (a):\\
+\[
+\mathbf{j}_q=-\kappa_{11}\frac{\partial T}{\partial x_1}\,\ehat_{1}
+-\kappa_{22}\frac{\partial T}{\partial x_2}\,\ehat_{2}
+-\kappa_{33}\frac{\partial T}{\partial x_3}\,\ehat_{3}
+\]
+I need:
+\[
+\nabla\cdot\mathbf{j}_q
+= \nabla\cdot\big(-\kappa_{11}\frac{\partial T}{\partial x_1}\,\ehat_{1}
+-\kappa_{22}\frac{\partial T}{\partial x_2}\,\ehat_{2}
+-\kappa_{33}\frac{\partial T}{\partial x_3}\,\ehat_{3}\big)
+\]
+\begin{solution}
+
+\[
+\nabla\cdot\mathbf{j}_q
+= \pd{}{x_1}\!\left(-\kappa_{11}\pd{T}{x_1}\right)
+ +\pd{}{x_2}\!\left(-\kappa_{22}\pd{T}{x_2}\right)
+ +\pd{}{x_3}\!\left(-\kappa_{33}\pd{T}{x_3}\right)
+\]
+\[
+\nabla\cdot\mathbf{j}_q
+= \pd{}{x_1}\!\left(-\kappa_{11}\pd{T}{x_1}\right)
+ +\pd{}{x_2}\!\left(-\kappa_{22}\pd{T}{x_2}\right)
+ +\pd{}{x_3}\!\left(-\kappa_{33}\pd{T}{x_3}\right)
+\]
+
+
+
+\begin{align*}
+\nabla\cdot\mathbf{j}_q
+&= \Big(-\kappa_{11}\pdd{T}{x_1}-
+\pd{T}{x_1}\pd{\kappa_{11}}{x_1}
+-\kappa_{22}\pdd{\kappa_{22}}{x_2}-\pd{T}{x_2}\pd{\kappa_{22}}{x_2}-
+\kappa_{33}\pdd{\kappa_{33}}{x_3}-\pd{T}{x_3}\pd{\kappa_{33}}{x_3}
+\Big)\\
+&=\boxed{ -\Big(\kappa_{11}\pdd{T}{x_1}+
+\pd{T}{x_1}\pd{\kappa_{11}}{x_1}
++\kappa_{22}\pdd{\kappa_{22}}{x_2}+\pd{T}{x_2}\pd{\kappa_{22}}{x_2}+
+\kappa_{33}\pdd{\kappa_{33}}{x_3}+\pd{T}{x_3}\pd{\kappa_{33}}{x_3}
+\Big)}
+\end{align*}
+
+I got "extra" terms from the product rule, but if the coefficients are constant, then those would all be zero, so it would be:
+
+\begin{align*}
+\nabla\cdot\mathbf{j}_q
+&= -\Big(\kappa_{11}\pdd{T}{x_1}
++\cancelto{0}{\pd{T}{x_1}\pd{\kappa_{11}}{x_1}}
++\kappa_{22}\pdd{T}{x_2}
++\cancelto{0}{\pd{T}{x_2}\pd{\kappa_{22}}{x_2}}
++\kappa_{33}\pdd{T}{x_3}
++\cancelto{0}{\pd{T}{x_3}\pd{\kappa_{33}}{x_3}}
+\Big)\\
+&=\boxed{ -\Big(\kappa_{11}\pdd{T}{x_1}
+       +\kappa_{22}\pdd{T}{x_2}
+       +\kappa_{33}\pdd{T}{x_3}\Big)}
+\end{align*}
+
+
+\end{solution}
+
+
+
+
+
+
+
+%------------------part(c)----------------------------
+
+
+\item[(c)] Solve problems (a) and (b) for a system with heat conductivity tensor
+\[
+\kt =
+\begin{bmatrix}
+\kappa_{11} & \kappa_{12} & \kappa_{13} \\
+\kappa_{21} & \kappa_{22} & \kappa_{23} \\
+\kappa_{31} & \kappa_{32} & \kappa_{33}
+\end{bmatrix}
+\]
+\end{enumerate}
+
+\begin{solution}\\
+For the tensor in part (c), I need to express the heat flux
+\[
+\mathbf{j}_q = -\kt\cdot\nabla T
+\]
+in terms of the Cartesian components of the temperature gradient $\nabla T$, coefficients $\kappa_{lm}$, and unit vectors $\hat e_i$, where $i,l,m=1,2,3$.\\
+
+\begin{align*}
+\mathbf{j}_q=-\kt\cdot\nabla T
+&= -\begin{bmatrix}
+\kappa_{11} & \kappa_{12} & \kappa_{13} \\
+\kappa_{21} & \kappa_{22} & \kappa_{23} \\
+\kappa_{31} & \kappa_{32} & \kappa_{33}
+\end{bmatrix}
+\begin{bmatrix}
+\frac{\partial T}{\partial x_1}\ehat_1 \\
+\frac{\partial T}{\partial x_2}\ehat_2 \\
+\frac{\partial T}{\partial x_3}\ehat_3
+\end{bmatrix} \\
+=&\textcolor{red}{-\kappa_{11}\frac{\partial T}{\partial x_1}\,\ehat_{1}-\kappa_{12}\pd{T}{x_1}\ehat_1+\kappa_{13}\pd{T}{x_1}\ehat_1}\\
+  &\textcolor{blue}{-\kappa_{12}\pd{T}{x_2}\ehat_2-\kappa_{22}\frac{\partial T}{\partial x_2}\,\ehat_{2}-\kappa_{23}\pd{T}{x_2}\ehat_{2}}\\
+  &\textcolor{ForestGreen}{-\kappa_{31}\pd{T}{x_3}\ehat_3-\kappa_{32}\pd{T}{x_3}\ehat_3 -\kappa_{33}\frac{\partial T}{\partial x_3}\ehat_{3}}\\
+\mathbf{j}_q
+&= -\sum_{l=1}^3 \sum_{m=1}^3
+\kappa_{lm}\,\pd{T}{x_m}\,\ehat_l
+\end{align*}
+For part (b) of part(c), I need:\\
+
+\[
+\nabla\cdot\mathbf{j}_q=-\nabla\cdot\sum_{l=1}^3 \sum_{m=1}^3
+\kappa_{lm}\,\pd{T}{x_m}\,\ehat_l
+\]
+I have to write it out for it to make sense to me.
+\begin{align*}
+\nabla\cdot\mathbf{j}_q
+=&\pd{}{x_1}\!\left(-\kappa_{11}\pd{T}{x_1}\right)
++ \pd{}{x_1}\!\left(-\kappa_{12}\pd{T}{x_2}\right)
++ \pd{}{x_1}\!\left(-\kappa_{13}\pd{T}{x_3}\right)\\
+&+\pd{}{x_2}\!\left(-\kappa_{21}\pd{T}{x_1}\right)
++ \pd{}{x_2}\!\left(-\kappa_{22}\pd{T}{x_2}\right)
++ \pd{}{x_2}\!\left(-\kappa_{23}\pd{T}{x_3}\right)\\
+&+ \pd{}{x_3}\!\left(-\kappa_{31}\pd{T}{x_1}\right)
++ \pd{}{x_3}\!\left(-\kappa_{32}\pd{T}{x_2}\right)
++ \pd{}{x_3}\!\left(-\kappa_{33}\pd{T}{x_3}\right)
+\\
+&=-\kappa_{11}\pdd{T}{x_1}-\pd{\kappa_{11}}{x_1}\pd{T}{x_1}
+-\kappa_{12}\pdmix{T}{x_1}{x_2}-\pd{\kappa_{12}}{x_1}\pd{T}{x_2}
+-\kappa_{13}\pdmix{T}{x_1}{x_3}-\pd{\kappa_{13}}{x_1}\pd{T}{x_3}\\
+&-\kappa_{21}\pdmix{T}{x_2}{x_1}-\pd{\kappa_{21}}{x_2}\pd{T}{x_1}
+-\kappa_{22}\pdd{T}{x_2}-\pd{\kappa_{22}}{x_2}\pd{T}{x_2}
+-\kappa_{23}\pdmix{T}{x_2}{x_3}-\pd{\kappa_{23}}{x_2}\pd{T}{x_3}\\
+&-\kappa_{31}\pdmix{T}{x_3}{x_1}-\pd{\kappa_{31}}{x_3}\pd{T}{x_1}
+-\kappa_{32}\pdmix{T}{x_3}{x_2}-\pd{\kappa_{32}}{x_3}\pd{T}{x_2}
+-\kappa_{33}\pdd{T}{x_3}-\pd{\kappa_{33}}{x_3}\pd{T}{x_3}\\
+&=\boxed{-\sum_{l=1}^3 \sum_{m=1}^3 
+\left(\kappa_{lm}\,\frac{\partial^2 T}{\partial x_l\,\partial x_m}
++ \frac{\partial \kappa_{lm}}{\partial x_l}\,\frac{\partial T}{\partial x_m}\right)
+}
+\end{align*}
+If the coefficients are constants, then the second term would be zero and I woujld have:\\
+\[
+\boxed{\nabla \cdot \mathbf{j}_q
+= -\sum_{l=1}^3 \sum_{m=1}^3 
+\kappa_{lm}\,\frac{\partial^2 T}{\partial x_l \,\partial x_m}}
+\]
+
+\end{solution}
+\pagebreak
+
+
+
+
+
+
+
+
+%----------------------Problem 3-----------------------
+\section*{Problem 3}
+\begin{enumerate}
+\item[(a)] For an anisotropic material with the heat conductivity tensor
+\[
+\kt =
+\begin{bmatrix}
+\kappa_{11} & 0 & 0 \\
+0 & \kappa_{22} & 0 \\
+0 & 0 & \kappa_{33}
+\end{bmatrix},
+\]
+verify that the temperature field
+\[
+T(\mathbf r) = \frac{1}{\sqrt{\mathbf r \cdot \bm{\kappa}^{-1} \cdot \mathbf r}}
+\]
+satisfies the stationary heat diffusion equation
+\[
+\nabla\cdot \kt\cdot\nabla T = 0.
+\]
+\begin{solution}
+
+\begin{align*}
+\nabla T&=\pd{}{r}(\mathbf r \cdot \kt^{-1} \cdot \mathbf r)^{-\frac{1}{2}}\\
+&=-\frac{1}{2}(\mathbf r \cdot \kt^{-1} \cdot \mathbf r)^{-\frac{3}{2}}(2\,\kt^{-1}\vb r )\\
+\end{align*}
+Let $G=\mathbf r \cdot \kt^{-1} \cdot \mathbf r$
+Then I have:
+\begin{align*}
+\nabla T&=-\frac{1}{2}(G^{-\frac{3}{2}})(2\,\kt^{-1}\vb r )\\
+&=-\frac{\kt^{-1}\vb r }{G^{\frac{3}{2}}}
+\end{align*}
+Then 
+\begin{align*}
+\kt\,\nabla T&= \kt \left(\frac{-\kt^{-1}\vb r }{G^{\frac{3}{2}}}\right)\\
+&=-\frac{\vb r}{G^\frac{3}{2}}
+\end{align*}
+Now I need the divergence of $\kt\cdot\nabla T=\nabla\left(-\frac{\vb r}{G^\frac{3}{2}}\right)=\nabla(-\vb r G^{-\frac{3}{2}})$\\
+\\
+I want to use the product rule.
+
+\begin{align*}
+\nabla\cdot\big(\bm{\kappa}\nabla T\big)
+&= \nabla\cdot\!\left(-\vb r\,G^{-3/2}\right) \\[6pt]
+&= -\Big[(\nabla\cdot\vb r)\,G^{-3/2} + \vb r\cdot\nabla(G^{-3/2})\Big]\\
+&= -\Big[\overbrace{(\nabla\cdot\vb r)}^3\,G^{-3/2} + \vb r\cdot\nabla(G^{-3/2})\Big]\\
+&= -\Big[3\,G^{-3/2} + \vb r
+\left(-\frac{3}{2}G^{-5/2}\right)(2\,\kt^{-1}\vb r )\Big]\\
+&=-\Big[3\,G^{-3/2} + 
+\left(-3\,G^{-5/2}\right)\overbrace{(\vb r\,\kt^{-1}\vb r )}^G\Big]\\
+&=-\Big[3\,G^{-3/2} + 
+\left(-3\,G^{-5/2}\right)G\Big]\\
+&=-\Big[3\,G^{-3/2} - 
+\left(3\,G^{-3/2}\right)\Big]\\
+&=0
+\end{align*}
+
+
+
+Which is what I wanted to show.
+
+\end{solution}
+
+
+
+
+
+
+%_______________________________3b_________________________________
+\item[(b)] Solve problem (a) for a system with the general conductivity tensor
+\[
+\kt =
+\begin{bmatrix}
+\kappa_{11} & \kappa_{12} & \kappa_{13} \\
+\kappa_{21} & \kappa_{22} & \kappa_{23} \\
+\kappa_{31} & \kappa_{32} & \kappa_{33}
+\end{bmatrix}
+\]
+\end{enumerate}
+
+\begin{solution}
+
+
+\begin{align*}
+\nabla T&=\pd{}{r}(\mathbf r \cdot \kt^{-1} \cdot \mathbf r)^{-\frac{1}{2}}\\
+&=-\frac{1}{2}(\mathbf r \cdot \kt^{-1} \cdot \mathbf r)^{-\frac{3}{2}}(2\,\kt^{-1}\vb r )\\
+\end{align*}
+Let $G=\mathbf r \cdot \kt^{-1} \cdot \mathbf r$
+Then I have:
+\begin{align*}
+\nabla T&=-\frac{1}{2}(G^{-\frac{3}{2}})(2\,\kt^{-1}\vb r )\\
+&=-\frac{\kt^{-1}\vb r }{G^{\frac{3}{2}}}
+\end{align*}
+Then 
+\begin{align*}
+\kt\,\nabla T&= \kt \left(\frac{-\kt^{-1}\vb r }{G^{\frac{3}{2}}}\right)\\
+&=-\frac{\vb r}{G^\frac{3}{2}}
+\end{align*}
+Now I need the divergence of $\kt\cdot\nabla T=\nabla\left(-\frac{\vb r}{G^\frac{3}{2}}\right)=\nabla(-\vb r G^{-\frac{3}{2}})$\\
+\\
+I want to use the product rule.
+
+\begin{align*}
+\nabla\cdot\big(\bm{\kappa}\nabla T\big)
+&= \nabla\cdot\!\left(-\vb r\,G^{-3/2}\right) \\[6pt]
+&= -\Big[(\nabla\cdot\vb r)\,G^{-3/2} + \vb r\cdot\nabla(G^{-3/2})\Big]\\
+&= -\Big[\overbrace{(\nabla\cdot\vb r)}^3\,G^{-3/2} + \vb r\cdot\nabla(G^{-3/2})\Big]\\
+&= -\Big[3\,G^{-3/2} + \vb r
+\left(-\frac{3}{2}G^{-5/2}\right)(2\,\kt^{-1}\vb r )\Big]\\
+&=-\Big[3\,G^{-3/2} + 
+\left(-3\,G^{-5/2}\right)\overbrace{(\vb r\,\kt^{-1}\vb r )}^G\Big]\\
+&=-\Big[3\,G^{-3/2} + 
+\left(-3\,G^{-5/2}\right)G\Big]\\
+&=-\Big[3\,G^{-3/2} - 
+\left(3\,G^{-3/2}\right)\Big]\\
+&=0
+\end{align*}
+Here, I see that the diffusion does not rely on $\kt$ being diagonal. The property that $\kt \kt^{-1}=\overline{\overline{\bm I}}$ holds for any invertible matrix. Pretty neat.
+So the same field
+\[
+T(\vb r) = (\vb r\cdot\kt^{-1}\vb r)^{-1/2}
+\]
+satisfies \(\nabla\cdot(\kt\,\nabla T)=0\) for the general tensor.
+\end{solution}
+
+
+
+
+
+
+
+
+%________________________________4__________________________________
+\section*{Problem 4}
+Consider an anisotropic material with the heat conductivity tensor
+\[
+\kt = \frac{1}{2}
+\begin{bmatrix}
+\alpha_1+\alpha_2 & \alpha_1-\alpha_2 & 0 \\
+\alpha_1-\alpha_2 & \alpha_1+\alpha_2 & 0 \\
+0 & 0 & \alpha_3
+\end{bmatrix}
+\]
+Find the temperature field for which the heat flux points in the $x_1$ direction.\\
+
+\begin{solution}
+I need to zero out the $x_2$ and $x_3$ components.\\
+I know that
+\[
+\vb j_q = -\kt\nabla T
+\qquad
+\nabla T =
+\pd{T}{x_1}\,\ehat{1}
++ \pd{T}{x_2}\,\ehat{2}
++ \pd{T}{x_3}\,\ehat{3}
+\]
+
+
+I want $\vb j_q = (j_{q,1},0,0)$, so I need $j_{q,2}=0$ and $j_{q,3}=0$.  
+I have:
+\[
+\vb j_q =
+-\frac{1}{2}
+\begin{bmatrix}
+\alpha_1+\alpha_2 & \alpha_1-\alpha_2 & 0 \\
+\alpha_1-\alpha_2 & \alpha_1+\alpha_2 & 0 \\
+0 & 0 & \alpha_3
+\end{bmatrix}
+\begin{bmatrix}
+\pd{T}{x_1} \\[6pt]
+\pd{T}{x_2} \\[6pt]
+\pd{T}{x_3}
+\end{bmatrix}
+\]
+
+So
+\[
+\begin{aligned}
+j_{q,1}&=-\tfrac12\big[(\alpha_1+\alpha_2)\pd{T}{x_1}+(\alpha_1-\alpha_2)\pd{T}{x_2}\big],\\[6pt]
+j_{q,2}&=-\tfrac12\big[(\alpha_1-\alpha_2)\pd{T}{x_1}+(\alpha_1+\alpha_2)\pd{T}{x_2}\big],\\[6pt]
+j_{q,3}&=-\tfrac12\,\alpha_3\,\pd{T}{x_3}
+\end{aligned}
+\]
+
+
+ Thus $j_{q,3}=0 \Rightarrow \pd{T}{x_3}=0$, so $T$ does not depend on $x_3$.  
+
+For $j_{q,2}=0$, I need
+\[
+(\alpha_1-\alpha_2)\pd{T}{x_1}+(\alpha_1+\alpha_2)\pd{T}{x_2}=0
+\]
+Which gives me
+\[
+\pd{T}{x_2}=c\,\pd{T}{x_1}\qquad 
+c=-\frac{\alpha_1-\alpha_2}{\alpha_1+\alpha_2}
+\]
+
+So $T$ must depend on $x_1$ and $x_2$ only through the combination $x_1+c\,x_2$:
+\[
+T(x_1,x_2,x_3)=F(x_1+c\,x_2)
+\]
+for some differentiable $F$.
+
+The characteristic curves are
+\[
+x_2 - c\,x_1 = \text{constant}
+\]
+
+So the general solution is
+\[
+T(x_1,x_2,x_3) = F(x_1 + c\,x_2),
+\]
+for any differentiable $F$, and no dependence on $x_3$.
+
+Check: if $T=F(x_1+c x_2)$ then
+\[
+\pd{T}{x_2} = c\,\pd{T}{x_1}
+\]
+so $j_{q,2}=0$ and
+\[
+j_{q,1} = -\frac{2\alpha_1\alpha_2}{\alpha_1+\alpha_2}\,\pd{T}{x_1}
+\qquad j_{q,3}=0
+\]
+
+That leaves $\vb j_q=(j_{q,1},0,0)$, so the flux points in the $x_1$ direction like I wanted.
+\end{solution}
+Problem 5 is handwritten. It would not render, and I was unable to debug it within our time frame. 
+\end{document}

@@ -1,0 +1,335 @@
+\documentclass[12pt]{article}
+\usepackage{amsmath, amssymb}
+\usepackage{geometry}
+\usepackage{cancel}
+\usepackage{array}
+\geometry{margin=1in}
+
+\title{\textbf{Test I -- ME5340 Elasticity} \\ \large Full Solutions in Einstein Notation}
+\date{}
+
+\begin{document}
+\maketitle
+
+% ============================================================
+\section*{Problem 1}
+% ============================================================
+
+\subsection*{Reading the Geometry}
+
+From the figures, the undeformed square has corners at $(0,0)$, $(2,0)$, $(2,2)$, $(0,2)$.
+The deformed parallelogram has its top edge shifted: $(0,2)\to(0.5,2)$ and $(2,2)\to(2.5,2)$.
+The bottom edge does not move. The shift is $+0.5$ in $x$ and $0$ in $y$.
+
+% ----------------------------
+\subsection*{Part (a): Displacement Field}
+% ----------------------------
+
+The deformation is homogeneous, so $u_i$ is linear in $X_j$. Write:
+\[
+u_i = A_{ij}X_j
+\]
+where $A_{ij}$ are constants to be determined. In component form:
+\[
+u = aX + bY, \qquad v = cX + dY.
+\]
+
+At $Y=0$: no displacement for all $X$, so $a=0$, $c=0$.
+
+At $Y=2$: $u=0.5$ and $v=0$, so:
+\[
+2b = \frac{1}{2} \implies b = \frac{1}{4}, \qquad 2d = 0 \implies d = 0.
+\]
+
+\[
+\boxed{u_1 = u = \frac{X_2}{4}, \qquad u_2 = v = 0, \qquad u_3 = w = 0.}
+\]
+
+The displacement gradient $u_{i,j} = \partial u_i / \partial X_j$ is:
+\[
+[u_{i,j}] = \begin{pmatrix} 0 & \tfrac{1}{4} & 0 \\ 0 & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix}.
+\]
+
+% ----------------------------
+\subsection*{Part (b): Finite Strain Components $E_{ij}$}
+% ----------------------------
+
+The Green--Lagrange finite strain tensor in Einstein notation:
+\[
+E_{ij} = \frac{1}{2}\left(u_{i,j} + u_{j,i} + u_{k,i}\,u_{k,j}\right)
+\]
+where repeated index $k$ implies summation over $k=1,2,3$.
+
+\bigskip
+\noindent\textbf{$E_{11}$} \quad (set $i=1$, $j=1$):
+\[
+E_{11} = \frac{1}{2}\left(u_{1,1} + u_{1,1} + u_{k,1}\,u_{k,1}\right)
+\]
+Expanding the dummy index $k$:
+\[
+u_{k,1}\,u_{k,1} = u_{1,1}u_{1,1} + u_{2,1}u_{2,1} + u_{3,1}u_{3,1}
+= (0)(0)+(0)(0)+(0)(0) = 0.
+\]
+\[
+E_{11} = \frac{1}{2}\left(\cancel{0} + \cancel{0} + 0\right) = \boxed{0.}
+\]
+
+\bigskip
+\noindent\textbf{$E_{22}$} \quad (set $i=2$, $j=2$):
+\[
+E_{22} = \frac{1}{2}\left(u_{2,2} + u_{2,2} + u_{k,2}\,u_{k,2}\right)
+\]
+Expanding the dummy index $k$:
+\[
+u_{k,2}\,u_{k,2} = u_{1,2}u_{1,2} + u_{2,2}u_{2,2} + u_{3,2}u_{3,2}
+= \left(\frac{1}{4}\right)\!\left(\frac{1}{4}\right) + (0)(0) + (0)(0) = \frac{1}{16}.
+\]
+\[
+E_{22} = \frac{1}{2}\left(\cancel{0} + \cancel{0} + \frac{1}{16}\right) = \boxed{\frac{1}{32}.}
+\]
+
+\bigskip
+\noindent\textbf{$E_{33}$} \quad (set $i=3$, $j=3$):
+\[
+E_{33} = \frac{1}{2}\left(u_{3,3} + u_{3,3} + u_{k,3}\,u_{k,3}\right)
+\]
+\[
+u_{k,3}\,u_{k,3} = u_{1,3}u_{1,3} + u_{2,3}u_{2,3} + u_{3,3}u_{3,3}
+= (0)(0)+(0)(0)+(0)(0) = 0.
+\]
+\[
+E_{33} = \frac{1}{2}\left(\cancel{0}+\cancel{0}+0\right) = \boxed{0.}
+\]
+
+\bigskip
+\noindent\textbf{$E_{12}$} \quad (set $i=1$, $j=2$):
+\[
+E_{12} = \frac{1}{2}\left(u_{1,2} + u_{2,1} + u_{k,1}\,u_{k,2}\right)
+\]
+Expanding the dummy index $k$:
+\[
+u_{k,1}\,u_{k,2} = u_{1,1}u_{1,2} + u_{2,1}u_{2,2} + u_{3,1}u_{3,2}
+= (0)\!\left(\tfrac{1}{4}\right)+(0)(0)+(0)(0) = 0.
+\]
+\[
+E_{12} = \frac{1}{2}\left(\frac{1}{4} + \cancel{0} + 0\right) = \boxed{\frac{1}{8}.}
+\]
+
+\bigskip
+\noindent\textbf{$E_{13}$} \quad (set $i=1$, $j=3$):
+\[
+E_{13} = \frac{1}{2}\left(u_{1,3} + u_{3,1} + u_{k,1}\,u_{k,3}\right)
+\]
+\[
+u_{k,1}\,u_{k,3} = u_{1,1}u_{1,3} + u_{2,1}u_{2,3} + u_{3,1}u_{3,3}
+= (0)(0)+(0)(0)+(0)(0) = 0.
+\]
+\[
+E_{13} = \frac{1}{2}\left(\cancel{0}+\cancel{0}+0\right) = \boxed{0.}
+\]
+
+\bigskip
+\noindent\textbf{$E_{23}$} \quad (set $i=2$, $j=3$):
+\[
+E_{23} = \frac{1}{2}\left(u_{2,3} + u_{3,2} + u_{k,2}\,u_{k,3}\right)
+\]
+\[
+u_{k,2}\,u_{k,3} = u_{1,2}u_{1,3} + u_{2,2}u_{2,3} + u_{3,2}u_{3,3}
+= \left(\tfrac{1}{4}\right)(0)+(0)(0)+(0)(0) = 0.
+\]
+\[
+E_{23} = \frac{1}{2}\left(\cancel{0}+\cancel{0}+0\right) = \boxed{0.}
+\]
+
+\bigskip
+\noindent\textbf{Summary:}
+\[
+[E_{ij}] = \begin{pmatrix} 0 & \tfrac{1}{8} & 0 \\[4pt] \tfrac{1}{8} & \tfrac{1}{32} & 0 \\[4pt] 0 & 0 & 0 \end{pmatrix}.
+\]
+
+% ----------------------------
+\subsection*{Part (c): Direction Cosines}
+% ----------------------------
+
+The deformation gradient is defined as:
+\[
+F_{iJ} = \delta_{iJ} + u_{i,J}
+\]
+so that $dx_i = F_{iJ}\,dX_J$ (sum over $J$). Explicitly:
+\[
+[F_{iJ}] = \begin{pmatrix} 1 & \tfrac{1}{4} & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{pmatrix}.
+\]
+
+We seek $dX_J$ such that $dx_i = F_{iJ}\,dX_J$ is parallel to $\hat{e}_2 = (0,1,0)^T$, i.e.:
+\[
+F_{iJ}\,dX_J = \lambda\,\delta_{i2}.
+\]
+
+Writing out $i=1,2,3$ (summing dummy index $J=1,2,3$ each time):
+
+\bigskip
+$i=1$:
+\[
+F_{1J}\,dX_J = \lambda\delta_{12} = 0
+\]
+\[
+F_{11}dX_1 + F_{12}dX_2 + F_{13}dX_3 = 0
+\implies (1)dX_1 + \frac{1}{4}dX_2 + (0)dX_3 = 0.
+\]
+
+$i=2$:
+\[
+F_{2J}\,dX_J = \lambda\delta_{22} = \lambda
+\]
+\[
+F_{21}dX_1 + F_{22}dX_2 + F_{23}dX_3 = \lambda
+\implies \cancel{(0)dX_1} + (1)dX_2 + \cancel{(0)dX_3} = \lambda.
+\]
+
+$i=3$:
+\[
+F_{3J}\,dX_J = \lambda\delta_{23} = 0
+\]
+\[
+\cancel{F_{31}dX_1} + \cancel{F_{32}dX_2} + F_{33}dX_3 = 0
+\implies dX_3 = 0.
+\]
+
+\bigskip
+From $i=2$: $dX_2 = \lambda$.
+
+From $i=1$: $dX_1 + \tfrac{\lambda}{4} = 0 \implies dX_1 = -\tfrac{\lambda}{4}$.
+
+So $dX_J = \lambda\left(-\tfrac{1}{4},\;1,\;0\right)$.
+
+\bigskip
+\noindent\textbf{Magnitude:}
+\[
+|dX_J| = \lambda\sqrt{\left(\frac{1}{4}\right)^2 + 1^2 + 0^2} = \lambda\sqrt{\frac{1}{16}+\frac{16}{16}} = \frac{\lambda\sqrt{17}}{4}.
+\]
+
+\noindent\textbf{Direction cosines} $l_J = dX_J / |dX_J|$:
+\[
+l_1 = \frac{-\lambda/4}{\lambda\sqrt{17}/4} = \frac{-1}{\sqrt{17}}, \qquad
+l_2 = \frac{\lambda}{\lambda\sqrt{17}/4} = \frac{4}{\sqrt{17}}, \qquad
+l_3 = 0.
+\]
+
+\[
+\boxed{l_J = \left(\frac{-1}{\sqrt{17}},\;\frac{4}{\sqrt{17}},\;0\right).}
+\]
+
+\noindent\textbf{Check:} $l_J l_J = \dfrac{1}{17} + \dfrac{16}{17} + 0 = 1.$ \checkmark
+
+% ============================================================
+\newpage
+\section*{Problem 2: Normal and Shear Stress on Oblique Plane}
+% ============================================================
+
+\subsection*{Given}
+
+\[
+[\sigma_{ij}] = \begin{pmatrix} 2 & 1 & -2 \\ 1 & 3 & 6 \\ -2 & 6 & 5 \end{pmatrix}, \qquad
+n_j = \left(\frac{2}{3},\;-\frac{2}{3},\;\frac{1}{3}\right).
+\]
+
+\noindent\textbf{Verify unit normal} using $n_j n_j = 1$ (sum over $j$):
+\[
+n_j n_j = n_1 n_1 + n_2 n_2 + n_3 n_3
+= \left(\frac{2}{3}\right)^2 + \left(-\frac{2}{3}\right)^2 + \left(\frac{1}{3}\right)^2
+= \frac{4}{9}+\frac{4}{9}+\frac{1}{9} = \frac{9}{9} = 1. \checkmark
+\]
+
+% ----------------------------
+\subsection*{Step 1: Traction Vector $t_i = \sigma_{ij}n_j$}
+% ----------------------------
+
+The traction vector in Einstein notation:
+\[
+t_i = \sigma_{ij}\,n_j
+\]
+where $j$ is the dummy index summed over $j=1,2,3$.
+
+\bigskip
+\noindent\textbf{$t_1$} \quad ($i=1$, sum over $j$):
+\[
+t_1 = \sigma_{1j}n_j = \sigma_{11}n_1 + \sigma_{12}n_2 + \sigma_{13}n_3
+\]
+\[
+= (2)\!\left(\frac{2}{3}\right) + (1)\!\left(-\frac{2}{3}\right) + (-2)\!\left(\frac{1}{3}\right)
+= \frac{4}{3} - \frac{2}{3} - \frac{2}{3} = \frac{0}{3} = 0.
+\]
+
+\bigskip
+\noindent\textbf{$t_2$} \quad ($i=2$, sum over $j$):
+\[
+t_2 = \sigma_{2j}n_j = \sigma_{21}n_1 + \sigma_{22}n_2 + \sigma_{23}n_3
+\]
+\[
+= (1)\!\left(\frac{2}{3}\right) + (3)\!\left(-\frac{2}{3}\right) + (6)\!\left(\frac{1}{3}\right)
+= \frac{2}{3} - \frac{6}{3} + \frac{6}{3} = \frac{2}{3}.
+\]
+
+\bigskip
+\noindent\textbf{$t_3$} \quad ($i=3$, sum over $j$):
+\[
+t_3 = \sigma_{3j}n_j = \sigma_{31}n_1 + \sigma_{32}n_2 + \sigma_{33}n_3
+\]
+\[
+= (-2)\!\left(\frac{2}{3}\right) + (6)\!\left(-\frac{2}{3}\right) + (5)\!\left(\frac{1}{3}\right)
+= -\frac{4}{3} - \frac{12}{3} + \frac{5}{3} = -\frac{11}{3}.
+\]
+
+\[
+\boxed{t_i = \left(0,\;\frac{2}{3},\;-\frac{11}{3}\right).}
+\]
+
+% ----------------------------
+\subsection*{Step 2: Normal Stress $\sigma_n = t_i n_i$}
+% ----------------------------
+
+The normal stress in Einstein notation:
+\[
+\sigma_n = t_i\,n_i
+\]
+where $i$ is now the dummy index summed over $i=1,2,3$:
+\[
+\sigma_n = t_1 n_1 + t_2 n_2 + t_3 n_3
+\]
+\[
+= (0)\!\left(\frac{2}{3}\right) + \left(\frac{2}{3}\right)\!\left(-\frac{2}{3}\right) + \left(-\frac{11}{3}\right)\!\left(\frac{1}{3}\right)
+\]
+\[
+= \cancel{0} - \frac{4}{9} - \frac{11}{9} = -\frac{15}{9}.
+\]
+
+\[
+\boxed{\sigma_n = -\frac{5}{3}.}
+\]
+
+% ----------------------------
+\subsection*{Step 3: Magnitude of the Traction Vector $t_i t_i$}
+% ----------------------------
+
+Using Einstein notation, $|\bm{t}|^2 = t_i\,t_i$ (sum over $i$):
+\[
+t_i t_i = t_1 t_1 + t_2 t_2 + t_3 t_3
+\]
+\[
+= (0)(0) + \left(\frac{2}{3}\right)\!\left(\frac{2}{3}\right) + \left(-\frac{11}{3}\right)\!\left(-\frac{11}{3}\right)
+= \cancel{0} + \frac{4}{9} + \frac{121}{9} = \frac{125}{9}.
+\]
+
+% ----------------------------
+\subsection*{Step 4: Shear Stress Magnitude}
+% ----------------------------
+
+\[
+\tau^2 = t_i t_i - \sigma_n^2 = \frac{125}{9} - \left(\frac{5}{3}\right)^2 = \frac{125}{9} - \frac{25}{9} = \frac{100}{9}.
+\]
+
+\[
+\boxed{\tau = \frac{10}{3}.}
+\]
+
+\end{document}

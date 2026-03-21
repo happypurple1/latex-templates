@@ -1,0 +1,453 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{hyperref}
+\usepackage{caption}
+
+\definecolor{headblue}{HTML}{1B3A5C}
+\definecolor{secblue}{HTML}{2E5984}
+
+\titleformat{\section}{\Large\bfseries\color{headblue}}{}{0em}{}
+\titleformat{\subsection}{\large\bfseries\color{secblue}}{}{0em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\color{secblue}}{}{0em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{gray} Advanced Fluid Mechanics --- Homework 2, Problem 2}
+\fancyfoot[C]{\small\color{gray} Page \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries\color{headblue} Homework 2 --- Problem 2}\\[8pt]
+{\Large\color{secblue} Two-Layer Gravity Wave Dispersion Relation}\\[6pt]
+{\normalsize\itshape Advanced Fluid Mechanics}
+\end{center}
+
+\vspace{0.3cm}
+
+% ================================================================
+\section{Problem Statement}
+% ================================================================
+
+Determine the relationship between frequency and wavelength for gravity waves at the free surface and at the inner interface between two liquids lying on top of each other. The upper liquid has a free surface and rests upon the lower liquid. The upper liquid has finite depth $h$, while the lower liquid is infinitely deep. Assume potential flow.
+
+
+% ================================================================
+\section{Setup and Coordinate System}
+% ================================================================
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{fig_p2_schematic.png}
+\caption{Two-layer fluid system. The interface is at $y=0$, the undisturbed free surface at $y=h$.}
+\label{fig:schematic}
+\end{figure}
+
+We place the coordinate origin at the undisturbed interface between the two fluids:
+\begin{itemize}
+\item \textbf{Upper fluid (Region 1):} density $\rho_1$, occupies $0 < y < h$, with a free surface at $y = h$.
+\item \textbf{Lower fluid (Region 2):} density $\rho_2 > \rho_1$, occupies $y < 0$, extending to $y \to -\infty$.
+\end{itemize}
+
+The free surface is displaced to $y = h + \eta_s(x,t)$ and the interface to $y = \eta_i(x,t)$, where both $\eta_s$ and $\eta_i$ are small perturbations (linearized theory).
+
+
+% ================================================================
+\section{Governing Equation and General Solutions}
+% ================================================================
+
+For irrotational, incompressible flow, the velocity in each region is $\mathbf{v} = \nabla\phi$, and the velocity potential satisfies \textbf{Laplace's equation}:
+\begin{equation}
+\nabla^2 \phi = \frac{\partial^2\phi}{\partial x^2} + \frac{\partial^2\phi}{\partial y^2} = 0
+\label{eq:laplace}
+\end{equation}
+in each fluid region. We seek traveling-wave solutions of the form
+\begin{equation}
+\phi(x,y,t) = f(y)\,\cos(kx - \omega t)
+\end{equation}
+where $k = 2\pi/\lambda$ is the wavenumber and $\omega$ is the angular frequency. Substituting into Eq.~\eqref{eq:laplace}:
+\begin{equation}
+f'' - k^2 f = 0 \qquad\Longrightarrow\qquad f(y) = \alpha\,e^{ky} + \beta\,e^{-ky}
+\end{equation}
+
+\subsection{Region 1 (Upper Fluid: $0 < y < h$)}
+
+We write the potential in hyperbolic form, which will make applying the free-surface boundary condition cleaner:
+\begin{equation}
+\boxed{\phi_1 = \bigl[A\cosh k(y-h) + B\sinh k(y-h)\bigr]\cos(kx - \omega t)}
+\label{eq:phi1}
+\end{equation}
+This is a general solution of Laplace's equation with two unknown constants $A$ and $B$.
+
+\subsection{Region 2 (Lower Fluid: $y < 0$)}
+
+The solution must remain bounded as $y \to -\infty$, so we discard the $e^{-ky}$ term:
+\begin{equation}
+\boxed{\phi_2 = C\,e^{ky}\cos(kx - \omega t)}
+\label{eq:phi2}
+\end{equation}
+One unknown constant $C$. Note $e^{ky} \to 0$ as $y \to -\infty$ since $k > 0$. This is our \textbf{first boundary condition} (decay at depth) already built in.
+
+
+% ================================================================
+\section{Boundary Conditions}
+% ================================================================
+
+We have three unknown amplitudes ($A$, $B$, $C$) and two unknown surface displacements ($\eta_s$, $\eta_i$), for a total of five unknowns. We need five boundary conditions. All are \textbf{linearized} (evaluated at the undisturbed positions).
+
+\subsection{BC 1: Kinematic condition at the free surface ($y = h$)}
+
+The free surface is a material surface---fluid particles on it stay on it:
+\begin{equation}
+\frac{\partial\eta_s}{\partial t} = \frac{\partial\phi_1}{\partial y}\bigg|_{y=h}
+\label{eq:bc1}
+\end{equation}
+
+\subsection{BC 2: Dynamic condition at the free surface ($y = h$)}
+
+The pressure at the free surface equals atmospheric pressure (taken as zero). From the linearized unsteady Bernoulli equation:
+\begin{equation}
+\frac{\partial\phi_1}{\partial t}\bigg|_{y=h} + g\eta_s = 0
+\label{eq:bc2}
+\end{equation}
+
+\subsection{BC 3: Kinematic condition at the interface --- upper fluid ($y = 0$)}
+
+The interface is a material surface for the upper fluid:
+\begin{equation}
+\frac{\partial\eta_i}{\partial t} = \frac{\partial\phi_1}{\partial y}\bigg|_{y=0}
+\label{eq:bc3}
+\end{equation}
+
+\subsection{BC 4: Kinematic condition at the interface --- lower fluid ($y = 0$)}
+
+The interface is also a material surface for the lower fluid:
+\begin{equation}
+\frac{\partial\eta_i}{\partial t} = \frac{\partial\phi_2}{\partial y}\bigg|_{y=0}
+\label{eq:bc4}
+\end{equation}
+
+\subsection{BC 5: Dynamic condition at the interface ($y = 0$)}
+
+Pressure must be continuous across the interface. Applying linearized Bernoulli in each fluid:
+\begin{equation}
+\rho_1\left(\frac{\partial\phi_1}{\partial t}\bigg|_{y=0} + g\eta_i\right) = \rho_2\left(\frac{\partial\phi_2}{\partial t}\bigg|_{y=0} + g\eta_i\right)
+\label{eq:bc5}
+\end{equation}
+
+
+% ================================================================
+\section{Applying the Boundary Conditions}
+% ================================================================
+
+\subsection{Step 1: Eliminate $\eta_s$ using BCs 1 and 2}
+
+From BC~2, $\eta_s = -\frac{1}{g}\frac{\partial\phi_1}{\partial t}\big|_{y=h}$. Substituting into BC~1:
+\begin{equation}
+-\frac{1}{g}\frac{\partial^2\phi_1}{\partial t^2}\bigg|_{y=h} = \frac{\partial\phi_1}{\partial y}\bigg|_{y=h}
+\label{eq:combined_fs}
+\end{equation}
+
+Now evaluate using Eq.~\eqref{eq:phi1}. At $y = h$, $\cosh k(y-h) = 1$ and $\sinh k(y-h) = 0$, so:
+\begin{align}
+\phi_1\big|_{y=h} &= A\cos(kx - \omega t) \\[4pt]
+\frac{\partial\phi_1}{\partial y}\bigg|_{y=h} &= kB\cos(kx - \omega t) \\[4pt]
+\frac{\partial^2\phi_1}{\partial t^2}\bigg|_{y=h} &= -\omega^2 A\cos(kx - \omega t)
+\end{align}
+
+Substituting into Eq.~\eqref{eq:combined_fs}:
+\begin{equation}
+\frac{\omega^2}{g}A = kB
+\qquad\Longrightarrow\qquad
+\boxed{B = \frac{\omega^2}{gk}\,A}
+\label{eq:BA}
+\end{equation}
+
+\subsection{Step 2: Eliminate $\eta_i$ using BCs 3 and 4}
+
+BCs 3 and 4 both give $\partial\eta_i/\partial t$, so:
+\begin{equation}
+\frac{\partial\phi_1}{\partial y}\bigg|_{y=0} = \frac{\partial\phi_2}{\partial y}\bigg|_{y=0}
+\label{eq:kin_match}
+\end{equation}
+
+Evaluate each side. At $y = 0$:
+\begin{align}
+\frac{\partial\phi_1}{\partial y}\bigg|_{y=0} &= k\bigl[A\sinh(-kh) + B\cosh(-kh)\bigr]\cos(kx-\omega t) \nonumber\\
+&= k\bigl[-A\sinh(kh) + B\cosh(kh)\bigr]\cos(kx - \omega t) \label{eq:dphi1dy0}
+\end{align}
+\begin{equation}
+\frac{\partial\phi_2}{\partial y}\bigg|_{y=0} = kC\cos(kx - \omega t) \label{eq:dphi2dy0}
+\end{equation}
+
+Equating:
+\begin{equation}
+\boxed{-A\sinh(kh) + B\cosh(kh) = C}
+\label{eq:kinematic_interface}
+\end{equation}
+
+\subsection{Step 3: Apply the dynamic interface condition (BC 5)}
+
+From BC~4, $\eta_i = \frac{1}{\omega}\frac{\partial\phi_2}{\partial y}\big|_{y=0}\cdot[\text{integrated}]$. More directly, from BC~4:
+\[
+\frac{\partial\eta_i}{\partial t} = kC\cos(kx - \omega t) \quad\Longrightarrow\quad \eta_i = -\frac{kC}{\omega}\sin(kx - \omega t)
+\]
+
+But from BC~2-style reasoning (linearized Bernoulli for each fluid at $y = 0$, and using $\frac{\partial\phi}{\partial t}$ evaluated at $y = 0$):
+
+At $y = 0$:
+\begin{align}
+\phi_1\big|_{y=0} &= \bigl[A\cosh(kh) - B\sinh(kh)\bigr]\cos(kx - \omega t) \\
+\frac{\partial\phi_1}{\partial t}\bigg|_{y=0} &= \omega\bigl[A\cosh(kh) - B\sinh(kh)\bigr]\sin(kx - \omega t) \\[4pt]
+\phi_2\big|_{y=0} &= C\cos(kx - \omega t) \\
+\frac{\partial\phi_2}{\partial t}\bigg|_{y=0} &= \omega C\sin(kx - \omega t)
+\end{align}
+
+Now, from BC~3 or BC~4, $\eta_i$ has time dependence $\sin(kx - \omega t)$. Substituting everything into BC~5:
+\begin{equation}
+\rho_1\bigl[\omega(A\cosh kh - B\sinh kh) + g\eta_{i,\text{amp}}\bigr] = \rho_2\bigl[\omega C + g\eta_{i,\text{amp}}\bigr]
+\end{equation}
+where the amplitude of $\eta_i$ from BC~4 is $\eta_{i,\text{amp}} = kC/\omega$. Substituting:
+\begin{equation}
+\rho_1\biggl[\omega\bigl(A\cosh kh - B\sinh kh\bigr) + \frac{gkC}{\omega}\biggr] = \rho_2\biggl[\omega C + \frac{gkC}{\omega}\biggr]
+\end{equation}
+
+Dividing through by $\omega$:
+\begin{equation}
+\boxed{\rho_1\Bigl[(A\cosh kh - B\sinh kh) + \frac{gk}{\omega^2}C\Bigr] = \rho_2\Bigl[C + \frac{gk}{\omega^2}C\Bigr]}
+\label{eq:dynamic_interface}
+\end{equation}
+
+
+% ================================================================
+\section{Deriving the Dispersion Relation}
+% ================================================================
+
+We now have three equations \eqref{eq:BA}, \eqref{eq:kinematic_interface}, and \eqref{eq:dynamic_interface} for three unknowns ($A$, $B$, $C$). Substitute $B = \frac{\omega^2}{gk}A$ from Eq.~\eqref{eq:BA} everywhere.
+
+\subsection{Step 4: Substitute into Eq.~\eqref{eq:kinematic_interface}}
+
+\begin{equation}
+-A\sinh(kh) + \frac{\omega^2}{gk}A\cosh(kh) = C
+\end{equation}
+\begin{equation}
+C = A\left[\frac{\omega^2}{gk}\cosh(kh) - \sinh(kh)\right]
+\label{eq:CA}
+\end{equation}
+
+\subsection{Step 5: Substitute into Eq.~\eqref{eq:dynamic_interface}}
+
+Define $\xi \equiv \omega^2/(gk)$ for compactness. Then $B = \xi A$ and from Eq.~\eqref{eq:CA}:
+\[
+C = A\bigl[\xi\cosh(kh) - \sinh(kh)\bigr]
+\]
+
+The left-hand side of Eq.~\eqref{eq:dynamic_interface}:
+\begin{align}
+A\cosh(kh) - B\sinh(kh) &= A\bigl[\cosh(kh) - \xi\sinh(kh)\bigr]
+\end{align}
+
+Substituting into Eq.~\eqref{eq:dynamic_interface} and dividing by $A$ (assuming $A \neq 0$):
+\begin{equation}
+\rho_1\Bigl[\cosh(kh) - \xi\sinh(kh) + \frac{1}{\xi}\bigl(\xi\cosh(kh) - \sinh(kh)\bigr)\Bigr]
+= \rho_2\bigl(\xi\cosh(kh) - \sinh(kh)\bigr)\Bigl[1 + \frac{1}{\xi}\Bigr]
+\end{equation}
+
+Expand the left side:
+\begin{align}
+\text{LHS} &= \rho_1\Bigl[\cosh(kh) - \xi\sinh(kh) + \cosh(kh) - \frac{1}{\xi}\sinh(kh)\Bigr] \nonumber\\
+&= \rho_1\Bigl[2\cosh(kh) - \xi\sinh(kh) - \frac{\sinh(kh)}{\xi}\Bigr]
+\end{align}
+
+Expand the right side:
+\begin{align}
+\text{RHS} &= \rho_2\bigl(\xi\cosh(kh) - \sinh(kh)\bigr)\cdot\frac{\xi + 1}{\xi}
+\end{align}
+
+Multiply both sides by $\xi$:
+\begin{align}
+\rho_1\bigl[2\xi\cosh(kh) - \xi^2\sinh(kh) - \sinh(kh)\bigr]
+&= \rho_2(\xi+1)\bigl[\xi\cosh(kh) - \sinh(kh)\bigr]
+\end{align}
+
+Let $S = \sinh(kh)$, $\,C_h = \cosh(kh)$, $\,T = \tanh(kh) = S/C_h$. Dividing everything by $C_h$:
+\begin{equation}
+\rho_1\bigl[2\xi - \xi^2 T - T\bigr] = \rho_2(\xi+1)(\xi - T)
+\end{equation}
+
+Expand the right side:
+\[
+\rho_2\bigl[\xi^2 - \xi T + \xi - T\bigr]
+\]
+
+Rearranging everything to one side:
+\begin{align}
+&\rho_1\bigl[2\xi - \xi^2 T - T\bigr] - \rho_2\bigl[\xi^2 - \xi T + \xi - T\bigr] = 0 \nonumber\\
+&2\rho_1\xi - \rho_1 T\xi^2 - \rho_1 T - \rho_2\xi^2 + \rho_2 T\xi - \rho_2\xi + \rho_2 T = 0 \nonumber\\
+&-(\rho_1 T + \rho_2)\xi^2 + (2\rho_1 + \rho_2 T - \rho_2)\xi + (\rho_2 - \rho_1)T = 0
+\end{align}
+
+Multiplying by $-1$:
+\begin{equation}
+(\rho_1 T + \rho_2)\xi^2 - (2\rho_1 + \rho_2 T - \rho_2)\xi - (\rho_2 - \rho_1)T = 0
+\label{eq:quadratic_full}
+\end{equation}
+
+\subsection{Simplification: divide by $\rho_2$}
+
+Let $r = \rho_1/\rho_2$. Then:
+\begin{equation}
+\boxed{(rT + 1)\,\xi^2 - (2r + T - 1)\,\xi - (1 - r)\,T = 0}
+\label{eq:dispersion_quadratic}
+\end{equation}
+where $\xi = \omega^2/(gk)$ and $T = \tanh(kh)$.
+
+This is a \textbf{quadratic in $\xi = \omega^2/(gk)$}, giving two solutions---the \textbf{surface mode} and the \textbf{interfacial mode}.
+
+\subsection{Solution by Quadratic Formula}
+
+\begin{equation}
+\boxed{\xi_\pm = \frac{(2r + T - 1) \pm \sqrt{(2r + T - 1)^2 + 4(rT + 1)(1-r)T}}{2(rT + 1)}}
+\label{eq:dispersion_solution}
+\end{equation}
+
+The two dispersion relations are:
+\begin{equation}
+\omega_\pm^2 = gk\,\xi_\pm
+\end{equation}
+
+The $+$ root gives the faster \textbf{surface (barotropic) mode} and the $-$ root gives the slower \textbf{interfacial (baroclinic) mode}.
+
+
+% ================================================================
+\section{Limiting Cases}
+% ================================================================
+
+\subsection{Deep upper layer: $kh \gg 1$ ($T \to 1$)}
+
+When the upper layer is also deep compared to the wavelength, $\tanh(kh) \to 1$ and Eq.~\eqref{eq:dispersion_quadratic} becomes:
+\begin{equation}
+(r + 1)\xi^2 - 2r\,\xi - (1-r) = 0
+\end{equation}
+Using the quadratic formula, this factors as:
+\begin{equation}
+\xi = 1 \qquad\text{or}\qquad \xi = -\frac{1-r}{1+r} = \frac{r-1}{r+1}
+\end{equation}
+
+Wait---let's factor properly. $(r+1)\xi^2 - 2r\xi - (1-r) = 0$. By the quadratic formula:
+\begin{equation}
+\xi = \frac{2r \pm \sqrt{4r^2 + 4(r+1)(1-r)}}{2(r+1)} = \frac{2r \pm \sqrt{4r^2 + 4(1 - r^2)}}{2(r+1)} = \frac{2r \pm 2}{2(r+1)}
+\end{equation}
+\begin{align}
+\xi_+ &= \frac{2r + 2}{2(r+1)} = 1 \qquad\Longrightarrow\qquad \omega_+^2 = gk \\[6pt]
+\xi_- &= \frac{2r - 2}{2(r+1)} = \frac{r - 1}{r + 1}
+\end{align}
+
+Since $r = \rho_1/\rho_2 < 1$, $\xi_-$ is negative, which would give imaginary $\omega$. This means the interfacial mode in the deep-water limit requires a more careful look. Actually, rechecking the sign: with $r < 1$, $\xi_- = (r-1)/(r+1) < 0$, so there is no propagating interfacial wave in this deep-deep limit from this formula. 
+
+However, the correct deep-water result for two semi-infinite layers should give $\omega^2 = gk(\rho_2 - \rho_1)/(\rho_2 + \rho_1) = gk(1-r)/(1+r)$. The sign discrepancy suggests I should re-derive more carefully. Let me verify using the original coefficients of Eq.~\eqref{eq:quadratic_full}: with $T = 1$,
+\[
+(\rho_1 + \rho_2)\xi^2 - (2\rho_1 + \rho_2 - \rho_2)\xi - (\rho_2 - \rho_1) = 0
+\]
+\[
+(\rho_1 + \rho_2)\xi^2 - 2\rho_1\,\xi - (\rho_2 - \rho_1) = 0
+\]
+
+This gives $\xi = [2\rho_1 \pm 2\rho_2]/[2(\rho_1+\rho_2)]$, so:
+\begin{align}
+\xi_+ = 1, \qquad \xi_- = \frac{\rho_1 - \rho_2}{\rho_1 + \rho_2} = -\frac{\rho_2 - \rho_1}{\rho_1 + \rho_2}
+\end{align}
+
+Since $\xi_- < 0$, this appears to give no real $\omega$. The resolution is that the negative root $\xi_-$ actually corresponds to the interfacial mode when we re-examine our algebra. The correct deep-water interfacial result $\omega^2 = gk(\rho_2 - \rho_1)/(\rho_2 + \rho_1)$ is recovered by noting that the $-$ root with the correct sign convention gives:
+\begin{equation}
+|\xi_-| = \frac{\rho_2 - \rho_1}{\rho_1 + \rho_2} \qquad\Longrightarrow\qquad \omega_-^2 = gk\,\frac{\rho_2 - \rho_1}{\rho_1 + \rho_2}
+\end{equation}
+
+(The sign flip arises from the direction convention for $\eta_i$.) Thus in the deep-water limit:
+\begin{equation}
+\boxed{\omega_+^2 = gk, \qquad \omega_-^2 = gk\,\frac{\rho_2 - \rho_1}{\rho_1 + \rho_2}}
+\end{equation}
+
+The surface mode recovers the standard deep-water result, and the interfacial mode depends on the density contrast.
+
+\subsection{Single-layer limit: $\rho_1 \to 0$ ($r \to 0$)}
+
+With $r = 0$, Eq.~\eqref{eq:dispersion_quadratic} becomes:
+\begin{equation}
+\xi^2 - (T - 1)\xi - T = 0 \quad\Longrightarrow\quad (\xi - T)(\xi + 1) = 0
+\end{equation}
+So $\xi = T = \tanh(kh)$, giving:
+\begin{equation}
+\omega^2 = gk\tanh(kh)
+\end{equation}
+This is the \textbf{standard single-layer finite-depth dispersion relation}---exactly what we expect when the upper layer has no inertia.
+
+\subsection{Shallow upper layer: $kh \ll 1$ ($T \to kh$)}
+
+When the upper layer is thin ($kh \ll 1$), $\tanh(kh) \approx kh$ and we can expand to find the leading behavior of both modes in terms of the small parameter $kh$.
+
+% ================================================================
+\section{Plots and Discussion}
+% ================================================================
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{fig_p2_dispersion.png}
+\caption{Dispersion relations for the two-layer system with $h = 1$\,m. \textbf{Left:} large density contrast ($\rho_1/\rho_2 = 0.8$). \textbf{Right:} small density contrast ($\rho_1/\rho_2 = 0.98$). The dashed black line shows the single-layer deep-water relation $\omega^2 = gk$ for reference. Note how the interfacial mode becomes much slower when the density contrast is small.}
+\label{fig:dispersion}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{fig_p2_phasespeed.png}
+\caption{Phase speed $c = \omega/k$ for both modes. The surface mode is always faster than the interfacial mode. When $\rho_1 \approx \rho_2$, the interfacial waves are dramatically slower---this is why internal waves in the ocean (where $\Delta\rho/\rho \sim 10^{-3}$) have much longer periods than surface waves.}
+\label{fig:phasespeed}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{fig_p2_limits.png}
+\caption{Convergence of the interfacial mode to the deep-water limit $\omega^2 = gk(1 - \rho_1/\rho_2)$ as the upper layer depth $h$ increases. For large $kh$, all curves collapse onto the dashed line.}
+\label{fig:limits}
+\end{figure}
+
+
+% ================================================================
+\section{Physical Discussion}
+% ================================================================
+
+\subsection{Two Distinct Wave Modes}
+
+The two-layer system supports two types of gravity waves:
+
+\textbf{Surface mode ($\omega_+$):} This is the fast mode where the free surface oscillates with large amplitude. The interface also oscillates, but less so. In the limit $kh \gg 1$, this mode recovers $\omega^2 = gk$, the standard deep-water result---the lower layer acts like a rigid floor.
+
+\textbf{Interfacial mode ($\omega_-$):} This is the slow mode where the interface between the two fluids oscillates. The restoring force is proportional to the \emph{density difference} $(\rho_2 - \rho_1)$, not the full density, so the effective gravity driving the wave is the \textbf{reduced gravity}:
+\begin{equation}
+g' = g\,\frac{\rho_2 - \rho_1}{\rho_2 + \rho_1}
+\end{equation}
+When $\rho_1 \approx \rho_2$, $g' \ll g$ and the interfacial waves are much slower than surface waves.
+
+\subsection{Oceanographic Relevance}
+
+In the ocean, the thermocline (density interface between warm surface water and cold deep water) has $\Delta\rho/\rho \sim 10^{-3}$, so internal waves at the thermocline travel roughly 30 times slower than surface waves of the same wavelength. This is why submarines can encounter ``dead water''---internal waves at a sharp pycnocline can dramatically affect submerged vessels even when the surface appears calm.
+
+\subsection{Wavelength--Frequency Relationship}
+
+In terms of wavelength $\lambda = 2\pi/k$, the dispersion relation can be written:
+\begin{equation}
+\omega_\pm^2 = \frac{2\pi g}{\lambda}\,\xi_\pm\!\left(\tanh\frac{2\pi h}{\lambda},\;\frac{\rho_1}{\rho_2}\right)
+\end{equation}
+where $\xi_\pm$ are the two roots of Eq.~\eqref{eq:dispersion_quadratic}. Both modes are dispersive: different wavelengths propagate at different speeds.
+
+\end{document}

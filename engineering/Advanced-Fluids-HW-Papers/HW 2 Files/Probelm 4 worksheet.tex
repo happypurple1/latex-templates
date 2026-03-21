@@ -1,0 +1,326 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{booktabs}
+
+\definecolor{headblue}{HTML}{1B3A5C}
+\definecolor{secblue}{HTML}{2E5984}
+\definecolor{fillgray}{HTML}{E8E8E8}
+
+\titleformat{\section}{\Large\bfseries\color{headblue}}{}{0em}{}
+\titleformat{\subsection}{\large\bfseries\color{secblue}}{}{0em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{gray} Problem 4 --- Walkthrough Worksheet}
+\fancyfoot[C]{\small\color{gray} Page \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\newcommand{\blankline}{\par\vspace{8pt}\noindent\colorbox{fillgray}{\makebox[\linewidth-2\fboxsep][l]{\phantom{Xy}}}\vspace{8pt}}
+\newcommand{\bigblank}{\par\vspace{8pt}\noindent\colorbox{fillgray}{\makebox[\linewidth-2\fboxsep][l]{\rule{0pt}{24pt}}}\vspace{8pt}}
+\newcommand{\hugoblank}{\par\vspace{8pt}\noindent\colorbox{fillgray}{\makebox[\linewidth-2\fboxsep][l]{\rule{0pt}{48pt}}}\vspace{8pt}}
+\newcommand{\fillblank}[1]{\underline{\hspace{#1}}}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries\color{headblue} Problem 4 --- Walkthrough Worksheet}\\[8pt]
+{\Large\color{secblue} Fully Developed Flow in an Equilateral Triangle Duct}\\[6pt]
+{\normalsize Work through each step. Answers follow each section.}
+\end{center}
+
+\vspace{0.3cm}
+
+% ================================================================
+\section{Setup}
+% ================================================================
+
+Fully developed, steady, incompressible flow in the $z$-direction through a pipe with equilateral triangle cross-section. The velocity is $\mathbf{v} = u(x,y)\,\hat{z}$, and the Navier--Stokes equations reduce to:
+\begin{equation}
+\nabla^2 u = \frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2} = -\frac{G}{\mu}
+\tag{Poisson}
+\end{equation}
+where $G = -dp/dz > 0$ is the constant pressure gradient driving the flow.
+
+\textbf{Boundary condition:} $u = 0$ on all three walls (no-slip).
+
+% ================================================================
+\section{Step 1: Define the Triangle}
+% ================================================================
+
+One vertex at the origin, side length $L = 2a$. Vertices at:
+\begin{equation}
+(0,\,0), \qquad (2a,\,0), \qquad (a,\,a\sqrt{3})
+\end{equation}
+
+Each side is a line $f_i(x,y) = 0$. We choose $f_i > 0$ inside the triangle.
+
+\medskip
+
+\textbf{Your turn:} Write the linear function for each side.
+
+\medskip
+
+\noindent Side 1 (bottom, from $(0,0)$ to $(2a,0)$): \quad $f_1 = $ \fillblank{4cm}
+
+\noindent Side 2 (left, from $(0,0)$ to $(a, a\sqrt{3})$, slope $= \sqrt{3}$): \quad $f_2 = $ \fillblank{4cm}
+
+\noindent Side 3 (right, from $(2a,0)$ to $(a, a\sqrt{3})$, slope $= -\sqrt{3}$): \quad $f_3 = $ \fillblank{4cm}
+
+\bigskip
+
+\textbf{Answers:}
+\begin{align}
+f_1 &= y \tag{bottom} \\
+f_2 &= \sqrt{3}\,x - y \tag{left} \\
+f_3 &= 2a\sqrt{3} - \sqrt{3}\,x - y \tag{right}
+\end{align}
+
+\textbf{Your turn:} Verify $f_i > 0$ inside by evaluating all three at the centroid $(\bar{x}, \bar{y}) = (a,\; a\sqrt{3}/3)$:
+
+\medskip
+\noindent $f_1(a,\; a\sqrt{3}/3) = $ \fillblank{3cm} \quad (positive?)
+
+\noindent $f_2(a,\; a\sqrt{3}/3) = \sqrt{3}\cdot a - a\sqrt{3}/3 = $ \fillblank{3cm} \quad (positive?)
+
+\noindent $f_3(a,\; a\sqrt{3}/3) = 2a\sqrt{3} - \sqrt{3}\cdot a - a\sqrt{3}/3 = $ \fillblank{3cm} \quad (positive?)
+
+\medskip
+\textbf{Answers:} $f_1 = a\sqrt{3}/3 > 0$. \; $f_2 = 2a\sqrt{3}/3 > 0$. \; $f_3 = 2a\sqrt{3}/3 > 0$. \; All positive. \checkmark
+
+
+% ================================================================
+\section{Step 2: The Ansatz}
+% ================================================================
+
+The key idea: guess that the velocity is proportional to the \textbf{product of the three line functions}:
+\begin{equation}
+\boxed{u(x,y) = C \cdot f_1 \cdot f_2 \cdot f_3}
+\tag{Ansatz}
+\end{equation}
+
+\textbf{Your turn:} Why does this automatically satisfy no-slip on all three walls?
+
+\medskip
+\noindent On side 1 ($f_1 = 0$): \quad $u = C \cdot 0 \cdot f_2 \cdot f_3 = $ \fillblank{2cm}
+
+\noindent On side 2 ($f_2 = 0$): \quad $u = C \cdot f_1 \cdot 0 \cdot f_3 = $ \fillblank{2cm}
+
+\noindent On side 3 ($f_3 = 0$): \quad $u = C \cdot f_1 \cdot f_2 \cdot 0 = $ \fillblank{2cm}
+
+\medskip
+\textbf{Answer:} All zero. No-slip is satisfied automatically. \checkmark
+
+\medskip
+
+The product of three linear functions is a \textbf{cubic polynomial}. If its Laplacian is a constant, then a single constant $C$ will satisfy the Poisson equation exactly.
+
+
+% ================================================================
+\section{Step 3: Expand the Product}
+% ================================================================
+
+\subsection{Step 3a: Compute $f_2 \cdot f_3$}
+
+\textbf{Your turn:} Multiply $(\sqrt{3}\,x - y)(2a\sqrt{3} - \sqrt{3}\,x - y)$. Use FOIL on all four pairs.
+
+\hugoblank
+
+\textbf{Answer:}
+\begin{align}
+f_2 \cdot f_3 &= \sqrt{3}\,x \cdot 2a\sqrt{3} - \sqrt{3}\,x \cdot \sqrt{3}\,x - \sqrt{3}\,x \cdot y \nonumber\\
+&\quad - y \cdot 2a\sqrt{3} + y \cdot \sqrt{3}\,x + y \cdot y \nonumber\\[4pt]
+&= 6ax - 3x^2 - \cancel{\sqrt{3}\,xy} - 2a\sqrt{3}\,y + \cancel{\sqrt{3}\,xy} + y^2 \nonumber\\[4pt]
+&= 6ax - 3x^2 - 2a\sqrt{3}\,y + y^2 \tag{$f_2 f_3$}
+\end{align}
+
+(Note: the $\sqrt{3}\,xy$ terms cancel!)
+
+\subsection{Step 3b: Multiply by $f_1 = y$}
+
+\textbf{Your turn:} Compute $y \cdot (6ax - 3x^2 - 2a\sqrt{3}\,y + y^2)$.
+
+\bigblank
+
+\textbf{Answer:}
+\begin{equation}
+\boxed{f_1 f_2 f_3 = 6axy - 3x^2 y - 2a\sqrt{3}\,y^2 + y^3}
+\tag{Expanded}
+\end{equation}
+
+
+% ================================================================
+\section{Step 4: Compute the Laplacian (The Key Step)}
+% ================================================================
+
+Take $\nabla^2 = \partial^2/\partial x^2 + \partial^2/\partial y^2$ of each term in (Expanded).
+
+\subsection{$\partial^2/\partial x^2$}
+
+\textbf{Your turn:} Differentiate $6axy - 3x^2 y - 2a\sqrt{3}\,y^2 + y^3$ twice with respect to $x$.
+
+\medskip
+\noindent First derivative $\partial/\partial x$: \fillblank{8cm}
+
+\medskip
+\noindent Second derivative $\partial^2/\partial x^2$: \fillblank{8cm}
+
+\medskip
+\textbf{Answer:} $\partial/\partial x = 6ay - 6xy$. \quad $\partial^2/\partial x^2 = -6y$.
+
+\subsection{$\partial^2/\partial y^2$}
+
+\textbf{Your turn:} Differentiate twice with respect to $y$.
+
+\medskip
+\noindent First derivative $\partial/\partial y$: \fillblank{8cm}
+
+\medskip
+\noindent Second derivative $\partial^2/\partial y^2$: \fillblank{8cm}
+
+\medskip
+\textbf{Answer:} $\partial/\partial y = 6ax - 3x^2 - 4a\sqrt{3}\,y + 3y^2$. \quad $\partial^2/\partial y^2 = -4a\sqrt{3} + 6y$.
+
+\subsection{Total Laplacian}
+
+\textbf{Your turn:} Add them.
+
+\medskip
+\noindent $\nabla^2(f_1 f_2 f_3) = (-6y) + (-4a\sqrt{3} + 6y) = $ \fillblank{4cm}
+
+\medskip
+\textbf{Answer:}
+\begin{equation}
+\boxed{\nabla^2(f_1 f_2 f_3) = -4a\sqrt{3}}
+\tag{Laplacian}
+\end{equation}
+
+\textbf{The $y$-dependent terms cancel!} This is the magic of the equilateral triangle --- the Laplacian is a \textbf{constant}. The cubic ansatz gives an \textbf{exact} solution.
+
+
+% ================================================================
+\section{Step 5: Solve for $C$}
+% ================================================================
+
+Substituting $u = C \cdot f_1 f_2 f_3$ into the Poisson equation:
+\begin{equation}
+\nabla^2 u = C \cdot (-4a\sqrt{3}) = -\frac{G}{\mu}
+\end{equation}
+
+\textbf{Your turn:} Solve for $C$.
+
+\bigblank
+
+\textbf{Answer:}
+\begin{equation}
+\boxed{C = \frac{G}{4a\sqrt{3}\,\mu}}
+\tag{C}
+\end{equation}
+
+$C > 0$ since $G > 0$ (pressure drives flow in the $+z$ direction). \checkmark
+
+
+% ================================================================
+\section{Step 6: Final Answer}
+% ================================================================
+
+\begin{equation}
+\boxed{u(x,y) = \frac{G}{4a\sqrt{3}\,\mu}\;y\;(\sqrt{3}\,x - y)\;(2a\sqrt{3} - \sqrt{3}\,x - y)}
+\end{equation}
+
+\subsection{Verification Checklist}
+
+\textbf{Your turn:} Confirm each item.
+
+\medskip
+
+\noindent $\square$ \; Poisson equation: $\nabla^2 u = C \cdot (-4a\sqrt{3}) = -G/\mu$ \quad\checkmark?
+
+\noindent $\square$ \; No-slip on side 1 ($y = 0$): $u = 0$ \quad\checkmark?
+
+\noindent $\square$ \; No-slip on side 2 ($\sqrt{3}\,x - y = 0$): $u = 0$ \quad\checkmark?
+
+\noindent $\square$ \; No-slip on side 3 ($2a\sqrt{3} - \sqrt{3}\,x - y = 0$): $u = 0$ \quad\checkmark?
+
+\noindent $\square$ \; $u > 0$ inside triangle (all $f_i > 0$ and $C > 0$) \quad\checkmark?
+
+
+% ================================================================
+\section{Step 7: Connection to Complex Variables (Lekner)}
+% ================================================================
+
+As noted by Lekner [1], the expanded product contains the term $3x^2y - y^3$, which is the imaginary part of $(x + iy)^3$. This is a \textbf{harmonic function} ($\nabla^2 = 0$). The remaining terms ($-2a\sqrt{3}\,y^2 + \text{linear}$) provide the constant Laplacian.
+
+\textbf{Your turn:} Verify that $\nabla^2(3x^2 y - y^3) = 0$.
+
+\medskip
+\noindent $\partial^2/\partial x^2$ of $3x^2y$: \fillblank{3cm}
+
+\noindent $\partial^2/\partial y^2$ of $-y^3$: \fillblank{3cm}
+
+\noindent $\partial^2/\partial y^2$ of $3x^2 y$: \fillblank{3cm}
+
+\noindent Sum: \fillblank{3cm}
+
+\medskip
+\textbf{Answer:} $6y + (-6y) + 0 = 0$. \checkmark \; It's harmonic.
+
+This is why the equilateral triangle is special: the cubic product naturally decomposes into a harmonic part (from $(x+iy)^3$) plus quadratic/linear terms whose Laplacian is constant.
+
+\bigskip
+\hrule
+\bigskip
+
+% ================================================================
+\section{Step 8: Flow Rate and Efficiency (Lekner)}
+% ================================================================
+
+The total flow rate through the duct is obtained by integrating $u$ over the triangle:
+\begin{equation}
+Q = \frac{\sqrt{3}}{320}\,a^4\,\frac{G}{\mu}
+\tag{Lekner, Eq.~10}
+\end{equation}
+
+For comparison, a circular pipe of radius $R$ gives $Q_{\text{circ}} = \frac{\pi G R^4}{8\mu}$.
+
+The \textbf{flow efficiency} $Q/(\text{area})^2$ measures how well a shape carries flow for its size. The equilateral triangle (area $= \sqrt{3}\,a^2$) achieves:
+
+\begin{equation}
+\frac{Q_\triangle / A_\triangle^2}{Q_{\text{circ}} / A_{\text{circ}}^2} = \frac{8\pi}{20\sqrt{3}} \approx 0.726
+\tag{Lekner, Eq.~12}
+\end{equation}
+
+\textbf{Your turn:} In one sentence, why is the triangle less efficient than the circle?
+
+\bigblank
+
+\textbf{Answer:} The corners of the triangle contribute very little flow (velocity must vanish at the walls) but add perimeter and viscous resistance. The circle has no corners, so every part of the cross-section contributes more evenly.
+
+\bigskip
+\hrule
+\bigskip
+
+% ================================================================
+\section{Summary}
+% ================================================================
+
+The solution method in four lines:
+
+\begin{enumerate}
+\item Define three lines $f_1$, $f_2$, $f_3$ bounding the triangle ($f_i = 0$ on each wall).
+\item Guess $u = C \cdot f_1 f_2 f_3$ (automatically satisfies no-slip).
+\item Compute $\nabla^2(f_1 f_2 f_3) = -4a\sqrt{3}$ (constant --- the equilateral triangle is special).
+\item Set $C \cdot (-4a\sqrt{3}) = -G/\mu$ to get $C = G/(4a\sqrt{3}\,\mu)$.
+\end{enumerate}
+
+\bigskip
+
+\textbf{Reference:} [1] J.~Lekner, ``Viscous flow through pipes of various cross-sections,'' \textit{Eur.\ J.\ Phys.}\ \textbf{28}, 521--527 (2007).
+
+\end{document}

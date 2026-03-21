@@ -1,0 +1,440 @@
+\documentclass[12pt]{article}
+\usepackage[top=1.5cm,bottom=2cm,left=2cm,right=2cm]{geometry}
+\usepackage{titling}
+
+\setlength{\droptitle}{-3em}   % move title closer to top
+
+\title{ME 5338 \; Intro to Advanced Fluid Mechanics \\
+Homework Set 1}
+\author{Cynthia Goforth}
+\date{Due: Tues, 2026-02-17}
+
+\usepackage{cancel}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{bm}
+\usepackage{physics}    % provides \vb{}, \grad, \div, etc.
+\usepackage{enumitem}
+\usepackage{siunitx}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{hyperref}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,angles,quotes}
+\usepackage{graphicx}
+\usepackage{comment}
+\usepackage{float}
+\usepackage[dvipsnames]{xcolor}
+
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+% ------------------
+% Lists
+% ------------------
+\setlist[itemize]{leftmargin=1.5em}
+\setlist[enumerate]{leftmargin=1.5em}
+
+% ------------------
+% Handy symbols/macros
+% ------------------
+\newcommand{\ind}{\hspace{1em}}
+\newcommand{\cmark}{$\square$}
+\newcommand{\ccheck}{$\blacksquare$}
+\newcommand{\R}{\mathbb{R}}
+
+% Bold vectors and unit vectors
+\newcommand{\uhat}[1]{\hat{\mathbf{#1}}}
+\newcommand{\ehat}{\hat{\mathbf{e}}}
+\newcommand{\jhat}{\hat{\mathbf{j}}}
+\newcommand{\khat}{\hat{\mathbf{k}}}
+\newcommand{\rhat}{\hat{\mathbf r}}
+
+% Cartesian shortcuts
+\newcommand{\xx}{x}\newcommand{\yy}{y}\newcommand{\zz}{z}
+\newcommand{\xone}{x_1}\newcommand{\xtwo}{x_2}\newcommand{\xthree}{x_3}
+
+% Radial stuff
+\newcommand{\rr}{r}
+\newcommand{\rvec}{\vb{r}}
+
+% Differential operators
+\newcommand{\gradop}{\nabla}
+\newcommand{\divg}{\nabla\!\cdot\,}
+\renewcommand{\curl}{\nabla\times}
+\newcommand{\lap}{\nabla^2}
+\renewcommand{\dd}{\mathrm{d}}
+\renewcommand{\dv}[2]{\frac{\dd #1}{\dd #2}}
+\newcommand{\dvv}[2]{\frac{\dd^2 #1}{\dd #2^2}}
+\newcommand{\pd}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\pdd}[2]{\frac{\partial^2 #1}{\partial #2^2}}
+\newcommand{\pdmix}[3]{\frac{\partial^2 #1}{\partial #2\,\partial #3}}
+\newcommand{\prx}[1]{\pd{#1}{x}}
+\newcommand{\pry}[1]{\pd{#1}{y}}
+\newcommand{\prz}[1]{\pd{#1}{z}}
+\newcommand{\prxi}[1]{\pd{#1}{x_i}}
+
+% Double underline for second-order tensors
+\newcommand{\tens}[1]{\underline{\underline{#1}}}
+
+% Evaluation and braces
+\newcommand{\evalat}[2]{\left.#1\right|_{#2}}
+\newcommand{\ub}[2]{\underbrace{#1}_{\text{#2}}}
+\newcommand{\ob}[2]{\overbrace{#1}^{\text{#2}}}
+\newenvironment{solution}{%
+  \noindent\textbf{Solution:}\ }{\hfill$\blacksquare$\par\medskip}
+
+% ------------------
+% Problem Environment
+% ------------------
+\newcounter{problem}
+\newenvironment{problem}[1][]{%
+  \refstepcounter{problem}\par\medskip
+  \noindent\textbf{Problem~\theproblem. #1} \rmfamily}{\medskip}
+
+% ------------------
+% Document
+% ------------------
+\begin{document}
+\maketitle
+\bigskip
+
+%=============================================================
+\section*{Problem 1}
+What is a unit vector that is perpendicular to $\vb V = \langle 1, 2, 3 \rangle$?
+
+\begin{solution}\\
+Given $\vb{V} = \langle 1, 2, 3 \rangle$, I need a unit vector $\vb{u} = \langle u_1, u_2, u_3 \rangle$ such that $\vb{V} \cdot \vb{u} = 0$ and $|\vb{u}| = 1$.\\
+For $\vb{V} \cdot \vb{u} = 0$, I need:
+\[ 1u_1 + 2u_2 + 3u_3 = 0 \]
+Since there are infinitely many solutions (any vector in the plane perpendicular to $\vb{V}$), I can pick a simple non-zero vector by setting one component to 0.\\
+Let $u_3 = 0$. Then I have:
+\[ u_1 + 2u_2 = 0 \implies u_1 = -2u_2 \]
+Let $u_2 = 1$, then $u_1 = -2$. A perpendicular vector is $\vb{w} = \langle -2, 1, 0 \rangle$.
+To make it a unit vector, I divide by its magnitude $|\vb{w}| = \sqrt{(-2)^2 + 1^2 + 0^2} = \sqrt{5}$.
+\[ \vb{u} = \frac{\vb{w}}{|\vb{w}|} = \left\langle \frac{-2}{\sqrt{5}}, \frac{1}{\sqrt{5}}, 0 \right\rangle \]
+\end{solution}
+
+
+%=============================================================
+\section*{Problem 2}
+Describe the difference between a matrix and a vector.
+
+\begin{solution}\\
+\begin{itemize}
+    \item \textbf{Vector:} A vector is typically a rank-1 tensor. It is an object defined by a magnitude and a direction (in physics) or an element of a vector space. In linear algebra, it is typically represented as a column of numbers ($n \times 1$ dimension).
+    \item \textbf{Matrix:} A matrix is a rectangular array of numbers ($m \times n$ dimension) often representing a rank-2 tensor. It represents a linear transformation that maps vectors to vectors.
+\end{itemize}
+\end{solution}
+
+
+%=============================================================
+\section*{Problem 3}
+What is the component of $\vb{v} \cdot \tens{A} \cdot \vb{c}\vb{d}$ in the 2 direction?
+
+\begin{solution}\\
+I know that $\vb{v}$ is a vector, $\tens{A}$ is a second-order tensor, and $\vb{c}\vb{d}$ represents the dyadic product of vectors $\vb{c}$ and $\vb{d}$ (a rank-2 tensor). The expression is:
+\[ \vb{T} = \vb{v} \cdot \tens{A} \cdot (\vb{c}\vb{d}) \]
+In Einstein index notation:
+\[ T_k = v_i A_{ij} (c_j d_k) \]
+Grouping the terms, I get:
+\[ T_k = (v_i A_{ij} c_j) d_k \]
+The component in the 2-direction ($k=2$) is:
+\[ T_2 = (v_i A_{ij} c_j) d_2 \]
+In vector notation, this is the scalar $(\vb{v} \cdot \tens{A} \cdot \vb{c})$ multiplied by the 2nd component of $\vb{d}$.
+\end{solution}
+
+
+%=============================================================
+\section*{Problem 4}
+Show that $\tens{A}^T + \tens{B}^T = (\tens{A} + \tens{B})^T$, where $\tens{A}$ and $\tens{B}$ are second-order tensors.
+
+\begin{solution}\\
+I will prove this by reducing both sides independently to their $(i,j)$ components using only definitions, then showing the components are identical. At no point do I assume the result.
+
+\bigskip
+\textbf{Step 1: State the two definitions I will use.}
+
+These are not things I need to prove; they are the definitions of transpose and tensor addition.
+
+\textit{Definition 1 (Transpose):} For any second-order tensor $\tens{M}$ with components $M_{ij}$, the transpose $\tens{M}^T$ is the tensor whose $(i,j)$ component is:
+\[
+(\tens{M}^T)_{ij} = M_{ji}
+\qquad\text{(swap the two indices)}
+\]
+
+\textit{Definition 2 (Tensor addition):} For any two second-order tensors $\tens{P}$ and $\tens{Q}$, their sum $\tens{P} + \tens{Q}$ is the tensor whose $(i,j)$ component is:
+\[
+(\tens{P} + \tens{Q})_{ij} = P_{ij} + Q_{ij}
+\qquad\text{(add component by component)}
+\]
+
+\bigskip
+\textbf{Step 2: Expand the left-hand side, $\tens{A}^T + \tens{B}^T$.}
+
+The LHS is the \textit{sum of two tensors that already exist}: $\tens{A}^T$ and $\tens{B}^T$.
+I first need to know the components of each one individually.
+
+By Definition 1 applied to $\tens{A}$:
+\[
+(\tens{A}^T)_{ij} = A_{ji}
+\]
+
+By Definition 1 applied to $\tens{B}$:
+\[
+(\tens{B}^T)_{ij} = B_{ji}
+\]
+
+Now I have two tensors, $\tens{A}^T$ and $\tens{B}^T$, and I want their sum.
+By Definition 2 (with $\tens{P} = \tens{A}^T$ and $\tens{Q} = \tens{B}^T$):
+\[
+(\tens{A}^T + \tens{B}^T)_{ij} = (\tens{A}^T)_{ij} + (\tens{B}^T)_{ij}
+\]
+
+Substituting the components I found above:
+\[
+\boxed{\text{LHS}_{ij} = A_{ji} + B_{ji}}
+\]
+
+\textit{Note:} I did \textbf{not} assume the result here. I only used the definition of transpose on each tensor separately, then the definition of addition to combine them.
+
+\bigskip
+\textbf{Step 3: Expand the right-hand side, $(\tens{A} + \tens{B})^T$.}
+
+The RHS asks me to do two operations in a specific order:
+\begin{enumerate}
+    \item \textbf{First}, add $\tens{A}$ and $\tens{B}$ to get a new tensor.
+    \item \textbf{Then}, transpose that result.
+\end{enumerate}
+
+\textit{Sub-step 3a: Perform the addition first.}
+
+Let me define $\tens{C} = \tens{A} + \tens{B}$.
+By Definition 2 (with $\tens{P} = \tens{A}$ and $\tens{Q} = \tens{B}$):
+\[
+C_{ij} = A_{ij} + B_{ij}
+\]
+
+\textit{Sub-step 3b: Now transpose the result.}
+
+I need $(\tens{C}^T)_{ij}$. By Definition 1 applied to $\tens{C}$:
+\[
+(\tens{C}^T)_{ij} = C_{ji}
+\]
+
+Now I substitute the expression for $C_{ji}$ from Sub-step 3a. Note the indices carefully: $C_{ji}$ means I evaluate the formula $C_{ij} = A_{ij} + B_{ij}$ with the first index as $j$ and the second as $i$:
+\[
+C_{ji} = A_{ji} + B_{ji}
+\]
+
+Therefore:
+\[
+\boxed{\text{RHS}_{ij} = A_{ji} + B_{ji}}
+\]
+
+\bigskip
+\textbf{Step 4: Compare LHS and RHS.}
+
+From Step 2:
+\[
+\text{LHS}_{ij} = A_{ji} + B_{ji}
+\]
+
+From Step 3:
+\[
+\text{RHS}_{ij} = A_{ji} + B_{ji}
+\]
+
+These are identical for every choice of $i$ and $j$. Since two tensors are equal if and only if all of their components are equal, I conclude:
+\[
+\boxed{\tens{A}^T + \tens{B}^T = (\tens{A} + \tens{B})^T}
+\]
+
+\textit{Summary of what I used:} Only Definition 1 (transpose) and Definition 2 (tensor addition). The result was never assumed --- I built each side from scratch and they came out the same.
+\end{solution}
+
+
+%=============================================================
+\section*{Problem 5}
+What is $\nabla \cdot (\vb{c}\vb{d})$?
+
+\begin{solution}\\
+I know that $\vb{c}$ and $\vb{d}$ are vector fields and $\vb{c}\vb{d}$ is their dyadic product (a tensor). The divergence is given by the Leibniz rule (product rule) for the divergence of a dyadic product:
+\[ \nabla \cdot (\vb{c}\vb{d}) = (\nabla \cdot \vb{c})\vb{d} + (\vb{c} \cdot \nabla)\vb{d} \]
+This is the tensor calculus generalization of the single-variable Leibniz rule $(fg)' = f'g + fg'$, which I proved in Advanced Heat Transfer. In index notation:
+\[ \partial_i (c_i d_j) = (\partial_i c_i)d_j + c_i (\partial_i d_j) \]
+\end{solution}
+
+
+%=============================================================
+\section*{Problem 6}
+Show that the trace of $\nabla \vb{x}$ is equivalent to $\text{Div}(\vb{x})$.
+
+\begin{solution}\\
+Let $\vb{x}$ be a vector field. The gradient of the vector field, $\nabla \vb{x}$, is a second-order tensor with components:
+\[ (\nabla \vb{x})_{ij} = \pd{x_i}{x_j} \]
+The trace of a tensor is the sum of its diagonal elements ($i=j$):
+\[ \text{Trace}(\nabla \vb{x}) = \sum_{i} \pd{x_i}{x_i} \]
+The divergence of $\vb{x}$ is defined as:
+\[ \text{Div}(\vb{x}) = \nabla \cdot \vb{x} = \sum_{i} \pd{x_i}{x_i} \]
+Therefore:
+\[ \text{Trace}(\nabla \vb{x}) = \text{Div}(\vb{x}) \]
+\end{solution}
+
+
+%=============================================================
+\section*{Problem 7}
+Show that streamlines and particle paths coincide for the flow $V_i = \dfrac{X_i}{1+t}$.
+
+\begin{solution}\\
+The velocity field is unsteady (depends on time $t$), but the direction of the velocity vector at any point is radial (proportional to position $X_i$).
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[>=Stealth, scale=1.0]
+        % Axes
+        \draw[->] (-3.4,0) -- (3.7,0) node[right] {$X_1$};
+        \draw[->] (0,-3.4) -- (0,3.7) node[above] {$X_2$};
+        \node[below left] at (0,0) {$O$};
+
+        % Radial lines (streamlines = particle paths)
+        \foreach \angle in {0,30,60,90,120,150,180,210,240,270,300,330} {
+            \draw[blue!40, thick] (0,0) -- (\angle:3.0);
+        }
+
+        % Velocity arrows along some radial lines
+        \foreach \angle in {0,45,90,135,180,225,270,315} {
+            % Short arrow at r=1.2 (small |V| close to origin)
+            \draw[->, red, thick] (\angle:1.2) -- (\angle:1.7);
+            % Longer arrow at r=2.2 (larger |V| far from origin)
+            \draw[->, red, thick] (\angle:2.2) -- (\angle:2.9);
+        }
+
+        % Labels
+        \node[blue!70, font=\footnotesize] at (3.8,2.2) {streamline};
+        \node[blue!70, font=\footnotesize] at (3.8,1.7) {$=$ particle path};
+        \draw[->, blue!50, thin] (3.0,2.1) -- (22:3.05);
+        \node[red!80, right, font=\footnotesize] at (0:2.95) {$\vb{V}$};
+
+        % Annotation: velocity grows with distance
+        \draw[<-, gray, thin] (45:1.45) -- ++(0.7,0.5)
+            node[right, font=\scriptsize, text=gray] {smaller $|\vb{V}|$};
+        \draw[<-, gray, thin] (45:2.55) -- ++(0.7,0.5)
+            node[right, font=\scriptsize, text=gray] {larger $|\vb{V}|$};
+    \end{tikzpicture}
+    \captionof{figure}{Radial velocity field $V_i = X_i/(1+t)$. Blue lines are streamlines \textit{and} particle paths --- both are straight lines through the origin. Red arrows show $\vb{V}$; their length grows with distance since $|\vb{V}| \propto |\vb{X}|$.}
+    \label{fig:radial_flow}
+\end{figure}
+
+\textbf{Streamlines} (at fixed time $t$):
+\[ \frac{dX_i}{d\lambda} = \frac{X_i}{1+t} \implies \frac{dX_1}{X_1} = \frac{dX_2}{X_2} = \frac{dX_3}{X_3} \]
+This implies the streamlines are straight lines passing through the origin.
+
+\textbf{Particle Paths} (trajectories):
+\[ \frac{dX_i}{dt} = V_i = \frac{X_i}{1+t} \]
+Separating variables:
+\[ \frac{dX_i}{X_i} = \frac{dt}{1+t} \]
+Integrating both sides:
+\[ \int \frac{dX_i}{X_i} = \int \frac{dt}{1+t} \]
+\[ \ln X_i = \ln(1+t) + C_i \]
+Exponentiating:
+\[ X_i(t) = k_i (1+t) \]
+where $k_i = e^{C_i}$ is determined by the initial condition $X_i(0) = k_i$.
+
+This equation describes a particle moving along a straight line passing through the origin.
+
+Since the geometric curves for both streamlines and particle paths are radial straight lines from the origin, they coincide. This occurs because the direction of the velocity field $\vb{V}$ does not change with time, only its magnitude.
+\end{solution}
+
+
+%=============================================================
+\section*{Problem 8}
+Find the dilatation for the flow $V_i = \dfrac{X_i}{1+at}$ where $a$ is a scalar constant.
+
+\begin{solution}\\
+The dilatation (or volumetric strain rate) is the divergence of the velocity field:
+\[
+\Theta = \nabla \cdot \vb{V} = \pd{V_i}{X_i}
+\]
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[>=Stealth, scale=1.0]
+        % --- Original fluid element (dashed) ---
+        \draw[dashed, gray, thick] (-1,-1) rectangle (1,1);
+        \node[gray, font=\footnotesize] at (0,-1.35) {original element};
+
+        % --- Expanded fluid element (solid) ---
+        \draw[blue!70, very thick, fill=blue!5] (-1.8,-1.8) rectangle (1.8,1.8);
+        \node[blue!70, font=\footnotesize] at (0,-2.15) {expanded element};
+
+        % --- Velocity arrows pointing outward from faces ---
+        % Right face
+        \draw[->, red, very thick] (1.8,0.5) -- (2.6,0.5);
+        \draw[->, red, very thick] (1.8,-0.5) -- (2.6,-0.5);
+        % Left face
+        \draw[->, red, very thick] (-1.8,0.5) -- (-2.6,0.5);
+        \draw[->, red, very thick] (-1.8,-0.5) -- (-2.6,-0.5);
+        % Top face
+        \draw[->, red, very thick] (0.5,1.8) -- (0.5,2.6);
+        \draw[->, red, very thick] (-0.5,1.8) -- (-0.5,2.6);
+        % Bottom face
+        \draw[->, red, very thick] (0.5,-1.8) -- (0.5,-2.6);
+        \draw[->, red, very thick] (-0.5,-1.8) -- (-0.5,-2.6);
+
+        % Labels
+        \node[red!80, right, font=\footnotesize] at (2.6,0.5) {$\vb{V}$};
+        \node[font=\footnotesize] at (0,0) {$\Theta = \dfrac{3}{1+at} > 0$};
+
+        % Axes
+        \draw[->] (-3.2,-3.0) -- (-1.8,-3.0) node[right, font=\footnotesize] {$X_1$};
+        \draw[->] (-3.2,-3.0) -- (-3.2,-1.8) node[above, font=\footnotesize] {$X_2$};
+        \node[font=\scriptsize, below left] at (-3.2,-3.0) {($X_3$ out of page)};
+    \end{tikzpicture}
+    \captionof{figure}{Uniform expansion of a fluid element under the radial flow $V_i = X_i/(1+at)$. The dashed square is the original element; the blue square is the expanded element. Red arrows show velocity pointing outward on every face, producing positive dilatation $\Theta > 0$.}
+    \label{fig:dilatation}
+\end{figure}
+
+\textbf{Step 1: Write out the velocity components.}
+
+The velocity field in component form is:
+\[
+V_1 = \frac{X_1}{1+at}, \qquad V_2 = \frac{X_2}{1+at}, \qquad V_3 = \frac{X_3}{1+at}
+\]
+
+\textbf{Step 2: Compute each partial derivative.}
+
+Since $(1+at)$ depends only on time and not on position, I treat it as a constant during spatial differentiation:
+\[
+\pd{V_1}{X_1} = \pd{}{X_1}\!\left(\frac{X_1}{1+at}\right) = \frac{1}{1+at}
+\]
+\[
+\pd{V_2}{X_2} = \pd{}{X_2}\!\left(\frac{X_2}{1+at}\right) = \frac{1}{1+at}
+\]
+\[
+\pd{V_3}{X_3} = \pd{}{X_3}\!\left(\frac{X_3}{1+at}\right) = \frac{1}{1+at}
+\]
+
+\textbf{Step 3: Sum to obtain the divergence.}
+
+In index notation, the divergence is:
+\[
+\Theta = \pd{V_i}{X_i} = \sum_{i=1}^{3} \pd{V_i}{X_i}
+= \frac{1}{1+at} + \frac{1}{1+at} + \frac{1}{1+at}
+\]
+
+This is equivalent to using the Kronecker delta:
+\[
+\pd{V_i}{X_i} = \frac{1}{1+at}\,\pd{X_i}{X_i}
+= \frac{1}{1+at}\,\delta_{ii}
+= \frac{1}{1+at}\cdot 3
+\]
+
+\textbf{Result:}
+\[
+\boxed{\Theta = \frac{3}{1+at}}
+\]
+
+\textit{Physical interpretation:} The dilatation $\Theta > 0$ when $1 + at > 0$, indicating the fluid element is expanding uniformly in all three directions. As $t \to \infty$, $\Theta \to 0$, meaning the rate of expansion decreases over time.
+\end{solution}
+
+\end{document}

@@ -1,0 +1,629 @@
+\documentclass[12pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{bm}
+\usepackage{physics}    % provides \vb{}, \grad, \div, etc.
+\usepackage{enumitem}
+\usepackage{siunitx}
+\usepackage{titlesec}
+\usepackage{hyperref}
+\usepackage{tikz}
+\usepackage{graphicx}
+\usepackage{comment}
+\usepackage{float}
+\usepackage{tikz}
+\usetikzlibrary{calc,arrows.meta}
+\usepackage[dvipsnames]{xcolor} % for GreenYellow
+
+
+% ------------------
+% Lists
+% ------------------
+\setlist[itemize]{leftmargin=1.5em}
+\setlist[enumerate]{leftmargin=1.5em}
+
+% ------------------
+% Handy symbols/macros
+% ------------------
+\newcommand{\ind}{\hspace{1em}}
+\newcommand{\cmark}{$\square$}
+\newcommand{\ccheck}{$\blacksquare$}
+\newcommand{\R}{\mathbb{R}}
+
+% Bold vectors and unit vectors
+% (physics.sty already defines \vb{}, so we just use it)
+\newcommand{\uhat}[1]{\hat{\mathbf{#1}}}
+\newcommand{\ihat}{\hat{\mathbf{i}}}
+\newcommand{\jhat}{\hat{\mathbf{j}}}
+\newcommand{\khat}{\hat{\mathbf{k}}}
+\newcommand{\rhat}{\hat{\mathbf r}}
+
+% Cartesian shortcuts
+\newcommand{\xx}{x}\newcommand{\yy}{y}\newcommand{\zz}{z}
+\newcommand{\xone}{x_1}\newcommand{\xtwo}{x_2}\newcommand{\xthree}{x_3}
+
+% Radial stuff
+\newcommand{\rr}{r}                       % scalar r
+\newcommand{\rvec}{\vb{r}}                % vector r
+
+% Differential operators
+\newcommand{\gradop}{\nabla}              % avoid name clash with physics \grad
+\newcommand{\divg}{\nabla\!\cdot\,}
+\renewcommand{\curl}{\nabla\times}
+\newcommand{\lap}{\nabla^2}
+\renewcommand{\dd}{\mathrm{d}}
+\renewcommand{\dv}[2]{\frac{\dd #1}{\dd #2}}
+
+\newcommand{\dvv}[2]{\frac{\dd^2 #1}{\dd #2^2}}
+\newcommand{\pd}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\pdd}[2]{\frac{\partial^2 #1}{\partial #2^2}}
+\newcommand{\pdmix}[3]{\frac{\partial^2 #1}{\partial #2\,\partial #3}}
+\newcommand{\prx}[1]{\pd{#1}{x}}
+\newcommand{\pry}[1]{\pd{#1}{y}}
+\newcommand{\prz}[1]{\pd{#1}{z}}
+\newcommand{\prxi}[1]{\pd{#1}{x_i}}
+
+% Evaluation and braces
+\newcommand{\evalat}[2]{\left.#1\right|_{#2}}
+\newcommand{\ub}[2]{\underbrace{#1}_{\text{#2}}}
+\newcommand{\ob}[2]{\overbrace{#1}^{\text{#2}}}
+
+% ------------------
+% Title
+% ------------------
+\title{ME 5327 \; Advanced Heat Transfer \\ Homework Set 2}
+\author{Cynthia Goforth}
+\date{Due: Sat, 2025-09-27}
+
+% ------------------
+% Problem Environment
+% ------------------
+\newcounter{problem}
+\newenvironment{problem}[1][]{%
+  \refstepcounter{problem}\par\medskip
+  \noindent\textbf{Problem~\theproblem. #1} \rmfamily}{\medskip}
+
+\newenvironment{solution}{%
+  \noindent\textbf{Solution:}\ }{\hfill$\blacksquare$\par\medskip}
+
+% ------------------
+% Document
+% ------------------
+\begin{document}
+\maketitle
+\bigskip
+
+% ------------------
+% Problems
+% ------------------
+
+\begin{problem}
+Using Cartesian coordinates, evaluate the following expressions:
+\[
+\nabla^2 r^{\alpha},\qquad
+\nabla^2 \frac{1}{r},\qquad
+\nabla^2 \frac{x}{r^3},\qquad
+\nabla^2 \frac{xy}{r^5},\qquad
+\nabla^2 \frac{x^2 - y^2}{r^5},
+\]
+where $\vb{r} = x\,\ihat + y\,\jhat + z\,\khat$, $r = \abs{\vb{r}} = \sqrt{x^2+y^2+z^2}$, and $\alpha$ is a constant.
+\end{problem}
+
+\bigskip
+\noindent \textbf{(1.1) }
+
+For $\lap r^\alpha$, \text{I have:}\\
+
+\vspace{.5cm}
+
+\qquad $r = \abs{\vb{r}} = \sqrt{x^2+y^2+z^2}$\qquad$\nabla=\prx{}+\pry{}+\prz{}$\\
+\vspace{.5cm}
+
+\text{From previous work, I know that:}
+\medskip
+$\gradop r^\alpha = \alpha  x_i r^{\alpha-2}$\quad $i=,1,2,3$\qquad
+
+
+\text{I need to calculate the partials with respect to $x$, $y$, and $z$}:\\
+\begin{comment}
+With respect to $x$:
+\begin{align*}
+\nabla(\gradop r^\alpha)
+&= \nabla(x \alpha r^{\alpha-2}\vb{r})\\
+&=\alpha x  r^{\alpha-2}\prx{r}\\
+&=\alpha\left[x (\alpha -2)r^{\alpha-3}\frac{x}{r}+r^{\alpha -2}\right]\\
+&=\alpha\left[x^2 (\alpha -2)r^{\alpha-4}+r^{\alpha -2}\right]
+\end{align*}
+
+\medskip
+With respect to $y$:\\
+\begin{align*}
+\nabla(\gradop r^\alpha)
+&= \nabla(y \alpha r^{\alpha-2}\vb{r})\\
+&=\alpha y  r^{\alpha-2}\pry{r}\\
+&=\alpha\left[y (\alpha -2)r^{\alpha-3}\frac{y}{r}+r^{\alpha -2}\right]\\
+&=\alpha\left[y^2 (\alpha -2)r^{\alpha-4}+r^{\alpha -2}\right]
+\end{align*}
+
+\medskip
+With respect to $z$:\\
+\begin{align*}
+\nabla(\gradop r^\alpha)
+&= \nabla(z \alpha r^{\alpha-2}\vb{r})\\
+&=\alpha y  r^{\alpha-2}\prz{r}\\
+&=\alpha\left[z (\alpha -2)r^{\alpha-3}\frac{z}{r}+r^{\alpha -2}\right]\\
+&=\alpha\left[z^2 (\alpha -2)r^{\alpha-4}+r^{\alpha -2}\right]
+\end{align*}
+
+\end{comment}
+\[
+\resizebox{\textwidth}{!}{$
+\begin{array}{l l l}
+\begin{aligned}
+\nabla(\gradop r^\alpha)
+&= \nabla(x \alpha r^{\alpha-2}\vb{r})\\
+&=\alpha x  r^{\alpha-2}\prx{r}\\
+&=\alpha\left[x (\alpha -2)r^{\alpha-3}\frac{x}{r}+r^{\alpha -2}\right]\\
+&=\alpha\left[x^2 (\alpha -2)r^{\alpha-4}+r^{\alpha -2}\right]
+\end{aligned}
+&
+\begin{aligned}
+\nabla(\gradop r^\alpha)
+&= \nabla(y \alpha r^{\alpha-2}\vb{r})\\
+&=\alpha y  r^{\alpha-2}\pry{r}\\
+&=\alpha\left[y (\alpha -2)r^{\alpha-3}\frac{y}{r}+r^{\alpha -2}\right]\\
+&=\alpha\left[y^2 (\alpha -2)r^{\alpha-4}+r^{\alpha -2}\right]
+\end{aligned}
+&
+\begin{aligned}
+\nabla(\gradop r^\alpha)
+&= \nabla(z \alpha r^{\alpha-2}\vb{r})\\
+&=\alpha y  r^{\alpha-2}\prz{r}\\
+&=\alpha\left[z (\alpha -2)r^{\alpha-3}\frac{z}{r}+r^{\alpha -2}\right]\\
+&=\alpha\left[z^2 (\alpha -2)r^{\alpha-4}+r^{\alpha -2}\right]
+\end{aligned}
+\end{array}
+$}
+\]
+\noindent\text{Put it all together:}\\
+\begin{align*}
+\lap r^{\alpha} &=\alpha\left[x^2 (\alpha -2)r^{\alpha-4}+r^{\alpha -2}\right]
++\alpha\left[y^2 (\alpha -2)r^{\alpha-4}+r^{\alpha -2}\right]
++\alpha\left[z^2 (\alpha -2)r^{\alpha-4}+r^{\alpha -2}\right]\\
+&=\alpha\left[3r^{\alpha-2}+(\alpha- 2)r^{\alpha-4}(x^2+y^2+z^2)\right]\\
+&=\alpha\left[3r^{\alpha-2}+(\alpha-2)r^{\alpha-4}(r^2)\right]\\
+&=\alpha\left[3r^{\alpha-2}+(\alpha-2)r^{\alpha-2}\right]\\
+&=\alpha r^{\alpha-2}(3+\alpha -2)\\
+&\boxed{=\alpha r^{\alpha-2}[\alpha+1]}
+\end{align*}
+
+
+
+\newpage
+
+\bigskip
+\noindent \textbf{(1.2) }
+
+For $\lap \frac{1}{r}$\\
+\vspace{.5cm}
+\text{From 1.1, I know that:}\\
+\vspace{.5cm}
+$\lap r^\alpha=\alpha r^{\alpha-2}[\alpha+1]$\\
+\medskip
+Using (1.1) with $\alpha=-1$, for $r\neq 0$,\\
+I get:\\
+\vspace{.2cm}
+\[
+\begin{aligned}
+\lap r^{-1}&=(-1)r^{-1-2}(-1+1)\\
+&=-1r^{-3}(0)\\
+&\boxed{=0}
+\end{aligned}
+\]
+
+\bigskip
+\noindent \textbf{(1.3) }
+\vspace{.5cm}
+For $\nabla^2\frac{x}{r^3}$\\
+\vspace{.5cm}
+I have:
+\qquad $r = \abs{\vb{r}}$ = $\sqrt{x^2+y^2+z^2}$\qquad$\nabla=\prx{}+\pry{}+\prz{}$\\
+
+
+{\small
+\setlength{\jot}{.5 ex} % tighter row spacing inside aligned
+\begin{array}[t]{@{}l@{\qquad}l@{}}
+\begin{aligned}
+\prx{}{x r^{-3}}
+&=x(-3r^{-4})\frac{x}{r}+r^{-3}\\
+&=-3x^2r^{-5}+xr^{-3}\\
+\\[.7cm]
+\pry{}{xr^{-3}}
+&=x(-3r^{-4})\frac{y}{r}+0\\
+&=-3xyr^{-5}\\
+\\[2ex]
+\prz{}{z r^{-3}}
+&=x(-3r^{-4})\frac{z}{r}+0\\
+&=-3xzr^{-5}\\
+\end{aligned}
+&
+\begin{aligned}
+\pdd{}{x}&=-3x^{2}(-5r^{-6}\frac{x}{r})+r^{-5}(-6x)+-3r^{-4}\frac{x^2}{r}\\
+&=15x^{3}r^{-7}-6xr^{-5}-3xr^{-5}\\
+&\boxed{=15x^{3}r^{-7}-9xr^{-5}}\hspace{1cm} (1)\\
+\\[2ex]
+\pdd{}{y}&=-3x\left(y(-5r^{-6}\frac{y}{r}-3xr^{-5}+1\right)\\
+&=\boxed{15xy^{2}r^{-7}-3xr^{-5}}\hspace{1cm} (2)\\
+\\[2ex]
+\pdd{}{z}&=-=-3x\left(z(-5r^{-6}\frac{y}{r}-3xr^{-5}+1\right)\\
+&=15xz^{2}r^{-7}-3zr^{-5}\\
+&=\boxed{15xz^{2}r^{-7}-3xr^{-5}} \hspace{1cm} (3)\\
+\end{aligned}
+\end{array}
+\vspace{1cm}
+Adding (1), (2) and (3) to get $\lap \frac{x}{r^3}$:
+\begin{center}
+$15x^{3}r^{-7}-9xr^{-5}+15xy^{2}r^{-7}-3xr^{-5}+15xz^{2}r^{-7}-3xr^{-5}$\\
+$15xr^{-7}\left[x^2+y^2+z^2\right]-15xr^{-5}$\\
+$15xr^{-7}r^2-15xr^{-5}$\\
+$15xr^{-5}-15xr^{-5}=\boxed{0}$
+\end{center}
+
+
+
+
+\newpage
+\noindent \textbf{(1.4) $\lap \,\dfrac{xy}{r^5}=\lap (xy)r^{-5}$} \\
+
+{\small
+\setlength{\jot}{.5 ex} % tighter row spacing inside aligned
+\begin{array}[t]{@{}l@{\qquad}l@{}}
+
+\begin{aligned}
+\pd{}{x}{xy}{r^{-5}}
+&=xy\left({-5r^{-6}}\frac{x}{r}\right)+r^{-5}(y)\\
+&=-5x^2yr^{-7}+yr^{-5}\\
+\\[2ex]
+\pd{}y xyr^{-5}
+&=xy\left({-5r^{-6}}\frac{y}{r}\right)+r^{-5}(x)\\
+&=-5xy^2r^{-7}+xr^{-5}\\
+\\[2ex]
+\pd{}{z}{xy}{r^{-5}}&=xy\left(-5r^{-6}\frac{z}{r}+0\right)\\
+&= -5xyzr^{-7}\\
+\end{aligned}
+&
+\begin{aligned}
+\pdd{}{x}&=(-5x^2y)\left(-7r^{-8}\frac{x}{r}\right)+r^{-7}y(-10x)+y\left(-5r^{-6}\frac{x}{r}\right)\\
+&=(-5x^2y)(-7xr^{-9})-10xyr^{-7}-5xyr^{-7}\\
+&=\boxed{35x^3y{r^{-9}-15xyr^{-7}}}\hspace{1cm} (1)\\
+\\[2ex]
+\pdd{}{y}&=(-5xy^2)\left(-7r^{-8}\frac{y}{r}\right)+r^{-7}(-5x)(2y)+x(-5r^{-6}\frac{y}{r})\\
+&=35xy^3r^{-9}-10xyr^{-7}-5xyr^{-7}\\
+&=\boxed{35xy^3r^{-9}-15xyr^{-7}}\hspace{1cm} (2)\\
+\\[2ex]
+\pdd{}{z}&=(-5xyz)\left(-7r^{-8}\frac{z}{r}\right)+r^{-5}(-5xy)\\
+&=\boxed{35xyz^2r^{-9}-5xyr^{-7}}\hspace{1cm} (3)
+\end{aligned}
+\end{array}
+Adding (1), (2) and (3) to get $\lap \frac{xy}{r^5}$:\\
+\begin{center}
+$35x^3yr^{-9}-15xyr^{-7}+35xy^3r^{-9}-15xyr^{-7}+35xyz^2r^{-9}-5xyr^{-7}$\\
+$35xyr{-9}(x^2+y^2+z^2)-35xyr^{-7}$\\
+$35xyr^{-9}(r^2)-35xyr^{-7}$\\
+$35xyr^{-7}-35xry^{-7}=\boxed{0}$
+\end{center}
+
+\bigskip
+
+
+
+\noindent \textbf{(1.4) }
+\vspace{.5cm}
+For $\nabla^2\frac{x^2-y^2}{r^5}$\\
+\vspace{.2cm}
+
+I have:
+\qquad $r = \abs{\vb{r}}$ = $\sqrt{x^2+y^2+z^2}$\qquad$\lap=\pdd{}{x}+\pdd{}{y}+\pdd{}{z}$\\
+\resizebox{\textwidth}{!}{$
+%{\small
+%\setlength{\jot}{.5 ex} % tighter row spacing inside aligned
+\begin{array}[t]{@{}l@{\qquad}l@{}}
+\begin{aligned}
+\pd{}{x}\frac{x^2-y^2}{r^{5}}&=(x^2-y^2)r^{-5}\\
+&=(x^2-y^2)\left({-5r^{-6}}\frac{x}{r}\right)+r^{-5}2x\\
+&=(x^2-y^2)\left(-5xr^{-7}\right)+2xr^{-5}\\
+
+\\[2ex]
+\pd{}{y}\frac{x^2-y^2}{r^{5}}&=(x^2-y^2)r^{-5}\\
+&=(x^2-y^2)\left(-5r^{-6}(\frac{y}{r})\right)-r^{-5}(2y)\\
+&=(x^2-y^2)\left(-5yr^{-7}\right)-2yr^{-5}\\
+\\[2ex]
+\pd{}{z}\frac{x^2-y^2}{r^{5}}&=(x^2-y^2)\left(-5r^{-6}\frac{z}{r}+0\right)\\
+&= (x^2-y^2)\left(-5zr^{-7}\right)\\
+\end{aligned}
+&
+\begin{aligned}
+\pdd{}{x}&=(x^2-y^2)\left[-5x\left(-7r^{-8}\left(\frac{x}{r}\right)\right)-5r^{-7}\right]-10x^2r^{-7}-10x^2r^{-7}+2r^{-5}\\
+&= 35x^2(x^2-y^2)r^{-9}-5(x^2-y^2)r^{-7}-20x^2r^{-7}+2r^{-5}\\
+&=35x^2(x^2-y^2)r^{-9}-5x^2r^{-7}+5y^2r^{-7}-20x^2r^{-7}+2r^{-5}\\
+&=\boxed{35x^2(x^2-y^2)r^{-9}-25x^2r^{-7}+5y^2r^{-7}+2r^{-5}}\\
+
+\pdd{}{y}&=35y^2(x^2-y^2)r^{-9}-5(x^2-y^2)r^{-7}+10y^2r^{-7}+10y^2r^{-7}-2r^{-5}\\
+&=35y^2(x^2-y^2)r^{-9}-5x^2r^{-7}+5y^2r^{-7}+20y^2r^{-7}-2r^{-5}\\
+&=\boxed{35y^2(x^2-y^2)r^{-9}-5x^2r^{-7}+25y^2r^{-7}-2r^{-5}}\\
+\pdd{}{z}&=\boxed{(x^2-y^2)(35z^2r^{-9})-5(x^2-y^2)r^{-7}}\\
+\end{aligned}
+\end{array}
+$}
+Put it all together:
+\begin{align*}
+&=35x^2(x^2-y^2)r^{-9}-25x^2r^{-7}+5y^2r^{-7}+2r^{-5}\\
+&+35y^2(x^2-y^2)r^{-9}-5x^2r^{-7}+25y^2r^{-7}-2r^{-5}\\
+&+35z^2r^{-9}(x^2-y^2)-5(x^2-y^2)r^{-7}\\
+&=35r^{-9}(x^2-y^2)(x^2+y^2+z^2)-30x^2r^{-7}+30y^2r^{-7}-5(x^2-y^2)r^{-7}\\
+&=35r^{-7}(x^2-y^2)(r^2)-30r^{-7}(x^2-y^2)-5r^{-7}(x^2-y^2)\\
+&=\boxed0\\
+\end{align*}
+
+
+\newpage
+
+
+
+
+
+\begin{problem}
+Starting from the divergence theorem for a vector field $\vb A$,
+\[
+\int_V \divg \vb A \, dV =
+\oint_{\partial V} \vb A \cdot d\vb S,
+\]
+derive the corresponding formula for a scalar field $\psi$:
+\[
+\int_V \gradop \psi \, dV =
+\oint_{\partial V} \psi \, d\vb S,
+\]
+where $d\vb S = \hat{n}\,dS$.\\
+
+\noindent Hint: Express $\nabla\psi$ in terms of the divergence of vector fields $A_i = \psi\hat e_i$, where $\hat e_i$,
+$i = 1, 2, 3$, are unit vectors in three orthogonal directions.
+\end{problem}
+
+\begin{solution}
+Using the HINT I have:\\
+$\mathbf{A}_x=\psi\!\ \hat{e_x}$,\quad$\mathbf{A}_y=\psi\!\ \hat{e_y}$, \quad $\mathbf{A}_z=\psi\!\ \hat{e_z}$
+
+Find the divergence of $\mathbf{A}_x$:
+
+
+% Divergence
+\begin{align*}
+\nabla\cdot\mathbf A_x
+&= \nabla\cdot(\psi\,\hat e_x) \\
+&= (\nabla\psi)\cdot\hat e_x \qquad\text{(since $\hat e_x$ is constant)}\\
+&= \left(\frac{\partial\psi}{\partial x}\,\hat e_x
+       +\frac{\partial\psi}{\partial y}\,\hat e_y
+       +\frac{\partial\psi}{\partial z}\,\hat e_z\right)\!\cdot\hat e_x\\
+&= \frac{\partial\psi}{\partial x}(\hat e_x\!\cdot\hat e_x)
+  + \frac{\partial\psi}{\partial y}(\hat e_y\!\cdot\hat e_x)
+  + \frac{\partial\psi}{\partial z}(\hat e_z\!\cdot\hat e_x)\\
+&= \frac{\partial\psi}{\partial x}\cdot 1
+  + \frac{\partial\psi}{\partial y}\cdot 0
+  + \frac{\partial\psi}{\partial z}\cdot 0\\
+&= \frac{\partial\psi}{\partial x}
+\end{align*}
+Similarly for $\mathbf{A}_y$ and $\mathbf{A}_z$,\\
+I have:\\
+\vspace{.2cm}
+$\nabla\cdot \mathbf A_y = \frac{d\psi}{dy}$, and \quad
+$\nabla\cdot \mathbf A_z = \frac{d\psi}{dz}$\\
+\vspace{.1cm}
+Integrate each piece:\\
+\begin{align*}
+\int_V \frac{d\psi}{dx}\, dV &= \oint_{\partial V} \psi\,(\hat e_x\cdot d\mathbf S),\\
+\int_V \frac{d\psi}{dy}\, dV &= \oint_{\partial V} \psi\,(\hat e_y\cdot d\mathbf S),\\
+\int_V \frac{d\psi}{dz}\, dV &= \oint_{\partial V} \psi\,(\hat e_z\cdot d\mathbf S).
+\end{align*}
+The theorem says that summing the divergence of the volume is the same as summing the flux across the surface boundary, so I will sum them up:
+\begin{align*}
+\int_V \nabla \psi \, dV
+&= \int_V \left(
+   \frac{d\psi}{dx}\,\hat e_x
+ + \frac{d\psi}{dy}\,\hat e_y
+ + \frac{d\psi}{dz}\,\hat e_z \right)dV \\[1ex]
+&= \oint_{\partial V} \psi \left(
+   (\hat e_x\cdot d\mathbf S)\hat e_x
+ + (\hat e_y\cdot d\mathbf S)\hat e_y
+ + (\hat e_z\cdot d\mathbf S)\hat e_z \right)
+\end{align*}
+And since that is the total flux across the whole surface,
+\[
+\boxed{ \int_V \nabla\psi \, dV = \oint_{\partial V} \psi \, d\mathbf S }
+\]
+Which is what I wanted to show.
+\end{solution}
+\begin{problem}
+
+
+Show that $\displaystyle \oint_{\partial V} d\vb S = 0$
+\begin{center}
+  \resizebox{0.25\textwidth}{!}{\input{cube}} \\
+  \small Cube showing the components I used for problem 3.
+\end{center}
+\end{problem}
+\begin{solution}
+    
+
+\begin{align*}
+\oint_{\partial V} d\vb S
+&=\iint_{\text{$+x$–face }} \hat e_x\,dy\,dz
+ \;+\iint_{\text{$-x$–face }} (-\hat e_x)\,dy\,dz \\[0.3ex]
+&\quad+\iint_{\text{$+y$–face }} \hat e_y\,dx\,dz
+ \;+\iint_{\text{$-y$–face}} (-\hat e_y)\,dx\,dz \\[0.3ex]
+&\quad+\iint_{\text{$+z$–face  }} \hat e_z\,dx\,dy
+ \;+\iint_{\text{$-z$–face at }} (-\hat e_z)\,dx\,dy \\[0.6ex]
+&=\hat e_x\!\!\iint dy\,dz-\hat e_x\!\!\iint dy\,dz
+ +\hat e_y\!\!\iint dx\,dz-\hat e_y\!\!\iint dx\,dz
+ +\hat e_z\!\!\iint dx\,dy-\hat e_z\!\!\iint dx\,dy \\[0.6ex]
+&=\vb 0.
+\end{align*}
+\end{solution}
+\pagebreak
+\begin{problem}
+(a) Let $d\vb S=\hat{\vb n}\,dS$ and its projection onto the $xy$-plane be $d\vb S_z=\hat {\vb e_z}\,dS_z$.\\
+Show that:
+
+$\hat {\vb e_z}\cdot d\vb S = \hat {\vb e_z}\boldsymbol{\cdot} d\vb S_z$
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.25\linewidth]{Fig(a).png}
+    \caption{(a)}
+    \label{fig:placeholder}
+\end{figure}
+\end{problem}
+\begin{solution}
+I know that:
+\begin{align*}
+\hat{\vb n}&=\text{unit normal of the tilted surface, $dS$}\\
+\hat{\vb e_z}&=\text{unit vector in the $z$ direction}\\
+\hat{\vb n}\cdot\hat{\vb e_z}&>0\\
+d\vb S &= \hat{\vb n}\, dS
+\end{align*}
+By definition, the projection of the tilted surface onto the $xy$–plane is
+\[
+d\vb S_z = \hat{\vb e_z}\, dS_z, 
+\qquad\text{where } dS_z = (\hat{\vb n}\cdot \hat{\vb e_z})\,dS.
+\]
+
+That means
+\[
+\hat{\vb e_z}\cdot d\vb S = (\hat{\vb e_z}\cdot \hat{\vb n})\, dS = dS_z,
+\]
+so
+\[
+\hat{\vb e_z}\cdot d\vb S = \hat{\vb e_z}\cdot d\vb S_z.
+\]
+My thought process was:\\
+If $\theta$ is the angle between $\hat{\vb e_z}$ and $\hat{\vb n}$, then:\\
+$\cos\theta=\hat{\vb e_z}\boldsymbol{\cdot}\hat{\vb n}$\\
+I have:\\
+Tilted surface: $d\vb S=\hat {\vb n}\, dS$\\ 
+Projection : $d\vb S_z= \hat {\vb e_z}\,dS_z$\\
+So:
+\begin{align*}
+d\vb S_z&=\hat{\vb e_z}dS_z\\
+&=(\vb {\hat e_z}\cdot \vb {\hat n}) dS\\
+&=\cos\theta dS\\
+\end{align*}
+and since $\hat{\vb n}\cdot\hat{\vb e_z}>0$\\
+If the surface is horizontal, then $\hat{\vb n}=\hat{\vb e_z}$ and $\hat{\vb n}\cdot\hat{\vb e_z}=1$\\
+so $$d\vb S_z=d\vb S$$\\
+
+If the surface is vertical, then
+$\hat{\vb n}\cdot \hat{\vb e_z}=0$ and $d\vb S_z=d\vb S=0$\\
+In both cases, \\
+$$\hat {\vb e_z}\cdot d\vb S = \hat {\vb e_z}\boldsymbol{\cdot} d\vb S_z$$
+
+\hspace{1cm}
+
+
+
+\noindent Part (b):
+Consider a tetrahedron with three orthogonal walls, with unit
+normal vectors
+
+\[
+\hat {\vb n_x} = \hat{\vb e_x}, \hat{\vb n_y} = \hat {\vb e_y}, \hat{\vb n_z} = \hat {\vb e_z}\quad (4.2)
+\]
+\[
+\text{and surface areas} \Delta S_x, \Delta S_y, and \Delta S_z 
+\]
+Show that the surface area $\Delta S_4$ of the fourth
+wall and the corresponding unit vector $\hat n_4$ satisfy the relation\\
+\[
+\Delta \vb S_4 = -(\Delta \vb S_x + \Delta \vb S_y + \Delta \vb S_z).
+\]
+
+where $\Delta S_i = \hat n_i \Delta S_i$, with $i = x, y, z, 4$
+
+show
+
+\renewcommand{\thefigure}{\arabic{figure}b}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.25\linewidth]{Fig(b).png}
+  %\caption{Figure (b)}
+  \label{fig:1b}
+\end{figure}
+\renewcommand{\thefigure}{\arabic{figure}}
+
+Using the divergence theorem and the result from problem 3,  $\oint dS=0$,
+I have:
+\[\oint dS\longrightarrow \sum_{faces}\hat{\vb n_i}\Delta S_i =0
+\]
+so:\\
+\[
+\Delta S_x + \Delta S_y + \Delta S_z +\Delta S_4 = 0
+\]
+and\\
+\[
+\Delta S_4 =-(\Delta S_x + \Delta S_y + \Delta S_z)
+\]
+\end{solution}
+\newpage
+\begin{problem}
+Using relation (4.3), demonstrate that the heat transfer rate 
+$\dot{q}\,dS$ through a surface element $dS$ can be expressed by the relation
+\[
+\dot{q}\,dS = \vb{q} \cdot d\vb{S}, \tag{5.1}
+\]
+where $\vb{q}$ is the heat-flux vector, $d\vb{S} = \hat{n}\,dS$, and 
+$\hat{n}$ is the unit vector normal to the surface element $dS$. 
+Express the heat flux $\vb{q}$ in terms of the heat transfer rates 
+$\dot{q}_x, \ \dot{q}_y,$ and $\dot{q}_z$ (per unit area) through surface 
+elements $dS_x, dS_y,$ and $dS_z$, centered at the same point as $dS$ 
+and oriented in the $x, y,$ and $z$ directions.
+
+\end{problem}
+
+
+
+\begin{solution}
+From the previous result (4.3):
+\[
+\Delta \vb S_4 = -\big(\Delta \vb S_x+\Delta \vb S_y+\Delta \vb S_z\big),
+\qquad
+\Delta \vb S_i := \hat n_i\,\Delta S_i,
+\]
+with $\hat n_x=\hat e_x,\ \hat n_y=\hat e_y,\ \hat n_z=\hat e_z$.
+
+For a surface element $d\vb S=\hat n\,dS$, the heat transfer rate per
+unit area is
+\[
+\dot q = \vb q \cdot \hat n
+\quad\Longrightarrow\quad
+\dot q\,dS = \vb q \cdot d\vb S.
+\]
+
+Dotting (4.3) with $\vb q$ gives
+\[
+\dot q\,\Delta S_4
+= -\big(\dot q_x\,\Delta S_x+\dot q_y\,\Delta S_y+\dot q_z\,\Delta S_z\big),
+\]
+so:
+\[
+\dot q\,dS
+= -\big(\dot q_x\,dS_x+\dot q_y\,dS_y+\dot q_z\,dS_z\big),
+\qquad
+\text{where } dS_i=(\hat n\!\cdot\!\hat e_i)\,dS.
+\]
+
+So the heat-flux vector is
+\[
+\vb q = \dot q_x\,\hat e_x+\dot q_y\,\hat e_y+\dot q_z\,\hat e_z.
+\]
+\end{solution}
+
+
+\end{document}

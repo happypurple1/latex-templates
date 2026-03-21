@@ -1,0 +1,636 @@
+\documentclass[12pt]{article}
+\usepackage[top=1.5cm,bottom=2cm,left=2cm,right=2cm]{geometry}
+\usepackage{titling}
+
+\setlength{\droptitle}{-3em}   % move title closer to top
+
+\usepackage{needspace}
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{} % clear defaults
+\fancyhead[L]{ME 5327}
+\fancyhead[C]{Midterm Fall 2025}
+\fancyhead[R]{Cynthia Goforth} % right side
+\fancyfoot[C]{\thepage} % page number centered at bottom
+
+\usepackage{cancel}
+
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{bm}
+\usepackage{physics}    % provides \vb{}, \grad, \div, etc.
+\usepackage{enumitem}
+\usepackage{siunitx}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{hyperref}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,angles,quotes}
+\usepackage{graphicx}
+\usepackage{comment}
+\usepackage{float}
+\usepackage{tikz}
+\usetikzlibrary{calc,arrows.meta}
+\usepackage[dvipsnames]{xcolor} % for GreenYellow
+
+\usepackage{pgfplots} % Often needed with TikZ figures
+\pgfplotsset{compat=1.18} % Recommended for pgfplots compatibility
+
+% ------------------
+% Lists
+% ------------------
+\setlist[itemize]{leftmargin=1.5em}
+\setlist[enumerate]{leftmargin=1.5em}
+
+% ------------------
+% Handy symbols/macros
+% ------------------
+\newcommand{\ind}{\hspace{1em}}
+\newcommand{\cmark}{$\square$}
+\newcommand{\ccheck}{$\blacksquare$}
+\newcommand{\R}{\mathbb{R}}
+
+% Bold vectors and unit vectors
+% (physics.sty already defines \vb{}, so we just use it)
+\newcommand{\uhat}[1]{\hat{\mathbf{#1}}}
+\newcommand{\ehat}{\hat{\mathbf{e}}}
+\newcommand{\jhat}{\hat{\mathbf{j}}}
+\newcommand{\khat}{\hat{\mathbf{k}}}
+\newcommand{\rhat}{\hat{\mathbf r}}
+
+% greek letters
+\newcommand{\ka}{\kappa}
+
+% Cartesian shortcuts
+\newcommand{\xx}{x}\newcommand{\yy}{y}\newcommand{\zz}{z}
+\newcommand{\xone}{x_1}\newcommand{\xtwo}{x_2}\newcommand{\xthree}{x_3}
+
+% Radial stuff
+\newcommand{\rr}{r}                       % scalar r
+\newcommand{\rvec}{\vb{r}}                % vector r
+
+% Differential operators
+\newcommand{\gradop}{\nabla}              % avoid name clash with physics \grad
+\newcommand{\divg}{\nabla\!\cdot\,}
+\renewcommand{\curl}{\nabla\times}
+\newcommand{\lap}{\nabla^2}
+\renewcommand{\dd}{\mathrm{d}}
+\renewcommand{\dv}[2]{\frac{\dd #1}{\dd #2}}
+
+\newcommand{\dvv}[2]{\frac{\dd^2 #1}{\dd #2^2}}
+\newcommand{\pd}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\pdd}[2]{\frac{\partial^2 #1}{\partial #2^2}}
+\newcommand{\pdmix}[3]{\frac{\partial^2 #1}{\partial #2\,\partial #3}}
+\newcommand{\prx}[1]{\pd{#1}{x}}
+\newcommand{\pry}[1]{\pd{#1}{y}}
+\newcommand{\prz}[1]{\pd{#1}{z}}
+\newcommand{\prxi}[1]{\pd{#1}{x_i}}
+\newcommand{\kt}{\overline{\overline{\boldsymbol{\kappa}}}}
+
+% Evaluation and braces
+\newcommand{\evalat}[2]{\left.#1\right|_{#2}}
+\newcommand{\ub}[2]{\underbrace{#1}_{\text{#2}}}
+\newcommand{\ob}[2]{\overbrace{#1}^{\text{#2}}}
+\newenvironment{solution}{%
+  \noindent\textbf{Solution:}\ }{\hfill$\blacksquare$\par\medskip}
+
+% ------------------
+% Layout Stuff because this is insane and I don's have time.
+% ------------------
+\raggedbottom
+\allowdisplaybreaks[2]
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\jot}{3pt}
+\setlength{\headheight}{14pt}
+
+\begin{document}
+
+\title{ME 5327 : Midterm}
+\author{Cynthia Goforth}
+\date{November 2, 2025}
+
+%\maketitle
+
+\section*{Problem 1}
+\input{spheres}
+
+The heat conductivities $\kappa_i$ ($i = 1,2,3$) and the 
+heat-source density $\dot{q}$ are constant.\\
+  % Given things 
+\textbf{Governing equations (From the notes):}
+\begin{align*}
+\ka\cdot\lap(\vb{r})&=0\quad r>R \quad \text{(outside)}\\
+\ka\lap(r)&=-\dot \sigma_q \quad r<R \quad \text{(inside)}\\
+\end{align*}
+
+\noindent\textbf{Spherical Symmetry:}\qquad $T(\rvec)=\frac{dT_1}{dr}$\\
+\textbf{We have:}\\
+\begin{align*}
+\frac{1}{r^2}\frac{d}{dr}r^2\frac{d}{dr}\frac{dT_1}{dr}&=0,\quad r>R\\
+\frac{1}{r^2}\frac{d}{dr}r^2\frac{d}{dr}\frac{dT_1}{dr}&=-\dot\sigma_q,\quad r<R
+\end{align*}
+%---------------------------------------
+%       Region I
+%---------------------------------------
+\nopagebreak[4]
+\noindent\textbf{Region I:} $0<r<R_1$, $\ka_1$, source $\dot q$\\[0.25em]
+\begin{align*}
+    \frac{1}{r^2}\frac{d}{dr}r^2\frac{dT_1}{dr}&=-\frac{\dot q}{\ka_1}\\
+    \frac{1}{r^2}\frac{d}{dr}r^2\frac{dT_1}{dr}+\frac{\dot q}{\ka_1}&=0\\
+        %---------Multiply by r^2
+r^2\left(\frac{1}{r^2}\frac{d}{dr}r^2\frac{dT_1}{dr}+\frac{\dot q}{\ka_1}\right)&=0\\
+\frac{d}{dr}r^2\frac{dT_1}{dr}+r^2\frac{\dot q}{\ka_1}&=0\\
+\frac{d}{dr}r^2\frac{dT_1}{dr}&=-r^2\frac{\dot q}{\ka_1}\\
+        %------------integral
+    \int \frac{d}{dr}r^2\frac{dT_1}{dr}&=\int -r^2\frac{\dot q}{\ka_1}\\
+    r^2\frac{dT_1}{dr}&=\frac{-r^3\dot q}{3\ka_1}+C\\
+        %------Solve for dT1/dr divide by r^2 
+\frac{dT_1}{dr}&=\frac{-r^3\dot q}{3r^2\ka_1}+\frac{C}{r^2}\\
+\frac{dT_1}{dr}&=\frac{-r\dot q}{3\ka_1}+\frac{C}{r^2}\\
+        %--------integral
+    \int \frac{dT_1}{dr}&=\int \frac{-r\dot q}{3\ka_1}+\int \frac{C}{r^2}\\
+    T_1(r)&=\frac{-\dot q}{3\ka_1}\frac{1}{2}r^2-\frac{C}{r}+C_2\\
+        %----------------Solution--------------
+&\boxed{T_1(r)=\frac{-\dot q}{6\ka_1}r^2-\frac{C}{r}+C_2}\quad \text{Region I}\\
+\end{align*}
+%---------------------------------------
+%       Region II
+%---------------------------------------
+\nopagebreak[4]
+\noindent\textbf{Region II\quad $\ka_2$,\quad $R_1<r<R_2$}
+\begin{align*}
+   \frac{1}{r^2}\frac{d}{dr}r^2\frac{dT_2}{dr}&=0 \\
+   %----------Multiply by r^2
+   r^2\left(\frac{1}{r^2}\frac{d}{dr}r^2\frac{dT_2}{dr}\right)&=0\\
+   \frac{d}{dr}r^2\frac{dT_2}{dr}&=0\\
+   %-------------Integral
+   \int \frac{d}{dr}r^2\frac{dT_1}{dr}&=\int0\\
+   r^2\frac{d}{dr}\frac{dT_1}{dr}&=C_3\\
+   %-------Solve for dT
+   \frac{dT_2}{dr}&=\frac{C_3}{r^2}\\
+    %-----integral
+     \int \frac{dT_1}{dr}&=\int \frac{C_3}{r^2}\\
+  T_2(r)&=\frac{C_3}{r}+C_4\longrightarrow\boxed{T_2(r)=\frac{A}{r}+B}\\
+\end{align*}
+%---------------------------------------
+%       Region III
+%---------------------------------------
+\nopagebreak[4]
+\noindent\textbf{Region III\quad $\ka_3$,\quad $r>R_2$}
+This is the same situation as Region II, So I will have:
+\begin{align*}
+\frac{1}{r^2}\frac{d}{dr}r^2\frac{dT_3}{dr}&=0 \\
+T_3(r)=\frac{D}{r}+E\Longrightarrow \boxed{T_3(r)=\frac{D}{r}+E}
+\end{align*}
+%---------------------------------------
+%      Boundary Conditions
+%---------------------------------------
+%\nopagebreak[4]
+\pagebreak
+
+\noindent\textbf{Boundary Conditions}
+\begin{enumerate}
+    \item $r=0$:\qquad $T_1$ finite
+    \item $r\rightarrow\infty$:\qquad $T_3\rightarrow T_{\infty}$
+    \item $r=R_1$\qquad $T_1(r_1)=T_2(R_2)$ (Temp Continuity)
+    \item $r=R_1$\qquad $-\kappa_1 \left.\frac{dT_1}{dr}\right|_{r=R_1} = -\kappa_2 \left.\frac{dT_2}{dr}\right|_{r=R_1}$. (Flux Continuity)
+    \item  $r=R_2$:\qquad $T_2(R_2)=T_3(R_2)$ (Temp Continuity)
+    \item $r=R_2:$\qquad $-\kappa_2 \left.\frac{dT_2}{dr}\right|_{r=R_2} = -\kappa_3 \left.\frac{dT_3}{dr}\right|_{r=R_2}$ (Flux Continuity)
+
+\end{enumerate}
+\noindent\textbf{General Solutions:}\\
+
+\[
+T_1(r)=\frac{-\dot q}{6\ka_1}r^2-\frac{C}{r}+C_2
+\qquad T_2(r)=\frac{A}{r}+B
+\qquad T_3(r)=\frac{D}{r}+E
+\]
+
+%---------------------------------------
+%      Applying Boundary Conditions
+%---------------------------------------
+\noindent\textbf{Applying Boundary Conditions:}\\
+
+\begin{enumerate}[label=(\arabic*)]
+    % ------------------- (1)
+    \item \textbf{At $r=0$: $T_1$ finite}\\
+    The $\frac{C}{r}$ term in $T_1(r)$ would explode at $r=0$,
+    so $C$ has to be $0$ for it to be finite.
+    \[
+    C = 0.
+    \]
+    Then 
+    \[
+    T_1(r) = -\frac{\dot q}{6\ka_1}r^2 + C_2.
+    \]
+
+    % ------------------- (2)
+    \item \textbf{At $r=R_1$: Temp continuity}\\
+    I need:
+    \[
+    T_1(R_1) = T_2(R_1)
+    \]
+   
+    \[
+    -\frac{\dot q}{6\ka_1}R_1^2 + C_2
+    = \frac{A}{R_1} + B
+    \]
+   
+
+    % ------------------- (3)
+    \item \textbf{At $r=R_1$: Flux continuity}\\
+    \[
+    -\ka_1\left.\frac{dT_1}{dr}\right|_{r=R_1}
+    = -\ka_2\left.\frac{dT_2}{dr}\right|_{r=R_1}
+    \]
+    
+    \[
+    -\ka_1\frac{dT_1}{dr}\left(\frac{-\dot q}{6\ka_1}r^2-\frac{C}{r}+C_2\right)
+    = -\ka_2\frac{dT_2}{dr_2}\left(\frac{A}{r}+B\right)\\
+    \]
+    \[
+    -\ka_1\frac{-2\dot q}{6\ka_1}R_1
+    = -\ka_2\left(-AR_2^{-2}\right)\\
+    \]
+    \[
+    \frac{\dot q}{3}R_1=\frac{\ka_2A}{R_1^2}
+    \]
+    \[
+    \frac{R_1^2}{\ka_2}\left(\frac{\dot q}{3}R_1\right)=\left(\frac{\ka_2A}{R_1^2}\right)\frac{R_1^2}{\ka_2}
+    \]
+    \[
+    \boxed{A=\frac{\dot q R_1^3}{3\ka_2}}
+    \]
+
+    % ------------------- (4)
+    \item \textbf{At $r=R_2$: Temperature continuity}\\[0.3em]
+    \[
+    T_2(R_2) = T_3(R_2)
+    \]
+    
+    \[
+    \frac{A}{R_2} + B = \frac{D}{R_2} + E
+    \]
+
+    % ------------------- (5)
+    \item \textbf{At $r=R_2$: Flux continuity}\\
+    \[
+    -\ka_2\left.\frac{dT_2}{dr}\right|_{r=R_2}
+    = -\ka_3\left.\frac{dT_3}{dr}\right|_{r=R_2}
+    \]
+    Substituting derivatives:
+    \[
+    -\ka_2\left(-\frac{A}{R_2^2}\right)
+    = -\ka_3\left(-\frac{D}{R_2^2}\right),
+    \]
+      \[
+    \frac{\ka_2A}{\cancel{R_2^2}}
+    = \frac{\ka_3D}{\cancel{R_2^2}}
+    \]
+    \[
+    D=\frac{\ka_2 A}{\ka_3}
+    \]
+    
+
+    % ------------------- (6)
+    \item \textbf{As $r\to\infty$: $T_3 \to T_\infty$}\\[0.3em]
+    The $\displaystyle \frac{1}{r}$ term decays to zero,
+    so the constant $E$ must equal the ambient temperature:
+    \[
+    E = T_\infty
+    \]
+\end{enumerate}
+%---------------------------------------
+%      Find the constants
+%---------------------------------------
+\noindent\textbf{Find the Constants:}
+I have:
+\[
+A=\frac{\dot q R_1^3}{3\ka_2}\qquad D=\frac{\ka_2 A}{\ka_3} \qquad  E = T_\infty
+\]
+Substitute $A$ into $D$:\\
+\[
+D=\frac{\ka_2 \frac{\dot q R_1^3}{3\ka_2}}{\ka_3} 
+\]
+\[\boxed{D=\frac{\dot qR_1^3}{3\ka_3}}
+\]
+Now use the expression for (4) to find $B$\\
+\[
+\frac{A}{R_2} + B = \frac{D}{R_2} + E
+\]
+\[
+\frac{\frac{\dot q R_1^3}{3\ka_2}}{R_2} + B = \frac{\frac{\dot qR_1^3}{3\ka_3}}{R_2} +  T_\infty
+\]
+\[
+\frac{\dot q R_1^3}{3\ka_2R_2} + B = \frac{\dot qR_1^3}{3\ka_3R_2} +  T_\infty
+\]
+\[ B = \frac{\dot q R_1^3}{3\ka_3R_2}-\frac{\dot qR_1^3}{3\ka_2R_2} +  T_\infty\]
+\[
+B=\frac{\dot q R_1^3}{3R_2}\left(\frac{1}{\ka_3}-\frac{1}{\ka_2}\right)+T_{\infty}
+\]
+Now I need $C_2$: 
+Using the expression from (2)
+\[
+-\frac{\dot q}{6\ka_1}R_1^2 + C_2
+    = \frac{A}{R_1} + B
+\]
+\[
+C_2 = \frac{\dot q}{6\ka_1}R_1^2 +\frac{A}{R_1} + B
+\]
+\[
+C_2 = \frac{\dot q}{6\ka_1}R_1^2 +\frac{\frac{\dot q R_1^3}{3\ka_2}}{R_1} + \frac{\dot q R_1^3}{3R_2}\left(\frac{1}{\ka_3}-\frac{1}{\ka_2}\right)+T_{\infty}
+\]
+\[
+C_2 = \frac{\dot q R_1^2}{6\ka_1} 
+    +{\frac{\dot q R_1^2}{3\ka_2}} 
+    + \frac{\dot q R_1^3}{3R_2}\left(\frac{1}{\ka_3}-\frac{1}{\ka_2}\right)+T_{\infty}
+\]
+
+
+%---------------------------------------
+%      Final Temperature Distributions
+%---------------------------------------
+\noindent\textbf{Final Temperature Distributions:}\\[0.5em]
+After applying all boundary conditions and simplifying constants, the temperature fields in each region are:
+
+\[
+    T_1(r) = -\frac{\dot q}{6\ka_1}r^2 + C_2\qquad T_2(r)=\frac{A}{r}+B
+\qquad T_3(r)=\frac{D}{r}+T_{\infty}
+\]
+Where:
+\[
+C_2 = \frac{\dot q R_1^2}{6\ka_1} 
+    +{\frac{\dot q R_1^2}{3\ka_2}} 
+    + \frac{\dot q R_1^3}{3R_2}\left(\frac{1}{\ka_3}-\frac{1}{\ka_2}\right)+T_{\infty}\qquad 
+A=\frac{\dot q R_1^3}{3\ka_2}\qquad D=\frac{\ka_2 A}{\ka_3} \qquad  E = T_\infty
+\]
+\[
+B=\frac{\dot q R_1^3}{3R_2}\left(\frac{1}{\ka_3}-\frac{1}{\ka_2}\right)+T_{\infty}\qquad \text{and } C=0
+\]
+\bigskip
+\noindent\textbf{Part b- Discussion}\\
+The question is can the temperature be reduced by adusting the kappas? I say no. This is a steady state problem, so the amount of heat generated inside has to has to go out. If the kappas inside the sphere are changed, then the heat distribution inside would change, but the amount of heat that exits would be the same. The source would have to change or the temperature in the infinite medium would have to change for the temperature at $R_2$ to go down.
+\pagebreak
+\subsection*{Problem 2}
+Given:
+$$T(x,t)=T_0\sin \omega t, \quad x=0 $$\
+Where
+$\omega$ is the frequency and $T_0$ is the Amplitude and\\
+$$\nabla T(x,t)=0\quad x\rightarrow\infty$$
+\newcommand{\G}{\omega t - kx}
+
+Find the periodic solution\\
+$$T(x,t)=T_0\sin(\G)f(x)$$
+find $k$ and $x$\\
+
+I know that:\\
+$$\frac{\partial T}{\partial t}=\alpha\pdd{T}{x}$$
+$$T(x,t)=T_0\sin(\G)f(x)$$
+$$\frac{\partial T}{\partial t}=T_0\sin(\G)\cancelto{0}{f'(x)}+f(x)(T_0\omega(\cos(\G)))$$
+%---------------------------------------
+%      dT/dt
+%---------------------------------------
+$$\boxed {\frac{\partial T}{\partial t}=f(x)T_0\omega\cos(\G)}\text{   Time Derivative}$$ 
+Now I need $\pdd{T}{x}$:
+\begin{align*}
+\frac{\partial T}{\partial x}&=\frac{\partial }{\partial x}\left[T_0\sin(\G) f(x)\right]\\
+    &=T_0\left[\sin(\G)f'(x)+f(x)\cos(\G)(-k)\right]\\
+    &=T_0\left[\sin(\G)f'(x)-kf(x)\cos(\G)\right]\\
+\pdd{T}{x}&=T_0[\sin(\G)f''(x)+f'(x)(-k)\cos(\G)\\
+&-kf(x)(-\sin(\G)(-k))+\cos(\G)(-k)f'(x)]\\
+&=T_0[f''(x)\sin(G)-\textcolor{red}{kf'(x)\cos (G)}-k^2f(x)\sin(G)-\textcolor{red}{kf'(x)\cos(G)}]\\
+%---------------------------------------
+%      DT^2/dx^2
+%---------------------------------------
+&=\boxed{T_0[f''(x)\sin(G)-2kf'(x)\cos (G)-k^2f(x)\sin(G)]}
+\end{align*}
+$$G=\G$$\\
+
+Find $f(x)$:\\
+Let G=$\G$ Start with the 1D time-dependent heat equation and plug in $\frac{\partial T}{\partial x}$ and $\pdd{T}{x}$
+%---------------------------------------
+%     f(x)
+%---------------------------------------
+\begin{align*}
+\frac{\partial T}{\partial t}&=\alpha\pdd{T}{x}\\
+f(x)\cancel{T_0}\omega\cos(G)&=\alpha\cancel{T_0}[f''(x)\sin(G)-2kf'(x)\cos (G)-k^2f(x)\sin(G)]\\
+\end{align*}
+If these are equal, then the coefficients of the $\cos$ hsve to be the same:
+$$ \boxed{f(x)\omega=-\alpha2kf'(x)}$$
+And the $\sin$ coefficients also:\\
+$$ \alpha f''(x)-\alpha k^2f(x)=0$$
+$$ \cancel{\alpha }f''(x)=\cancel{\alpha }k^2f(x)$$
+$$f''(x)=k^2f(x)$$
+I need f(x), and this is a problem I have seen in my studies and in HW 4 and in the notes, so I know that the solution look like:\\
+$$ f(x)=C_1e^{kx}+C_2e^{-kx}$$\\
+as $x\rightarrow\infty$, $C_1e^{kx}$ explodes, so $C_1=0$ and I am left with:\\
+$$ f(x)=C_2e^{-kx}$$
+at $x=0$ I have\\
+$$T(x,T)=T_0\sin(\G), \qquad x=0\qquad \text{(Given)}$$
+$$ T(0,t)=T_0\sin(\G)$$
+And:\\
+%---------------------------------------
+%      THis is the constant
+%---------------------------------------
+\begin{align*}
+T(0,t)&=T_0\sin(\omega t-0)f(0)\\
+&=T_0\sin(\omega t)C_2e^{-kx}\\
+&=T_o\sin(\omega t)C_2e^0\\
+&=C_2T_0\sin\omega t\\
+\end{align*}
+$$T_0\sin(\omega t)=C_2T_0 \sin (\omega t)$$
+so $$C_2=1$$
+%---------------------------------------
+%     f(x)
+%---------------------------------------
+and then $$\boxed {f(x)-e^{-kx}}$$
+
+I still need $k$\\
+$$f(x)-e^{-kx}\rightarrow f'(x)=-ke^{-kx}$$
+From page 6:
+$$f(x)\omega=-\alpha2kf'(x)$$
+$$e^{-kx}\omega=-2k(-ke^{-kx})$$
+and since $e^{-kx}\neq 0$,
+$$\cancel{e^{-kx}}\omega=-2k(-k\cancel{e^{-kx}})$$
+$$\omega=2k^2\alpha$$. and
+$$k=\sqrt{\frac{\omega}{2\alpha}}$$\\
+All together:
+$$T(x,t)=T_0e^{-kx}\sin{(\G)}f(x)$$
+Where:
+$$k=\sqrt{\frac{\omega}{2\alpha}}\qquad f(x)=e^{-kx}$$
+\noindent\textbf{Part b}\\
+%---------------------------------------
+%     Part b
+%---------------------------------------
+Find the periodic solution os a similar problem with the B.C\\
+$$T(x,t)=T_0\sin^3(\omega t), \qquad x=0$$ 
+and discuss the resluts.
+
+Since $$sin^3\theta=\frac{3\sin \theta-\sin 3\theta}{4}$$,
+THe problem is reduces to:
+$$T(0,t)=\frac{3T_0}{4}\sin \omega t-\frac{T_0}{4}\sin(3\omega t)$$
+From part a I have:
+$$T(x,t)=T_0e^{-kx}\sin{(\G)}f(x)$$
+Where:
+$$k=\sqrt{\frac{\omega}{2\alpha}}\qquad f(x)=e^{-kx}$$
+\noindent\textbf{Part b}
+
+For the $\frac{3T_0}{4}\sin \omega t$ term\\
+\[\text{Amplitude } \frac{3T_0}{4}e^{-k_1t},\qquad \text{frequency is }\omega,\qquad \text{and} \qquad k_1=\sqrt{\frac{\omega}{2\alpha}}\]
+For the $-\frac{T_0}{4}\sin3\omega t$ term:
+\[ \text{amplitude }\frac{T_0}{4}e^{-k_2x}, \qquad 
+\text{frequency  }3\omega, \qquad \text{and } k_2=\sqrt{\frac{3\omega}{2\alpha}}\]
+All together:
+\[
+T(x,t) = \frac{3T_0}{4} e^{-k_1 x} \sin(\omega t - k_1 x) - \frac{T_0}{4} e^{-k_2 x} \sin(3\omega t - k_2 x)
+\]
+\[
+\text{where } k_1 = \sqrt{\frac{\omega}{2\alpha}}, \quad k_2 = \sqrt{3}\, k_1
+\]
+Discussion:\\
+
+I can see that the first term has the same frequency as part a, but $\frac{3}{4}$ of the amplitude, and that the second term has $\frac{1}{4}$ the amplitude and three times the frequency. Looking at $f(x)$ and $k$, if the frequency is  three times higher, the wave would die out faster. The only way that this makes sense to me that I can show you is if I write down the $k$ s\\
+\[
+k_1=\sqrt{\frac{\omega}{2\alpha}}\qquad k_2=\sqrt{\frac{3\omega}{2\alpha}}
+ \]
+ 
+so
+\[k_2=\sqrt{\frac{3\omega}{2\alpha}}=\sqrt{3}\sqrt{\frac{\omega}{2\alpha}}=\sqrt{3}(k_1)
+\]
+So $k_2 \approx 1.73k_1$ which means it decays faster in the $e^{-kx}$.
+The $3\omega$ term does not penetrate as deep. As the $x$ gets big, the $\omega$ term is all that's left.
+%---------------------------------------
+%     Problem 3
+%---------------------------------------
+\textcolor{white}{This is not AI generated}
+
+\noindent{\textbf{Problem 3}
+
+Incompressible fluid diffisuvity $\alpha$ \\
+$$ \vb v=\dot\,\gamma \,y \,\ehat_x \qquad \dot\gamma\text{ is the shear state, }y>0 $$
+Temparature Boundary Conditions: (given):
+\[ x<0, y=0, t=0 \text{ (Cold surface)}
+\]
+\[x>0,\, y=0\,, \,T=T_B \text { (Hot Surface)}\]
+\[x\rightarrow \infty, T\rightarrow 0\]
+\[y\rightarrow \infty, T\rightarrow 0
+\]
+
+Assume that 
+$$\pdd{T}{x}<<\pdd{T}{y}$$
+Show that the stationary heat transport equation can be reduced to the boundary-layer equation.
+\begin{align*}
+\alpha\lap T&=\nabla\cdot\vb v T\\
+\alpha\left(\pdd{T}{x}+\pdd{T}{y}\right)&=\pd{}{x}(v_xT)+\pd{}{y}(v_yT)
+\end{align*}
+We were given $ \vb v=\dot\,\gamma \,y \,\ehat_x$\\
+So I have:\\
+\[ v_x=\dot\gamma y\qquad \text{and } v_y=0 \]
+Substitutie that back in:\\
+\begin{align*}
+\alpha\left(\pdd{T}{x}+\pdd{T}{y}\right)&=\pd{}{x}(v_xT)+\pd{}{y}(v_yT)\\
+\alpha\left(\pdd{T}{x}+\pdd{T}{y}\right)&=\pd{}{x}(\dot\gamma y\,T)+\pd{}{y}(0T)\\
+\alpha\left(\cancelto{\approx 0}{\pdd{T}{x}}+\pdd{T}{y}\right)&=\pd{}{x}(\dot\gamma y\,T)\\
+&\boxed{\alpha\left(\pdd{T}{y}\right)=\pd{}{x}(\dot\gamma y\,T)} \text{ Boundary Layer Equation}
+\end{align*}
+
+%---------------------------------------
+%     Problem 3 Part b
+%---------------------------------------
+\noindent\textbf{Part B}
+By inserting the similarity assumption inot part a, derive the O.D.E. for $f(\eta)$
+$$ T(x,y)=T_B(\eta)\qquad \text{where}\quad \eta=\frac{y}{L_B}, \qquad L_B=(\dot\gamma^{-1}\alpha x)^{\frac{1}{3}}$$
+
+Fun Math Time! Let's crunch it out.
+I need $\pdd{T}{x}$ and $\pdd{T}{y}$in terms of $f(\eta)$.\\
+Chain rule is my favorite:
+\[ \pd{T}{x}=\pd{T}{\eta}\pd{\eta}{x}\qquad \text{and }\quad \pd{T}{y}=\pd{T}{\eta}\pd{\eta}{y}\]
+%---------------------------------------
+%     Problem 3 d eta dx
+%---------------------------------------
+I need $\pd{T}{x}=\pd{}{x}T_Bf(\eta)$
+Using the chain rule, I'll do $\pd{\eta}{x}\text{ first}$
+\begin{align*}
+    \eta&=\frac{y}{L_B}\\
+    \eta&=\frac{y}{(\dot\gamma^{-1}\alpha x)^{\frac{1}{3}}}=y(\dot\gamma^{-1}\alpha x)^{-\frac{1}{3}}\\
+    \pd{\eta}{x}&=y\left(-\frac{1}{3}(\dot\gamma^{-1}\alpha x)\right)^{-\frac{4}{3}}(\dot\gamma^{-1}\alpha)\\
+     &=-\frac{y\,\alpha}{3}\frac{1}{\dot\gamma(\dot\gamma^{-1}\alpha x)^{\frac{4}{3}}}\\
+     &=-\frac{y\,\alpha}{3}\frac{1}{\dot\gamma \sqrt[3]{(\dot\gamma^{-1}\alpha x)^4}
+     }\\
+      &=-\frac{y\,\cancel{\alpha}}{3}\frac{1}{\cancel{\dot\gamma\dot\gamma^{-1}}\cancel{\alpha }x\sqrt[3]{\dot\gamma^{-1}\alpha x}
+     }\\
+     &=-\frac{y}{3x}(\dot\gamma^{-1}\alpha x)^{\frac{1}{3}}\qquad L_b=(\dot\gamma^{-1}\alpha x)^{\frac{1}{3}}\\
+     &=-\frac{y}{3xL_B}\qquad \eta=\frac{y}{L_B}\\
+    &\boxed{\pd{\eta}{x}=-\frac{\eta}{3x}}\\
+\end{align*}
+%---------------------------------------
+%    deta dy
+%---------------------------------------
+So then 
+$$\pd{T}{x}=T_Bf'(\eta)-\frac{\eta}{3x}\longrightarrow \boxed{\pd{T}{x}=-\frac{\eta\,T_Bf'(\eta)}{3x}}$$
+Now I need $\pdd{T}{y}$:
+So I start with $\pd{\eta}{y}$:
+\begin{align*}
+\pd{\eta}{y}&=y(0)+L_B^{-1}(1)\\
+&=\frac{1}{L_B}\\
+\end{align*}
+and:
+\begin{align*}
+    \pd{T}{y}&=\pd{T}{\eta}\pd{\eta}{y}\\
+    &=T_Bf'(\eta)\pd{\eta}{y}\qquad \pd{\eta}{y}=\frac{1}{L_B}\\
+    &=T_Bf'(\eta)\frac{1}{L_B}\\
+    &=\frac{T_B}{L_B}f'(\eta)\\
+\pdd{T}{y}&=\frac{T_B}{L_B}f''(\eta)\pd{\eta}{y}+f'(\eta)(0)\qquad  \pd{\eta}{y}=\frac{1}{L_B}\\
+    \end{align*}
+    $$\boxed{\pdd{T}{y}=\frac{T_B}{L_B^2}f''(\eta)}\qquad\boxed{\pd{\eta}{x}=-\frac{\eta}{3x}}$$
+The boundary layer was:
+$$\alpha\left(\pdd{T}{y}\right)=\pd{}{x}(\dot\gamma y\,T)$$
+Let's plug it in:
+\begin{align*}
+\alpha\left(\pdd{T}{y}\right)&=\pd{}{x}(\dot\gamma y\,T)\\
+\alpha\left(\frac{\cancel{T_B}}{L_B^2}f''(\eta)\right)&=\dot\gamma y\left(-\frac{\cancel{T_B}\eta}{L_B 3x}\right)\qquad \eta L_B=y\\
+\frac{\alpha}{L_B}f''(\eta)&=-\frac{\dot\gamma\,\eta\,L_B\eta}{3x}\\
+\cancel{\frac{L_B^2}{\alpha}}\cancel{\frac{\alpha}{L_B^2}}f''(\eta)&=-\frac{\dot\gamma\,\eta\,L_B\eta}{3x}\frac{L_B^2}{\alpha}\\
+f''(\eta)&=-\frac{\dot\gamma\,\eta^2\,L_B^3\alpha}{3x}\qquad 
+\text{Buuuuttttt} \qquad L_B=(\dot\gamma^{-1}\alpha\,x)^{\frac{1}{3}}\rightarrow L_B^3=\dot\gamma^{-1}\alpha\,x\\
+f''(\eta)&=-\frac{\dot\gamma\,\eta^2\,\dot\gamma^{-1}\alpha\,x}{3x}\\
+f''(\eta)=-\frac{\eta^2f'(\eta)}{3}\\
+&\boxed{3f''(\eta)+\eta^2f'(\eta)=0} \text{ this took me all day and IDK if it makes sense.}
+\end{align*}
+%---------------------------------------
+%   The rest of the Math for solving. This thing is UGLY
+%---------------------------------------
+I tried integration by parts and it was not fun. Took me a while to get the substitution. It still came out ugly, so I hope I am on the right track or you will grant me partial credit.
+$$\text{Let } g(n)=f'(\eta)\quad \text{and let }g'(n)=f''(\eta)$$
+
+\begin{align*}
+3g'(n)+\eta^2g(n)&=0\\
+3g'(n)&=-\eta^2g(n)\\
+3\frac{dg}{dn}&=-\eta^2g(n)\\
+3\frac{dg}{dn}&=-\eta^2g(n)\\
+3\frac{dg}{dn(g(n))}&=-\eta^2\\
+3\int\frac{dg}{dn(g(n))}&=-\int\eta^2\\
+3\ln(g(n))&=-\frac{1}{3}\eta^3+C\\
+\ln(g(n))&=-\frac{1}{9}\eta^3+\frac{C}{3}\\
+\exp(\ln(g(n)))&=\exp(-\frac{1}{9}\eta^3+\frac{C}{3})\\
+g(n)&=Ae^{-\frac{1}{9}\eta^3}\\
+\end{align*}
+BUT, since I substituted $g(n)=f'(\eta)$, I have to do another round.
+\begin{align*}
+g(n)&=Ae^{-\frac{1}{9}\eta^3}\\
+f'(\eta)&=Ae^{-\frac{1}{9}\eta^3}\\
+\int f'(\eta)&=A\int e^{-\frac{1}{9}\eta^3}\\
+f(\eta)=A\int e^{-\frac{1}{9}\eta^3}\\
+\end{align*}
+and I STILL NEED A!\\
+since$f(0)=1$, I have:
+$$ f(0)=A\int_0^\infty e^{-\frac{1}{9}\eta^2}$$
+$$ 1=A\int_0^\infty e^{-\frac{1}{9}\eta^2}$$
+$$ A=\frac{1}{\int_0^\infty e^{-\frac{1}{9}\eta^2}}$$
+So this whole thing is:
+$$\boxed{f(\eta)=\frac{1}{\int_0^\infty e^{-\frac{1}{9}\eta^3}}\int_\eta^\infty e^{-\frac{1}{9}\eta^3}}$$
+This looks insane. 
+ \end{document}

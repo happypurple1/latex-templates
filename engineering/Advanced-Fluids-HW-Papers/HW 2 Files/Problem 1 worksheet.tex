@@ -1,0 +1,338 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{enumitem}
+
+\definecolor{headblue}{HTML}{1B3A5C}
+\definecolor{secblue}{HTML}{2E5984}
+\definecolor{fillgray}{HTML}{E8E8E8}
+
+\titleformat{\section}{\Large\bfseries\color{headblue}}{}{0em}{}
+\titleformat{\subsection}{\large\bfseries\color{secblue}}{}{0em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{gray} Problem 1 --- Walkthrough Worksheet}
+\fancyfoot[C]{\small\color{gray} Page \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\newcommand{\blankline}{\par\vspace{8pt}\noindent\colorbox{fillgray}{\makebox[\linewidth-2\fboxsep][l]{\phantom{Xy}}}\vspace{8pt}}
+\newcommand{\bigblank}{\par\vspace{8pt}\noindent\colorbox{fillgray}{\makebox[\linewidth-2\fboxsep][l]{\rule{0pt}{24pt}}}\vspace{8pt}}
+\newcommand{\hugoblank}{\par\vspace{8pt}\noindent\colorbox{fillgray}{\makebox[\linewidth-2\fboxsep][l]{\rule{0pt}{48pt}}}\vspace{8pt}}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries\color{headblue} Problem 1 --- Walkthrough Worksheet}\\[8pt]
+{\Large\color{secblue} Stagnation Flow vs.\ Wedge Flow}\\[6pt]
+{\normalsize Work through each step. Answers are at the end of each section.}
+\end{center}
+
+\vspace{0.3cm}
+
+% ================================================================
+\section{General Framework}
+% ================================================================
+
+For 2D potential flow (incompressible, irrotational, inviscid) into a corner or around a wedge, the stream function is:
+\begin{equation}
+\phi = A\,r^{\pi/\alpha}\sin\!\left(\frac{\pi}{\alpha}\,\theta\right)
+\tag{$\star$}
+\end{equation}
+where $\alpha$ is the angle of the \textbf{flow region} (the region the fluid occupies), and $A$ is a constant.
+
+\subsection{Step 1: Verify this satisfies Laplace's equation}
+
+In polar coordinates, $\nabla^2 = \dfrac{\partial^2}{\partial r^2} + \dfrac{1}{r}\dfrac{\partial}{\partial r} + \dfrac{1}{r^2}\dfrac{\partial^2}{\partial\theta^2}$.
+
+For $\phi = r^n \sin(n\theta)$ with $n = \pi/\alpha$, compute each term:
+
+\textbf{Your turn:} Show that $\nabla^2(r^n\sin(n\theta)) = 0$.
+
+Hint: $\dfrac{\partial^2}{\partial r^2}(r^n) = n(n-1)r^{n-2}$, \quad $\dfrac{1}{r}\dfrac{\partial}{\partial r}(r^n) = nr^{n-2}$, \quad $\dfrac{\partial^2}{\partial\theta^2}(\sin n\theta) = -n^2\sin(n\theta)$.
+
+\bigblank
+
+You should get: $[n(n-1) + n - n^2]\,r^{n-2}\sin(n\theta) = 0\cdot r^{n-2}\sin(n\theta) = 0$. \checkmark
+
+\subsection{Step 2: Where are the walls?}
+
+$\phi = 0$ on the walls (no flow through them). Since $\sin(n\theta) = 0$ when $n\theta = 0$ or $n\theta = \pi$:
+
+\textbf{Your turn:} What are the two wall angles $\theta$?
+
+\bigblank
+
+You should get: $\theta = 0$ and $\theta = \pi/n = \alpha$. The flow region spans angle $\alpha$.
+
+\subsection{Step 3: Velocity field}
+
+The velocity components in polar coordinates are:
+\begin{equation}
+v_r = \frac{1}{r}\frac{\partial\phi}{\partial\theta}, \qquad v_\theta = -\frac{\partial\phi}{\partial r}
+\end{equation}
+
+\textbf{Your turn:} Compute $v_r$ and $v_\theta$ from ($\star$). Then compute $|\mathbf{V}| = \sqrt{v_r^2 + v_\theta^2}$.
+
+\hugoblank
+
+You should get:
+\begin{align}
+v_r &= \frac{\pi}{\alpha}\,A\,r^{(\pi/\alpha)-1}\cos\!\left(\frac{\pi}{\alpha}\,\theta\right) \tag{V1}\\[4pt]
+v_\theta &= -\frac{\pi}{\alpha}\,A\,r^{(\pi/\alpha)-1}\sin\!\left(\frac{\pi}{\alpha}\,\theta\right) \tag{V2}\\[4pt]
+|\mathbf{V}| &= \frac{\pi}{\alpha}\,A\,r^{(\pi/\alpha)-1} \tag{V3}
+\end{align}
+
+(The $\theta$-dependence cancels in the magnitude because $\cos^2 + \sin^2 = 1$.)
+
+\subsection{Step 4: Pressure from Bernoulli}
+
+For steady, irrotational, inviscid flow:
+\begin{equation}
+p + \tfrac{1}{2}\rho|\mathbf{V}|^2 = p_0
+\end{equation}
+
+\textbf{Your turn:} Substitute (V3) into Bernoulli to get $p - p_0$.
+
+\bigblank
+
+You should get:
+\begin{equation}
+p - p_0 = -\frac{1}{2}\rho\left(\frac{\pi}{\alpha}\right)^{\!2}A^2\,r^{2(\pi/\alpha - 1)}
+\tag{P}
+\end{equation}
+
+\subsection{Step 5: The two regimes}
+
+\textbf{Your turn:} Fill in the blanks using (V3) and (P).
+
+\medskip
+
+\noindent When $\alpha < \pi$: the exponent $(\pi/\alpha - 1)$ is \underline{\hspace{2cm}} (positive/negative), 
+
+so as $r \to 0$, $|\mathbf{V}| \to$ \underline{\hspace{2cm}} and pressure is \underline{\hspace{2cm}} (max/min) at the origin.
+
+\medskip
+
+\noindent When $\alpha > \pi$: the exponent $(\pi/\alpha - 1)$ is \underline{\hspace{2cm}} (positive/negative), 
+
+so as $r \to 0$, $|\mathbf{V}| \to$ \underline{\hspace{2cm}} and pressure is \underline{\hspace{2cm}} (max/min) at the origin.
+
+\medskip
+
+You should get: $\alpha < \pi$: positive, $|\mathbf{V}| \to 0$, pressure is max. \quad $\alpha > \pi$: negative, $|\mathbf{V}| \to \infty$, pressure is min.
+
+\bigskip
+\hrule
+\bigskip
+
+% ================================================================
+\section{Case 1: Stagnation Flow ($\alpha = \pi/2$)}
+% ================================================================
+
+Two walls at $\theta = 0$ and $\theta = \pi/2$ (a $90^\circ$ corner). Fluid flows \emph{into} the corner.
+
+\subsection{Step 6: Compute the exponent}
+
+\textbf{Your turn:} $\pi/\alpha = \pi/(\pi/2) = $ \underline{\hspace{2cm}}
+
+\medskip
+
+You should get: $\pi/\alpha = 2$.
+
+\subsection{Step 7: Write the stream function}
+
+\textbf{Your turn:} Plug $\pi/\alpha = 2$ into ($\star$) and simplify using $\sin(2\theta) = 2\sin\theta\cos\theta$.
+
+\bigblank
+
+You should get: $\phi = Ar^2\sin(2\theta) = 2Ar^2\sin\theta\cos\theta = 2Axy$.
+
+\subsection{Step 8: Velocity field}
+
+\textbf{Your turn:} Either use (V1)--(V3) with $\pi/\alpha = 2$, or differentiate $\phi = 2Axy$ in Cartesian ($u = \partial\phi/\partial y$, $v = -\partial\phi/\partial x$).
+
+\hugoblank
+
+You should get:
+\begin{align}
+&\text{Cartesian:} \quad u = 2Ax, \quad v = -2Ay \tag{S1}\\[4pt]
+&\text{Polar:} \quad v_r = 2Ar\cos(2\theta), \quad v_\theta = -2Ar\sin(2\theta) \tag{S2}\\[4pt]
+&|\mathbf{V}| = 2Ar \tag{S3}
+\end{align}
+
+\subsection{Step 9: Key features}
+
+\textbf{Your turn:} Answer these using (S3) and Bernoulli.
+
+\medskip
+
+\noindent At $r = 0$: $|\mathbf{V}| = $ \underline{\hspace{2cm}}, \quad $p = $ \underline{\hspace{2cm}}
+
+\noindent As $r$ increases: velocity \underline{\hspace{3cm}} (increases/decreases), pressure \underline{\hspace{3cm}}
+
+\noindent $p - p_0 = $ \underline{\hspace{4cm}}
+
+\medskip
+
+You should get: $|\mathbf{V}| = 0$, $p = p_0$ (maximum). Velocity increases linearly, pressure decreases. $p - p_0 = -2\rho A^2 r^2$.
+
+\bigskip
+\hrule
+\bigskip
+
+% ================================================================
+\section{Case 2: Wedge Flow ($\alpha = 2\pi$)}
+% ================================================================
+
+The solid wedge has angle $\pi$ (a flat plate). The fluid flows around the \emph{outside}, wrapping all the way around the edge. The flow region spans $\alpha = 2\pi$.
+
+\subsection{Step 10: Compute the exponent}
+
+\textbf{Your turn:} $\pi/\alpha = \pi/(2\pi) = $ \underline{\hspace{2cm}}
+
+\medskip
+
+You should get: $\pi/\alpha = 1/2$.
+
+\subsection{Step 11: Why is $\alpha = 2\pi$?}
+
+\textbf{Your turn:} The plate occupies $\theta = \pi$ (the negative $x$-axis). The fluid fills everything else, going all the way from $\theta = 0$ (above the plate) around through $\theta = \pi$ (past the edge) to $\theta = 2\pi$ (below the plate). So the flow region is:
+
+$\alpha = $ \underline{\hspace{2cm}}
+
+Check: $\sin\!\left(\frac{\pi}{2\pi}\cdot 0\right) = \sin(0) = 0$ \checkmark \quad and \quad $\sin\!\left(\frac{\pi}{2\pi}\cdot 2\pi\right) = \sin(\pi) = 0$ \checkmark
+
+Both ``walls'' (really the top and bottom faces of the plate) give $\phi = 0$. \checkmark
+
+\subsection{Step 12: Write the stream function}
+
+\textbf{Your turn:} Plug $\pi/\alpha = 1/2$ into ($\star$).
+
+\bigblank
+
+You should get: $\phi = A\sqrt{r}\,\sin(\theta/2)$.
+
+\subsection{Step 13: Velocity field}
+
+\textbf{Your turn:} Use (V1)--(V3) with $\pi/\alpha = 1/2$.
+
+\hugoblank
+
+You should get:
+\begin{align}
+v_r &= \frac{A}{2\sqrt{r}}\cos(\theta/2) \tag{W1}\\[4pt]
+v_\theta &= -\frac{A}{2\sqrt{r}}\sin(\theta/2) \tag{W2}\\[4pt]
+|\mathbf{V}| &= \frac{A}{2\sqrt{r}} \tag{W3}
+\end{align}
+
+\subsection{Step 14: Key features}
+
+\textbf{Your turn:} Answer these using (W3) and Bernoulli.
+
+\medskip
+
+\noindent At $r \to 0$: $|\mathbf{V}| \to $ \underline{\hspace{2cm}}, \quad $p \to $ \underline{\hspace{2cm}}
+
+\noindent As $r$ increases: velocity \underline{\hspace{3cm}} (increases/decreases), pressure \underline{\hspace{3cm}}
+
+\noindent $p - p_0 = $ \underline{\hspace{4cm}}
+
+\medskip
+
+You should get: $|\mathbf{V}| \to \infty$ (singular), $p \to -\infty$ (suction singularity). Velocity decreases, pressure increases (recovers toward $p_0$). $p - p_0 = -\rho A^2/(8r)$.
+
+\bigskip
+\hrule
+\bigskip
+
+% ================================================================
+\section{Comparison: The Punchline}
+% ================================================================
+
+\textbf{Your turn:} Fill in the table.
+
+\bigskip
+
+\begin{center}
+\renewcommand{\arraystretch}{1.8}
+\begin{tabular}{|l|c|c|}
+\hline
+& \textbf{Stagnation ($\alpha = \pi/2$)} & \textbf{Wedge ($\alpha = 2\pi$)} \\
+\hline
+$\pi/\alpha$ & \underline{\hspace{3cm}} & \underline{\hspace{3cm}} \\
+\hline
+$|\mathbf{V}|$ & \underline{\hspace{3cm}} & \underline{\hspace{3cm}} \\
+\hline
+$p - p_0$ & \underline{\hspace{3cm}} & \underline{\hspace{3cm}} \\
+\hline
+At origin & \underline{\hspace{3cm}} & \underline{\hspace{3cm}} \\
+\hline
+Far from origin & \underline{\hspace{3cm}} & \underline{\hspace{3cm}} \\
+\hline
+Physical meaning & \underline{\hspace{3cm}} & \underline{\hspace{3cm}} \\
+\hline
+\end{tabular}
+\end{center}
+
+\bigskip
+
+\textbf{One-sentence summary} (fill in the blank):
+
+Stagnation flow \underline{\hspace{4cm}} toward the origin (max pressure, zero velocity);
+
+wedge flow \underline{\hspace{4cm}} toward the tip (min pressure, infinite velocity).
+
+\bigskip
+
+\textbf{Answers:}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|l|c|c|}
+\hline
+& \textbf{Stagnation} & \textbf{Wedge} \\
+\hline
+$\pi/\alpha$ & $2$ & $1/2$ \\
+\hline
+$|\mathbf{V}|$ & $2Ar$ (linear growth) & $A/(2\sqrt{r})$ (singular decay) \\
+\hline
+$p - p_0$ & $-2\rho A^2 r^2$ & $-\rho A^2/(8r)$ \\
+\hline
+At origin & $|\mathbf{V}| = 0$, $p = p_0$ (max) & $|\mathbf{V}| \to \infty$, $p \to -\infty$ \\
+\hline
+Far from origin & Accelerating & Decaying \\
+\hline
+Physical meaning & Flow into a corner & Flow around a sharp edge \\
+\hline
+\end{tabular}
+\end{center}
+
+\medskip
+
+\textbf{Summary:} Stagnation flow \textbf{decelerates} toward the origin; wedge flow \textbf{accelerates} toward the tip.
+
+\bigskip
+\hrule
+\bigskip
+
+% ================================================================
+\section{Bonus: Why the Singularity Isn't Real}
+% ================================================================
+
+The infinite velocity at the wedge tip is a prediction of \emph{potential flow} (inviscid, irrotational). In a real fluid:
+
+\begin{enumerate}
+\item Viscosity creates a \textbf{boundary layer} near the edge that prevents infinite velocity.
+\item If the pressure drops below vapor pressure, the fluid \textbf{cavitates}.
+\item The flow may \textbf{separate} at the edge and form vortices.
+\end{enumerate}
+
+This is why potential flow is powerful but has limits --- it breaks down wherever viscous effects matter, which is always near sharp edges and solid surfaces.
+
+\end{document}

@@ -1,0 +1,319 @@
+\documentclass[12pt]{article}
+\usepackage[margin=0.4in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage{array}
+\usepackage{multicol}
+\usepackage{tcolorbox}
+\usepackage{enumitem}
+\pgfplotsset{compat=1.18}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\pagestyle{empty}
+
+\begin{document}
+
+\begin{minipage}[t]{0.55\textwidth}
+\textbf{\large Inversas Cúbicas e Raiz Cúbica — Prática\\Álgebra 2}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.43\textwidth}
+\raggedleft
+Nome: \underline{\hspace{1.3in}} Período: \underline{\hspace{0.4in}}
+\end{minipage}
+
+\vspace{0.03in}
+\hrule
+\vspace{0.1in}
+
+\textbf{Parte 1: Encontre a inversa algebricamente.} Use o método de 4 passos. Mostre seu trabalho.
+
+\vspace{0.1in}
+
+% --- ROW 1: Basic Shifts ---
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{1.} $f(x) = x^3 - 5$
+
+\vspace{0.7in}
+
+$f^{-1}(x) = $ \underline{\hspace{1.5in}}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{2.} $f(x) = \sqrt[3]{x} + 4$
+
+\vspace{0.7in}
+
+$f^{-1}(x) = $ \underline{\hspace{1.5in}}
+\end{minipage}
+
+\vspace{0.12in}
+
+% --- ROW 2: Coefficients & Combined Shifts ---
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{3.} $f(x) = 2x^3 - 6$
+
+\vspace{0.9in}
+
+$f^{-1}(x) = $ \underline{\hspace{1.5in}}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{4.} $f(x) = \frac{1}{2}\sqrt[3]{x} + 3$
+
+\vspace{0.9in}
+
+$f^{-1}(x) = $ \underline{\hspace{1.5in}}
+\end{minipage}
+
+\vspace{0.12in}
+
+% --- ROW 3: Shift Inside & Out ---
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{5.} $f(x) = (x - 2)^3 + 1$
+
+\vspace{0.9in}
+
+$f^{-1}(x) = $ \underline{\hspace{1.5in}}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{6.} $f(x) = -2\sqrt[3]{x + 4}$
+
+\vspace{0.9in}
+
+$f^{-1}(x) = $ \underline{\hspace{1.5in}}
+\end{minipage}
+
+\vspace{0.12in}
+
+% --- ROW 4: Advanced (Exam Style) ---
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{7.} $f(x) = 2(x + 1)^3 - 4$
+
+\vspace{1.1in}
+
+$f^{-1}(x) = $ \underline{\hspace{1.5in}}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{8.} $f(x) = (3x + 1)^3 - 4$
+
+\vspace{1.1in}
+
+$f^{-1}(x) = $ \underline{\hspace{1.5in}}
+\end{minipage}
+
+\vspace{0.15in}
+\hrule
+\vspace{0.1in}
+
+% --- PART 2: GRAPHING ---
+\textbf{Parte 2: Trace a função e sua inversa.} Complete a tabela, encontre a inversa, troque os pontos e trace ambas.
+
+\vspace{0.08in}
+
+\textbf{9.} $f(x) = (x - 2)^3 + 1$ \hfill \textit{\small(Deslocada p/ Dir 2, Cima 1)}
+
+\vspace{0.03in}
+\begin{minipage}[t]{0.52\textwidth}
+\textbf{Encontre a inversa:}
+
+\vspace{0.45in}
+
+$f^{-1}(x) = $ \underline{\hspace{1.3in}}
+
+\vspace{0.06in}
+\textbf{Pontos chave:} \footnotesize Comece com a básica, dir 2, cima 1
+
+\small
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Básica} & \textbf{$f(x)$} \\
+\hline
+$(-2, -8)$ & \hspace*{2cm}\\
+\hline
+$(-1, -1)$ & \\
+\hline
+$(0, 0)$ & \\
+\hline
+$(1, 1)$ & \\
+\hline
+$(2, 8)$ & \\
+\hline
+\end{tabular}
+\hfill
+\begin{tabular}{|c|c|}
+\hline
+\textbf{$f(x)$} & \textbf{$f^{-1}(x)$} \\
+\hline
+\hspace*{2cm}& \hspace*{2cm}\\
+\hline
+\hspace*{2cm}& \\
+\hline
+\hspace*{2cm}& \\
+\hline
+& \\
+\hline
+& \\
+\hline
+\end{tabular}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.45\textwidth}
+\textbf{Trace ambas:}
+
+\begin{tikzpicture}[scale=0.32]
+\draw[gray!40, thin] (-10,-10) grid (10,10);
+\draw[thick, ->] (-10.3,0) -- (10.5,0) node[right] {\tiny$x$};
+\draw[thick, ->] (0,-10.3) -- (0,10.5) node[above] {\tiny$y$};
+\draw[dashed, gray] (-10,-10) -- (10,10);
+\foreach \x in {-8,-4,4,8} \draw (\x,0.2) -- (\x,-0.2) node[below, font=\tiny] {\x};
+\foreach \y in {-8,-4,4,8} \draw (0.2,\y) -- (-0.2,\y) node[left, font=\tiny] {\y};
+\node[font=\tiny, gray] at (8,9) {$y=x$};
+\end{tikzpicture}
+\end{minipage}
+
+\newpage
+
+\begin{minipage}[t]{0.55\textwidth}
+\textbf{\large Inversas Cúbicas e Raiz Cúbica — Prática (pág 2)}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.43\textwidth}
+\raggedleft
+Nome: \underline{\hspace{1.3in}}
+\end{minipage}
+
+\vspace{0.03in}
+\hrule
+\vspace{0.1in}
+
+\textbf{10.} $f(x) = -\sqrt[3]{x + 1}$ \hfill \textit{\small(Refletir, Deslocar p/ Esq 1)}
+
+\vspace{0.03in}
+\begin{minipage}[t]{0.52\textwidth}
+\textbf{Encontre a inversa:}
+
+\vspace{0.45in}
+
+$f^{-1}(x) = $ \underline{\hspace{1.3in}}
+
+\vspace{0.06in}
+\textbf{Pontos chave:} \footnotesize Comece c/ básica, esq 1, refletir
+
+\small
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Básica} & \textbf{$f(x)$} \\
+\hline
+$(-8, -2)$ & \hspace*{2cm}\\
+\hline
+$(-1, -1)$ & \\
+\hline
+$(0, 0)$ & \\
+\hline
+$(1, 1)$ & \\
+\hline
+$(8, 2)$ & \\
+\hline
+\end{tabular}
+\hfill
+\begin{tabular}{|c|c|}
+\hline
+\textbf{$f(x)$} & \textbf{$f^{-1}(x)$} \\
+\hline
+\hspace*{2cm}& \hspace*{2cm}\\
+\hline
+& \\
+\hline
+& \\
+\hline
+& \\
+\hline
+& \\
+\hline
+\end{tabular}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.45\textwidth}
+\textbf{Trace ambas:}
+
+\begin{tikzpicture}[scale=0.32]
+\draw[gray!40, thin] (-10,-10) grid (10,10);
+\draw[thick, ->] (-10.3,0) -- (10.5,0) node[right] {\tiny$x$};
+\draw[thick, ->] (0,-10.3) -- (0,10.5) node[above] {\tiny$y$};
+\draw[dashed, gray] (-10,-10) -- (10,10);
+\foreach \x in {-8,-4,4,8} \draw (\x,0.2) -- (\x,-0.2) node[below, font=\tiny] {\x};
+\foreach \y in {-8,-4,4,8} \draw (0.2,\y) -- (-0.2,\y) node[left, font=\tiny] {\y};
+\node[font=\tiny, gray] at (8,9) {$y=x$};
+\end{tikzpicture}
+\end{minipage}
+
+\vspace{0.12in}
+\hrule
+\vspace{0.1in}
+
+\textbf{Parte 3: Verdadeiro ou Falso.} Escreva V ou F. Se falso, corrija a afirmação.
+
+\vspace{0.1in}
+
+\textbf{11.} \underline{\hspace{0.3in}} A inversa de $f(x) = x^3$ é $f^{-1}(x) = \sqrt[3]{x}$.
+
+\vspace{0.3in}
+
+\textbf{12.} \underline{\hspace{0.3in}} Se o ponto $(3, 27)$ está em $f(x) = x^3$, então o ponto $(3, 27)$ está em $f^{-1}(x)$.
+
+\vspace{0.3in}
+
+\textbf{13.} \underline{\hspace{0.3in}} Os gráficos de uma função e sua inversa são reflexos sobre a linha $y = x$.
+
+\vspace{0.3in}
+
+\textbf{14.} \underline{\hspace{0.3in}} Para encontrar uma inversa, você troca $x$ e $y$, depois resolve para $x$.
+
+\vspace{0.15in}
+\hrule
+\vspace{0.1in}
+
+\textbf{Parte 4: Resposta Curta.}
+
+\vspace{0.1in}
+
+\textbf{15.} Sobre qual linha $f(x)$ e $f^{-1}(x)$ são refletidas?
+
+\vspace{0.15in}
+Resposta: \underline{\hspace{2in}}
+
+\vspace{0.2in}
+
+\textbf{16.} Uma função cúbica foi deslocada 6 unidades para cima da função básica. Escreva a equação desta função e sua inversa.
+
+\vspace{0.15in}
+$f(x) = $ \underline{\hspace{1.5in}} \hfill $f^{-1}(x) = $ \underline{\hspace{1.5in}}
+
+\vspace{0.2in}
+
+\textbf{17.} Uma função de raiz cúbica foi deslocada 4 unidades para a esquerda da função básica. Escreva a equação desta função e sua inversa.
+
+\vspace{0.15in}
+$f(x) = $ \underline{\hspace{1.5in}} \hfill $f^{-1}(x) = $ \underline{\hspace{1.5in}}
+
+\vspace{0.15in}
+\hrule
+\vspace{0.08in}
+
+\begin{tcolorbox}[colback=white,colframe=black,boxsep=2pt,left=3pt,right=3pt,top=2pt,bottom=2pt]
+\small
+\textbf{Lembre-se:} 
+$\bullet$ Inversa de $x^3$ é $\sqrt[3]{x}$ \quad 
+$\bullet$ Inversa de $\sqrt[3]{x}$ é $x^3$ \quad 
+$\bullet$ Pontos trocam: $(a, b) \to (b, a)$ \quad 
+$\bullet$ Refletir sobre $y = x$
+\end{tcolorbox}
+
+\end{document}

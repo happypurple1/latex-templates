@@ -1,0 +1,28 @@
+\begin{figure}[hbt!]
+\centering
+\begin{tikzpicture}[scale=1.2,>=Stealth]
+
+  % axes
+  \draw[->] (-0.5,0) -- (4,0) node[right] {$x_1$};
+  \draw[->] (0,-0.5) -- (0,3) node[above] {$x_2$};
+
+  % parameter: slope c = - (alpha1 - alpha2)/(alpha1 + alpha2)
+  \pgfmathsetmacro{\c}{-0.5} % <-- example slope (you can replace -0.5 with a numeric value if desired)
+
+  % family of level curves (T = const)
+  \foreach \i in {-1,0,1,2} {
+    \draw[gray,thick,domain=-0.5:4] 
+      plot(\x,{\c*\x + 1.2 + 0.6*\i});
+  }
+  \node[gray] at (3.2,{(\c*3.2+2.4)}) {$T=\text{const}$};
+
+  % gradient vector (perpendicular to level curves)
+  \draw[->,blue,thick] (2,1.5) -- (2.8,2.3) node[right] {$\nabla T$};
+
+  % heat flux vector (x1 direction)
+  \draw[->,red,thick] (2,1.5) -- (3.2,1.5) node[below] {$\vb j_q$};
+
+\end{tikzpicture}
+\caption{Level curves of $T$ in the $x_1$–$x_2$ plane, with $\nabla T$ normal to them and $\vb j_q$ pointing along $x_1$.}
+\end{figure}
+

@@ -1,0 +1,214 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.5in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{array}
+\usepackage{fancyhdr}
+
+% Defined Colors
+% Changed cubicgreen to cubicred for better visibility/contrast
+\definecolor{keyconcept}{RGB}{240,248,235}
+\definecolor{tip}{RGB}{255,242,230}
+\definecolor{cuberootblue}{RGB}{230,240,250}
+\definecolor{cubicred}{RGB}{250,235,235} % Light Red background
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+
+\setlength{\parindent}{0pt}
+
+\newcommand{\cuberoot}[1]{\sqrt[3]{#1}}
+
+\begin{document}
+
+\begin{flushleft}
+\textbf{Unit 6.5: Cubic \& Cube Root Functions} \hfill Name: \underline{\hspace{2in}}
+\end{flushleft}
+
+\begin{center}
+\textbf{\Large Translations (Shifts)}
+\end{center}
+
+\vspace{-0.1in}
+
+%=======================================================
+% BIG IDEA
+%=======================================================
+\begin{tcolorbox}[colback=keyconcept,colframe=black!70,title=The Big Idea,boxsep=3pt,left=4pt,right=4pt]
+Translations \textbf{slide} the graph without changing its shape. The ``S'' curve stays the same --- it just moves to a new location.
+
+\vspace{0.1in}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Cubic Form} & \textbf{Cube Root Form} & \textbf{What moves?} \\
+\hline
+$f(x) = (x-h)^3 + k$ & $f(x) = \cuberoot{x-h} + k$ & Center point goes to $(h, k)$ \\
+\hline
+\end{tabular}
+\end{tcolorbox}
+
+\vspace{0.1in}
+
+%=======================================================
+% HOW TO FIND H AND K + CHEAT NOTE
+%=======================================================
+\begin{tcolorbox}[colback=tip,colframe=orange!80!black,title=How to Find h and k,boxsep=3pt,left=4pt,right=4pt]
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{|c|p{2.5in}|p{2.5in}|}
+\hline
+& \textbf{What it does} & \textbf{Watch out!} \\
+\hline
+$h$ & Shifts \textbf{left/right} & $(x - 3)$ means $h = 3$ (right) \\
+& $h > 0$: right \quad $h < 0$: left & $(x + 2)$ means $h = -2$ (left) \\
+\hline
+$k$ & Shifts \textbf{up/down} & This one is straightforward! \\
+& $k > 0$: up \quad $k < 0$: down & $+5$ means up 5, $-3$ means down 3 \\
+\hline
+\end{tabular}
+
+\vspace{0.15in}
+\hrule
+\vspace{0.1in}
+
+% CHEAT NOTE ADDED HERE
+\textbf{Transformation Cheat Note:} To move your points, use this rule:
+\[ (x, y) \longrightarrow (x + h, \ ay + k) \]
+\textit{\small (Note: For today's lesson, $a = 1$)}
+\end{tcolorbox}
+
+\vspace{0.15in}
+
+%=======================================================
+% EXAMPLE 1 - CUBIC (CHANGED TO RED)
+%=======================================================
+\begin{tcolorbox}[colback=cubicred,colframe=red!60!black,title={Example 1: $f(x) = (x-2)^3 + 1$ (Cubic)},boxsep=3pt,left=4pt,right=4pt]
+
+\begin{minipage}{0.48\textwidth}
+\textbf{Step 1: Find h and k}
+
+$h = $ \underline{\hspace{0.5in}} \quad $k = $ \underline{\hspace{0.5in}}
+
+\vspace{0.1in}
+\textbf{Step 2: Find the center point}
+
+Center: $(\quad , \quad)$
+
+\vspace{0.1in}
+\textbf{Step 3: Shift the anchor points}\\
+\textit{Apply $(x+h, y+k)$}
+
+\vspace{0.05in}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Parent} & \textbf{Shifted} \\
+\hline
+$(-2, -8)$ & $(\quad , \quad)$ \\
+\hline
+$(-1, -1)$ & $(\quad , \quad)$ \\
+\hline
+$(0, 0)$ & $(\quad , \quad)$ \\
+\hline
+$(1, 1)$ & $(\quad , \quad)$ \\
+\hline
+$(2, 8)$ & $(\quad , \quad)$ \\
+\hline
+\end{tabular}
+\end{minipage}
+\hfill
+\begin{minipage}{0.48\textwidth}
+\begin{center}
+\begin{tikzpicture}[scale=0.32]
+\draw[gray!50, thin] (-3,-10) grid (7,10);
+\draw[thick, ->] (-3,0) -- (7.5,0) node[right] {\tiny$x$};
+\draw[thick, ->] (0,-10) -- (0,10.5) node[above] {\tiny$y$};
+\foreach \x in {-2,2,4,6}
+    \draw (\x,0.1) -- (\x,-0.1) node[below, font=\tiny] {\x};
+\foreach \y in {-8,-4,4,8}
+    \draw (0.1,\y) -- (-0.1,\y) node[left, font=\tiny] {\y};
+\end{tikzpicture}
+\end{center}
+\end{minipage}
+
+\end{tcolorbox}
+
+\vspace{0.15in}
+
+%=======================================================
+% EXAMPLE 2 - CUBE ROOT (BLUE)
+%=======================================================
+\begin{tcolorbox}[colback=cuberootblue,colframe=blue!50!black,title={Example 2: $f(x) = \cuberoot{x+3} - 2$ (Cube Root)},boxsep=3pt,left=4pt,right=4pt]
+
+\begin{minipage}{0.48\textwidth}
+\textbf{Step 1: Find h and k}
+
+$h = $ \underline{\hspace{0.5in}} \quad $k = $ \underline{\hspace{0.5in}}
+
+\vspace{0.1in}
+\textbf{Step 2: Find the center point}
+
+Center: $(\quad , \quad)$
+
+\vspace{0.1in}
+\textbf{Step 3: Shift the anchor points}\\
+\textit{Apply $(x+h, y+k)$}
+
+\vspace{0.05in}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Parent} & \textbf{Shifted} \\
+\hline
+$(-8, -2)$ & $(\quad , \quad)$ \\
+\hline
+$(-1, -1)$ & $(\quad , \quad)$ \\
+\hline
+$(0, 0)$ & $(\quad , \quad)$ \\
+\hline
+$(1, 1)$ & $(\quad , \quad)$ \\
+\hline
+$(8, 2)$ & $(\quad , \quad)$ \\
+\hline
+\end{tabular}
+\end{minipage}
+\hfill
+\begin{minipage}{0.48\textwidth}
+\begin{center}
+\begin{tikzpicture}[scale=0.32]
+\draw[gray!50, thin] (-12,-5) grid (6,4);
+\draw[thick, ->] (-12,0) -- (6.5,0) node[right] {\tiny$x$};
+\draw[thick, ->] (0,-5) -- (0,4.5) node[above] {\tiny$y$};
+\foreach \x in {-10,-8,-6,-4,-2,2,4,6}
+    \draw (\x,0.1) -- (\x,-0.1) node[below, font=\tiny] {\x};
+\foreach \y in {-4,-2,2,4}
+    \draw (0.1,\y) -- (-0.1,\y) node[left, font=\tiny] {\y};
+\end{tikzpicture}
+\end{center}
+\end{minipage}
+
+\end{tcolorbox}
+
+\vspace{0.15in}
+
+%=======================================================
+% ANCHOR POINTS
+%=======================================================
+\begin{tcolorbox}[colback=tip,colframe=red!50!black,title=Anchor Points to Memorize,boxsep=3pt,left=4pt,right=4pt]
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Cubic:} $f(x) = x^3$ & \textbf{Cube Root:} $f(x) = \cuberoot{x}$ \\
+\hline
+$(-2, -8), (-1, -1), (0, 0), (1, 1), (2, 8)$ & $(-8, -2), (-1, -1), (0, 0), (1, 1), (8, 2)$ \\
+\hline
+\end{tabular}
+\end{center}
+\textbf{To shift:} Add $h$ to every $x$-coordinate. Add $k$ to every $y$-coordinate.
+\end{tcolorbox}
+
+\end{document}

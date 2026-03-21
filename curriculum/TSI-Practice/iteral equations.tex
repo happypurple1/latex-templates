@@ -1,0 +1,127 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.6in, top=0.5in, bottom=0.5in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{tcolorbox}
+\usepackage{multicol}
+\usepackage{xcolor}
+
+\definecolor{navy}{HTML}{1A3A5C}
+\definecolor{ltgray}{HTML}{F0F0F0}
+\definecolor{medgray}{HTML}{CCCCCC}
+
+\setlength{\parindent}{0pt}
+\pagestyle{empty}
+
+\begin{document}
+
+\begin{tcolorbox}[colback=navy, colframe=navy, coltext=white,
+  fontupper=\large\bfseries, halign=center, sharp corners,
+  boxrule=0pt, top=5pt, bottom=5pt]
+  SAT Literal Equations --- All Sources\\[2pt]
+  {\normalsize\fontseries{m}\selectfont Solve for the indicated variable. Circle your answer.}
+\end{tcolorbox}
+
+\vspace{4pt}
+\noindent\textbf{Name:} \rule{2.6in}{0.5pt}\hfill
+\textbf{Date:} \rule{1in}{0.5pt}\hfill \textbf{Period:} \rule{0.5in}{0.5pt}
+
+\vspace{6pt}
+
+\begin{multicols}{2}
+
+% --- 1: Test 8, Module 1, #17 ---
+\noindent\textbf{1.}\quad $p = \dfrac{k}{4j + 9}$
+
+\smallskip
+\noindent The given equation relates the distinct positive numbers $p$, $k$, and $j$. Which equation correctly expresses $4j + 9$ in terms of $p$ and $k$\,?
+
+\begin{enumerate}[label=\Alph*), leftmargin=18pt, itemsep=1pt, topsep=2pt]
+  \item $4j + 9 = \dfrac{k}{p}$
+  \item $4j + 9 = kp$
+  \item $4j + 9 = k - p$
+  \item $4j + 9 = \dfrac{p}{k}$
+\end{enumerate}
+
+\vspace{10pt}
+
+% --- 2: Test 6, Module 1, #17 ---
+\noindent\textbf{2.}\quad $P = N(19 - C)$
+
+\smallskip
+\noindent The given equation relates the positive numbers $P$, $N$, and $C$. Which equation correctly expresses $C$ in terms of $P$ and $N$\,?
+
+\begin{enumerate}[label=\Alph*), leftmargin=18pt, itemsep=1pt, topsep=2pt]
+  \item $C = \dfrac{19 + P}{N}$
+  \item $C = \dfrac{19 - P}{N}$
+  \item $C = 19 + \dfrac{P}{N}$
+  \item $C = 19 - \dfrac{P}{N}$
+\end{enumerate}
+
+\vspace{10pt}
+
+% --- 3: Test 9, Module 1, #10 ---
+\noindent\textbf{3.}\quad $y - px = 57$
+
+\smallskip
+\noindent The given equation relates the positive numbers $p$, $x$, and $y$. Which equation correctly expresses $y$ in terms of $p$ and $x$\,?
+
+\begin{enumerate}[label=\Alph*), leftmargin=18pt, itemsep=1pt, topsep=2pt]
+  \item $y = 57 + xp$
+  \item $y = px + 57$
+  \item $y = 57px$
+  \item $y = \dfrac{57}{px}$
+\end{enumerate}
+
+\vspace{10pt}
+
+% --- 4: Test 10, Module 2, #5 ---
+\noindent\textbf{4.}\quad $7m = 2(n + p)$
+
+\smallskip
+\noindent The given equation relates the positive numbers $m$, $n$, and $p$. Which equation correctly gives $m$ in terms of $n$ and $p$\,?
+
+\begin{enumerate}[label=\Alph*), leftmargin=18pt, itemsep=1pt, topsep=2pt]
+  \item $m = \dfrac{2(n + p)}{7}$
+  \item $m = 2(n + p)$
+  \item $m = 2(n + p) - 7$
+  \item $m = 2 - n - p - 7$
+\end{enumerate}
+
+\vspace{10pt}
+
+% --- 5: Test 7, Module 1, #19 ---
+\noindent\textbf{5.}\quad $\dfrac{n}{12} - \dfrac{2}{t} = -\dfrac{2}{w}$
+
+\smallskip
+\noindent The given equation relates the variables $n$, $t$, and $w$, where $n > 0$, $t > 0$, and $w > t$. Which expression is equivalent to $n$\,?
+
+\begin{enumerate}[label=\Alph*), leftmargin=18pt, itemsep=1pt, topsep=2pt]
+  \item $12tw$
+  \item $6(t - w)$
+  \item $\dfrac{w - t}{6tw}$
+  \item $\dfrac{6tw}{w - t}$
+\end{enumerate}
+
+\vspace{10pt}
+
+% --- 6: Test 8, Module 2, #14 ---
+\noindent\textbf{6.}\quad If $\dfrac{x}{y} = 4$ and $\dfrac{24x}{ny} = 4$, what is the value of $n$\,?
+
+\vspace{0.6in}
+
+\end{multicols}
+
+\vspace{4pt}
+\begin{tcolorbox}[colback=ltgray, colframe=medgray, sharp corners, boxrule=0.5pt,
+  left=5pt, right=5pt, top=3pt, bottom=3pt, fontupper=\footnotesize]
+\textbf{Answer Key:}\quad
+\textbf{1.} A\quad ($p(4j+9) = k \to 4j+9 = k/p$)\qquad
+\textbf{2.} D\quad ($P/N = 19 - C \to C = 19 - P/N$)\qquad
+\textbf{3.} B\quad ($y = px + 57$)\qquad
+\textbf{4.} A\quad ($m = 2(n+p)/7$)\qquad
+\textbf{5.} D\quad (common denom $\to n = 6tw/(w-t)$)\qquad
+\textbf{6.} 24\quad (since $x/y = 4$, sub: $24(4y)/(ny) = 4 \to 96/n = 4 \to n = 24$)
+\end{tcolorbox}
+
+\end{document}

@@ -1,0 +1,116 @@
+
+\documentclass[12pt]{article}
+\usepackage[top=1.5cm,bottom=2cm,left=2cm,right=2cm]{geometry}
+\usepackage{titling}
+
+\setlength{\droptitle}{-3em}   % move title closer to top
+
+
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{} % clear defaults
+\fancyhead[L]{ME 5327}
+\fancyhead[C]{}
+\fancyhead[R]{Cynthia Goforth} % right side
+%\fancyfoot[C]{\thepage} % page number centered at bottom
+
+\usepackage{cancel}
+
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{bm}
+\usepackage{physics}    % provides \vb{}, \grad, \div, etc.
+\usepackage{enumitem}
+\usepackage{siunitx}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{hyperref}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,angles,quotes}
+\usepackage{graphicx}
+\usepackage{comment}
+\usepackage{float}
+\usepackage{tikz}
+\usetikzlibrary{calc,arrows.meta}
+\usepackage[dvipsnames]{xcolor} % for GreenYellow
+
+
+\usepackage{pgfplots} % Often needed with TikZ figures
+
+\pgfplotsset{compat=1.18} % Recommended for pgfplots compatibility
+% ------------------
+% Lists
+% ------------------
+\setlist[itemize]{leftmargin=1.5em}
+\setlist[enumerate]{leftmargin=1.5em}
+
+% ------------------
+% Handy symbols/macros
+% ------------------
+\newcommand{\ind}{\hspace{1em}}
+\newcommand{\cmark}{$\square$}
+\newcommand{\ccheck}{$\blacksquare$}
+\newcommand{\R}{\mathbb{R}}
+
+% Bold vectors and unit vectors
+% (physics.sty already defines \vb{}, so we just use it)
+\newcommand{\uhat}[1]{\hat{\mathbf{#1}}}
+\newcommand{\ehat}{\hat{\mathbf{e}}}
+\newcommand{\jhat}{\hat{\mathbf{j}}}
+\newcommand{\khat}{\hat{\mathbf{k}}}
+\newcommand{\rhat}{\hat{\mathbf r}}
+
+% Cartesian shortcuts
+\newcommand{\xx}{x}\newcommand{\yy}{y}\newcommand{\zz}{z}
+\newcommand{\xone}{x_1}\newcommand{\xtwo}{x_2}\newcommand{\xthree}{x_3}
+
+% Radial stuff
+\newcommand{\rr}{r}                       % scalar r
+\newcommand{\rvec}{\vb{r}}                % vector r
+
+% Differential operators
+\newcommand{\gradop}{\nabla}              % avoid name clash with physics \grad
+\newcommand{\divg}{\nabla\!\cdot\,}
+\renewcommand{\curl}{\nabla\times}
+\newcommand{\lap}{\nabla^2}
+\renewcommand{\dd}{\mathrm{d}}
+\renewcommand{\dv}[2]{\frac{\dd #1}{\dd #2}}
+
+\newcommand{\dvv}[2]{\frac{\dd^2 #1}{\dd #2^2}}
+\newcommand{\pd}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\pdd}[2]{\frac{\partial^2 #1}{\partial #2^2}}
+\newcommand{\pdmix}[3]{\frac{\partial^2 #1}{\partial #2\,\partial #3}}
+\newcommand{\prx}[1]{\pd{#1}{x}}
+\newcommand{\pry}[1]{\pd{#1}{y}}
+\newcommand{\prz}[1]{\pd{#1}{z}}
+\newcommand{\prxi}[1]{\pd{#1}{x_i}}
+\newcommand{\kt}{\overline{\overline{\boldsymbol{\kappa}}}}
+
+% Evaluation and braces
+\newcommand{\evalat}[2]{\left.#1\right|_{#2}}
+\newcommand{\ub}[2]{\underbrace{#1}_{\text{#2}}}
+\newcommand{\ob}[2]{\overbrace{#1}^{\text{#2}}}
+\newenvironment{solution}{%
+  \noindent\textbf{Solution:}\ }{\hfill$\blacksquare$\par\medskip}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{geometry}
+\geometry{margin=1in}
+
+%\title{ME 5327 - Problem 6 Solution}
+%\author{}
+%\date{}
+
+\begin{document}
+
+
+\title{ME 5327 - Problem 6: Detailed Calculations}
+\author{Cynthia Goforth}
+\date{}
+
+\maketitle
+
+\section*
+\end{document}

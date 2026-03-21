@@ -1,0 +1,218 @@
+\documentclass[12pt]{article}
+\usepackage[margin=0.6in, top=0.8in, bottom=0.6in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{multicol}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usepackage{fancyhdr}
+\usepackage{mdframed}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\textbf{Unit 8.1 Review --- Advanced Algebra 2}}
+\rhead{Name: \underline{\hspace{2.5in}}}
+\lfoot{Rational Equations \& Inverse Variation}
+\rfoot{Page \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+\begin{document}
+
+\begin{center}
+\Large\textbf{Unit 8.1 Review: Solving Rational Equations \& Inverse Variation}\\[4pt]
+\normalsize \textit{Show all work. Circle or box your final answer.}
+\end{center}
+
+\vspace{0.1in}
+\hrule
+\vspace{0.15in}
+
+%% ===================== SECTION 1: INVERSE VARIATION =====================
+\textbf{\large Section A: Inverse Variation \& Work Problems (2A.6.L)}
+\vspace{0.1in}
+
+\begin{enumerate}[leftmargin=*, itemsep=0pt]
+
+%% Q1 — mirrors draft Q5 (basic inverse variation calculation)
+\item If $y$ varies inversely with $x$, and $y = 6$ when $x = 7$, find $y$ when $x = 14$.
+
+\vspace{1in}
+
+%% Q2 — mirrors draft Q4 (inverse variation equation setup)
+\item Suppose $y$ is inversely proportional to $x$, and that $y = 0.6$ when $x = 3.5$. Which of the following could be used to find the value of $y$ when $x = 7$?
+
+\begin{multicols}{2}
+\begin{enumerate}[label=\Alph*.]
+\item $\dfrac{0.6}{y} = \dfrac{3.5}{7}$
+
+\item $\dfrac{0.6}{y} = \dfrac{7}{3.5}$
+
+\item $\dfrac{0.6}{3.5} = \dfrac{y}{7}$
+
+\item $\dfrac{0.6}{3.5} = \dfrac{7}{y}$
+\end{enumerate}
+\end{multicols}
+
+\vspace{0.3in}
+
+%% Q3 — mirrors draft Q6 (work rate problem)
+\item Pipe A can fill a swimming pool in 10 hours. Pipe B can fill the same pool in 15 hours. How long will it take to fill the pool if both pipes are used at the same time?
+
+\vspace{1.1in}
+
+\end{enumerate}
+
+\hrule
+\vspace{0.15in}
+
+%% ===================== SECTION 2: SOLVING RATIONAL EQUATIONS =====================
+\textbf{\large Section B: Solving Rational Equations (2A.6.I)}
+\vspace{0.1in}
+
+\begin{enumerate}[leftmargin=*, resume, itemsep=0pt]
+
+%% Q4 — mirrors draft Q7 (solve, find specific solution value)
+\item The equation $\dfrac{n+3}{n^2-3n} - 1 = \dfrac{1}{n^2 - 3n}$ has two solutions, $n = a$ and $n = b$, where $a < b$. What is the value of $b$?
+
+\vspace{1.3in}
+
+%% Q5 — mirrors draft Q9 (check if values are solutions)
+\item Consider the equation $\dfrac{2(x+3)}{x-5} - \dfrac{x+5}{x-3} = \dfrac{x-3}{x-5}$. Determine if each value of $x$ is a solution to the equation.
+
+\vspace{0.05in}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|c|c|c|}
+\hline
+ & \textbf{Solution} & \textbf{NOT a Solution} \\
+\hline
+$x = 0$ & \hspace{0.5in} & \hspace{0.5in} \\
+\hline
+$x = 5$ & & \\
+\hline
+$x = -5$ & & \\
+\hline
+\end{tabular}
+\end{center}
+
+\vspace{0.1in}
+\textbf{Show your verification work here:}
+\vspace{0.8in}
+
+%% Q6 — mirrors draft Q11 (difference-of-squares denominator)
+\item Solve the equation.
+$$\dfrac{4}{x+3} - \dfrac{2}{x^2 - 9} = \dfrac{1}{x-3}$$
+
+\vspace{1.5in}
+
+%% Q7 — mirrors draft Q12 (quadratic denominator)
+\item Solve the following rational equation.
+$$\dfrac{x}{x+2} + 1 = -\dfrac{2}{x^2 + 2x}$$
+
+\begin{enumerate}[label=\Alph*.]
+\item $\{1, -1\}$
+\item $\{-1, 2\}$
+\item $\{-2, -1\}$
+\item $\{-2, 1\}$
+\end{enumerate}
+
+\vspace{1in}
+
+%% Q8 — mirrors draft Q15 (two variable denominators)
+\item Determine the solution set for the following rational equation.
+$$\dfrac{2x}{x+5} - \dfrac{3}{x} = -\dfrac{x}{x+5}$$
+
+\begin{enumerate}[label=\Alph*.]
+\item $\{-3, 5\}$
+\item $\{-5, 3\}$
+\item $\{1, -5\}$
+\item $\{-1, 5\}$
+\end{enumerate}
+
+\vspace{1in}
+
+%% Q9 — mirrors draft Q19 (factored quadratic denominator)
+\item Which of the following is the solution set to $\dfrac{3}{x+2} + \dfrac{3}{x^2 - 3x - 10} = \dfrac{1}{x-5}$?
+
+\begin{enumerate}[label=\Alph*.]
+\item $\{-2, 5\}$
+\item $\{4\}$
+\item $\{8\}$
+\item $\left\{\dfrac{1}{2}\right\}$
+\end{enumerate}
+
+\vspace{1in}
+
+\end{enumerate}
+
+\hrule
+\vspace{0.15in}
+
+%% ===================== SECTION 3: EXTRANEOUS SOLUTIONS & ERROR ANALYSIS =====================
+\textbf{\large Section C: Reasonableness \& Error Analysis (2A.6.I / 2A.6.J)}
+\vspace{0.1in}
+
+\begin{enumerate}[leftmargin=*, resume, itemsep=0pt]
+
+%% Q10 — mirrors draft Q18 (constructed response, extraneous solution)
+\item \textbf{(Constructed Response)} Solve the rational equation. Show all steps and explain your final answer.
+$$\dfrac{x^2 + 9}{x^2 - 9} + \dfrac{x}{3 - x} = \dfrac{1}{x+3}$$
+
+\vspace{1.8in}
+
+%% Q11 — mirrors draft Q21 (error analysis — check student work)
+\item Amir solved the rational equation $\dfrac{3x^2 - 6x - 9}{4x} - 1 = \dfrac{x+3}{4x}$ as part of a quiz. His answer was $\{6\}$ but it was marked incorrect by his teacher. Which of the following best explains this?
+
+\begin{enumerate}[label=\Alph*.]
+\item Amir was right and the teacher made a mistake when grading the paper.
+\item Amir only found one answer, but there is a second answer at $-1$.
+\item Amir only found one answer, but there is a second answer at $2$.
+\item Amir factored incorrectly and the answer should be $\{-6, 2\}$.
+\end{enumerate}
+
+\vspace{0.8in}
+
+%% Q12 — mirrors draft Q20 (compare two methods / error analysis)
+\item Destiny and Rafael were working together on a problem in class. Their problem was $\dfrac{x+2}{x-4} = 3 - \dfrac{8}{x^2-3x-4}$.
+
+Destiny solved the problem and got the solution $\left\{-\dfrac{2}{3}, 6\right\}$ and Rafael solved the problem and got the solution $\{5 \pm \sqrt{33}\}$. Which of the friends is correct?
+
+\begin{enumerate}[label=\Alph*.]
+\item Destiny is correct. Rafael incorrectly combined like terms.
+\item Rafael is correct. Destiny incorrectly combined like terms.
+\item Neither student is correct.
+\item Both students are correct and all those answers are solutions.
+\end{enumerate}
+
+\vspace{0.5in}
+
+\end{enumerate}
+
+\hrule
+\vspace{0.15in}
+
+%% ===================== SECTION 4: APPLICATION =====================
+\textbf{\large Section D: Application (2A.6.H / 2A.6.I)}
+\vspace{0.1in}
+
+\begin{enumerate}[leftmargin=*, resume, itemsep=0pt]
+
+%% Q13 — mirrors draft Q26 (formulate and solve, DOK 3)
+\item A boat travels 180 miles downstream with the current. The same boat travels 120 miles upstream against the current in the same amount of time. The boat's speed in still water is 150 miles per hour. Formulate a rational equation and solve to determine the speed of the current.
+
+\vspace{2in}
+
+\end{enumerate}
+
+\vfill
+\begin{center}
+\begin{mdframed}[linewidth=1pt]
+\textbf{TEKS Covered:} 2A.6.L (Inverse Variation) $\bullet$ 2A.6.I (Solve Rational Equations) $\bullet$ 2A.6.J (Reasonableness / Extraneous Solutions) $\bullet$ 2A.6.H (Formulate Equations)
+\end{mdframed}
+\end{center}
+
+\end{document}

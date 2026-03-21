@@ -1,0 +1,244 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{hyperref}
+\usepackage{caption}
+
+\definecolor{headblue}{HTML}{1B3A5C}
+\definecolor{secblue}{HTML}{2E5984}
+
+\titleformat{\section}{\Large\bfseries\color{headblue}}{}{0em}{}
+\titleformat{\subsection}{\large\bfseries\color{secblue}}{}{0em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{gray} Advanced Fluid Mechanics --- Homework 2, Problem 4}
+\fancyfoot[C]{\small\color{gray} Page \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries\color{headblue} Homework 2 --- Problem 4}\\[8pt]
+{\Large\color{secblue} Fully Developed Flow in an Equilateral Triangle Duct}\\[6pt]
+{\normalsize\itshape Advanced Fluid Mechanics}
+\end{center}
+
+\vspace{0.3cm}
+
+% ================================================================
+\section{Problem Statement}
+% ================================================================
+
+Solve for the velocity profile of a pipe with an equilateral cross-section in steady-state creeping flow (fully developed flow). The flow is invariant in the direction of primary flow. A point of the triangle is at the origin, and the solution takes the form of a cubic polynomial built from the three lines forming the triangle.
+
+
+% ================================================================
+\section{Governing Equation}
+% ================================================================
+
+For fully developed, steady, incompressible flow in the $z$-direction through a duct, the velocity has the form $\mathbf{v} = u(x,y)\,\hat{z}$. The Navier--Stokes equations reduce to the 2D \textbf{Poisson equation} in the cross-section:
+\begin{equation}
+\nabla^2 u = \frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2} = -\frac{G}{\mu}
+\label{eq:poisson}
+\end{equation}
+where $G = -dp/dz > 0$ is the (constant) applied pressure gradient driving the flow, and $\mu$ is the dynamic viscosity. The \textbf{no-slip} boundary condition requires:
+\begin{equation}
+u = 0 \quad\text{on all three walls of the triangle.}
+\end{equation}
+
+
+% ================================================================
+\section{Geometry: The Equilateral Triangle}
+% ================================================================
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.55\textwidth]{fig_p4_schematic.png}
+\caption{Equilateral triangle cross-section with one vertex at the origin. Side length $L = 2a$.}
+\label{fig:schematic}
+\end{figure}
+
+We place the equilateral triangle with one vertex at the origin and the base along the $x$-axis. With side length $L = 2a$, the three vertices are:
+\begin{equation}
+(0,\,0), \qquad (2a,\,0), \qquad (a,\,a\sqrt{3})
+\end{equation}
+
+The three sides of the triangle are defined by the lines $f_i(x,y) = 0$:
+
+\textbf{Side 1 (bottom):}
+\begin{equation}
+f_1(x,y) = y
+\end{equation}
+
+\textbf{Side 2 (left):} The line from $(0,0)$ to $(a, a\sqrt{3})$:
+\begin{equation}
+f_2(x,y) = \sqrt{3}\,x - y
+\end{equation}
+
+\textbf{Side 3 (right):} The line from $(2a, 0)$ to $(a, a\sqrt{3})$:
+\begin{equation}
+f_3(x,y) = 2a\sqrt{3} - \sqrt{3}\,x - y
+\end{equation}
+
+Each $f_i = 0$ on its respective wall, and $f_i > 0$ in the interior of the triangle. This can be verified by evaluating any interior point (e.g., the centroid).
+
+
+% ================================================================
+\section{The Cubic Ansatz}
+% ================================================================
+
+\subsection{Form of the Solution}
+
+The key insight is that the product of the three linear functions \textbf{automatically satisfies the no-slip boundary condition} on all three walls:
+\begin{equation}
+\boxed{u(x,y) = C\,f_1\,f_2\,f_3 = C\cdot y\cdot(\sqrt{3}\,x - y)\cdot(2a\sqrt{3} - \sqrt{3}\,x - y)}
+\label{eq:ansatz}
+\end{equation}
+
+This works because on any wall $f_i = 0$, so the entire product vanishes: $u = 0$. The constant $C$ is determined by requiring that $u$ satisfies the Poisson equation~\eqref{eq:poisson}.
+
+Since each $f_i$ is linear (degree 1), the product $f_1 f_2 f_3$ is a \textbf{cubic polynomial} in $x$ and $y$. Its Laplacian will therefore be a \textbf{linear} polynomial. If that linear polynomial happens to be a \emph{constant}---which it will for an equilateral triangle---then a single constant $C$ suffices to match the Poisson equation exactly, and we have an \textbf{exact} closed-form solution.
+
+\subsection{Expanding the Product}
+
+First compute $f_2 \cdot f_3$:
+\begin{align}
+f_2\,f_3 &= (\sqrt{3}\,x - y)(2a\sqrt{3} - \sqrt{3}\,x - y) \nonumber\\
+&= 6ax - 3x^2 - \sqrt{3}\,xy - 2a\sqrt{3}\,y + \sqrt{3}\,xy + y^2 \nonumber\\
+&= 6ax - 3x^2 - 2a\sqrt{3}\,y + y^2
+\end{align}
+
+Then multiply by $f_1 = y$:
+\begin{equation}
+f_1\,f_2\,f_3 = y(6ax - 3x^2 - 2a\sqrt{3}\,y + y^2) = 6axy - 3x^2 y - 2a\sqrt{3}\,y^2 + y^3
+\label{eq:expanded}
+\end{equation}
+
+
+% ================================================================
+\section{Computing the Laplacian}
+% ================================================================
+
+We compute $\nabla^2(f_1 f_2 f_3)$ term by term from Eq.~\eqref{eq:expanded}.
+
+\subsection{$\partial^2/\partial x^2$}
+
+\begin{align}
+\frac{\partial}{\partial x}(6axy - 3x^2y - 2a\sqrt{3}\,y^2 + y^3) &= 6ay - 6xy \\[4pt]
+\frac{\partial^2}{\partial x^2} &= -6y
+\end{align}
+
+\subsection{$\partial^2/\partial y^2$}
+
+\begin{align}
+\frac{\partial}{\partial y}(6axy - 3x^2y - 2a\sqrt{3}\,y^2 + y^3) &= 6ax - 3x^2 - 4a\sqrt{3}\,y + 3y^2 \\[4pt]
+\frac{\partial^2}{\partial y^2} &= -4a\sqrt{3} + 6y
+\end{align}
+
+\subsection{Total Laplacian}
+
+\begin{equation}
+\nabla^2(f_1 f_2 f_3) = -6y + (-4a\sqrt{3} + 6y) = \boxed{-4a\sqrt{3}}
+\label{eq:laplacian}
+\end{equation}
+
+This is a \textbf{constant}---independent of $x$ and $y$! This is the crucial result that makes the equilateral triangle special: the Laplacian of the product of its three bounding lines is constant, so the cubic ansatz is an \textbf{exact} solution to the Poisson equation with a constant right-hand side.
+
+
+% ================================================================
+\section{Determining the Constant $C$}
+% ================================================================
+
+Substituting $u = C\,f_1 f_2 f_3$ into the Poisson equation~\eqref{eq:poisson}:
+\begin{equation}
+\nabla^2 u = C\cdot\nabla^2(f_1 f_2 f_3) = C\cdot(-4a\sqrt{3}) = -\frac{G}{\mu}
+\end{equation}
+
+Solving for $C$:
+\begin{equation}
+\boxed{C = \frac{G}{4a\sqrt{3}\,\mu}}
+\label{eq:C}
+\end{equation}
+
+
+% ================================================================
+\section{Final Velocity Profile}
+% ================================================================
+
+The exact velocity profile is:
+\begin{equation}
+\boxed{u(x,y) = \frac{G}{4a\sqrt{3}\,\mu}\;y\;(\sqrt{3}\,x - y)\;(2a\sqrt{3} - \sqrt{3}\,x - y)}
+\label{eq:solution}
+\end{equation}
+
+or equivalently, in expanded form:
+\begin{equation}
+u(x,y) = \frac{G}{4a\sqrt{3}\,\mu}\left(6axy - 3x^2 y - 2a\sqrt{3}\,y^2 + y^3\right)
+\end{equation}
+
+\subsection{Verification}
+
+This solution satisfies:
+\begin{enumerate}
+\item \textbf{Poisson equation:} $\nabla^2 u = C\cdot(-4a\sqrt{3}) = -G/\mu$ \;\checkmark
+\item \textbf{No-slip on side 1} ($y = 0$): $u = C\cdot 0 \cdot f_2 \cdot f_3 = 0$ \;\checkmark
+\item \textbf{No-slip on side 2} ($\sqrt{3}\,x - y = 0$): $u = C\cdot f_1 \cdot 0 \cdot f_3 = 0$ \;\checkmark
+\item \textbf{No-slip on side 3} ($2a\sqrt{3} - \sqrt{3}\,x - y = 0$): $u = C\cdot f_1 \cdot f_2 \cdot 0 = 0$ \;\checkmark
+\item \textbf{$u > 0$ in interior:} All three $f_i > 0$ inside the triangle, and $C > 0$, so $u > 0$ \;\checkmark
+\end{enumerate}
+
+
+% ================================================================
+\section{Plots}
+% ================================================================
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.65\textwidth]{fig_p4_velocity_contour.png}
+\caption{Velocity contours in the triangular cross-section. The velocity is zero on all three walls and reaches its maximum near (but not at) the centroid, shifted toward the base due to the cubic nature of the solution.}
+\label{fig:contour}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{fig_p4_velocity_3d.png}
+\caption{3D view of the velocity profile. The parabolic-like shape rises from zero at all three walls to a peak in the interior.}
+\label{fig:3d}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.65\textwidth]{fig_p4_centerline.png}
+\caption{Velocity along the vertical centerline ($x = a$). The profile is not symmetric about the midpoint of the centerline because the triangle is wider at the base than at the apex.}
+\label{fig:centerline}
+\end{figure}
+
+
+% ================================================================
+\section{Discussion}
+% ================================================================
+
+\subsection{Why This Trick Works}
+
+The product $f_1 f_2 f_3$ of three linear functions bounding an equilateral triangle is one of the rare cases where the Laplacian of the product is exactly constant. This is a consequence of the high symmetry of the equilateral triangle---the angles between each pair of sides are all $60^\circ$, which causes the cross-derivative terms in the Laplacian to cancel in just the right way.
+
+For a \emph{general} triangle, $\nabla^2(f_1 f_2 f_3)$ would be a linear function of $x$ and $y$ (not constant), and the product ansatz would not exactly satisfy the Poisson equation with a constant source term. Additional polynomial corrections would be needed. The equilateral triangle is special because its symmetry makes the Laplacian spatially uniform.
+
+\subsection{Connection to Poiseuille Flow}
+
+This is the triangular-duct analog of the classic Hagen--Poiseuille flow in a circular pipe, where $u(r) = \frac{G}{4\mu}(R^2 - r^2)$. In both cases, the solution is an exact polynomial that satisfies the Poisson equation and vanishes on the boundary. The circular pipe gives a quadratic (paraboloid); the equilateral triangle gives a cubic.
+
+\subsection{Maximum Velocity}
+
+The maximum velocity occurs at the centroid-like point where $\nabla u = 0$. For the equilateral triangle, by symmetry the maximum is on the line $x = a$, at a $y$-value that can be found by setting $\partial u/\partial y = 0$ along $x = a$. The maximum is shifted slightly toward the base compared to the geometric centroid, which is at $y = a\sqrt{3}/3$.
+
+\end{document}

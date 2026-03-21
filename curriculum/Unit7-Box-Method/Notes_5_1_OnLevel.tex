@@ -1,0 +1,211 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.75in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{colortbl}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{tcolorbox}
+\usepackage{tikz}
+
+% Define colors
+\definecolor{lightgray}{RGB}{232,232,232}
+\definecolor{lightgreen}{RGB}{232,244,232}
+\definecolor{lightyellow}{RGB}{255,249,230}
+\definecolor{lightblue}{RGB}{230,243,255}
+\definecolor{lightpink}{RGB}{255,230,230}
+
+% Header setup
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{Algebra 2}
+\rhead{Name: \underline{\hspace{3in}}}
+\renewcommand{\headrulewidth}{0pt}
+
+% Custom commands
+\newcommand{\sectionbox}[1]{\colorbox{lightgray}{\parbox{\dimexpr\textwidth-2\fboxsep}{\textbf{#1}}}}
+\newcommand{\blank}{\underline{\hspace{1.5in}}}
+\newcommand{\shortblank}{\underline{\hspace{0.75in}}}
+
+\begin{document}
+
+\begin{center}
+{\Large \textbf{Unit 5.1 Notes: Graphing Square Root Functions}}
+
+\vspace{0.1in}
+{\small\textit{Learning Target: I can graph $f(x) = \sqrt{x}$ and identify key attributes: domain, range, intercepts, and end behavior.}}
+\end{center}
+
+\vspace{0.15in}
+
+%% PART 1
+\sectionbox{Part 1: The Parent Function}
+
+\vspace{0.1in}
+
+The \textbf{parent function} for square root functions is: \quad $\mathbf{f(x) = \sqrt{x}}$
+
+\vspace{0.1in}
+
+Let's build a table of values. Remember: we can only use $x$-values that make the radicand $\geq 0$.
+
+\vspace{0.1in}
+
+\begin{center}
+\begin{tabular}{|>{\columncolor{lightgray}}c|c|c|c|c|c|c|}
+\hline
+$x$ & 0 & 1 & 4 & 9 & 16 & 25 \\
+\hline
+$f(x) = \sqrt{x}$ & & & & & & \\[0.25in]
+\hline
+$(x, y)$ & & & & & & \\[0.25in]
+\hline
+\end{tabular}
+\end{center}
+
+\vspace{0.1in}
+
+Why did we choose perfect squares for our $x$-values? \blank
+
+\vspace{0.15in}
+
+\textbf{Key Vocabulary for Square Root Functions:}
+
+\vspace{0.1in}
+
+\begin{center}
+\begin{tabular}{|p{3in}|p{3in}|}
+\hline
+\textbf{Endpoint:} & \textbf{Domain:} \\
+The starting point of the graph. & All possible $x$-values (inputs). \\
+For $f(x) = \sqrt{x}$, the endpoint is \shortblank & For $f(x) = \sqrt{x}$, domain is \shortblank \\[0.1in]
+\hline
+\textbf{Range:} & \textbf{End Behavior:} \\
+All possible $y$-values (outputs). & What happens as $x$ gets very large? \\
+For $f(x) = \sqrt{x}$, range is \shortblank & As $x \to \infty$, $f(x) \to$ \shortblank \\[0.1in]
+\hline
+\end{tabular}
+\end{center}
+
+\vspace{0.2in}
+
+%% PART 2
+\sectionbox{Part 2: Transformations of $f(x) = \sqrt{x}$}
+
+\vspace{0.1in}
+
+General Form: \quad $\mathbf{f(x) = a\sqrt{x - h} + k}$
+
+\vspace{0.1in}
+
+\begin{center}
+\begin{tabular}{|>{\columncolor{lightgray}}c|p{2.25in}|p{2.25in}|}
+\hline
+\textbf{Parameter} & \textbf{What It Does} & \textbf{Example} \\
+\hline
+$k$ (outside) & 
+$+k$ shifts UP $k$ units \newline
+$-k$ shifts DOWN $k$ units &
+$\sqrt{x} + 3 \to$ up 3 \newline
+$\sqrt{x} - 5 \to$ down 5 \\
+\hline
+$h$ (inside) & 
+$-h$ shifts RIGHT $h$ units \newline
+$+h$ shifts LEFT $h$ units \newline
+\textit{(opposite of what you see!)} &
+$\sqrt{x-2} \to$ right 2 \newline
+$\sqrt{x+4} \to$ left 4 \\
+\hline
+$a$ (in front) & 
+$|a| > 1 \to$ vertical stretch \newline
+$|a| < 1 \to$ vertical compress \newline
+$a < 0 \to$ reflects over $x$-axis &
+$2\sqrt{x} \to$ stretch by 2 \newline
+$\frac{1}{2}\sqrt{x} \to$ compress by $\frac{1}{2}$ \newline
+$-\sqrt{x} \to$ flip over $x$-axis \\
+\hline
+\end{tabular}
+\end{center}
+
+\vspace{0.15in}
+
+\textbf{Finding the Endpoint:}
+
+The endpoint is always at $(h, k)$. Set the inside of the radical $= 0$ to find $h$.
+
+\vspace{0.1in}
+
+\begin{tcolorbox}[colback=lightyellow, colframe=black, title=Example: Find the endpoint of $f(x) = \sqrt{x-3} + 2$]
+Step 1: Set inside $= 0$: \quad $x - 3 = 0 \quad \to \quad x = 3$ \quad so $h = 3$
+
+Step 2: The $+2$ outside tells us $k = 2$
+
+\textbf{Endpoint: $(3, 2)$}
+\end{tcolorbox}
+
+\vspace{0.15in}
+
+\textbf{You Try! Identify the transformations and endpoint:}
+
+\vspace{0.1in}
+
+\begin{center}
+\begin{tabular}{|p{3in}|p{3in}|}
+\hline
+\textbf{1)} $f(x) = \sqrt{x+5} - 1$ & \textbf{2)} $f(x) = -2\sqrt{x-4} + 3$ \\[0.1in]
+Horizontal shift: \blank & Horizontal shift: \blank \\[0.15in]
+Vertical shift: \blank & Vertical shift: \blank \\[0.15in]
+Endpoint: \blank & Reflection? \blank \\[0.15in]
+ & Stretch or compress? \blank \\[0.15in]
+ & Endpoint: \blank \\[0.1in]
+\hline
+\end{tabular}
+\end{center}
+
+\vspace{0.2in}
+
+%% PART 3
+\sectionbox{Part 3: Finding Domain and Range}
+
+\vspace{0.1in}
+
+\begin{tcolorbox}[colback=lightgreen, colframe=black, title=Quick Method:]
+Once you find the endpoint $(h, k)$:
+\begin{itemize}[nosep]
+\item Domain starts at $h$ and goes right: $[h, \infty)$ or $x \geq h$
+\item Range starts at $k$ and goes up (or down if reflected): $[k, \infty)$ or $y \geq k$
+\item If there's a negative in front (reflection), range goes down: $(-\infty, k]$ or $y \leq k$
+\end{itemize}
+\end{tcolorbox}
+
+\vspace{0.15in}
+
+\textbf{You Try! Find the domain and range:}
+
+\vspace{0.1in}
+
+\begin{center}
+\begin{tabular}{|p{3in}|p{3in}|}
+\hline
+\textbf{3)} $f(x) = \sqrt{x-2} + 5$ & \textbf{4)} $f(x) = -\sqrt{x+1} - 3$ \\[0.1in]
+Endpoint: \blank & Endpoint: \blank \\[0.15in]
+Domain: \blank & Domain: \blank \\[0.15in]
+Range: \blank & Range: \blank \\[0.1in]
+\hline
+\end{tabular}
+\end{center}
+
+\vspace{0.2in}
+
+\begin{tcolorbox}[colback=lightgray, colframe=black, boxrule=2pt, title=\textbf{KEY TAKEAWAYS}]
+\begin{itemize}[nosep]
+\item[$\checkmark$] The parent function $f(x) = \sqrt{x}$ starts at $(0, 0)$ and curves up to the right
+\item[$\checkmark$] The endpoint $(h, k)$ is found by setting the radicand $= 0$
+\item[$\checkmark$] Domain starts at the $x$-value of the endpoint
+\item[$\checkmark$] Range starts at the $y$-value of the endpoint (direction depends on reflection)
+\end{itemize}
+\end{tcolorbox}
+
+\end{document}

@@ -1,0 +1,414 @@
+
+\documentclass[12pt]{article}
+
+% ── PACKAGES ────────────────────────────────────────────────
+\usepackage[letterpaper,
+            top=0.50in, bottom=0.45in,
+            left=0.65in, right=0.65in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{array,booktabs,multirow,tabularx,colortbl}
+\usepackage{enumitem}
+\usepackage[framemethod=default]{mdframed}
+\usepackage{multicol}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage[T1]{fontenc}
+\usepackage{tikz}
+\usepackage{calc}
+\usepackage{lastpage}
+
+% ── COLORS ──────────────────────────────────────────────────
+\definecolor{darkgray}{gray}{0.10}
+\definecolor{medgray} {gray}{0.50}
+\definecolor{boxgray} {gray}{0.93}
+\definecolor{rulegray}{gray}{0.72}
+
+% ── LAYOUT ──────────────────────────────────────────────────
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\setlength{\columnsep}{16pt}
+
+% ── BLANK (fill-in underline) ────────────────────────────────
+\newcommand{\bl}[1][1.8cm]{\underline{\hspace{#1}}}
+
+% ── RULED WORK AREA ─────────────────────────────────────────
+% #1 = height in inches (e.g. {0.9}), #2 = label
+\newcommand{\workarea}[2][0.9]{%
+  \vspace{2pt}%
+  \noindent\setlength{\fboxsep}{3pt}\setlength{\fboxrule}{0.5pt}%
+  \fbox{%
+    \begin{minipage}[c][#1 in][t]{\dimexpr\linewidth-2\fboxsep-2\fboxrule}%
+      {\tiny\itshape\color{medgray}#2}%
+    \end{minipage}%
+  }%
+  \vspace{2pt}%
+}
+
+% ── SECTION HEADER BAR ──────────────────────────────────────
+\newcommand{\sectionhead}[3]{%
+  \vspace{1pt}
+  \noindent\colorbox{darkgray}{%
+    \parbox[c][0.33in]{\dimexpr\linewidth-2\fboxsep}{%
+      \hspace{6pt}%
+      \tikz[baseline=(n.base)]\node[circle,fill=white,text=darkgray,
+        font=\bfseries\small,inner sep=2pt,minimum size=14pt](n){#1};%
+      \hspace{4pt}{\bfseries\large\color{white}#2}%
+      \hfill{\small\color{white!80!black}#3}\hspace{6pt}%
+    }%
+  }%
+  \vspace{2pt}%
+}
+
+% ── BOXES ───────────────────────────────────────────────────
+\newmdenv[
+  backgroundcolor=boxgray,linecolor=darkgray,linewidth=1pt,
+  leftline=true,rightline=false,topline=false,bottomline=false,
+  innerleftmargin=9pt,innerrightmargin=9pt,
+  innertopmargin=4pt,innerbottommargin=4pt,
+  skipabove=4pt,skipbelow=4pt
+]{conceptbox}
+
+\newmdenv[
+  backgroundcolor=white,linecolor=darkgray,linewidth=1.1pt,
+  innerleftmargin=9pt,innerrightmargin=9pt,
+  innertopmargin=3pt,innerbottommargin=3pt,
+  skipabove=4pt,skipbelow=4pt
+]{formulabox}
+
+\newmdenv[
+  backgroundcolor=white,linecolor=darkgray,linewidth=0.7pt,
+  leftline=true,rightline=false,topline=false,bottomline=false,
+  innerleftmargin=9pt,innerrightmargin=9pt,
+  innertopmargin=3pt,innerbottommargin=3pt,
+  skipabove=4pt,skipbelow=3pt
+]{warnbox}
+
+% ── LABELS ──────────────────────────────────────────────────
+\newcommand{\workedlabel}{%
+  \vspace{1pt}%
+  \noindent\colorbox{boxgray}{\strut\small\bfseries\sffamily~~Worked Example~~}%
+  \par\vspace{2pt}%
+}
+\newcommand{\guidedlabel}{%
+  \vspace{1pt}%
+  \noindent\fbox{\strut\small\bfseries\sffamily~~Guided Practice --- fill in the blanks~~}%
+  \par\vspace{2pt}%
+}
+
+% ── NUMBERED STEP ────────────────────────────────────────────
+\newcommand{\steprow}[2]{%
+  \noindent
+  \tikz[baseline=(n.base)]\node[circle,fill=darkgray,text=white,
+    font=\bfseries\small,inner sep=2pt,minimum size=14pt](n){#1};%
+  \hspace{5pt}#2\par\vspace{2pt}%
+}
+
+% ── PAGE STYLE ───────────────────────────────────────────────
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\small\color{medgray}Unit 7 Retake --- Guided Notes \quad|\quad TEKS 2A.7D $\cdot$ 2A.7E}
+\fancyfoot[R]{\small\color{medgray}Page \thepage\ of \pageref{LastPage}}
+
+% ════════════════════════════════════════════════════════════
+\begin{document}
+% ════════════════════════════════════════════════════════════
+
+% ── PAGE TITLE ───────────────────────────────────────────────
+{\noindent\rule{\linewidth}{3.5pt}}
+\vspace{-4pt}
+{\noindent\rule{\linewidth}{1pt}}
+\vspace{2pt}
+
+\noindent{\LARGE\bfseries Unit 7 Retake Review --- Guided Notes}\par
+\vspace{1pt}
+\noindent{\large Factoring \& Synthetic Division \quad$|$\quad Algebra 2 On-Level}\par
+\vspace{1pt}
+
+\noindent
+\begin{tabularx}{\linewidth}{XXX}
+\textbf{Name:}~\bl[4.0cm] &
+\textbf{Period:}~\bl[1.4cm] &
+\textbf{Date:}~\bl[2.0cm]
+\end{tabularx}
+\vspace{2pt}
+
+\begin{conceptbox}
+\small\textbf{How to use these notes:}
+Work through each section in order while following the Canvas review page.
+Fill in every blank as you go. When all four sections are done, click \textbf{Take the Quiz}.
+\end{conceptbox}
+
+% ════════════════════════════════════════════════════════════
+%  SECTION 1 — FACTOR BY GROUPING
+% ════════════════════════════════════════════════════════════
+\sectionhead{1}{Factor by Grouping}{TEKS 2A.7D}
+
+\begin{conceptbox}
+\textbf{Use when:} polynomial has \bl[0.5cm] terms and no single GCF for all terms.
+Split $\to$ factor each pair $\to$ factor out shared binomial $\to$ check for more factoring.
+\end{conceptbox}
+
+\vspace{2pt}
+\steprow{1}{\textbf{Group} the first two and last two terms.}
+\steprow{2}{\textbf{Factor GCF} from each group separately.}
+\steprow{3}{\textbf{Factor out} the shared binomial (groups must match).}
+\steprow{4}{\textbf{Check:} is the remaining factor a difference of squares?}
+
+\vspace{2pt}
+\begin{multicols}{2}
+
+\workedlabel
+\textbf{Factor:} $f(x)=x^3+2x^2-9x-18$
+\smallskip
+
+$(x^3+2x^2)+(-9x-18)$
+
+GCF pair 1:~$x^2(\mathbf{x+2})$
+
+GCF pair 2:~$-9(\mathbf{x+2})$
+
+Common binomial:~$(x+2)(x^2-9)$
+
+Diff.\ of squares:~$\boxed{(x+2)(x+3)(x-3)}$
+
+\columnbreak
+
+\guidedlabel
+\textbf{Factor:} $f(x)=2x^3+x^2-8x-4$
+\smallskip
+
+$(2x^3+x^2)+(-8x-4)$
+
+GCF pair 1:~\bl[1.5cm]$(2x+1)$
+
+GCF pair 2:~\bl[1.5cm]$(2x+1)$
+
+Common binomial:~$(2x+1)\!\bigl($\bl[1.4cm]$\bigr)$
+
+Diff.\ of squares?~\bl[0.8cm]
+
+\medskip\textbf{Final Answer:}~\bl[3.8cm]
+
+\end{multicols}
+
+\workarea[0.60]{work space}
+
+\begin{warnbox}
+$\triangle$~\textbf{Watch out:} Both GCF binomials must be \emph{identical}.
+If they don't match, check your signs --- a missing negative is the \#1 error.
+\end{warnbox}
+
+% ════════════════════════════════════════════════════════════
+%  SECTION 2 — FACTORING CUBICS
+% ════════════════════════════════════════════════════════════
+\sectionhead{2}{Factoring Cubics --- Sum \& Difference of Cubes}{TEKS 2A.7E}
+
+\vspace{-2pt}
+\begin{formulabox}
+\textbf{Fill in the signs using SOAP
+(\underline{S}ame $\cdot$ \underline{O}pposite $\cdot$ \underline{A}lways \underline{P}ositive):}
+
+\smallskip
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\textbf{Sum:}        & $a^3+b^3=\bigl(a~\bl[0.4cm]~b\bigr)\bigl(a^2~\bl[0.4cm]~ab+b^2\bigr)$\\[4pt]
+\textbf{Difference:} & $a^3-b^3=\bigl(a~\bl[0.4cm]~b\bigr)\bigl(a^2~\bl[0.4cm]~ab+b^2\bigr)$\\
+\end{tabularx}
+\end{formulabox}
+
+\vspace{1pt}
+\textbf{Perfect cubes to know (fill in):}\quad
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+$n$   & 1 & 2 & 3 & 4 & 5 \\\hline
+$n^3$ & 1 & \bl[0.45cm] & \bl[0.45cm] & \bl[0.45cm] & \bl[0.45cm] \\\hline
+\end{tabular}
+
+\vspace{2pt}
+\begin{multicols}{2}
+\workedlabel
+\textbf{Factor:} $64x^3+125$
+
+$a=\sqrt[3]{64x^3}=4x\qquad b=\sqrt[3]{125}=5$
+
+$(4x+5)\bigl((4x)^2-(4x)(5)+5^2\bigr)$
+
+$\boxed{(4x+5)(16x^2-20x+25)}$
+
+\columnbreak
+\guidedlabel
+\textbf{Factor:} $x^3-64$
+
+$a=$\bl[0.8cm]\quad $b=$\bl[0.8cm]
+
+Formula:~\bl[1.5cm] of cubes
+
+\workarea[0.42]{work space}
+
+\textbf{Answer:}~\bl[4cm]
+\end{multicols}
+
+\vspace{2pt}
+\guidedlabel
+\textbf{Factor:} $27x^3+8$\qquad
+$a=$\bl[0.8cm]\quad $b=$\bl[0.8cm]\qquad
+\textbf{Answer:}~\bl[4.5cm]
+
+\workarea[0.42]{work space}
+
+\begin{warnbox}
+$\triangle$~\textbf{Stop here:} The trinomial $\bigl(a^2-ab+b^2\bigr)$ does \emph{not} factor further over the reals.
+\end{warnbox}
+
+% ════════════════════════════════════════════════════════════
+\newpage
+% ════════════════════════════════════════════════════════════
+
+% ════════════════════════════════════════════════════════════
+%  SECTION 3 — SYNTHETIC DIVISION: VERIFY A ROOT
+% ════════════════════════════════════════════════════════════
+\sectionhead{3}{Synthetic Division --- Verifying a Root}{TEKS 2A.7D}
+
+\begin{conceptbox}
+\textbf{Factor Theorem:} Remainder $=0$ when dividing $f(x)$ by $(x-c)$
+$\;\Rightarrow\;(x-c)$ \textbf{is} a factor.
+\quad Testing $(x-2)$: write $c=2$.\quad Testing $(x+3)$: write $c=-3$.
+\end{conceptbox}
+
+\vspace{2pt}
+\begin{multicols}{2}
+
+\workedlabel
+\textbf{Is $(x-2)$ a factor of $x^3-3x^2-4x+12$?}
+
+$c=2$,\quad Coefficients: $1,\ -3,\ -4,\ 12$
+
+\vspace{2pt}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{r|rrrr}
+$2$ & $1$  & $-3$ & $-4$ & $12$ \\
+    &      & $+2$ & $-2$ & $-12$\\
+\cline{2-5}
+    & $1$  & $-1$ & $-6$ & $\mathbf{0}$\\
+\end{tabular}
+
+\vspace{2pt}
+Remainder $=\mathbf{0}$~\checkmark \quad \textbf{Yes}, $(x-2)$ is a factor.
+
+\columnbreak
+
+\guidedlabel
+\textbf{Is $(x+3)$ a factor of $x^3+2x^2-5x-6$?}
+
+Testing $(x+3)\;\Rightarrow\; c=$\bl[0.5cm]
+
+Coefficients: \bl[0.4cm],~\bl[0.4cm],~\bl[0.4cm],~\bl[0.4cm]
+
+\vspace{2pt}
+\renewcommand{\arraystretch}{1.45}
+\begin{tabular}{r|rrrr}
+\bl[0.4cm] & \bl[0.4cm] & \bl[0.4cm] & \bl[0.4cm] & \bl[0.4cm]\\
+           & $\downarrow$ & \bl[0.4cm] & \bl[0.4cm] & \bl[0.4cm]\\
+\cline{2-5}
+           & \bl[0.4cm] & \bl[0.4cm] & \bl[0.4cm] & \bl[0.5cm]\\
+\end{tabular}
+
+\vspace{2pt}
+Remainder $=$\bl[0.6cm]\quad Is $(x+3)$ a factor?~\bl[1.5cm]
+
+\end{multicols}
+
+% ════════════════════════════════════════════════════════════
+%  SECTION 4 — SYNTHETIC DIVISION: FULLY FACTOR
+% ════════════════════════════════════════════════════════════
+\sectionhead{4}{Synthetic Division --- Fully Factor a Polynomial}{TEKS 2A.7D $\cdot$ 2A.7E}
+
+\begin{conceptbox}
+\textbf{Bottom row = quotient polynomial} (one degree lower, ignore remainder cell).
+Divide a cubic by a confirmed linear factor $\;\Rightarrow\;$ get a \textbf{quadratic} to factor completely.
+\end{conceptbox}
+
+\vspace{2pt}
+\begin{multicols}{2}
+
+\workedlabel
+\textbf{$(x-1)$ is a factor of $f(x)=x^3-2x^2-5x+6$.}
+
+\vspace{2pt}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{r|rrrr}
+$1$ & $1$ & $-2$ & $-5$ & $6$\\
+    &     & $+1$ & $-1$ & $-6$\\
+\cline{2-5}
+    & $1$ & $-1$ & $-6$ & $\mathbf{0}$\\
+\end{tabular}
+
+\vspace{2pt}
+Quotient:~$x^2-x-6$
+
+Mult $-6$, add $-1$~$\Rightarrow$~$-3,\,+2$
+
+$x^2-x-6=(x-3)(x+2)$
+
+$\boxed{(x-1)(x-3)(x+2)}$
+
+\columnbreak
+
+\guidedlabel
+\textbf{$(x-2)$ is a factor of $f(x)=x^3+x^2-10x+8$.}
+
+$c=$\bl[0.4cm]
+
+\vspace{2pt}
+\renewcommand{\arraystretch}{1.45}
+\begin{tabular}{r|rrrr}
+\bl[0.4cm] & \bl[0.4cm] & \bl[0.4cm] & \bl[0.4cm] & \bl[0.4cm]\\
+           & $\downarrow$ & \bl[0.4cm] & \bl[0.4cm] & \bl[0.4cm]\\
+\cline{2-5}
+           & \bl[0.4cm] & \bl[0.4cm] & \bl[0.4cm] & \bl[0.5cm]\\
+\end{tabular}
+
+\vspace{1pt}
+Quotient:~\bl[3cm]
+
+Mult~\bl[0.5cm], add~\bl[0.5cm]~$\Rightarrow$~\bl[0.5cm],~\bl[0.5cm]
+
+Factored quadratic:~\bl[2.8cm]
+
+\smallskip
+\textbf{Final Answer:}~$(x-2)\bigl($\bl[2.8cm]$\bigr)$
+
+\end{multicols}
+
+\vspace{1pt}
+
+% ── EXTRA PRACTICE ───────────────────────────────────────────
+\begin{mdframed}[
+  linewidth=1.2pt,linecolor=darkgray,
+  innerleftmargin=10pt,innerrightmargin=10pt,
+  innertopmargin=6pt,innerbottommargin=8pt,
+  skipabove=6pt
+]
+\noindent{\bfseries\sffamily Extra Practice --- Try on Your Own}
+
+\vspace{2pt}
+\begin{multicols}{2}
+
+\textbf{1.}\ Factor completely: $f(x)=3x^3-6x^2+5x-10$
+
+\workarea[0.60]{work space}
+
+\textbf{Answer:}~\bl[4.5cm]
+
+\columnbreak
+
+\textbf{2.}\ $(x+2)$ is a factor of $f(x)=x^3+x^2-4x-4$.
+Find the fully factored form.
+
+\workarea[0.60]{work space}
+
+\textbf{Answer:}~\bl[4.5cm]
+
+\end{multicols}
+\end{mdframed}
+
+\end{document}

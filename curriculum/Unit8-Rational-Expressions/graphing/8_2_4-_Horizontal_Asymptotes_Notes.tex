@@ -1,0 +1,235 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.6in]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{array}
+\usepackage{colortbl}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{tcolorbox}
+\usepackage{multicol}
+\usepackage{tikz}
+
+% Define colors
+\definecolor{lightgreen}{RGB}{226,239,217}
+\definecolor{lightgray}{RGB}{217,217,217}
+\definecolor{lightyellow}{RGB}{255,242,204}
+\definecolor{lightblue}{RGB}{222,234,246}
+\definecolor{lightred}{RGB}{255,199,206}
+\definecolor{lightorange}{RGB}{255,230,204}
+
+% Remove paragraph indent
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+\begin{document}
+
+% ===== HEADER =====
+{\Large \textbf{8.2.4 -- Horizontal Asymptotes}} \hfill \textbf{Notes}\\
+On-Level Algebra 2
+
+\vspace{0.08in}
+
+\begin{tabular}{|p{4.2in}|p{2.5in}|}
+\hline
+\cellcolor{lightorange} \textbf{I can} find horizontal asymptotes by comparing the degrees of the numerator and denominator. & 
+Name: \underline{\hspace{1.5in}} \\
+& Period: \underline{\hspace{0.5in}} \\
+\hline
+\end{tabular}
+
+\vspace{0.03in}
+
+\textbf{TEKS 2A.6K:} \textit{Determine the asymptotic restrictions on the domain of a rational function}
+
+\vspace{0.1in}
+
+% ===== THE BIG IDEA =====
+\begin{tcolorbox}[colback=lightblue!30, colframe=blue!50!black, title=\textbf{Today's Question: Where Does This Function GO?}]
+\begin{center}
+\Large A horizontal asymptote shows what happens to the \textbf{OUTPUT}
+
+as $x$ gets very, very large (or very, very negative).
+
+\vspace{0.1in}
+
+It's where the function \textbf{levels off}!
+\end{center}
+\end{tcolorbox}
+
+\vspace{0.1in}
+
+% ===== VA vs HA =====
+\colorbox{lightgray}{\parbox{\textwidth}{\textbf{Vertical vs. Horizontal: What's the Difference?}}}
+
+\vspace{0.08in}
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+& \cellcolor{lightred!50}\textbf{Vertical Asymptote (VA)} & \cellcolor{lightblue!50}\textbf{Horizontal Asymptote (HA)} \\
+\hline
+\textbf{Question} & What BREAKS this? & Where does it GO? \\
+\hline
+\textbf{Direction} & Vertical line: $x = $ & Horizontal line: $y = $ \\
+\hline
+\textbf{About} & Forbidden INPUT & Long-term OUTPUT \\
+\hline
+\end{tabular}
+\end{center}
+
+\vspace{0.1in}
+
+% ===== WHO WINS? =====
+\colorbox{lightgray}{\parbox{\textwidth}{\textbf{The ``Who Wins?'' Framework}}}
+
+\vspace{0.08in}
+
+To find the HA, compare the \textbf{degree} of the numerator and denominator.
+
+\vspace{0.06in}
+
+\textbf{Degree} = the highest power of $x$. Examples: $x^2 + 3x + 1$ has degree 2; $5x + 7$ has degree 1.
+
+\vspace{0.08in}
+
+\begin{tcolorbox}[colback=lightyellow!50, colframe=orange!50!black, title=\textbf{The Three Cases: Who Wins?}]
+\begin{center}
+\renewcommand{\arraystretch}{1.8}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Compare Degrees} & \textbf{Who Wins?} & \textbf{Horizontal Asymptote} \\
+\hline
+Bottom degree \textbf{bigger} & \textbf{Bottom wins} & $y = 0$ \\
+& Fraction $\rightarrow$ tiny & \\
+\hline
+\textbf{Same} degree & \textbf{Tie!} & $y = \dfrac{\text{leading coefficients}}{\text{leading coefficients}}$ \\
+& Compare coefficients & \\
+\hline
+Top degree \textbf{bigger} & \textbf{Top wins} & \textbf{No HA} \\
+& Fraction $\rightarrow$ huge & \\
+\hline
+\end{tabular}
+\end{center}
+\end{tcolorbox}
+
+\vspace{0.1in}
+
+% ===== EXAMPLE 1 =====
+\colorbox{lightgray}{\parbox{\textwidth}{\textbf{Example 1: Bottom Wins (Bottom Degree Bigger)}}}
+
+\vspace{0.08in}
+
+Find the HA of $f(x) = \dfrac{3x + 1}{x^2 + 5}$
+
+\vspace{0.08in}
+
+\textbf{Step 1:} Find the degrees
+\begin{itemize}[itemsep=0pt, topsep=0pt]
+\item Numerator: $3x + 1$ has degree \textbf{1}
+\item Denominator: $x^2 + 5$ has degree \textbf{2}
+\end{itemize}
+
+\textbf{Step 2:} Compare: Bottom (2) $>$ Top (1), so \textbf{bottom wins}
+
+\textbf{Step 3:} When bottom wins, HA is $y = 0$
+
+\textbf{Answer:} $\boxed{y = 0}$
+
+\vspace{0.06in}
+
+\textit{Why? When $x$ is huge, $x^2$ is WAY bigger than $x$, so the fraction gets tiny!}
+
+\vspace{0.1in}
+
+\colorbox{lightyellow}{\parbox{\textwidth}{\textbf{You Try \#1:} Find the HA of $f(x) = \dfrac{5}{x^2 - 4}$ \hfill HA: $y = $ \underline{\hspace{0.8in}}}}
+
+\vspace{0.15in}
+
+% ===== EXAMPLE 2 =====
+\colorbox{lightgray}{\parbox{\textwidth}{\textbf{Example 2: Tie! (Same Degree)}}}
+
+\vspace{0.08in}
+
+Find the HA of $f(x) = \dfrac{4x^2 + x}{2x^2 - 3}$
+
+\vspace{0.08in}
+
+\textbf{Step 1:} Find the degrees
+\begin{itemize}[itemsep=0pt, topsep=0pt]
+\item Numerator: $4x^2 + x$ has degree \textbf{2}
+\item Denominator: $2x^2 - 3$ has degree \textbf{2}
+\end{itemize}
+
+\textbf{Step 2:} Compare: Same degree, so it's a \textbf{tie!}
+
+\textbf{Step 3:} When it's a tie, HA $= \dfrac{\text{leading coefficient of top}}{\text{leading coefficient of bottom}} = \dfrac{4}{2} = 2$
+
+\textbf{Answer:} $\boxed{y = 2}$
+
+\vspace{0.1in}
+
+\colorbox{lightyellow}{\parbox{\textwidth}{\textbf{You Try \#2:} Find the HA of $f(x) = \dfrac{6x - 1}{3x + 5}$ \hfill HA: $y = $ \underline{\hspace{0.8in}}}}
+
+\vspace{0.15in}
+
+% ===== EXAMPLE 3 =====
+\colorbox{lightgray}{\parbox{\textwidth}{\textbf{Example 3: Top Wins (Top Degree Bigger)}}}
+
+\vspace{0.08in}
+
+Find the HA of $f(x) = \dfrac{x^3 + 2}{x + 1}$
+
+\vspace{0.08in}
+
+\textbf{Step 1:} Find the degrees
+\begin{itemize}[itemsep=0pt, topsep=0pt]
+\item Numerator: $x^3 + 2$ has degree \textbf{3}
+\item Denominator: $x + 1$ has degree \textbf{1}
+\end{itemize}
+
+\textbf{Step 2:} Compare: Top (3) $>$ Bottom (1), so \textbf{top wins}
+
+\textbf{Step 3:} When top wins, there is \textbf{NO horizontal asymptote}
+
+\textbf{Answer:} $\boxed{\text{No HA}}$
+
+\vspace{0.06in}
+
+\textit{Why? When $x$ is huge, the numerator grows way faster, so the fraction explodes!}
+
+\vspace{0.15in}
+
+% ===== EXAMPLE 4 =====
+\colorbox{lightgray}{\parbox{\textwidth}{\textbf{Example 4: The Parent Function}}}
+
+\vspace{0.08in}
+
+Find the HA of $f(x) = \dfrac{1}{x}$
+
+\vspace{0.08in}
+
+\textbf{Step 1:} Find the degrees
+\begin{itemize}[itemsep=0pt, topsep=0pt]
+\item Numerator: $1$ has degree \textbf{0} (it's a constant)
+\item Denominator: $x$ has degree \textbf{1}
+\end{itemize}
+
+\textbf{Step 2:} Compare: Bottom (1) $>$ Top (0), so \textbf{bottom wins}
+
+\textbf{Answer:} $\boxed{y = 0}$
+
+\vspace{0.15in}
+
+% ===== KEY TAKEAWAYS =====
+\begin{tcolorbox}[colback=lightgreen!50, colframe=green!50!black, title=\textbf{Key Takeaways}]
+\begin{itemize}[itemsep=2pt, topsep=2pt]
+\item \textbf{HA} = where the function levels off as $x \rightarrow \pm\infty$
+\item \textbf{Compare degrees} of numerator and denominator
+\item \textbf{Bottom wins} (bigger degree) $\Rightarrow$ HA: $y = 0$
+\item \textbf{Tie} (same degree) $\Rightarrow$ HA: $y = \dfrac{\text{leading coeff. top}}{\text{leading coeff. bottom}}$
+\item \textbf{Top wins} (bigger degree) $\Rightarrow$ \textbf{No HA}
+\item HA is always $y = $ (number) $\leftarrow$ It's a \textbf{horizontal line}!
+\end{itemize}
+\end{tcolorbox}
+
+\end{document}

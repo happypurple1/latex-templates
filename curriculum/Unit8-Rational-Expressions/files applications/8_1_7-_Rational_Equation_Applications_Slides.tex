@@ -1,0 +1,479 @@
+\documentclass[handout]{beamer}
+\usetheme{Madrid}
+\usecolortheme{seahorse}
+\usepackage{amsmath, amssymb}
+\usepackage{array}
+\usepackage{tcolorbox}
+
+% Remove navigation symbols
+\setbeamertemplate{navigation symbols}{}
+
+% Custom colors
+\definecolor{lightgreen}{RGB}{226,239,217}
+\definecolor{lightyellow}{RGB}{255,242,204}
+\definecolor{lightblue}{RGB}{222,234,246}
+\definecolor{lightpurple}{RGB}{230,224,236}
+
+\title{8.1.7 -- Rational Equation Applications}
+\subtitle{On-Level Algebra 2}
+\author{}
+\date{}
+
+\begin{document}
+
+% ===== SLIDE 1: TITLE =====
+\begin{frame}
+\titlepage
+\end{frame}
+
+% ===== SLIDE 2: OBJECTIVE =====
+\begin{frame}{Today's Objective}
+
+\begin{alertblock}{I Can Statement}
+\textbf{I can} formulate and solve rational equations that model real-world situations involving distance, rate, time, and work.
+\end{alertblock}
+
+\vspace{0.2in}
+
+\textbf{TEKS 2A.6H:} Formulate rational equations that model real-world situations
+
+\textbf{TEKS 2A.6I:} Solve rational equations that have real solutions
+
+\end{frame}
+
+% ===== SLIDE 3: TWO TYPES OF PROBLEMS =====
+\begin{frame}{Two Types of Application Problems}
+
+\begin{columns}
+\begin{column}{0.48\textwidth}
+\begin{block}{Type 1: Distance Problems}
+\centering
+$$\text{distance} = \text{rate} \times \text{time}$$
+$$d = rt$$
+\vspace{0.1in}
+
+Rearranged: $$t = \frac{d}{r}$$
+\end{block}
+\end{column}
+
+\begin{column}{0.48\textwidth}
+\begin{block}{Type 2: Work Problems}
+\centering
+$$\text{Rate} = \frac{1}{\text{time alone}}$$
+\vspace{0.1in}
+
+Combined: $$\frac{1}{t_1} + \frac{1}{t_2} = \frac{1}{T}$$
+
+where $T$ = time working together
+\end{block}
+\end{column}
+\end{columns}
+
+\vspace{0.2in}
+
+\begin{alertblock}{Key Insight}
+Both types create \textbf{rational equations} because time or rate appears in a denominator!
+\end{alertblock}
+
+\end{frame}
+
+% ===== SLIDE 4: DRT FORMULA =====
+\begin{frame}{Distance Problems: The Key Formula}
+
+\begin{tcolorbox}[colback=lightblue, title=The DRT Triangle]
+\centering
+\Large
+$$d = r \cdot t \quad \Rightarrow \quad t = \frac{d}{r} \quad \Rightarrow \quad r = \frac{d}{t}$$
+\end{tcolorbox}
+
+\vspace{0.15in}
+
+\textbf{Why rational equations?}
+
+When we solve for \textbf{time}: $t = \dfrac{d}{r}$
+
+The \textbf{rate is in the denominator!}
+
+\vspace{0.15in}
+
+\textbf{Common scenarios:}
+\begin{itemize}
+\item Two objects traveling the \textbf{same time}, different distances
+\item Round trips (with wind/current affecting speed)
+\item Same distance, different speeds
+\end{itemize}
+
+\end{frame}
+
+% ===== SLIDE 5: SETTING UP DRT PROBLEMS =====
+\begin{frame}{Setting Up Distance Problems}
+
+\begin{tcolorbox}[colback=lightyellow, title=The Setup Strategy]
+\begin{enumerate}
+\item Define your variable (usually the unknown speed)
+\item Make a table with columns: \textbf{Distance}, \textbf{Rate}, \textbf{Time}
+\item Write time as $t = \dfrac{d}{r}$ for each row
+\item Set up equation based on what's \textbf{equal} (same time? total time?)
+\end{enumerate}
+\end{tcolorbox}
+
+\vspace{0.15in}
+
+\textbf{Common relationships:}
+
+\begin{tabular}{|l|l|}
+\hline
+\textbf{Phrase} & \textbf{Mathematical Meaning} \\
+\hline
+``in the same time'' & Time$_1$ = Time$_2$ \\
+\hline
+``25 mph faster'' & Rate$_2$ = Rate$_1$ + 25 \\
+\hline
+``with the wind/current'' & Rate = $r + c$ \\
+\hline
+``against the wind/current'' & Rate = $r - c$ \\
+\hline
+``total time was 11 hours'' & Time$_1$ + Time$_2$ = 11 \\
+\hline
+\end{tabular}
+
+\end{frame}
+
+% ===== SLIDE 6: EXAMPLE 1 - SAME TIME =====
+\begin{frame}{Example 1: Same Time, Different Distances}
+
+\textbf{Problem:} Gil's airplane flies 25 mph faster than April's airplane, which travels at $x$ mph. Gil flies 502 miles in the same time April flies 448 miles. Set up the equation.
+
+\vspace{0.1in}
+
+\textbf{Step 1: Define variables}
+\begin{itemize}
+\item April's speed: $x$ mph
+\item Gil's speed: $x + 25$ mph
+\end{itemize}
+
+\textbf{Step 2: Make a table}
+
+\begin{tabular}{|c|c|c|c|}
+\hline
+& Distance & Rate & Time = $\frac{d}{r}$ \\
+\hline
+April & 448 & $x$ & $\dfrac{448}{x}$ \\[0.15in]
+\hline
+Gil & 502 & $x + 25$ & $\dfrac{502}{x + 25}$ \\[0.15in]
+\hline
+\end{tabular}
+
+\textbf{Step 3: Same time} $\Rightarrow$ $\boxed{\dfrac{502}{x+25} = \dfrac{448}{x}}$
+
+\end{frame}
+
+% ===== SLIDE 7: EXAMPLE 2 - ROUND TRIP =====
+\begin{frame}{Example 2: Round Trip with Wind/Current}
+
+\textbf{Problem:} An aircraft flies 1,062 miles with the wind at its tail. The same aircraft flies 738 miles against the wind in the same amount of time. Both fly at 200 mph (still air). Find the wind speed.
+
+\vspace{0.1in}
+
+\textbf{Step 1: Define variables}
+\begin{itemize}
+\item Wind speed: $w$ mph
+\item With wind: $200 + w$ mph
+\item Against wind: $200 - w$ mph
+\end{itemize}
+
+\textbf{Step 2: Make a table}
+
+\begin{tabular}{|c|c|c|c|}
+\hline
+& Distance & Rate & Time = $\frac{d}{r}$ \\
+\hline
+With wind & 1062 & $200 + w$ & $\dfrac{1062}{200 + w}$ \\[0.15in]
+\hline
+Against wind & 738 & $200 - w$ & $\dfrac{738}{200 - w}$ \\[0.15in]
+\hline
+\end{tabular}
+
+\textbf{Step 3: Same time} $\Rightarrow$ $\boxed{\dfrac{1062}{200+w} = \dfrac{738}{200-w}}$
+
+\end{frame}
+
+% ===== SLIDE 8: EXAMPLE 2 CONTINUED =====
+\begin{frame}{Example 2: Solving}
+
+$$\frac{1062}{200+w} = \frac{738}{200-w}$$
+
+\textbf{Cross multiply:}
+$$1062(200-w) = 738(200+w)$$
+
+\textbf{Distribute:}
+$$212400 - 1062w = 147600 + 738w$$
+
+\textbf{Solve:}
+$$212400 - 147600 = 738w + 1062w$$
+$$64800 = 1800w$$
+$$w = 36$$
+
+\vspace{0.1in}
+
+\textbf{Answer:} The wind speed is \textbf{36 mph}.
+
+\vspace{0.1in}
+
+\textbf{Check:} With wind: $\frac{1062}{236} = 4.5$ hrs \quad Against: $\frac{738}{164} = 4.5$ hrs \checkmark
+
+\end{frame}
+
+% ===== SLIDE 9: EXAMPLE 3 - TOTAL TIME =====
+\begin{frame}{Example 3: Total Time Given}
+
+\textbf{Problem:} A jet flies 3,000 miles from Reno to Augusta. The return trip was 100 mph faster. The entire trip took 11 hours. Find the outbound speed.
+
+\vspace{0.1in}
+
+\textbf{Step 1: Define variables}
+\begin{itemize}
+\item Outbound speed: $x$ mph
+\item Return speed: $x + 100$ mph
+\end{itemize}
+
+\textbf{Step 2: Make a table}
+
+\begin{tabular}{|c|c|c|c|}
+\hline
+& Distance & Rate & Time = $\frac{d}{r}$ \\
+\hline
+Outbound & 3000 & $x$ & $\dfrac{3000}{x}$ \\[0.15in]
+\hline
+Return & 3000 & $x + 100$ & $\dfrac{3000}{x + 100}$ \\[0.15in]
+\hline
+\end{tabular}
+
+\textbf{Step 3: Total time = 11} $\Rightarrow$ $\boxed{\dfrac{3000}{x} + \dfrac{3000}{x+100} = 11}$
+
+\end{frame}
+
+% ===== SLIDE 10: WORK PROBLEMS INTRO =====
+\begin{frame}{Work Problems: The Key Concept}
+
+\begin{tcolorbox}[colback=lightgreen, title=Work Rate Formula]
+If someone can complete a job in $t$ hours working alone, their \textbf{work rate} is:
+$$\text{Rate} = \frac{1}{t} \quad \text{(jobs per hour)}$$
+\end{tcolorbox}
+
+\vspace{0.1in}
+
+\textbf{Example:} If Carl can paint a room in 5 hours alone:
+\begin{itemize}
+\item His rate = $\dfrac{1}{5}$ of the room per hour
+\item In 1 hour, he completes $\dfrac{1}{5}$ of the job
+\item In 2 hours, he completes $\dfrac{2}{5}$ of the job
+\end{itemize}
+
+\vspace{0.1in}
+
+\begin{alertblock}{Combined Work}
+When working \textbf{together}, rates ADD:
+$$\frac{1}{t_1} + \frac{1}{t_2} = \frac{1}{T}$$
+where $T$ = time to complete job together
+\end{alertblock}
+
+\end{frame}
+
+% ===== SLIDE 11: WORK EXAMPLE 1 =====
+\begin{frame}{Example 4: Two Workers}
+
+\textbf{Problem:} Carl can do a job in 4 hours. Mike can do the same job in 6.5 hours. How long will it take them working together?
+
+\vspace{0.15in}
+
+\textbf{Step 1: Find individual rates}
+\begin{itemize}
+\item Carl's rate: $\dfrac{1}{4}$ (job per hour)
+\item Mike's rate: $\dfrac{1}{6.5}$ (job per hour)
+\end{itemize}
+
+\textbf{Step 2: Add rates = combined rate}
+$$\frac{1}{4} + \frac{1}{6.5} = \frac{1}{T}$$
+
+\vspace{0.1in}
+
+\textbf{This is the equation!} The answer choices might show it as:
+
+$$\boxed{\frac{1}{4} + \frac{1}{6.5} = x}$$ \quad where $x = \dfrac{1}{T}$
+
+or 
+
+$$\boxed{\frac{x}{4} + \frac{x}{6.5} = 1}$$ \quad where $x = T$
+
+\end{frame}
+
+% ===== SLIDE 12: WORK EXAMPLE 2 =====
+\begin{frame}{Example 5: Three Workers}
+
+\textbf{Problem:} Carl, Cameron, and Carlos can paint a room together in 2 hours. Carl alone takes 5 hours. Cameron alone takes 6 hours. How long would Carlos take alone?
+
+\vspace{0.1in}
+
+\textbf{Step 1: Set up rates}
+\begin{itemize}
+\item Carl's rate: $\dfrac{1}{5}$
+\item Cameron's rate: $\dfrac{1}{6}$
+\item Carlos's rate: $\dfrac{1}{t}$ (unknown)
+\item Combined rate: $\dfrac{1}{2}$
+\end{itemize}
+
+\textbf{Step 2: Rates add up}
+$$\frac{1}{5} + \frac{1}{6} + \frac{1}{t} = \frac{1}{2}$$
+
+\vspace{0.1in}
+
+\textbf{Answer:} $\boxed{\dfrac{1}{5} + \dfrac{1}{6} + \dfrac{1}{t} = \dfrac{1}{2}}$
+
+\end{frame}
+
+% ===== SLIDE 13: WORK EXAMPLE 3 =====
+\begin{frame}{Example 6: Rates Given Differently}
+
+\textbf{Problem:} Tim plants 150 flowers in 2 hours. Samara plants 180 flowers in 3 hours. How long to plant 600 flowers together?
+
+\vspace{0.1in}
+
+\textbf{Step 1: Find rates (flowers per hour)}
+\begin{itemize}
+\item Tim: $\dfrac{150}{2} = 75$ flowers/hour
+\item Samara: $\dfrac{180}{3} = 60$ flowers/hour
+\item Combined: $75 + 60 = 135$ flowers/hour
+\end{itemize}
+
+\textbf{Step 2: Use $d = rt$ (distance = flowers)}
+$$600 = 135 \cdot t$$
+$$t = \frac{600}{135} \approx 4.44 \text{ hours}$$
+
+\vspace{0.1in}
+
+\textbf{As an equation:} $\boxed{\dfrac{150}{2} + \dfrac{180}{3} = \dfrac{600}{t}}$
+
+\end{frame}
+
+% ===== SLIDE 14: TWO HOSES PROBLEM =====
+\begin{frame}{Example 7: Two Hoses (A Twist)}
+
+\textbf{Problem:} Two hoses fill a pool together in 6 hours. One hose is 1.5 times faster than the other. How long for the slower hose alone?
+
+\vspace{0.1in}
+
+\textbf{Step 1: Define variables}
+
+Let $h$ = time for slower hose alone
+
+Then faster hose takes $\dfrac{h}{1.5}$ hours (faster = less time)
+
+\vspace{0.1in}
+
+\textbf{Step 2: Set up equation}
+$$\frac{1}{h} + \frac{1}{h/1.5} = \frac{1}{6}$$
+
+Simplify: $\dfrac{1}{h/1.5} = \dfrac{1.5}{h}$
+
+$$\frac{1}{h} + \frac{1.5}{h} = \frac{1}{6}$$
+
+$$\frac{2.5}{h} = \frac{1}{6}$$
+
+$$h = 15 \text{ hours}$$
+
+\end{frame}
+
+% ===== SLIDE 15: COMMON SETUPS SUMMARY =====
+\begin{frame}{Quick Reference: Common Problem Types}
+
+\small
+\begin{tabular}{|p{1.5in}|p{2.5in}|}
+\hline
+\textbf{Scenario} & \textbf{Equation Setup} \\
+\hline
+Same time, different distances & $\dfrac{d_1}{r_1} = \dfrac{d_2}{r_2}$ \\[0.2in]
+\hline
+Round trip, total time given & $\dfrac{d}{r_1} + \dfrac{d}{r_2} = T$ \\[0.2in]
+\hline
+With/against current or wind & $\dfrac{d}{r+c} = \dfrac{d}{r-c}$ (same time) \\[0.2in]
+\hline
+Two workers together & $\dfrac{1}{t_1} + \dfrac{1}{t_2} = \dfrac{1}{T}$ \\[0.2in]
+\hline
+Three workers together & $\dfrac{1}{t_1} + \dfrac{1}{t_2} + \dfrac{1}{t_3} = \dfrac{1}{T}$ \\[0.2in]
+\hline
+\end{tabular}
+
+\vspace{0.15in}
+
+\begin{alertblock}{Remember}
+\begin{itemize}
+\item For distance: faster speed $\rightarrow$ add to rate
+\item For work: faster worker $\rightarrow$ smaller time
+\item Always check: does your answer make sense?
+\end{itemize}
+\end{alertblock}
+
+\end{frame}
+
+% ===== SLIDE 16: PRACTICE =====
+\begin{frame}{Practice: Set Up Only (Don't Solve)}
+
+\textbf{1.} Carly runs 3 mph faster than Riley walks. Carly ran 15 miles in the same time Riley walked 9 miles. Let $r$ = Riley's walking speed.
+
+\vspace{0.3in}
+
+\textbf{2.} Randall canoes 3 miles upstream and 3 miles back downstream in 4 hours total. The current is 1 mph. Let $r$ = Randall's speed in still water.
+
+\vspace{0.3in}
+
+\textbf{3.} Train A is 15 mph faster than Train B. Train A travels 430 miles in the same time Train B travels 355 miles. Let $x$ = Train B's speed.
+
+\end{frame}
+
+% ===== SLIDE 17: ANSWERS =====
+\begin{frame}{Practice Answers}
+
+\textbf{1.} Carly and Riley (same time):
+$$\frac{15}{r+3} = \frac{9}{r}$$
+
+\vspace{0.2in}
+
+\textbf{2.} Randall canoeing (total time = 4):
+$$\frac{3}{r-1} + \frac{3}{r+1} = 4$$
+
+(Upstream: $r - 1$, Downstream: $r + 1$)
+
+\vspace{0.2in}
+
+\textbf{3.} Train A and Train B (same time):
+$$\frac{430}{x+15} = \frac{355}{x}$$
+
+\end{frame}
+
+% ===== SLIDE 18: KEY TAKEAWAYS =====
+\begin{frame}{Key Takeaways}
+
+\begin{block}{Distance Problems}
+\begin{itemize}
+\item Use $t = \dfrac{d}{r}$ to write time as a rational expression
+\item Set times equal (same time) or add times (total time)
+\item With wind/current: add to speed going with, subtract going against
+\end{itemize}
+\end{block}
+
+\begin{block}{Work Problems}
+\begin{itemize}
+\item Rate = $\dfrac{1}{\text{time alone}}$
+\item Rates ADD when working together
+\item $\dfrac{1}{t_1} + \dfrac{1}{t_2} = \dfrac{1}{T}$
+\end{itemize}
+\end{block}
+
+\begin{alertblock}{Test Strategy}
+Read carefully! Identify whether times are \textbf{equal} or \textbf{added}, and whether you need to find the \textbf{equation} or \textbf{solve} it.
+\end{alertblock}
+
+\end{frame}
+
+\end{document}

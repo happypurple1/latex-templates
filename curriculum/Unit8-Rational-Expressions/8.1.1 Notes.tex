@@ -1,0 +1,177 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.6in]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{array}
+\usepackage{colortbl}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{tcolorbox}
+\usepackage{multicol}
+\usepackage{cancel}
+
+% Define colors
+\definecolor{lightgreen}{RGB}{226,239,217}
+\definecolor{lightgray}{RGB}{217,217,217}
+\definecolor{lightyellow}{RGB}{255,242,204}
+\definecolor{lightblue}{RGB}{222,234,246}
+
+% Remove paragraph indent
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+\begin{document}
+
+% ===== HEADER =====
+{\Large \textbf{8.1.1 -- Products of Rational Expressions}} \hfill \textbf{Notes}\\
+On-Level Algebra 2
+
+\vspace{0.08in}
+
+\begin{tabular}{|p{4.2in}|p{2.5in}|}
+\hline
+\cellcolor{lightgreen} \textbf{I can} multiply rational expressions by factoring polynomials, canceling common factors, and expressing the result in simplest form. & 
+Name: \underline{\hspace{1.5in}} \\
+& Period: \underline{\hspace{0.5in}} \\
+\hline
+\end{tabular}
+
+\vspace{0.03in}
+
+\textbf{TEKS 2A.7F:} \textit{Determine the product of rational expressions with integral exponents of degree one and degree two}
+
+\vspace{0.1in}
+
+% ===== BUILDING ON DAY 0 =====
+\colorbox{lightgray}{\parbox{\textwidth}{\textbf{Building on Day 0: What's NEW Today?}}}
+
+\vspace{0.08in}
+
+\begin{tabular}{|p{3.3in}|p{3.3in}|}
+\hline
+\cellcolor{lightblue}\textbf{Day 0: Expressions Already Factored} & \cellcolor{lightyellow}\textbf{Day 1: YOU Factor First} \\
+\hline
+$\dfrac{(x+3)(x-2)}{(x+5)} \times \dfrac{(x+5)}{(x-2)(x+1)}$ & $\dfrac{x^2 + x - 6}{x + 5} \times \dfrac{x + 5}{x^2 - x - 2}$ \\[0.3in]
+Factors given $\rightarrow$ Cancel $\rightarrow$ Simplify & Factor $\rightarrow$ Cancel $\rightarrow$ Simplify \\
+\hline
+\end{tabular}
+
+\vspace{0.1in}
+
+% ===== THE PROCESS =====
+\colorbox{lightgray}{\parbox{\textwidth}{\textbf{The Process: Multiplying Rational Expressions}}}
+
+\vspace{0.08in}
+
+\begin{tcolorbox}[colback=lightblue!30, colframe=blue!50!black, title=\textbf{Steps to Multiply Rational Expressions}]
+\begin{enumerate}[itemsep=2pt, topsep=2pt]
+\item \textbf{FACTOR} all numerators and denominators completely
+\item \textbf{FIND EXCLUDED VALUES} (set each denominator factor = 0) \textit{before} canceling
+\item \textbf{CANCEL} common factors (diagonal or vertical)
+\item \textbf{MULTIPLY} remaining factors (you may leave in factored form)
+\end{enumerate}
+\end{tcolorbox}
+
+\vspace{0.1in}
+
+% ===== EXAMPLE 1 =====
+\colorbox{lightgray}{\parbox{\textwidth}{\textbf{Example 1: GCF Factoring Only}}}
+
+\vspace{0.08in}
+
+Simplify: $\dfrac{3x}{x+4} \times \dfrac{x+4}{6x^2}$
+
+\vspace{0.08in}
+
+\textbf{Step 1: Factor} (already factored, but notice the GCF in $6x^2$)
+
+\textbf{Step 2: Find Excluded Values} 
+\begin{itemize}[itemsep=0pt, topsep=0pt]
+\item $x + 4 = 0 \Rightarrow x \neq -4$
+\item $6x^2 = 0 \Rightarrow x \neq 0$
+\end{itemize}
+
+\textbf{Step 3: Cancel} common factors: $\dfrac{3\cancel{x}}{\cancel{(x+4)}} \times \dfrac{\cancel{(x+4)}}{6x \cdot \cancel{x}} = \dfrac{3}{6x}$
+
+\textbf{Step 4: Simplify} $= \dfrac{1}{2x}$, \quad $x \neq -4, 0$
+
+\vspace{0.1in}
+
+\colorbox{lightyellow}{\parbox{\textwidth}{\textbf{You Try \#1:} Simplify: $\dfrac{4x^2}{x-3} \times \dfrac{x-3}{8x}$ \hfill Answer: \underline{\hspace{1.5in}}, $x \neq$ \underline{\hspace{0.5in}}}}
+
+\vspace{0.15in}
+
+% ===== EXAMPLE 2 =====
+\colorbox{lightgray}{\parbox{\textwidth}{\textbf{Example 2: Factoring Trinomials (Leading Coefficient = 1)}}}
+
+\vspace{0.08in}
+
+Simplify: $\dfrac{x^2 + 5x + 6}{x + 1} \times \dfrac{x + 1}{x^2 + 2x}$
+
+\vspace{0.08in}
+
+\textbf{Step 1: Factor everything}
+\begin{itemize}[itemsep=0pt, topsep=0pt]
+\item $x^2 + 5x + 6 = (x+2)(x+3)$ \quad (What multiplies to 6 and adds to 5? $2 \times 3$)
+\item $x^2 + 2x = x(x+2)$ \quad (GCF = $x$)
+\end{itemize}
+
+Rewrite: $\dfrac{(x+2)(x+3)}{x+1} \times \dfrac{x+1}{x(x+2)}$
+
+\textbf{Step 2: Excluded Values:} $x \neq -1, 0, -2$
+
+\textbf{Step 3: Cancel:} $\dfrac{\cancel{(x+2)}(x+3)}{\cancel{(x+1)}} \times \dfrac{\cancel{(x+1)}}{x\cancel{(x+2)}} = \dfrac{x+3}{x}$
+
+\textbf{Answer:} $\dfrac{x+3}{x}$, \quad $x \neq -1, 0, -2$
+
+\vspace{0.1in}
+
+\colorbox{lightyellow}{\parbox{\textwidth}{\textbf{You Try \#2:} Simplify: $\dfrac{x^2 - 4}{x + 5} \times \dfrac{x + 5}{x^2 - 4x + 4}$ \hfill Answer: \underline{\hspace{1.5in}}, $x \neq$ \underline{\hspace{0.5in}}}}
+
+\textit{Hint: $x^2 - 4$ is a difference of squares. $x^2 - 4x + 4$ is a perfect square trinomial.}
+
+\vspace{0.15in}
+
+% ===== EXAMPLE 3 =====
+\colorbox{lightgray}{\parbox{\textwidth}{\textbf{Example 3: Both Expressions Need Factoring}}}
+
+\vspace{0.08in}
+
+Simplify: $\dfrac{x^2 - 9}{x^2 + 4x} \times \dfrac{x^2 + x - 12}{x^2 - x - 6}$
+
+\vspace{0.08in}
+
+\textbf{Step 1: Factor everything}
+\begin{itemize}[itemsep=0pt, topsep=0pt]
+\item $x^2 - 9 = (x+3)(x-3)$ \quad (Difference of squares)
+\item $x^2 + 4x = x(x+4)$ \quad (GCF)
+\item $x^2 + x - 12 = (x+4)(x-3)$ \quad (Multiplies to $-12$, adds to $1$)
+\item $x^2 - x - 6 = (x-3)(x+2)$ \quad (Multiplies to $-6$, adds to $-1$)
+\end{itemize}
+
+Rewrite: $\dfrac{(x+3)(x-3)}{x(x+4)} \times \dfrac{(x+4)(x-3)}{(x-3)(x+2)}$
+
+\textbf{Step 2: Excluded Values:} $x \neq 0, -4, 3, -2$
+
+\textbf{Step 3: Cancel:} $\dfrac{(x+3)\cancel{(x-3)}}{\cancel{x}(x+4)} \times \dfrac{\cancel{(x+4)}(x-3)}{\cancel{(x-3)}(x+2)}$ 
+
+Wait -- I still have $(x-3)$ in numerator and one in denominator!
+
+$= \dfrac{(x+3)\cancel{(x-3)}}{\cancel{(x+4)}} \times \dfrac{\cancel{(x+4)}\cancel{(x-3)}}{(x+2)} = \dfrac{(x+3)}{(x+2)}$
+
+Hmm, let me redo: $\dfrac{(x+3)\cancel{(x-3)}}{x\cancel{(x+4)}} \times \dfrac{\cancel{(x+4)}(x-3)}{\cancel{(x-3)}(x+2)} = \dfrac{(x+3)(x-3)}{x(x+2)}$
+
+\textbf{Answer:} $\dfrac{(x+3)(x-3)}{x(x+2)}$ or $\dfrac{x^2-9}{x(x+2)}$, \quad $x \neq 0, -4, 3, -2$
+
+\vspace{0.15in}
+
+% ===== KEY TAKEAWAYS =====
+\begin{tcolorbox}[colback=lightgreen!50, colframe=green!50!black, title=\textbf{Key Takeaways}]
+\begin{itemize}[itemsep=2pt, topsep=2pt]
+\item \textbf{Always factor FIRST} -- you can't cancel terms, only factors
+\item \textbf{Find excluded values BEFORE canceling} -- they don't disappear!
+\item \textbf{Common factoring patterns:} GCF, Difference of Squares ($a^2 - b^2$), Trinomials ($x^2 + bx + c$)
+\item \textbf{Final answer} can be left in factored form or multiplied out
+\end{itemize}
+\end{tcolorbox}
+
+\end{document}

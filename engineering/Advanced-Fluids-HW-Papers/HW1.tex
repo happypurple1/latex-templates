@@ -1,0 +1,77 @@
+\documentclass{article}
+\usepackage{amsmath, amssymb}
+
+\begin{document}
+
+\title{Homework 1 Solutions: Vector Calculus and Fluid Kinematics}
+\author{}
+\date{}
+\maketitle
+
+\section*{Problem 1: Unit Vector Perpendicular to V}
+Find a unit vector perpendicular to $\mathbf{V} = (1, 2, 3)$.
+\\
+To find a perpendicular vector $\mathbf{u} = (x, y, z)$, the dot product must be zero:
+$$\mathbf{V} \cdot \mathbf{u} = 1x + 2y + 3z = 0$$
+Let $z = 0$ and $x = 2$. Solving for $y$:
+$$2 + 2y = 0 \implies y = -1$$
+The vector $\mathbf{u} = (2, -1, 0)$ is perpendicular. Normalizing to find the unit vector $\mathbf{\hat{u}}$:
+$$|\mathbf{u}| = \sqrt{2^2 + (-1)^2 + 0^2} = \sqrt{5}$$
+$$\mathbf{\hat{u}} = \frac{1}{\sqrt{5}}(2, -1, 0)$$
+
+\section*{Problem 2: Matrix vs. Vector}
+Describe the difference between a matrix and a vector.
+\begin{itemize}
+    \item A \textbf{vector} is a first-order tensor representing a quantity with magnitude and direction, typically written as a $n \times 1$ column.
+    \item A \textbf{matrix} is a second-order tensor (or a 2D array) that typically represents a linear transformation between vector spaces.
+\end{itemize}
+
+\section*{Problem 3: Component in the 2 Direction}
+Find the component of $\mathbf{v} \cdot \mathbf{A} \cdot \mathbf{cd}$ in the 2 direction.
+\\
+Using index notation, the expression $\mathbf{v} \cdot \mathbf{A} \cdot (\mathbf{cd})$ is:
+$$ (\mathbf{v} \cdot \mathbf{A} \cdot \mathbf{c}\mathbf{d})_k = v_i A_{ij} c_j d_k $$
+The component in the 2 direction corresponds to the basis vector $\mathbf{e}_2$ (where $k=2$):
+$$ \text{Component}_2 = (v_i A_{ij} c_j) d_2 $$
+
+\section*{Problem 4: Transpose Identity}
+Show that $(A+B)^T = A^T + B^T$.
+\\
+Let $C = A+B$. The components are $C_{ij} = A_{ij} + B_{ij}$. By the definition of a transpose:
+$$ (C^T)_{ij} = C_{ji} $$
+$$ (A+B)^T_{ij} = A_{ji} + B_{ji} $$
+Since $A_{ji} = (A^T)_{ij}$ and $B_{ji} = (B^T)_{ij}$:
+$$ (A+B)^T = A^T + B^T $$
+
+\section*{Problem 5: Divergence of a Dyad}
+What is $\nabla \cdot \mathbf{cd}$?
+\\
+Applying the product rule in index notation:
+$$ \partial_i (c_i d_j) = \frac{\partial c_i}{\partial x_i} d_j + c_i \frac{\partial d_j}{\partial x_i} $$
+In vector notation, this is:
+$$ \nabla \cdot (\mathbf{cd}) = (\nabla \cdot \mathbf{c})\mathbf{d} + (\mathbf{c} \cdot \nabla)\mathbf{d} $$
+
+\section*{Problem 6: Trace of the Gradient}
+Show that $\text{tr}(\nabla \mathbf{x}) = \text{Div}(\mathbf{x})$.
+\\
+The gradient of position $\mathbf{x}$ is $(\nabla \mathbf{x})_{ij} = \frac{\partial x_i}{\partial x_j}$. The trace is the sum of diagonal components ($i=j$):
+$$ \text{tr}(\nabla \mathbf{x}) = \sum_{i} \frac{\partial x_i}{\partial x_i} $$
+By definition, the divergence is $\nabla \cdot \mathbf{x} = \sum_{i} \frac{\partial x_i}{\partial x_i}$. Thus, $\text{tr}(\nabla \mathbf{x}) = \text{Div}(\mathbf{x}) = 3$.
+
+\section*{Problem 7: Streamlines and Particle Paths}
+Show streamlines and particle paths coincide for $V_i = \frac{X_i}{1+t}$.
+\\
+\textbf{Streamlines:} Fixed $t$, $\frac{dx_1}{V_1} = \frac{dx_2}{V_2} \implies \frac{dx_1}{x_1} = \frac{dx_2}{x_2} \implies x_2 = C x_1$.
+\\
+\textbf{Particle Paths:} $\frac{dx_i}{dt} = \frac{x_i}{1+t} \implies \frac{dx_i}{x_i} = \frac{dt}{1+t} \implies \ln x_i = \ln(1+t) + C \implies x_i = k_i(1+t)$.
+\\
+Since both represent straight lines passing through the origin, they coincide.
+
+\section*{Problem 8: Dilatation}
+Find the dilatation for $V_i = \frac{X_i}{1+a_it}$.
+\\
+Dilatation $\Theta$ is the divergence $\nabla \cdot \mathbf{V}$:
+$$ \Theta = \frac{\partial V_i}{\partial X_i} = \frac{\partial}{\partial X_1} \frac{X_1}{1+a_1t} + \frac{\partial}{\partial X_2} \frac{X_2}{1+a_2t} + \frac{\partial}{\partial X_3} \frac{X_3}{1+a_3t} $$
+$$ \Theta = \frac{1}{1+a_1t} + \frac{1}{1+a_2t} + \frac{1}{1+a_3t} $$
+
+\end{document}

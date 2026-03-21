@@ -1,0 +1,272 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.75in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{array}
+\usepackage{colortbl}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{enumitem}
+
+\definecolor{lightgray}{RGB}{232,232,232}
+\definecolor{lightgreen}{RGB}{213,245,227}
+\definecolor{lightblue}{RGB}{214,234,248}
+\definecolor{lightyellow}{RGB}{255,242,204}
+\definecolor{lightpurple}{RGB}{232,218,239}
+\definecolor{lightorange}{RGB}{252,228,214}
+
+\begin{document}
+
+\noindent
+\begin{minipage}[t]{0.6\textwidth}
+\textbf{\Large Factoring Sum \& Difference of Cubes}\\[2pt]
+Deriving the Pattern
+\end{minipage}
+\begin{minipage}[t]{0.4\textwidth}
+\raggedleft
+Name: \underline{\hspace{2in}}\\[4pt]
+Period: \underline{\hspace{0.5in}}
+\end{minipage}
+
+\vspace{10pt}
+
+\begin{tcolorbox}[colback=lightgray,colframe=black,boxrule=0.5pt]
+\textbf{TEKS 2A.7E:} Determine linear and quadratic factors of a polynomial expression, including factoring the sum and difference of two cubes.
+\end{tcolorbox}
+
+\vspace{12pt}
+
+\noindent\textbf{\Large The Problem}
+
+\vspace{6pt}
+
+Consider $x^3 + 8$. Only 2 terms — grouping won't work. But we have another tool: \textbf{synthetic division}.
+
+\vspace{6pt}
+
+If we can find a root, we can factor. Solve $x^3 + 8 = 0$:
+$$x^3 = -8 \implies x = -2$$
+
+So $(x + 2)$ is a factor. Let's divide to find what's left.
+
+\vspace{12pt}
+
+\noindent\textbf{\Large Deriving the Sum of Cubes}
+
+\vspace{8pt}
+
+\textbf{Example 1:} Factor $x^3 + 8$ using synthetic division.
+
+\vspace{6pt}
+
+\begin{tabular}{c|cccc}
+$-2$ & 1 & 0 & 0 & 8 \\
+     &   & $-2$ & 4 & $-8$ \\
+\hline
+     & 1 & $-2$ & 4 & 0 \\
+\end{tabular}
+\hspace{0.5in} $\implies$ \hspace{0.5in} $x^3 + 8 = (x + 2)(x^2 - 2x + 4)$
+
+\vspace{12pt}
+
+\textbf{Example 2:} Factor $x^3 + 27$
+
+\vspace{6pt}
+
+Root: $x = -3$. Divide by $(x + 3)$:
+
+\vspace{6pt}
+
+\begin{tabular}{c|cccc}
+$-3$ & 1 & 0 & 0 & 27 \\
+     &   & $-3$ & 9 & $-27$ \\
+\hline
+     & 1 & $-3$ & 9 & 0 \\
+\end{tabular}
+\hspace{0.5in} $\implies$ \hspace{0.5in} $x^3 + 27 = (x + 3)(x^2 - 3x + 9)$
+
+\vspace{12pt}
+
+\textbf{Example 3:} Factor $x^3 + b^3$ (general case)
+
+\vspace{6pt}
+
+Root: $x = -b$. Divide by $(x + b)$:
+
+\vspace{6pt}
+
+\begin{tabular}{c|cccc}
+$-b$ & 1 & 0 & 0 & $b^3$ \\
+     &   & $-b$ & $b^2$ & $-b^3$ \\
+\hline
+     & 1 & $-b$ & $b^2$ & 0 \\
+\end{tabular}
+
+\vspace{10pt}
+
+\begin{tcolorbox}[colback=lightgreen,colframe=black,boxrule=0.5pt]
+\centering
+\large $a^3 + b^3 = (a + b)(a^2 - ab + b^2)$
+\end{tcolorbox}
+
+\vspace{16pt}
+
+\noindent\textbf{\Large Deriving the Difference of Cubes}
+
+\vspace{8pt}
+
+\textbf{Example 4:} Factor $x^3 - 8$
+
+\vspace{6pt}
+
+Solve $x^3 - 8 = 0$: \quad $x^3 = 8 \implies x = 2$
+
+\vspace{6pt}
+
+\begin{tabular}{c|cccc}
+$2$ & 1 & 0 & 0 & $-8$ \\
+    &   & 2 & 4 & 8 \\
+\hline
+    & 1 & 2 & 4 & 0 \\
+\end{tabular}
+\hspace{0.5in} $\implies$ \hspace{0.5in} $x^3 - 8 = (x - 2)(x^2 + 2x + 4)$
+
+\vspace{12pt}
+
+\textbf{Example 5:} Factor $x^3 - b^3$ (general case)
+
+\vspace{6pt}
+
+Root: $x = b$. Divide by $(x - b)$:
+
+\vspace{6pt}
+
+\begin{tabular}{c|cccc}
+$b$ & 1 & 0 & 0 & $-b^3$ \\
+    &   & $b$ & $b^2$ & $b^3$ \\
+\hline
+    & 1 & $b$ & $b^2$ & 0 \\
+\end{tabular}
+
+\vspace{10pt}
+
+\begin{tcolorbox}[colback=lightorange,colframe=black,boxrule=0.5pt]
+\centering
+\large $a^3 - b^3 = (a - b)(a^2 + ab + b^2)$
+\end{tcolorbox}
+
+\vspace{16pt}
+
+\noindent\textbf{\Large Why the Signs Work}
+
+\vspace{8pt}
+
+Compare the two synthetic divisions:
+
+\vspace{6pt}
+
+\begin{tabular}{|l|c|c|}
+\hline
+\rowcolor{lightpurple}
+& \textbf{Sum: } $x^3 + b^3$ & \textbf{Difference: } $x^3 - b^3$ \\
+\hline
+We use $c = $ & $-b$ (opposite) & $+b$ (same) \\
+\hline
+Middle term of quotient & $-b$ (negative) & $+b$ (positive) \\
+\hline
+Last term of quotient & $+b^2$ (positive) & $+b^2$ (positive) \\
+\hline
+\end{tabular}
+
+\vspace{10pt}
+
+The signs in the quotient are \textbf{not arbitrary} — they're exactly what synthetic division produces!
+
+\vspace{12pt}
+
+\begin{tcolorbox}[colback=lightyellow,colframe=black,boxrule=0.5pt]
+\textbf{SOAP} (memory device):
+\begin{itemize}[itemsep=2pt, topsep=4pt]
+\item[\textbf{S}] = \textbf{S}ame sign as original
+\item[\textbf{O}] = \textbf{O}pposite sign
+\item[\textbf{AP}] = \textbf{A}lways \textbf{P}ositive
+\end{itemize}
+
+\vspace{4pt}
+$a^3 \pm b^3 = (a \text{ [S] } b)(a^2 \text{ [O] } ab + b^2)$
+
+\vspace{6pt}
+\textit{This is what division produces, not a random pattern to memorize.}
+\end{tcolorbox}
+
+\vspace{16pt}
+
+\noindent\textbf{\Large With Coefficients}
+
+\vspace{8pt}
+
+\textbf{Example 6:} Factor $8x^3 + 125$
+
+\vspace{6pt}
+
+Rewrite as cubes: $(2x)^3 + 5^3$, so $a = 2x$ and $b = 5$.
+
+\vspace{6pt}
+
+Apply the formula:
+$$(2x + 5)((2x)^2 - (2x)(5) + 5^2) = (2x + 5)(4x^2 - 10x + 25)$$
+
+\vspace{12pt}
+
+\textbf{Example 7:} Factor $27x^3 - 64y^3$
+
+\vspace{6pt}
+
+Rewrite: $(3x)^3 - (4y)^3$, so $a = 3x$ and $b = 4y$.
+
+\vspace{6pt}
+
+$$(3x - 4y)((3x)^2 + (3x)(4y) + (4y)^2) = (3x - 4y)(9x^2 + 12xy + 16y^2)$$
+
+\vspace{16pt}
+
+\noindent\textbf{\Large Why Doesn't the Trinomial Factor Further?}
+
+\vspace{8pt}
+
+Consider $x^2 - 2x + 4$ from $x^3 + 8$. Can we factor it?
+
+\vspace{6pt}
+
+Check the discriminant: $b^2 - 4ac = (-2)^2 - 4(1)(4) = 4 - 16 = -12 < 0$
+
+\vspace{6pt}
+
+Negative discriminant $\implies$ no real roots $\implies$ \textbf{irreducible over the reals}.
+
+\vspace{6pt}
+
+In general, $a^2 \pm ab + b^2$ never factors over the reals (discriminant is always negative).
+
+\vspace{16pt}
+
+\noindent\textbf{\Large You Try}
+
+\vspace{8pt}
+
+\begin{enumerate}[itemsep=16pt]
+\item Factor $x^3 + 64$ using synthetic division, then verify with SOAP.
+
+\vspace{40pt}
+
+\item Factor $125x^3 - 8$ using SOAP. Identify $a$ and $b$ first.
+
+\vspace{40pt}
+
+\item Factor $x^6 - 1$ completely. \textit{(Hint: This is $(x^3)^2 - 1^2$... then what?)}
+
+\vspace{40pt}
+
+\item Verify that $x^2 + 3x + 9$ (from $x^3 - 27$) has no real roots.
+\end{enumerate}
+
+\end{document}

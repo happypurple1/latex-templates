@@ -1,0 +1,220 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.6in]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{array}
+\usepackage{colortbl}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{tcolorbox}
+\usepackage{multicol}
+
+% Define colors
+\definecolor{lightgreen}{RGB}{226,239,217}
+\definecolor{lightgray}{RGB}{217,217,217}
+\definecolor{lightyellow}{RGB}{255,242,204}
+\definecolor{lightblue}{RGB}{222,234,246}
+\definecolor{lightred}{RGB}{255,199,206}
+
+% Remove paragraph indent
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+\begin{document}
+
+% ===== HEADER =====
+{\Large \textbf{8.1.4 -- Differences of Rational Expressions}} \hfill \textbf{Notes}\\
+On-Level Algebra 2
+
+\vspace{0.08in}
+
+\begin{tabular}{|p{4.2in}|p{2.5in}|}
+\hline
+\cellcolor{lightgreen} \textbf{I can} subtract rational expressions by finding the LCD, distributing the negative sign, and simplifying. & 
+Name: \underline{\hspace{1.5in}} \\
+& Period: \underline{\hspace{0.5in}} \\
+\hline
+\end{tabular}
+
+\vspace{0.03in}
+
+\textbf{TEKS 2A.7F:} \textit{Determine the difference of rational expressions with integral exponents of degree one and degree two}
+
+\vspace{0.1in}
+
+% ===== BUILDING ON DAY 3 =====
+\colorbox{lightgray}{\parbox{\textwidth}{\textbf{Building on Day 3: What's NEW Today?}}}
+
+\vspace{0.08in}
+
+\begin{tabular}{|p{3.3in}|p{3.3in}|}
+\hline
+\cellcolor{lightblue}\textbf{Day 3: Addition} & \cellcolor{lightyellow}\textbf{Day 4: Subtraction} \\
+\hline
+$\dfrac{3}{x+2} + \dfrac{5}{x-1}$ & $\dfrac{3}{x+2} - \dfrac{5}{x-1}$ \\[0.25in]
+LCD $\rightarrow$ Rewrite $\rightarrow$ Add & LCD $\rightarrow$ Rewrite $\rightarrow$ \textbf{Distribute negative} $\rightarrow$ Combine \\
+\hline
+\end{tabular}
+
+\vspace{0.08in}
+
+\begin{tcolorbox}[colback=lightred!50, colframe=red!50!black, title=\textbf{THE \#1 MISTAKE: Forgetting to Distribute the Negative!}]
+When you subtract, the negative sign applies to the \textbf{ENTIRE} numerator of the second fraction!
+
+$$\dfrac{3x-1}{(x+2)(x-1)} - \dfrac{5x+10}{(x+2)(x-1)} = \dfrac{3x - 1 - (5x + 10)}{(x+2)(x-1)} = \dfrac{3x - 1 - 5x - 10}{(x+2)(x-1)}$$
+
+\textbf{Notice:} $-(5x + 10) = -5x - 10$ \quad NOT \quad $-5x + 10$
+\end{tcolorbox}
+
+\vspace{0.1in}
+
+% ===== THE PROCESS =====
+\colorbox{lightgray}{\parbox{\textwidth}{\textbf{The Process: Subtracting Rational Expressions}}}
+
+\vspace{0.08in}
+
+\begin{tcolorbox}[colback=lightblue!30, colframe=blue!50!black, title=\textbf{Steps to Subtract Rational Expressions}]
+\begin{enumerate}[itemsep=2pt, topsep=2pt]
+\item \textbf{FACTOR} all denominators completely
+\item \textbf{FIND LCD} -- each factor to its highest power
+\item \textbf{REWRITE} each fraction with the LCD
+\item \textbf{DISTRIBUTE THE NEGATIVE} to every term in the second numerator
+\item \textbf{COMBINE} like terms in the numerator
+\item \textbf{SIMPLIFY} if possible (factor and cancel)
+\end{enumerate}
+\end{tcolorbox}
+
+\vspace{0.1in}
+
+% ===== EXAMPLE 1 =====
+\colorbox{lightgray}{\parbox{\textwidth}{\textbf{Example 1: Same Denominator (Focus on the Negative)}}}
+
+\vspace{0.08in}
+
+Subtract: $\dfrac{5x + 3}{x + 4} - \dfrac{2x - 1}{x + 4}$
+
+\vspace{0.08in}
+
+\textbf{Step 1:} Same denominator already! No LCD work needed.
+
+\textbf{Step 2:} Subtract numerators, \textbf{distributing the negative}:
+$$= \dfrac{(5x + 3) - (2x - 1)}{x + 4} = \dfrac{5x + 3 - 2x + 1}{x + 4}$$
+
+\textbf{Notice:} $-(2x - 1) = -2x + 1$ \quad (The $-1$ becomes $+1$!)
+
+\textbf{Step 3:} Combine like terms:
+$$= \dfrac{3x + 4}{x + 4}$$
+
+\textbf{Answer:} $\dfrac{3x + 4}{x + 4}$, \quad $x \neq -4$
+
+\vspace{0.1in}
+
+\colorbox{lightyellow}{\parbox{\textwidth}{\textbf{You Try \#1:} Subtract: $\dfrac{4x + 7}{x - 2} - \dfrac{x + 3}{x - 2}$ \hfill Answer: \underline{\hspace{1.2in}}, $x \neq$ \underline{\hspace{0.4in}}}}
+
+\vspace{0.15in}
+
+% ===== EXAMPLE 2 =====
+\colorbox{lightgray}{\parbox{\textwidth}{\textbf{Example 2: Different Denominators}}}
+
+\vspace{0.08in}
+
+Subtract: $\dfrac{4}{x + 3} - \dfrac{2}{x - 1}$
+
+\vspace{0.08in}
+
+\textbf{Step 1: Factor:} Already factored.
+
+\textbf{Step 2: LCD:} $(x + 3)(x - 1)$
+
+\textbf{Step 3: Rewrite:}
+$$\dfrac{4(x-1)}{(x+3)(x-1)} - \dfrac{2(x+3)}{(x+3)(x-1)}$$
+
+\textbf{Step 4: Distribute the negative:}
+$$= \dfrac{4(x-1) - 2(x+3)}{(x+3)(x-1)} = \dfrac{4x - 4 - 2x - 6}{(x+3)(x-1)}$$
+
+\textbf{Step 5: Combine:}
+$$= \dfrac{2x - 10}{(x+3)(x-1)}$$
+
+\textbf{Step 6: Simplify?} Factor numerator: $2x - 10 = 2(x - 5)$. No common factors with denominator.
+
+\textbf{Answer:} $\dfrac{2x - 10}{(x+3)(x-1)}$ or $\dfrac{2(x-5)}{(x+3)(x-1)}$, \quad $x \neq -3, 1$
+
+\vspace{0.1in}
+
+\colorbox{lightyellow}{\parbox{\textwidth}{\textbf{You Try \#2:} Subtract: $\dfrac{5}{x + 2} - \dfrac{3}{x - 4}$ \hfill Answer: \underline{\hspace{1.5in}}, $x \neq$ \underline{\hspace{0.5in}}}}
+
+\vspace{0.15in}
+
+% ===== EXAMPLE 3 =====
+\colorbox{lightgray}{\parbox{\textwidth}{\textbf{Example 3: One Denominator Contains the Other}}}
+
+\vspace{0.08in}
+
+Subtract: $\dfrac{x}{x - 2} - \dfrac{3}{x^2 - 2x}$
+
+\vspace{0.08in}
+
+\textbf{Step 1: Factor:} $x^2 - 2x = x(x - 2)$
+
+\textbf{Step 2: LCD:} $x(x - 2)$
+
+\textbf{Step 3: Rewrite:}
+$$\dfrac{x \cdot x}{x(x-2)} - \dfrac{3}{x(x-2)} = \dfrac{x^2}{x(x-2)} - \dfrac{3}{x(x-2)}$$
+
+\textbf{Step 4: Subtract:}
+$$= \dfrac{x^2 - 3}{x(x-2)}$$
+
+\textbf{Answer:} $\dfrac{x^2 - 3}{x(x-2)}$, \quad $x \neq 0, 2$
+
+\vspace{0.15in}
+
+% ===== EXAMPLE 4 =====
+\colorbox{lightgray}{\parbox{\textwidth}{\textbf{Example 4: Result That Simplifies}}}
+
+\vspace{0.08in}
+
+Subtract: $\dfrac{x + 5}{x + 2} - \dfrac{3}{x + 2}$
+
+\vspace{0.08in}
+
+\textbf{Step 1:} Same denominator!
+
+\textbf{Step 2:} Subtract:
+$$= \dfrac{(x + 5) - 3}{x + 2} = \dfrac{x + 2}{x + 2}$$
+
+\textbf{Step 3:} Simplify!
+$$= 1, \quad x \neq -2$$
+
+\textbf{Answer:} $1$, \quad $x \neq -2$ \quad (Don't forget the restriction even though it simplifies to 1!)
+
+\vspace{0.15in}
+
+% ===== SIDE BY SIDE COMPARISON =====
+\colorbox{lightgray}{\parbox{\textwidth}{\textbf{Addition vs. Subtraction: Side by Side}}}
+
+\vspace{0.08in}
+
+\begin{tabular}{|c|c|}
+\hline
+\cellcolor{lightblue}\textbf{Addition} & \cellcolor{lightyellow}\textbf{Subtraction} \\
+\hline
+$\dfrac{3x + 1}{x+2} + \dfrac{x + 5}{x+2}$ & $\dfrac{3x + 1}{x+2} - \dfrac{x + 5}{x+2}$ \\[0.2in]
+$= \dfrac{3x + 1 + x + 5}{x+2}$ & $= \dfrac{3x + 1 - (x + 5)}{x+2}$ \\[0.2in]
+$= \dfrac{4x + 6}{x+2}$ & $= \dfrac{3x + 1 - x - 5}{x+2}$ \\[0.2in]
+ & $= \dfrac{2x - 4}{x+2}$ \\
+\hline
+\end{tabular}
+
+\vspace{0.15in}
+
+% ===== KEY TAKEAWAYS =====
+\begin{tcolorbox}[colback=lightgreen!50, colframe=green!50!black, title=\textbf{Key Takeaways}]
+\begin{itemize}[itemsep=2pt, topsep=2pt]
+\item \textbf{Same process as addition} -- just one extra step!
+\item \textbf{DISTRIBUTE THE NEGATIVE} to every term in the second numerator
+\item $-(a + b) = -a - b$ \quad and \quad $-(a - b) = -a + b$
+\item \textbf{Use parentheses} around the second numerator to remind yourself
+\item \textbf{Check your signs} -- this is where most errors happen!
+\end{itemize}
+\end{tcolorbox}
+
+\end{document}

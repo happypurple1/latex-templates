@@ -1,0 +1,369 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.5in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{array}
+\usepackage{fancyhdr}
+\usepackage{multicol}
+\usepackage{enumitem}
+
+\definecolor{tip}{RGB}{230,243,255}
+\definecolor{satblue}{RGB}{0,51,102}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+
+\setlength{\parindent}{0pt}
+
+\newcommand{\cuberoot}[1]{\sqrt[3]{#1}}
+
+\begin{document}
+
+\begin{flushleft}
+\textbf{Unit 6: Cubic \& Cube Root Functions} \hfill Name: \underline{\hspace{2in}}
+
+\textbf{SAT-Style Practice -- Transformations \& Inverses} \hfill Period: \underline{\hspace{0.8in}}
+\end{flushleft}
+
+\vspace{-0.1in}
+
+\begin{tcolorbox}[colback=satblue!10,colframe=satblue,boxsep=2pt,left=3pt,right=3pt,top=2pt,bottom=2pt]
+\small\textbf{Directions:} For multiple choice, circle the letter of the best answer. For student-produced responses, write your answer in the space provided. No calculator unless otherwise noted.
+\end{tcolorbox}
+
+\vspace{0.1in}
+
+%% SECTION 1: MULTIPLE CHOICE %%
+\begin{center}
+\textbf{--- Multiple Choice ---}
+\end{center}
+
+\vspace{0.1in}
+
+\textbf{1.} The function $g(x) = (x - 3)^3 + 2$ is a transformation of $f(x) = x^3$. Which of the following describes this transformation?
+
+\vspace{0.1in}
+\begin{tabular}{ll}
+A. & Shift left 3 and up 2 \\
+B. & Shift right 3 and up 2 \\
+C. & Shift left 3 and down 2 \\
+D. & Shift right 3 and down 2 \\
+\end{tabular}
+
+\vspace{0.25in}
+
+\textbf{2.} If $f(x) = x^3$ and $g(x) = -2f(x + 1) - 3$, which of the following is true about $g(x)$?
+
+\vspace{0.1in}
+\begin{tabular}{ll}
+A. & $g(x)$ is shifted right 1, vertically stretched by 2, reflected over the $x$-axis, and shifted down 3 \\
+B. & $g(x)$ is shifted left 1, vertically stretched by 2, reflected over the $x$-axis, and shifted down 3 \\
+C. & $g(x)$ is shifted left 1, vertically compressed by $\frac{1}{2}$, reflected over the $y$-axis, and shifted down 3 \\
+D. & $g(x)$ is shifted right 1, vertically compressed by $\frac{1}{2}$, reflected over the $x$-axis, and shifted up 3 \\
+\end{tabular}
+
+\vspace{0.25in}
+
+\textbf{3.} The graph of $y = f(x)$ is shown below.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.4]
+\draw[gray!50, thin] (-4,-4) grid (4,4);
+\draw[thick, ->] (-4,0) -- (4.5,0) node[right] {\small$x$};
+\draw[thick, ->] (0,-4) -- (0,4.5) node[above] {\small$y$};
+\foreach \x in {-3,-2,-1,1,2,3}
+    \draw (\x,0.1) -- (\x,-0.1) node[below, font=\small] {\x};
+\foreach \y in {-3,-2,-1,1,2,3}
+    \draw (0.1,\y) -- (-0.1,\y) node[left, font=\small] {\y};
+% Cubic centered at (1,-1)
+\draw[blue, very thick, domain=-0.5:2.7, samples=50] plot (\x, {((\x-1)^3) - 1});
+\fill[blue] (1,-1) circle (4pt);
+\fill[blue] (0,-2) circle (3pt);
+\fill[blue] (2,0) circle (3pt);
+\end{tikzpicture}
+\end{center}
+
+\vspace{-0.1in}
+Which of the following could be the equation of $f(x)$?
+
+\vspace{0.1in}
+\begin{tabular}{llll}
+A. $f(x) = (x - 1)^3 - 1$ & \hspace{0.3in} & B. $f(x) = (x + 1)^3 - 1$ \\
+C. $f(x) = (x - 1)^3 + 1$ & & D. $f(x) = (x + 1)^3 + 1$ \\
+\end{tabular}
+
+\vspace{0.25in}
+
+\textbf{4.} If $f(5) = 12$, what point must be on the graph of $f^{-1}(x)$?
+
+\vspace{0.1in}
+\begin{tabular}{llll}
+A. $(5, 12)$ & \hspace{0.5in} & B. $(12, 5)$ & \hspace{0.5in} \\
+C. $(-5, -12)$ & & D. $(-12, -5)$ \\
+\end{tabular}
+
+\vspace{0.25in}
+
+\textbf{5.} The function $f(x) = \cuberoot{x + 4} - 2$ has which center point?
+
+\vspace{0.1in}
+\begin{tabular}{llll}
+A. $(4, -2)$ & \hspace{0.5in} & B. $(-4, -2)$ \\
+C. $(4, 2)$ & & D. $(-4, 2)$ \\
+\end{tabular}
+
+\vspace{0.25in}
+
+\textbf{6.} Which function is the inverse of $f(x) = (x - 2)^3 + 5$?
+
+\vspace{0.1in}
+\begin{tabular}{ll}
+A. & $f^{-1}(x) = \cuberoot{x - 5} + 2$ \\
+B. & $f^{-1}(x) = \cuberoot{x + 5} - 2$ \\
+C. & $f^{-1}(x) = \cuberoot{x - 2} + 5$ \\
+D. & $f^{-1}(x) = \cuberoot{x + 2} - 5$ \\
+\end{tabular}
+
+\vspace{0.25in}
+
+\textbf{7.} The function $g(x) = a(x - h)^3 + k$ has a center at $(2, -3)$ and passes through the point $(3, 1)$. What is the value of $a$?
+
+\vspace{0.1in}
+\begin{tabular}{llllllll}
+A. $-4$ & \hspace{0.4in} & B. $-1$ & \hspace{0.4in} & C. $1$ & \hspace{0.4in} & D. $4$ \\
+\end{tabular}
+
+\vspace{0.25in}
+
+\textbf{8.} A function and its inverse are reflections over which line?
+
+\vspace{0.1in}
+\begin{tabular}{llllllll}
+A. $y = 0$ & \hspace{0.4in} & B. $x = 0$ & \hspace{0.4in} & C. $y = x$ & \hspace{0.4in} & D. $y = -x$ \\
+\end{tabular}
+
+
+
+\begin{flushleft}
+\textbf{SAT-Style Practice (continued)} \hfill Name: \underline{\hspace{2in}}
+\end{flushleft}
+
+\vspace{0.05in}
+
+\textbf{9.} The graph shows $f(x)$ and its inverse $f^{-1}(x)$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.4]
+\draw[gray!50, thin] (-2,-2) grid (8,8);
+\draw[thick, ->] (-2,0) -- (8.5,0) node[right] {\small$x$};
+\draw[thick, ->] (0,-2) -- (0,8.5) node[above] {\small$y$};
+\foreach \x in {2,4,6}
+    \draw (\x,0.1) -- (\x,-0.1) node[below, font=\small] {\x};
+\foreach \y in {2,4,6}
+    \draw (0.1,\y) -- (-0.1,\y) node[left, font=\small] {\y};
+% y = x line
+\draw[gray, dashed] (-2,-2) -- (8,8);
+% f(x) = sqrt(x-1) + 2 (square root)
+\draw[blue, very thick, domain=1:8, samples=30] plot (\x, {sqrt(\x-1) + 2});
+% f^{-1}(x) = (x-2)^2 + 1 for x >= 2
+\draw[red, very thick, domain=2:4.6, samples=30] plot (\x, {(\x-2)^2 + 1});
+\fill[blue] (1,2) circle (3pt);
+\fill[red] (2,1) circle (3pt);
+\node[blue, right] at (7,4.5) {\small$f(x)$};
+\node[red, below] at (4.5,7) {\small$f^{-1}(x)$};
+\end{tikzpicture}
+\end{center}
+
+Based on the graph, what is the domain of $f^{-1}(x)$?
+
+\vspace{0.1in}
+\begin{tabular}{llll}
+A. $x \geq 1$ & \hspace{0.4in} & B. $x \geq 2$ \\
+C. $y \geq 1$ & & D. All real numbers \\
+\end{tabular}
+
+\vspace{0.25in}
+
+\textbf{10.} The function $f(x) = 2(x + 3)^3 - 4$ has a $y$-intercept at which point?
+
+\vspace{0.1in}
+\begin{tabular}{llllllll}
+A. $(0, -4)$ & \hspace{0.3in} & B. $(0, 50)$ & \hspace{0.3in} & C. $(0, 54)$ & \hspace{0.3in} & D. $(0, -58)$ \\
+\end{tabular}
+
+\vspace{0.25in}
+
+\textbf{11.} If $g(x) = 3x^3$, which expression represents $g^{-1}(x)$?
+
+\vspace{0.1in}
+\begin{tabular}{llll}
+A. $\displaystyle\frac{1}{3}\cuberoot{x}$ & \hspace{0.5in} & B. $\displaystyle\cuberoot{\frac{x}{3}}$ \\[0.15in]
+C. $\displaystyle\frac{1}{3x^3}$ & & D. $\displaystyle 3\cuberoot{x}$ \\
+\end{tabular}
+
+\vspace{0.3in}
+\hrule
+\vspace{0.15in}
+
+%% SECTION 2: STUDENT-PRODUCED RESPONSE %%
+\begin{center}
+\textbf{--- Student-Produced Response ---}
+\end{center}
+
+\vspace{0.1in}
+
+\textbf{12.} The function $f(x) = (x - 4)^3 + 1$ passes through the point $(5, k)$. What is the value of $k$?
+
+\vspace{0.5in}
+\hfill Answer: \underline{\hspace{1in}}
+
+\vspace{0.2in}
+
+\textbf{13.} If $f(x) = \cuberoot{x - 2} + 3$ and $f(a) = 5$, what is the value of $a$?
+
+\vspace{0.6in}
+\hfill Answer: \underline{\hspace{1in}}
+
+\vspace{0.2in}
+
+\textbf{14.} The point $(-3, 7)$ is on the graph of $f(x)$. If the point $(7, b)$ is on the graph of $f^{-1}(x)$, what is $b$?
+
+\vspace{0.4in}
+\hfill Answer: \underline{\hspace{1in}}
+
+\vspace{0.2in}
+
+\textbf{15.} For the function $g(x) = 2(x + 1)^3 - 16$, find the $x$-intercept. Write your answer as a single number.
+
+\vspace{0.7in}
+\hfill Answer: \underline{\hspace{1in}}
+
+
+\begin{flushleft}
+\textbf{SAT-Style Practice (continued)} \hfill Name: \underline{\hspace{2in}}
+\end{flushleft}
+
+\vspace{0.1in}
+
+%% SECTION 3: EXTENDED THINKING %%
+\begin{center}
+\textbf{--- Extended Thinking ---}
+\end{center}
+
+\vspace{0.1in}
+
+\textbf{Questions 16-17 refer to the following information.}
+
+\begin{tcolorbox}[colback=gray!10,colframe=gray!50,boxsep=3pt,left=4pt,right=4pt,top=3pt,bottom=3pt]
+A company models the relationship between production cost $C$ (in thousands of dollars) and the number of units produced $x$ (in hundreds) using the function:
+$$C(x) = 0.5(x - 2)^3 + 4$$
+\end{tcolorbox}
+
+\vspace{0.15in}
+
+\textbf{16.} What is the production cost when 400 units are produced? (Remember: $x$ is in hundreds)
+
+\vspace{0.1in}
+\begin{tabular}{llllllll}
+A. \$4,000 & \hspace{0.3in} & B. \$8,000 & \hspace{0.3in} & C. \$12,000 & \hspace{0.3in} & D. \$16,000 \\
+\end{tabular}
+
+\vspace{0.25in}
+
+\textbf{17.} The company wants to find the inverse function $C^{-1}(x)$ to determine how many units can be produced for a given budget. Which represents $C^{-1}(x)$?
+
+\vspace{0.1in}
+\begin{tabular}{ll}
+A. & $C^{-1}(x) = \cuberoot{2(x - 4)} + 2$ \\[0.1in]
+B. & $C^{-1}(x) = \cuberoot{\dfrac{x - 4}{0.5}} + 2$ \\[0.15in]
+C. & $C^{-1}(x) = \cuberoot{0.5(x - 4)} + 2$ \\[0.1in]
+D. & $C^{-1}(x) = 0.5\cuberoot{x - 4} + 2$ \\
+\end{tabular}
+
+\vspace{0.35in}
+\hrule
+\vspace{0.15in}
+
+\textbf{Questions 18-19 refer to the following graph.}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.45]
+\draw[gray!50, thin] (-6,-6) grid (6,6);
+\draw[thick, ->] (-6,0) -- (6.5,0) node[right] {\small$x$};
+\draw[thick, ->] (0,-6) -- (0,6.5) node[above] {\small$y$};
+\foreach \x in {-4,-2,2,4}
+    \draw (\x,0.1) -- (\x,-0.1) node[below, font=\small] {\x};
+\foreach \y in {-4,-2,2,4}
+    \draw (0.1,\y) -- (-0.1,\y) node[left, font=\small] {\y};
+% y = x line
+\draw[gray, dashed] (-6,-6) -- (6,6);
+% f(x) - cube root centered at (-2, 3)
+\draw[blue, very thick, domain=-2:6, samples=50] plot (\x, {((\x+2)^(0.333333)) + 3});
+\draw[blue, very thick, domain=-6:-2, samples=50] plot (\x, {-(((-\x-2)^(0.333333))) + 3});
+\fill[blue] (-2,3) circle (4pt);
+\fill[blue] (-1,4) circle (3pt);
+\fill[blue] (-3,2) circle (3pt);
+\node[blue] at (4.5,5) {\small$f(x)$};
+\end{tikzpicture}
+\end{center}
+
+\textbf{18.} Based on the graph, which equation represents $f(x)$?
+
+\vspace{0.1in}
+\begin{tabular}{llll}
+A. $f(x) = \cuberoot{x + 2} + 3$ & \hspace{0.3in} & B. $f(x) = \cuberoot{x - 2} + 3$ \\
+C. $f(x) = \cuberoot{x + 2} - 3$ & & D. $f(x) = \cuberoot{x - 2} - 3$ \\
+\end{tabular}
+
+\vspace{0.25in}
+
+\textbf{19.} What is the center point of $f^{-1}(x)$?
+
+\vspace{0.1in}
+\begin{tabular}{llllllll}
+A. $(-2, 3)$ & \hspace{0.4in} & B. $(3, -2)$ & \hspace{0.4in} & C. $(2, -3)$ & \hspace{0.4in} & D. $(-3, 2)$ \\
+\end{tabular}
+
+\vspace{0.3in}
+\hrule
+\vspace{0.15in}
+
+\textbf{20.} The table shows selected values for a function $f(x)$.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+$x$ & $-2$ & $-1$ & $0$ & $1$ & $2$ \\
+\hline
+$f(x)$ & $-9$ & $-2$ & $-1$ & $0$ & $7$ \\
+\hline
+\end{tabular}
+\end{center}
+
+\vspace{0.1in}
+Based on the table, what is $f^{-1}(-1)$?
+
+\vspace{0.1in}
+\begin{tabular}{llllllllll}
+A. $-2$ & \hspace{0.4in} & B. $-1$ & \hspace{0.4in} & C. $0$ & \hspace{0.4in} & D. $1$ \\
+\end{tabular}
+
+\vspace{0.3in}
+
+\textbf{21.} The function $h(x) = a\cuberoot{x - 3} + 2$ passes through the point $(11, 6)$. What is the value of $a$?
+
+\vspace{0.6in}
+\hfill Answer: \underline{\hspace{1in}}
+
+\vspace{0.25in}
+\hrule
+\vspace{0.1in}
+
+\begin{tcolorbox}[colback=satblue!5,colframe=satblue,boxsep=2pt,left=3pt,right=3pt,top=2pt,bottom=2pt]
+\small\textbf{Answer Key Check:} After completing this practice, verify your understanding by checking that you can explain WHY each answer is correct, not just which letter to choose.
+\end{tcolorbox}
+
+\end{document}

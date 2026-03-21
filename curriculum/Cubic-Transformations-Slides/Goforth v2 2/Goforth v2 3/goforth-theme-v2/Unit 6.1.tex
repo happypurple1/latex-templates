@@ -1,0 +1,351 @@
+\documentclass{beamer}
+
+% ===== THE GOFORTH THEME =====
+\usetheme{Goforth}
+
+% ===== PACKAGES FOR MATH =====
+\usepackage{amsmath}
+\usepackage{amssymb}
+%\usepaackage{tikz}
+% ===== TITLE INFO =====
+\title{Solving Cube Root Equations}
+\subtitle{Unit 6}
+\author{Ms. Goforth}
+\institute{Amarillo High School}
+\date{Algebra 2 \textbullet{} 2026}
+
+\begin{document}
+
+% --------------------------------------------------
+% TITLE SLIDE
+% --------------------------------------------------
+\begin{goforthTitle}
+\end{goforthTitle}
+
+% --------------------------------------------------
+% OBJECTIVES
+% --------------------------------------------------
+\begin{frame}{Objectives}
+    \begin{itemize}
+        \item Solve basic cube root and rational exponent equations
+        \item Solve multi-step cube root equations
+        \item Apply cube root equations to real-world problems
+    \end{itemize}
+    
+    \vspace{1pt}
+    
+    \begin{protip}
+        It's all the same process — isolate, undo the exponent, solve. The problems just get longer!
+    \end{protip}
+\end{frame}
+
+% --------------------------------------------------
+% KEY CONCEPT: RECIPROCAL EXPONENTS
+% --------------------------------------------------
+\begin{frame}{Key Concept // Reciprocal Exponents}
+    
+    \begin{keyidea}[The Big Idea]
+        To solve $x^{\frac{a}{b}} = c$, raise both sides to the power $\dfrac{b}{a}$.
+        
+        \vspace{0.5em}
+        
+        $$\left(x^{a/b}\right)^{b/a} = c^{b/a} \quad \Longrightarrow \quad x = c^{b/a}$$
+    \end{keyidea}
+    
+    \vspace{1em}
+    
+    \begin{remember}
+        \begin{itemize}
+            \item $x^{1/3}$ is the same as $\sqrt[3]{x}$
+            \item $x^{2/3}$ is the same as $\left(\sqrt[3]{x}\right)^2$ or $\sqrt[3]{x^2}$
+        \end{itemize}
+    \end{remember}
+\end{frame}
+
+% --------------------------------------------------
+% THE SOLVING STEPS
+% --------------------------------------------------
+\begin{frame}{The Solving Steps}
+    
+    \begin{keyidea}[Every Problem, Same Process]
+        \textbf{Step 1:} Isolate the radical or power
+        
+        \hspace{2em}(Get the expression with the exponent \textit{by itself})
+        
+        \vspace{0.5em}
+        
+        \textbf{Step 2:} Raise both sides to the reciprocal power
+        
+        \hspace{2em}(This ``undoes'' the radical)
+        
+        \vspace{0.5em}
+        
+        \textbf{Step 3:} Solve for $x$
+    \end{keyidea}
+    
+    \vspace{1em}
+    
+    \begin{watchout}
+        The hardest part is Step 1! Sometimes you have to do a lot of algebra before you can cube both sides.
+    \end{watchout}
+\end{frame}
+
+% --------------------------------------------------
+% EXAMPLE: BASIC
+% --------------------------------------------------
+\begin{frame}{Example // Basic}
+    Solve: $\sqrt[3]{x} = 5$
+    
+    \vspace{1em}
+    
+    \textbf{Step 1:} Already isolated! {\small (Nothing else on that side)}
+    
+    \vspace{0.5em}
+    
+    \textbf{Step 2:} Cube both sides to undo the cube root
+    $$\left(\sqrt[3]{x}\right)^3 = 5^3$$
+    
+    \textbf{Step 3:} Simplify
+    $$x = 125$$
+    
+    \vspace{1em}
+    
+    \begin{protip}
+        Cubing ``undoes'' a cube root, just like squaring undoes a square root.
+    \end{protip}
+\end{frame}
+
+% --------------------------------------------------
+% EXAMPLE: RATIONAL EXPONENT FORM
+% --------------------------------------------------
+\begin{frame}{Example // Rational Exponent}
+    Solve: $x^{2/3} = 25$
+    
+    \vspace{1em}
+    
+    \textbf{Step 1:} Already isolated!
+    
+    \vspace{0.5em}
+    
+    \textbf{Step 2:} Raise both sides to the reciprocal power $\left(\frac{3}{2}\right)$
+    $$\left(x^{2/3}\right)^{3/2} = 25^{3/2}$$
+    
+    \textbf{Step 3:} Simplify
+    $$x = \left(\sqrt{25}\right)^3 = 5^3 = 125$$
+    
+    \vspace{1em}
+    
+    \begin{protip}
+        For $25^{3/2}$: take the square root first (easier!), then cube.
+    \end{protip}
+\end{frame}
+
+% --------------------------------------------------
+% EXAMPLE: NEEDS ISOLATION
+% --------------------------------------------------
+\begin{frame}{Example // Isolate First}
+    Solve: $2\sqrt[3]{x} - 5 = -4$
+    
+    \vspace{1em}
+    
+    \textbf{Step 1:} Isolate the radical
+    \begin{align*}
+        2\sqrt[3]{x} - 5 &= -4 \\
+        2\sqrt[3]{x} &= 1 \\
+        \sqrt[3]{x} &= \frac{1}{2}
+    \end{align*}
+    
+    \textbf{Step 2:} Cube both sides
+    $$x = \left(\frac{1}{2}\right)^3 = \frac{1}{8}$$
+\end{frame}
+
+% --------------------------------------------------
+% EXAMPLE: STUFF INSIDE THE RADICAL
+% --------------------------------------------------
+\begin{frame}{Example // Expression Inside}
+    Solve: $(x + 1)^{2/3} = 4$
+    
+    \vspace{1em}
+    
+    \textbf{Step 1:} Already isolated!
+    
+    \vspace{0.5em}
+    
+    \textbf{Step 2:} Raise both sides to the $\frac{3}{2}$ power
+    $$x + 1 = 4^{3/2} = \left(\sqrt{4}\right)^3 = 2^3 = 8$$
+    
+    \textbf{Step 3:} Solve for $x$
+    $$x = 8 - 1 = 7$$
+    
+    \vspace{1em}
+    
+    \begin{watchout}
+        Don't forget the $+1$ is still there after you undo the exponent!
+    \end{watchout}
+\end{frame}
+
+% --------------------------------------------------
+% EXAMPLE: MULTI-STEP
+% --------------------------------------------------
+\begin{frame}{Example // Multi-Step}
+    Solve: $4\sqrt[3]{x + 2} + 5 = -3$
+    
+    \vspace{0.5em}
+    
+    \textbf{Step 1:} Isolate the radical (takes a few steps!)
+    \begin{align*}
+        4\sqrt[3]{x + 2} + 5 &= -3 \\
+        4\sqrt[3]{x + 2} &= -8 \\
+        \sqrt[3]{x + 2} &= -2
+    \end{align*}
+    
+    \textbf{Step 2:} Cube both sides
+    $$x + 2 = (-2)^3 = -8$$
+    
+    \textbf{Step 3:} Solve for $x$
+    $$x = -8 - 2 = -10$$
+\end{frame}
+
+% --------------------------------------------------
+% EXAMPLE: RADICALS ON BOTH SIDES
+% --------------------------------------------------
+\begin{frame}{Example // Radicals on Both Sides}
+    Solve: $3\sqrt[3]{x + 5} = 6\sqrt[3]{x + 4}$
+    
+    \vspace{0.5em}
+    
+    \textbf{Step 1:} Divide both sides by the smaller coefficient
+    \begin{align*}
+        3\sqrt[3]{x + 5} &= 6\sqrt[3]{x + 4} \\[0.3em]
+        \sqrt[3]{x + 5} &= 2\sqrt[3]{x + 4}
+    \end{align*}
+    
+    \textbf{Step 2:} Cube both sides
+    $$x + 5 = 8(x + 4)$$
+    
+    \textbf{Step 3:} Solve for $x$
+    \begin{align*}
+        x + 5 &= 8x + 32 \\
+        -27 &= 7x \\
+        x &= -\frac{27}{7}
+    \end{align*}
+\end{frame}
+
+% --------------------------------------------------
+% WATCH OUT: CUBING A COEFFICIENT
+% --------------------------------------------------
+\begin{frame}{Watch Out // Cubing Coefficients}
+    
+    \begin{watchout}[This is a Common Mistake!]
+        When you cube both sides, don't forget to cube the coefficient too!
+        
+        \vspace{0.5em}
+        
+        $$\left(2\sqrt[3]{x}\right)^3 = 2^3 \cdot x = 8x \quad \text{not } 2x$$
+    \end{watchout}
+    
+    \vspace{1em}
+    
+    \textbf{Example:} If $\sqrt[3]{x+5} = 2\sqrt[3]{x+4}$
+    
+    Cubing both sides gives:
+    $$x + 5 = \mathbf{8}(x + 4) \quad \text{not } 2(x+4)$$
+\end{frame}
+
+% --------------------------------------------------
+% APPLICATIONS
+% --------------------------------------------------
+\begin{frame}{Applications // Volume of a Cube}
+    A shipping container is a perfect cube with volume 729 cubic feet. What is the side length $s$?
+    
+    \vspace{1em}
+    
+    \textbf{Set up:} For a cube, $V = s^3$
+    $$s^3 = 729$$
+    
+    \textbf{Solve:} Take the cube root of both sides
+    $$s = \sqrt[3]{729} = 9 \text{ ft}$$
+    
+    \vspace{1em}
+    
+    \begin{protip}
+        $729 = 9^3$ is worth memorizing! It shows up a lot.
+    \end{protip}
+\end{frame}
+
+% --------------------------------------------------
+% APPLICATIONS: FORMULA GIVEN
+% --------------------------------------------------
+\begin{frame}{Applications // Using a Formula}
+    Wind power is modeled by $P = 0.2v^3$. If the turbine generates 54 units of power, find the wind velocity $v$.
+    
+    \vspace{1em}
+    
+    \textbf{Step 1:} Substitute and isolate
+    \begin{align*}
+        54 &= 0.2v^3 \\
+        270 &= v^3
+    \end{align*}
+    
+    \textbf{Step 2:} Take the cube root
+    $$v = \sqrt[3]{270} \approx 6.46$$
+    
+    \vspace{1em}
+    
+    \begin{protip}
+        In word problems, always identify what they gave you and what you're solving for \textit{before} you start calculating.
+    \end{protip}
+\end{frame}
+
+% --------------------------------------------------
+% SPECIAL CASE: NO SOLUTION
+% --------------------------------------------------
+\begin{frame}{Special Case // No Solution?}
+    Solve: $\sqrt{x} = -3$
+    
+    \vspace{1em}
+    
+    \begin{watchout}
+        A \textbf{square root} can never equal a negative number!
+        
+        \vspace{0.5em}
+        
+        This equation has \textbf{no solution}.
+    \end{watchout}
+    
+    \vspace{1em}
+    
+    \textbf{But wait...} $\sqrt[3]{x} = -3$ \textit{does} have a solution!
+    $$x = (-3)^3 = -27$$
+    
+    \vspace{1em}
+    
+    \begin{keyidea}
+        Cube roots CAN be negative. Square roots cannot.
+    \end{keyidea}
+\end{frame}
+
+% --------------------------------------------------
+% KEY TAKEAWAYS
+% --------------------------------------------------
+\begin{frame}{Key Takeaways}
+    
+    \begin{remember}
+        \begin{enumerate}
+            \item \textbf{Isolate first} — get the radical by itself
+            \item \textbf{Reciprocal power} — to undo $x^{a/b}$, raise to $\frac{b}{a}$
+            \item \textbf{Cube the coefficient too!} — $(2\sqrt[3]{x})^3 = 8x$
+            \item \textbf{Cube roots can be negative} — square roots can't
+            \item \textbf{Don't forget what's inside} — solve for $x$ after undoing the radical
+        \end{enumerate}
+    \end{remember}
+    
+\end{frame}
+
+% --------------------------------------------------
+% CLOSING
+% --------------------------------------------------
+\begin{goforthClosing}{Go Sandies!}{Once a Sandie, Always a Sandie}
+\end{goforthClosing}
+
+\end{document}

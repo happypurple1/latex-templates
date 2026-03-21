@@ -1,0 +1,29 @@
+% ============================================================
+% beamerinnerthemeGoforth.sty
+% Inner theme for the Goforth Beamer theme
+% Fun, approachable styling
+% ============================================================
+
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{beamerinnerthemeGoforth}[2026/01/01 Goforth Inner Theme]
+
+% ===== ITEMIZE STYLING - Hand-drawn feel =====
+% Main bullets: filled arrows (→ but filled)
+\setbeamertemplate{itemize item}{\scriptsize\raisebox{1.5pt}{$\blacktriangleright$}}
+% Sub-bullets: small diamonds
+\setbeamertemplate{itemize subitem}{\scriptsize\raisebox{0.5pt}{$\diamond$}}
+% Sub-sub-bullets: tiny circles
+\setbeamertemplate{itemize subsubitem}{\tiny$\circ$}
+
+% ===== ENUMERATE STYLING =====
+\setbeamertemplate{enumerate item}{\insertenumlabel.}
+\setbeamertemplate{enumerate subitem}{\insertsubenumlabel)}
+
+% ===== BLOCKS - Rounded, friendly =====
+\setbeamertemplate{blocks}[rounded][shadow=false]
+
+% ===== TOC STYLING =====
+\setbeamertemplate{section in toc}[circle]
+\setbeamertemplate{subsection in toc}[square]
+
+\endinput

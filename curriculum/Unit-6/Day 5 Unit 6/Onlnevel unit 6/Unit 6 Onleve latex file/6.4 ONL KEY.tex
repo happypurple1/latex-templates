@@ -1,0 +1,522 @@
+\documentclass[12pt]{article}
+\usepackage[margin=0.3in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{array}
+\usepackage{fancyhdr}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+
+\setlength{\parindent}{0pt}
+
+\newcommand{\cuberoot}[1]{\sqrt[3]{#1}}
+\newcommand{\ans}[1]{\textcolor{red}{\textbf{#1}}}
+
+\begin{document}
+
+\begin{flushleft}
+\textbf{Unit 6.4: Cubic \& Cube Root Functions} \hfill Name: \ans{ANSWER KEY}
+
+\textbf{Day 1 Practice: Parent Functions, Intercepts, \& Key Features} \hfill Period: \underline{\hspace{0.8in}}
+\end{flushleft}
+
+\vspace{-0.2in}
+
+\textbf{Directions:} For each function, complete the table, graph, and identify the key features.
+
+\vspace{0.05in}
+
+%% PROBLEM 1 %%
+\noindent
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{1.} $f(x) = x^3$
+
+\vspace{0.03in}
+\begin{minipage}[t]{0.35\textwidth}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{|c|c|}
+\hline
+$x$ & $y$ \\
+\hline
+$-2$ & \ans{-8} \\
+\hline
+$-1$ & \ans{-1} \\
+\hline
+$0$ & \ans{0} \\
+\hline
+$1$ & \ans{1} \\
+\hline
+$2$ & \ans{8} \\
+\hline
+\end{tabular}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.6\textwidth}
+\begin{tikzpicture}[baseline=(current bounding box.center), scale=0.3]
+\draw[gray!50, thin] (-5,-10) grid (5,10);
+\draw[thick, ->] (-5,0) -- (5.5,0) node[right] {\tiny$x$};
+\draw[thick, ->] (0,-10) -- (0,10.5) node[above] {\tiny$y$};
+\foreach \x in {-4,-2,2,4}
+    \draw (\x,0.15) -- (\x,-0.15) node[below, font=\tiny] {\x};
+\foreach \y in {-8,-4,4,8}
+    \draw (0.15,\y) -- (-0.15,\y) node[left, font=\tiny] {\y};
+\draw[red, very thick, domain=-2.15:2.15, samples=50] plot (\x, {\x^3});
+\fill[red] (0,0) circle (5pt);
+\end{tikzpicture}
+\end{minipage}
+
+\vspace{0.03in}
+\small
+Domain: \ans{$(-\infty, \infty)$} \quad Range: \ans{$(-\infty, \infty)$}
+
+$x$-int: \ans{$(0,0)$} \quad $y$-int: \ans{$(0,0)$}
+\end{minipage}
+\hfill
+%% PROBLEM 2 %%
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{2.} $f(x) = \cuberoot{x}$
+
+\vspace{0.03in}
+\begin{minipage}[t]{0.35\textwidth}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{|c|c|}
+\hline
+$x$ & $y$ \\
+\hline
+$-8$ & \ans{-2} \\
+\hline
+$-1$ & \ans{-1} \\
+\hline
+$0$ & \ans{0} \\
+\hline
+$1$ & \ans{1} \\
+\hline
+$8$ & \ans{2} \\
+\hline
+\end{tabular}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.6\textwidth}
+\begin{tikzpicture}[baseline=(current bounding box.center), scale=0.3]
+\draw[gray!50, thin] (-10,-5) grid (10,5);
+\draw[thick, ->] (-10,0) -- (10.5,0) node[right] {\tiny$x$};
+\draw[thick, ->] (0,-5) -- (0,5.5) node[above] {\tiny$y$};
+\foreach \x in {-8,-4,4,8}
+    \draw (\x,0.15) -- (\x,-0.15) node[below, font=\tiny] {\x};
+\foreach \y in {-4,-2,2,4}
+    \draw (0.15,\y) -- (-0.15,\y) node[left, font=\tiny] {\y};
+\draw[red, very thick, domain=0:10, samples=50] plot (\x, {\x^(1/3)});
+\draw[red, very thick, domain=-10:0, samples=50] plot (\x, {-abs(\x)^(1/3)});
+\fill[red] (0,0) circle (5pt);
+\end{tikzpicture}
+\end{minipage}
+
+\vspace{0.03in}
+\small
+Domain: \ans{$(-\infty, \infty)$} \quad Range: \ans{$(-\infty, \infty)$}
+
+$x$-int: \ans{$(0,0)$} \quad $y$-int: \ans{$(0,0)$}
+\end{minipage}
+
+\vspace{0.08in}
+\hrule
+\vspace{0.08in}
+
+%% PROBLEM 3 %%
+\noindent
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{3.} $f(x) = -x^3$
+
+\vspace{0.03in}
+\begin{minipage}[t]{0.35\textwidth}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{|c|c|}
+\hline
+$x$ & $y$ \\
+\hline
+$-2$ & \ans{8} \\
+\hline
+$-1$ & \ans{1} \\
+\hline
+$0$ & \ans{0} \\
+\hline
+$1$ & \ans{-1} \\
+\hline
+$2$ & \ans{-8} \\
+\hline
+\end{tabular}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.6\textwidth}
+\begin{tikzpicture}[baseline=(current bounding box.center), scale=0.3]
+\draw[gray!50, thin] (-5,-10) grid (5,10);
+\draw[thick, ->] (-5,0) -- (5.5,0) node[right] {\tiny$x$};
+\draw[thick, ->] (0,-10) -- (0,10.5) node[above] {\tiny$y$};
+\foreach \x in {-4,-2,2,4}
+    \draw (\x,0.15) -- (\x,-0.15) node[below, font=\tiny] {\x};
+\foreach \y in {-8,-4,4,8}
+    \draw (0.15,\y) -- (-0.15,\y) node[left, font=\tiny] {\y};
+\draw[red, very thick, domain=-2.15:2.15, samples=50] plot (\x, {-\x^3});
+\fill[red] (0,0) circle (5pt);
+\end{tikzpicture}
+\end{minipage}
+
+\vspace{0.03in}
+\small
+Domain: \ans{$(-\infty, \infty)$} \quad Range: \ans{$(-\infty, \infty)$}
+
+$x$-int: \ans{$(0,0)$} \quad $y$-int: \ans{$(0,0)$}
+\end{minipage}
+\hfill
+%% PROBLEM 4 %%
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{4.} $f(x) = -\cuberoot{x}$
+
+\vspace{0.03in}
+\begin{minipage}[t]{0.35\textwidth}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{|c|c|}
+\hline
+$x$ & $y$ \\
+\hline
+$-8$ & \ans{2} \\
+\hline
+$-1$ & \ans{1} \\
+\hline
+$0$ & \ans{0} \\
+\hline
+$1$ & \ans{-1} \\
+\hline
+$8$ & \ans{-2} \\
+\hline
+\end{tabular}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.6\textwidth}
+\begin{tikzpicture}[baseline=(current bounding box.center), scale=0.3]
+\draw[gray!50, thin] (-10,-5) grid (10,5);
+\draw[thick, ->] (-10,0) -- (10.5,0) node[right] {\tiny$x$};
+\draw[thick, ->] (0,-5) -- (0,5.5) node[above] {\tiny$y$};
+\foreach \x in {-8,-4,4,8}
+    \draw (\x,0.15) -- (\x,-0.15) node[below, font=\tiny] {\x};
+\foreach \y in {-4,-2,2,4}
+    \draw (0.15,\y) -- (-0.15,\y) node[left, font=\tiny] {\y};
+\draw[red, very thick, domain=0:10, samples=50] plot (\x, {-(\x)^(1/3)});
+\draw[red, very thick, domain=-10:0, samples=50] plot (\x, {abs(\x)^(1/3)});
+\fill[red] (0,0) circle (5pt);
+\end{tikzpicture}
+\end{minipage}
+
+\vspace{0.03in}
+\small
+Domain: \ans{$(-\infty, \infty)$} \quad Range: \ans{$(-\infty, \infty)$}
+
+$x$-int: \ans{$(0,0)$} \quad $y$-int: \ans{$(0,0)$}
+\end{minipage}
+
+
+\vspace{0.08in}
+\hrule
+\vspace{0.08in}
+
+
+%% PROBLEM 5 %%
+\noindent
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{5.} $f(x) = x^3 + 1$
+
+\vspace{0.03in}
+\begin{minipage}[t]{0.35\textwidth}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{|c|c|}
+\hline
+$x$ & $y$ \\
+\hline
+$-2$ & \ans{-7} \\
+\hline
+$-1$ & \ans{0} \\
+\hline
+$0$ & \ans{1} \\
+\hline
+$1$ & \ans{2} \\
+\hline
+$2$ & \ans{9} \\
+\hline
+\end{tabular}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.6\textwidth}
+\begin{tikzpicture}[baseline=(current bounding box.center), scale=0.3]
+\draw[gray!50, thin] (-5,-10) grid (5,10);
+\draw[thick, ->] (-5,0) -- (5.5,0) node[right] {\tiny$x$};
+\draw[thick, ->] (0,-10) -- (0,10.5) node[above] {\tiny$y$};
+\foreach \x in {-4,-2,2,4}
+    \draw (\x,0.15) -- (\x,-0.15) node[below, font=\tiny] {\x};
+\foreach \y in {-8,-4,4,8}
+    \draw (0.15,\y) -- (-0.15,\y) node[left, font=\tiny] {\y};
+\draw[red, very thick, domain=-2.1:2.1, samples=50] plot (\x, {\x^3 + 1});
+\fill[red] (0,1) circle (5pt);
+\end{tikzpicture}
+\end{minipage}
+
+\vspace{0.03in}
+\small
+Domain: \ans{$(-\infty, \infty)$} \quad Range: \ans{$(-\infty, \infty)$}
+
+$x$-int: \ans{$(-1,0)$} \quad $y$-int: \ans{$(0,1)$}
+\end{minipage}
+\hfill
+%% PROBLEM 6 %%
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{6.} $f(x) = \cuberoot{x} - 2$
+
+\vspace{0.03in}
+\begin{minipage}[t]{0.35\textwidth}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{|c|c|}
+\hline
+$x$ & $y$ \\
+\hline
+$-8$ & \ans{-4} \\
+\hline
+$-1$ & \ans{-3} \\
+\hline
+$0$ & \ans{-2} \\
+\hline
+$1$ & \ans{-1} \\
+\hline
+$8$ & \ans{0} \\
+\hline
+\end{tabular}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.6\textwidth}
+\begin{tikzpicture}[baseline=(current bounding box.center), scale=0.3]
+\draw[gray!50, thin] (-10,-5) grid (10,5);
+\draw[thick, ->] (-10,0) -- (10.5,0) node[right] {\tiny$x$};
+\draw[thick, ->] (0,-5) -- (0,5.5) node[above] {\tiny$y$};
+\foreach \x in {-8,-4,4,8}
+    \draw (\x,0.15) -- (\x,-0.15) node[below, font=\tiny] {\x};
+\foreach \y in {-4,-2,2,4}
+    \draw (0.15,\y) -- (-0.15,\y) node[left, font=\tiny] {\y};
+\draw[red, very thick, domain=0:10, samples=50] plot (\x, {\x^(1/3) - 2});
+\draw[red, very thick, domain=-10:0, samples=50] plot (\x, {-abs(\x)^(1/3) - 2});
+\fill[red] (0,-2) circle (5pt);
+\end{tikzpicture}
+\end{minipage}
+
+\vspace{0.03in}
+\small
+Domain: \ans{$(-\infty, \infty)$} \quad Range: \ans{$(-\infty, \infty)$}
+
+$x$-int: \ans{$(8,0)$} \quad $y$-int: \ans{$(0,-2)$}
+\end{minipage}
+
+\vspace{0.08in}
+\hrule
+\vspace{0.08in}
+
+%% PROBLEM 7 %%
+\noindent
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{7.} $f(x) = (x + 1)^3 - 5$
+
+\vspace{0.03in}
+\begin{minipage}[t]{0.35\textwidth}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{|c|c|}
+\hline
+$x$ & $y$ \\
+\hline
+$-3$ & \ans{-13} \\
+\hline
+$-2$ & \ans{-6} \\
+\hline
+$-1$ & \ans{-5} \\
+\hline
+$0$ & \ans{-4} \\
+\hline
+$1$ & \ans{3} \\
+\hline
+\end{tabular}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.6\textwidth}
+\begin{tikzpicture}[baseline=(current bounding box.center), scale=0.3]
+\draw[gray!50, thin] (-5,-14) grid (3,10);
+\draw[thick, ->] (-5,0) -- (3.5,0) node[right] {\tiny$x$};
+\draw[thick, ->] (0,-14) -- (0,10.5) node[above] {\tiny$y$};
+\foreach \x in {-4,-2,2}
+    \draw (\x,0.15) -- (\x,-0.15) node[below, font=\tiny] {\x};
+\foreach \y in {-12,-8,-4,4,8}
+    \draw (0.15,\y) -- (-0.15,\y) node[left, font=\tiny] {\y};
+\draw[red, very thick, domain=-3.1:1.45, samples=50] plot (\x, {(\x+1)^3 - 5});
+\fill[red] (-1,-5) circle (5pt);
+\end{tikzpicture}
+\end{minipage}
+
+\vspace{0.02in}
+\small
+Domain: \ans{$(-\infty, \infty)$} \quad Range: \ans{$(-\infty, \infty)$}
+
+$x$-int: \ans{$\approx 0.71$} \quad $y$-int: \ans{$(0,-4)$}
+\end{minipage}
+\hfill
+%% PROBLEM 8 %%
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{8.} $f(x) = \cuberoot{x - 3} + 1$
+
+\vspace{0.03in}
+\begin{minipage}[t]{0.35\textwidth}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{|c|c|}
+\hline
+$x$ & $y$ \\
+\hline
+$-5$ & \ans{-1} \\
+\hline
+$2$ & \ans{0} \\
+\hline
+$3$ & \ans{1} \\
+\hline
+$4$ & \ans{2} \\
+\hline
+$11$ & \ans{3} \\
+\hline
+\end{tabular}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.6\textwidth}
+\begin{tikzpicture}[baseline=(current bounding box.center), scale=0.3]
+\draw[gray!50, thin] (-8,-3) grid (12,5);
+\draw[thick, ->] (-8,0) -- (12.5,0) node[right] {\tiny$x$};
+\draw[thick, ->] (0,-3) -- (0,5.5) node[above] {\tiny$y$};
+\foreach \x in {-6,-3,3,6,9}
+    \draw (\x,0.15) -- (\x,-0.15) node[below, font=\tiny] {\x};
+\foreach \y in {-2,2,4}
+    \draw (0.15,\y) -- (-0.15,\y) node[left, font=\tiny] {\y};
+\draw[red, very thick, domain=3:12, samples=50] plot (\x, {(\x-3)^(1/3) + 1});
+\draw[red, very thick, domain=-8:3, samples=50] plot (\x, {-abs(\x-3)^(1/3) + 1});
+\fill[red] (3,1) circle (5pt);
+\end{tikzpicture}
+\end{minipage}
+
+\vspace{0.02in}
+\small
+Domain: \ans{$(-\infty, \infty)$} \quad Range: \ans{$(-\infty, \infty)$}
+
+$x$-int: \ans{$(2,0)$} \quad $y$-int: \ans{$\approx -0.44$}
+\end{minipage}
+
+\vspace{0.06in}
+\hrule
+\vspace{0.06in}
+
+\begin{tcolorbox}[colback=yellow!15,colframe=orange!70!black,title=\textbf{Intercept Practice (No Graphing Required)},boxsep=1pt,left=3pt,right=3pt,top=1pt,bottom=1pt]
+\small Find the $x$- and $y$-intercepts for each function. Show your work!
+\end{tcolorbox}
+
+\vspace{0.05in}
+
+\noindent
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{9.} $f(x) = (x - 3)^3 + 8$
+
+\vspace{0.1in}
+\small \textcolor{red}{\textbf{y-int: Let $x=0$}}
+\par \textcolor{red}{$y = (0-3)^3 + 8 = -27 + 8 = -19$}
+
+\vspace{0.1in}
+\small \textcolor{red}{\textbf{x-int: Let $y=0$}}
+\par \textcolor{red}{$(x-3)^3 = -8 \Rightarrow x-3 = -2 \Rightarrow x = 1$}
+\vspace{0.2in}
+
+$x$-int: \ans{(1, 0)} \quad $y$-int: \ans{(0, -19)}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{10.} $f(x) = \cuberoot{x + 27} - 3$
+
+\vspace{0.1in}
+\small \textcolor{red}{\textbf{y-int: Let $x=0$}}
+\par \textcolor{red}{$y = \sqrt[3]{27} - 3 = 3 - 3 = 0$}
+
+\vspace{0.1in}
+\small \textcolor{red}{\textbf{x-int: Let $y=0$}}
+\par \textcolor{red}{$\sqrt[3]{x+27}=3 \Rightarrow x+27 = 27 \Rightarrow x=0$}
+\vspace{0.2in}
+
+$x$-int: \ans{(0, 0)} \quad $y$-int: \ans{(0, 0)}
+\end{minipage}
+
+\vspace{0.1in}
+
+\noindent
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{11.} $f(x) = (x - 1)^3 - 4$
+
+\vspace{0.1in}
+\small \textcolor{red}{\textbf{y-int: Let $x=0$}}
+\par \textcolor{red}{$y = (-1)^3 - 4 = -1 - 4 = -5$}
+
+\vspace{0.1in}
+\small \textcolor{red}{\textbf{x-int: Let $y=0$}}
+\par \textcolor{red}{$(x-1)^3=4 \Rightarrow x = 1 + \sqrt[3]{4} \approx 2.59$}
+\vspace{0.2in}
+
+$x$-int: \ans{$\approx 2.59$} \quad $y$-int: \ans{(0, -5)}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{12.} $f(x) = \cuberoot{x + 5} - 2$
+
+\vspace{0.1in}
+\small \textcolor{red}{\textbf{y-int: Let $x=0$}}
+\par \textcolor{red}{$y = \sqrt[3]{5}-2 \approx -0.29$}
+
+\vspace{0.1in}
+\small \textcolor{red}{\textbf{x-int: Let $y=0$}}
+\par \textcolor{red}{$\sqrt[3]{x+5}=2 \Rightarrow x+5=8 \Rightarrow x=3$}
+\vspace{0.2in}
+
+$x$-int: \ans{(3, 0)} \quad $y$-int: \ans{$\approx -0.29$}
+\end{minipage}
+\vspace{.1 in}
+\noindent
+\begin{minipage}[t]{0.48\textwidth}
+\vspace{.1 in}
+\textbf{13.} $f(x) = -2(x + 3)^3 + 6$
+
+\vspace{0.1in}
+\small \textcolor{red}{\textbf{y-int: Let $x=0$}}
+\par \textcolor{red}{$y = -2(27)+6 = -54+6 = -48$}
+
+\vspace{0.1in}
+\small \textcolor{red}{\textbf{x-int: Let $y=0$}}
+\par \textcolor{red}{$-2(x+3)^3=-6 \Rightarrow (x+3)^3=3 \Rightarrow x=\sqrt[3]{3}-3$}
+\vspace{0.2in}
+
+$x$-int: \ans{$\approx -1.56$} \quad $y$-int: \ans{(0, -48)}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\vspace{.1 in}
+\textbf{14.} $f(x) = 2\cuberoot{x - 4} - 3$
+
+\vspace{0.1in}
+\small \textcolor{red}{\textbf{y-int: Let $x=0$}}
+\par \textcolor{red}{$y = 2\sqrt[3]{-4}-3 \approx 2(-1.59)-3 = -6.18$}
+
+\vspace{0.1in}
+\small \textcolor{red}{\textbf{x-int: Let $y=0$}}
+\par \textcolor{red}{$2\sqrt[3]{x-4}=3 \Rightarrow x-4 = (1.5)^3 \Rightarrow x=4+3.375$}
+\vspace{0.2in}
+
+$x$-int: \ans{(7.375, 0)} \quad $y$-int: \ans{$\approx -6.18$}
+\end{minipage}
+
+\end{document}

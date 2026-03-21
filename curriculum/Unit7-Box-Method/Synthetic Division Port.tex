@@ -1,0 +1,127 @@
+\documentclass[12pt]{article}
+\usepackage[margin=0.5in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usepackage{array}
+\usepackage{multicol}
+\usepackage{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+
+\setlength{\parindent}{0pt}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+
+% Cabeçalho
+\fancyhead[L]{\textbf{Notas 7.3}}
+\fancyhead[R]{Nome: \underline{\hspace{1.5in}}}
+
+\begin{document}
+
+% Título da Página 1
+\section*{Divisão Sintética}
+
+% Caixa de Conceito Chave
+\begin{tcolorbox}[colback=blue!5,colframe=blue!60!black,title=\textbf{Conceito Chave}]
+A \textbf{Divisão Sintética} é um processo alternativo à divisão longa de polinômios que pode ser usada para problemas com divisores na forma $x-a$. Seu processo simplificado é mais rápido de executar, mas não é adequado para todos os problemas de divisão polinomial.
+\end{tcolorbox}
+
+\vspace{0.2in}
+
+\textbf{Processo:}
+
+% Minipage para estreitar o texto e deixar espaço à direita
+\begin{minipage}{0.55\textwidth}
+\begin{enumerate}[label=\textbf{Passo \arabic*:}, leftmargin=*]
+    \item Escreva o quociente como um problema de divisão sintética, usando um coeficiente de $0$ para quaisquer termos ausentes. Alinhe os coeficientes do dividendo no topo e use o $a$ de $x-a$ no local do divisor. Note que seu sinal é oposto ao do divisor.
+    \item Desça o primeiro coeficiente interno para a terceira linha.
+    \item Multiplique a nova entrada na terceira linha pelo valor externo ($a$ de $x-a$). Escreva este novo valor sob o segundo coeficiente na segunda linha.
+    \item Adicione o novo valor do passo anterior ao segundo coeficiente e escreva este valor abaixo, na terceira linha.
+    \item Repita a multiplicação da nova entrada na terceira linha pelo valor externo ($a$ de $x-a$), depois some-o ao coeficiente acima dele. Continue até que todos os espaços vazios sejam preenchidos.
+    \item Escreva a variável atribuída perto do seu valor correspondente na terceira linha. Comece à direita com o resto e trabalhe para a esquerda em direção à constante, termo linear, termo quadrático, etc. até que cada variável seja atribuída.
+    \item Interprete e registre o quociente e seu resto.
+\end{enumerate}
+\end{minipage}
+\hfill
+\begin{minipage}{0.40\textwidth}
+    % Espaço vazio intencional para anotações
+    \centering
+    \textit{\textcolor{gray}{Espaço para anotações dos passos $\rightarrow$}}
+    \vspace{4in} % Garante que o espaço seja reservado
+\end{minipage}
+
+\vspace{0.2in}
+
+% Exemplo 1
+\textbf{Exemplo 1:} Divida usando divisão sintética.
+\[ \frac{2x^3 + x - 3}{x + 3} \]
+
+\vspace{2.0in} % Espaço em branco para o aluno resolver
+
+\newpage
+
+% Página 2
+\section*{Lição: Divisão Sintética}
+
+\textbf{Tente isto!}
+
+Divida $(x^4 + 5x^3 - 19x^2 - 27x + 49) \div (x - 1)$ usando tanto a divisão longa de polinômios quanto a divisão sintética. Qual método você prefere? Por quê?
+
+\vspace{0.2in}
+
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{Divisão Longa de Polinômios}
+\vspace{2.5in} % Espaço para resolução
+\end{minipage}
+\hfill
+\vline
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{Divisão Sintética}
+\vspace{2.5in} % Espaço para resolução
+\end{minipage}
+
+\vspace{0.2in}
+\hrule
+\vspace{0.2in}
+
+\textbf{Avaliando Polinômios}
+
+\begin{tcolorbox}[colback=orange!5,colframe=orange!60!black,title=\textbf{Conceito Chave}]
+O \textbf{Teorema do Resto} afirma que se um polinômio $f(x)$ é dividido por $x-a$, então o resto é $f(a)$.
+\vspace{0.1in}
+
+Isso significa que a divisão sintética pode ser usada para avaliar polinômios rapidamente.
+\end{tcolorbox}
+
+\vspace{0.2in}
+
+\textbf{Exemplo 2:} Encontre $f(2)$ dado $f(x) = 3x^4 - x^3 + 7x^2 - 2x - 8$.
+
+\vspace{0.1in}
+
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{Avalie usando Substituição}
+\vspace{1.5in}
+\end{minipage}
+\hfill
+\vline
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{Avalie usando Divisão Sintética}
+\vspace{1.5in}
+\end{minipage}
+
+\vspace{0.2in}
+\hrule
+\vspace{0.2in}
+
+\textbf{Exemplo 3:} $g(x) = 2x^4 + 7x^2 + 7$; Use a divisão sintética para avaliar em $x = -1$.
+
+\vspace{1.5in}
+
+\vfill
+\footnotesize Math Beach Solutions LLC
+
+\end{document}

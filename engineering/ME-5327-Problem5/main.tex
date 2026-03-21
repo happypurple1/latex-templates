@@ -1,0 +1,284 @@
+
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{bm}
+\usepackage{physics}
+\usepackage{enumitem}
+\usepackage{siunitx}
+\usepackage{titlesec}
+\usepackage{hyperref}
+\usepackage{cancel}
+\usepackage{amsthm}
+
+
+\setlist[itemize]{leftmargin=1.5em}
+\setlist[enumerate]{leftmargin=1.5em}
+\newcommand{\ind}{\hspace{1em}}
+\newcommand{\cmark}{$\square$} % empty checkbox
+\newcommand{\ccheck}{$\blacksquare$} % filled checkbox
+\newcommand{\R}{\mathbb{R}}
+
+\begin{document}
+\vspace{1cm}
+\noindent Cynthia Goforth ME 5327 Number 5\\
+
+\noindent
+\textbf{5. Using Cartesian coordinates, derive the following expressions.}
+
+
+
+\[
+\nabla\cdot\big[f(r)\,
+\vb A(r)\big]=\vb A(r)\cdot\nabla f(r) + f(r)
+\nabla\cdot\vb A(r),
+\qquad
+\nabla g(r) = \frac{dg(r)}{dr}\,
+\frac{\vb r}{r},
+\qquad
+\nabla\cdot\Big(\frac{g(r)}{r}\frac{\vb r}{r^2}\Big)=\frac{1}{r^2}\frac{d g}{dr},
+\qquad
+\nabla^2 \phi(r)=\frac{1}{r^2}\frac{d}{dr}\!\left(r^2 \frac{d\phi}{dr}\right).
+\]
+
+\bigskip
+\noindent\makebox[\linewidth]{\rule{\paperwidth}{0.4pt}}
+\medskip
+
+% Divergence product rule 
+\noindent \textbf{5.1}
+$$
+\nabla\cdot\big(f(r)\,\vb A(r)\big)
+= \vb A(r)\cdot\nabla f(r) \;+\; f(r)\,\nabla\cdot\vb A(r)
+$$
+
+\begin{proof}
+\noindent
+I have:
+\[
+r=\sqrt{x_1^2+x_2^2+x_3^2}, \qquad 
+f=f(r), \qquad 
+\vb A(r)=(A_1(r),A_2(r),A_3(r)), \qquad 
+\frac{\partial r}{\partial x_i} = \frac{x_i}{r}.
+\]
+
+\noindent Now I apply the del operator: (I kept getting errors on this one because there were unclosed parentheses, so I took off the (r) and just left it $f$ and $A$. I hope it makes sense.)
+\[
+\nabla\cdot(f\vb A)
+= \frac{\partial}{\partial x_1}(fA_1)+ \frac{\partial}{\partial x_2}(fA_2)+ \frac{\partial}{\partial x_3}(fA_3)
+\]
+
+Product rule:
+\[
+\nabla\cdot(f\vb A)
+= \Big(\tfrac{\partial f}{\partial x_1}A_1+f\,\tfrac{\partial A_1}{\partial x_1}\Big)
++ \Big(\tfrac{\partial f}{\partial x_2}A_2+f\,\tfrac{\partial A_2}{\partial x_2}\Big)
++ \Big(\tfrac{\partial f}{\partial x_3}A_3+f\,\tfrac{\partial A_3}{\partial x_3}\Big).
+\]
+
+And
+\[
+\frac{\partial f}{\partial x_i} = \frac{df}{dr}\,\frac{x_i}{r},
+\qquad
+\frac{\partial A_i}{\partial x_i} = \frac{dA_i}{dr}\,\frac{x_i}{r},
+\]
+
+\[
+\nabla\cdot(f\mathbf A)
+= \underbrace{\frac{df}{dr}\,\frac{A_1x_1+A_2x_2+A_3x_3}{r}}_{\mathbf A(r)\cdot\nabla f(r)}
+\;+\; 
+\underbrace{f\left(\frac{dA_1}{dr}\frac{x_1}{r}
++ \frac{dA_2}{dr}\frac{x_2}{r}
++ \frac{dA_3}{dr}\frac{x_3}{r}\right)}_{f(r)\,\nabla\cdot\mathbf A(r)}.
+\]
+
+
+
+\[
+\nabla\cdot\big(f(r)\,\vb A(r)\big) 
+= \vb A(r)\cdot\nabla f(r) + f(r)\,\nabla\cdot\vb A(r).
+\]
+\end{proof}
+
+
+\medskip
+
+
+
+\noindent\makebox[\linewidth]{\rule{\paperwidth}{0.4pt}}
+\textbf{5.2}
+
+
+\[
+\nabla g(r) = \frac{dg(r)}{dr}\,\frac{\mathbf r}{r}.
+\]
+\noindent
+\begin{proof}
+I know:
+\[
+r = \sqrt{x_1^2+x_2^2+x_3^2}, 
+\qquad g = g(r), 
+\qquad \frac{\partial r}{\partial x_i} = \frac{x_i}{r}.
+\]noindent\
+
+The gradient is
+\[
+\nabla g(r) =
+\left(
+\frac{\partial g}{\partial x_1},\;
+\frac{\partial g}{\partial x_2},\;
+\frac{\partial g}{\partial x_3}
+\right).
+\]textbf
+
+Chain rule,
+\[
+\frac{\partial g}{\partial x_i}
+= \frac{dg}{dr}\,\frac{\partial r}{\partial x_i}
+\]
+
+
+
+\[
+\frac{\partial g}{\partial x_i} = \frac{dg(r)}{dr}\,\frac{x_i}{r}.
+\]
+
+So:
+\[
+\nabla g(r) =
+\left(
+\frac{dg(r)}{dr}\,\frac{x_1}{r},\;
+\frac{dg(r)}{dr}\,\frac{x_2}{r},\;
+\frac{dg(r)}{dr}\,\frac{x_3}{r}
+\right).
+\]
+
+
+\[
+\nabla g(r) = \frac{dg(r)}{dr}\,\frac{\mathbf r}{r}.
+\]
+\end{proof}
+
+
+\noindent\makebox[\linewidth]{\rule{\paperwidth}{0.4pt}}
+\medskip
+
+\textbf{5.3}
+
+\[
+\nabla\cdot\Big[{g(r)}\frac{\vb r}{r^3}\Big]=\frac{1}{r^2}\frac{d g}{dr}
+\]
+
+% number 3
+
+\begin{proof}
+
+From previous work I have:
+\[\nabla\cdot\left(\frac{\vb r}{r^3}\right) = 0  \text{   and    }
+\nabla g(r) = \frac{dg}{dr}\,\frac{\vb r}{r}, \text{ where } (r\neq 0)
+\]
+
+
+
+Apply the product rule from 5.1:
+
+\begin{align*}
+\nabla\cdot\left[g(r)\,\frac{\vb r}{r^3}\right]
+&= \nabla g(r)\cdot \frac{\vb r}{r^3}
++ \cancelto{0}{g(r)\,\nabla\cdot\left(\frac{\vb r}{r^3}\right)}\\
+&=\nabla g(r)\cdot \frac{\vb r}{r^3}\\
+&=\left[\frac{dg(r)}{dr}\frac{\vb r}{r}\right]\cdot\frac{\vb r}{r^3}\\
+&=\frac{dg(r)}{dr}\frac{\vb r \cdot \vb r}{r^4} \\
+&=\frac{dg(r)}{dr}\frac{r^2}{r^4} \\
+&=\frac{dg(r)}{dr}\frac{1}{r^2}, \qquad r\neq0\\
+\end{align*}
+
+\end{proof}
+\newpage
+
+\noindent\makebox[\linewidth]{\rule{\paperwidth}{0.4pt}}
+\textbf{5.4}
+\begin{proof}
+\[
+\nabla^2 \phi(r)
+= \frac{1}{r^2}\,\frac{d}{dr}\!\Big(r^2 \frac{d\phi}{dr}\Big).
+\]
+I have:
+\[
+ r = \sqrt{x_1^2+x_2^2+x_3^2}, \quad \phi = \phi(r), \quad \frac{\partial r}{\partial x_i} = \frac{x_i}{r}
+\]
+
+First derivatives:
+\[
+\frac{\partial \phi}{\partial x_i}
+= \frac{d\phi}{dr}\,\frac{\partial r}{\partial x_i}
+= \frac{d\phi}{dr}\,\frac{x_i}{r}.
+\]
+
+Second derivatives:
+\[
+\frac{\partial^2 \phi}{\partial x_i^2}
+= \frac{d}{dr}\!\Big(\frac{d\phi}{dr}\Big)\frac{x_i}{r}\frac{\partial r}{\partial x_i}
++ \frac{d\phi}{dr}\,\frac{\partial}{\partial x_i}\!\Big(\frac{x_i}{r}\Big).
+\]
+
+Substitute
+\[
+\frac{\partial r}{\partial x_i} = \frac{x_i}{r}, 
+\Rightarrow
+\frac{\partial}{\partial x_i}\!\Big(\frac{x_i}{r}\Big) = \frac{1}{r} - \frac{x_i^2}{r^3},
+\]
+
+\[
+\frac{\partial^2 \phi}{\partial x_i^2}
+= \frac{d}{dr}\!\Big(\frac{d\phi}{dr}\Big)\frac{x_i^2}{r^2}
++ \frac{d\phi}{dr}\left(\frac{1}{r} - \frac{x_i^2}{r^3}\right).
+\]
+
+\noindent I used the summation notation
+ for \(i=1,2,3\):
+\[
+\sum_{i=1}^3 \frac{\partial^2 \phi}{\partial x_i^2}
+= \frac{d}{dr}\!\Big(\frac{d\phi}{dr}\Big)\sum_{i=1}^3 \frac{x_i^2}{r^2}
++ \frac{d\phi}{dr}\sum_{i=1}^3 \left(\frac{1}{r} - \frac{x_i^2}{r^3}\right).
+\]
+
+Simplify each sum on the RHS:
+\[
+\sum_{i=1}^3 \frac{x_i^2}{r^2} = \frac{x_1^2+x_2^2+x_3^2}{r^2} = \frac{r^2}{r^2} = 1,
+\]
+\[
+\sum_{i=1}^3 \left(\frac{1}{r} - \frac{x_i^2}{r^3}\right)
+= \frac{3}{r} - \frac{x_1^2+x_2^2+x_3^2}{r^3}
+= \frac{3}{r} - \frac{r^2}{r^3} =\frac{3r^2-r^2}{r^3}
+= \frac{2}{r}.
+\]
+Rewriting for clarity:
+\[
+\sum_{i=1}^3 \frac{\partial^2 \phi}{\partial x_i^2}
+= \frac{d}{dr}\!\Big(\frac{d\phi}{dr}\underbrace{\Big)\sum_{i=1}^3 \frac{x_i^2}{r^2}}_{1}
++ \frac{d\phi}{dr}\underbrace{\sum_{i=1}^3 \left(\frac{1}{r} - \frac{x_i^2}{r^3}\right)}_{\frac{2}{r}}.
+\]
+
+\[
+\nabla^2 \phi(r)
+= \frac{d}{dr}\!\Big(\frac{d\phi}{dr}\Big) + \frac{2}{r}\,\frac{d\phi}{dr}.
+\]
+
+Get a common denomimator by multiplying by $\frac{r^2}{r^2}$
+
+\[
+\nabla^2 \phi(r)
+= \frac{d^2\phi}{dr^2} + \frac{2}{r}\frac{d\phi}{dr}
+= \frac{1}{r^2}\underbrace{\Big(r^2 \frac{d^2\phi}{dr^2} + 2r \frac{d\phi}{dr}\Big)}_{\displaystyle \frac{d}{dr}\!\big(r^2 \tfrac{d\phi}{dr}\big)}
+= \frac{1}{r^2}\,\frac{d}{dr}\!\Big(r^2 \frac{d\phi}{dr}\Big).
+\]
+
+\end{proof}
+
+\end{document}
+
+
+
+
+\end{document}

@@ -1,0 +1,279 @@
+\documentclass[handout]{beamer}
+\usetheme{Madrid}
+\usecolortheme{seahorse}
+\usepackage{amsmath, amssymb}
+\usepackage{array}
+
+% Remove navigation symbols
+\setbeamertemplate{navigation symbols}{}
+
+% Custom colors
+\definecolor{lightgreen}{RGB}{226,239,217}
+\definecolor{lightyellow}{RGB}{255,242,204}
+\definecolor{lightblue}{RGB}{222,234,246}
+\definecolor{lightred}{RGB}{255,199,206}
+
+\title{8.1.4 -- Differences of Rational Expressions}
+\subtitle{On-Level Algebra 2}
+\author{}
+\date{}
+
+\begin{document}
+
+% ===== SLIDE 1: TITLE =====
+\begin{frame}
+\titlepage
+\end{frame}
+
+% ===== SLIDE 2: OBJECTIVE =====
+\begin{frame}{Today's Objective}
+
+\begin{alertblock}{I Can Statement}
+\textbf{I can} subtract rational expressions by finding the LCD, distributing the negative sign, and simplifying.
+\end{alertblock}
+
+\vspace{0.3in}
+
+\textbf{TEKS 2A.7F:} Determine the difference of rational expressions with integral exponents of degree one and degree two
+
+\end{frame}
+
+% ===== SLIDE 3: BUILDING ON DAY 3 =====
+\begin{frame}{Building on Day 3}
+
+\begin{columns}
+\begin{column}{0.48\textwidth}
+\textbf{Day 3: Addition}
+$$\frac{3}{x+2} + \frac{5}{x-1}$$
+\begin{center}
+LCD $\rightarrow$ Rewrite $\rightarrow$ Add
+\end{center}
+\end{column}
+
+\begin{column}{0.48\textwidth}
+\textbf{Day 4: Subtraction}
+$$\frac{3}{x+2} - \frac{5}{x-1}$$
+\begin{center}
+LCD $\rightarrow$ Rewrite $\rightarrow$ \textcolor{red}{\textbf{Distribute $-$}} $\rightarrow$ Combine
+\end{center}
+\end{column}
+\end{columns}
+
+\vspace{0.3in}
+
+\begin{alertblock}{The Big Idea}
+Same process as addition, but \textbf{distribute the negative} to ALL terms!
+\end{alertblock}
+
+\end{frame}
+
+% ===== SLIDE 4: THE #1 MISTAKE =====
+\begin{frame}{The \#1 Mistake}
+
+\begin{alertblock}{DISTRIBUTE THE NEGATIVE!}
+The negative applies to the \textbf{ENTIRE} second numerator!
+\end{alertblock}
+
+\vspace{0.2in}
+
+\textbf{Example:}
+$$\frac{3x-1}{LCD} - \frac{5x+10}{LCD} = \frac{3x - 1 - (5x + 10)}{LCD}$$
+
+$$= \frac{3x - 1 - 5x - 10}{LCD} = \frac{-2x - 11}{LCD}$$
+
+\vspace{0.2in}
+
+\begin{block}{Key Pattern}
+$-(a + b) = -a - b$ \quad and \quad $-(a - b) = -a + b$
+\end{block}
+
+\end{frame}
+
+% ===== SLIDE 5: THE PROCESS =====
+\begin{frame}{The Process}
+
+\begin{block}{Steps to Subtract Rational Expressions}
+\begin{enumerate}
+\item \textbf{FACTOR} all denominators
+\item \textbf{FIND LCD}
+\item \textbf{REWRITE} each fraction with LCD
+\item \textbf{DISTRIBUTE THE NEGATIVE} to every term in second numerator
+\item \textbf{COMBINE} like terms
+\item \textbf{SIMPLIFY} if possible
+\end{enumerate}
+\end{block}
+
+\vspace{0.2in}
+
+\begin{alertblock}{Pro Tip}
+Use parentheses around the second numerator to remind yourself!
+\end{alertblock}
+
+\end{frame}
+
+% ===== SLIDE 6: EXAMPLE 1 =====
+\begin{frame}{Example 1: Same Denominator}
+
+\textbf{Subtract:} $\dfrac{5x + 3}{x + 4} - \dfrac{2x - 1}{x + 4}$
+
+\vspace{0.15in}
+
+\textbf{Step 1:} Same denominator -- no LCD work needed!
+
+\vspace{0.1in}
+
+\textbf{Step 2:} Subtract, \textbf{distributing the negative}:
+$$= \frac{(5x + 3) - (2x - 1)}{x + 4} = \frac{5x + 3 - 2x + 1}{x + 4}$$
+
+\textbf{Notice:} $-(2x - 1) = -2x + 1$ \quad (sign flips!)
+
+\vspace{0.1in}
+
+\textbf{Step 3:} Combine: $= \dfrac{3x + 4}{x + 4}$, \quad $x \neq -4$
+
+\end{frame}
+
+% ===== SLIDE 7: EXAMPLE 2 =====
+\begin{frame}{Example 2: Different Denominators}
+
+\textbf{Subtract:} $\dfrac{4}{x + 3} - \dfrac{2}{x - 1}$
+
+\vspace{0.1in}
+
+\textbf{Step 1: LCD} $= (x + 3)(x - 1)$
+
+\textbf{Step 2: Rewrite:}
+$$\frac{4(x-1)}{(x+3)(x-1)} - \frac{2(x+3)}{(x+3)(x-1)}$$
+
+\textbf{Step 3: Distribute and combine:}
+$$= \frac{4(x-1) - 2(x+3)}{(x+3)(x-1)} = \frac{4x - 4 - 2x - 6}{(x+3)(x-1)}$$
+
+$$= \frac{2x - 10}{(x+3)(x-1)}, \quad x \neq -3, 1$$
+
+\end{frame}
+
+% ===== SLIDE 8: EXAMPLE 3 =====
+\begin{frame}{Example 3: Result That Simplifies}
+
+\textbf{Subtract:} $\dfrac{x + 7}{x + 3} - \dfrac{4}{x + 3}$
+
+\vspace{0.15in}
+
+\textbf{Step 1:} Same denominator!
+
+\vspace{0.1in}
+
+\textbf{Step 2:} Subtract:
+$$= \frac{(x + 7) - 4}{x + 3} = \frac{x + 3}{x + 3}$$
+
+\vspace{0.1in}
+
+\textbf{Step 3:} Simplify!
+$$= 1, \quad x \neq -3$$
+
+\vspace{0.1in}
+
+\begin{alertblock}{Don't Forget!}
+Keep the restriction even when it simplifies to 1!
+\end{alertblock}
+
+\end{frame}
+
+% ===== SLIDE 9: SIDE BY SIDE =====
+\begin{frame}{Addition vs. Subtraction}
+
+\begin{columns}
+\begin{column}{0.48\textwidth}
+\textbf{Addition}
+$$\frac{3x + 1}{x+2} + \frac{x + 5}{x+2}$$
+$$= \frac{3x + 1 + x + 5}{x+2}$$
+$$= \frac{4x + 6}{x+2}$$
+\end{column}
+
+\begin{column}{0.48\textwidth}
+\textbf{Subtraction}
+$$\frac{3x + 1}{x+2} - \frac{x + 5}{x+2}$$
+$$= \frac{3x + 1 - (x + 5)}{x+2}$$
+$$= \frac{3x + 1 - x - 5}{x+2}$$
+$$= \frac{2x - 4}{x+2}$$
+\end{column}
+\end{columns}
+
+\vspace{0.2in}
+
+\textbf{The difference:} Distribute the negative to ALL terms!
+
+\end{frame}
+
+% ===== SLIDE 10: COMMON MISTAKES =====
+\begin{frame}{Common Mistakes to Avoid}
+
+\begin{alertblock}{Mistake \#1: Only Negating the First Term}
+\textbf{WRONG:} $-(3x + 5) = -3x + 5$ \quad \textcolor{red}{\textbf{NO!}}
+
+\textbf{RIGHT:} $-(3x + 5) = -3x - 5$ \quad \textcolor{green}{\checkmark}
+\end{alertblock}
+
+\vspace{0.2in}
+
+\begin{alertblock}{Mistake \#2: Double Negative Errors}
+\textbf{Remember:} $-(x - 7) = -x + 7$
+
+The $-7$ becomes $+7$!
+\end{alertblock}
+
+\end{frame}
+
+% ===== SLIDE 11: KEY TAKEAWAYS =====
+\begin{frame}{Key Takeaways}
+
+\begin{block}{Remember These!}
+\begin{enumerate}
+\item \textbf{Same process as addition} -- just one extra step!
+\item \textbf{DISTRIBUTE THE NEGATIVE} to every term
+\item $-(a + b) = -a - b$
+\item $-(a - b) = -a + b$
+\item \textbf{Use parentheses} to remind yourself
+\item \textbf{Check your signs} -- most errors happen here!
+\end{enumerate}
+\end{block}
+
+\end{frame}
+
+% ===== SLIDE 12: PRACTICE =====
+\begin{frame}{Practice}
+
+\textbf{Subtract and state excluded values:}
+
+\vspace{0.2in}
+
+1. $\dfrac{4x + 7}{x - 2} - \dfrac{x + 3}{x - 2}$
+
+\vspace{0.3in}
+
+2. $\dfrac{5}{x + 1} - \dfrac{2}{x - 3}$
+
+\vspace{0.3in}
+
+3. $\dfrac{x + 5}{x + 2} - \dfrac{3}{x + 2}$
+
+\end{frame}
+
+% ===== SLIDE 13: ANSWERS =====
+\begin{frame}{Answers}
+
+1. $\dfrac{4x + 7 - (x + 3)}{x - 2} = \dfrac{4x + 7 - x - 3}{x-2} = \dfrac{3x + 4}{x - 2}$, \quad $x \neq 2$
+
+\vspace{0.2in}
+
+2. $\dfrac{5(x-3) - 2(x+1)}{(x+1)(x-3)} = \dfrac{5x - 15 - 2x - 2}{(x+1)(x-3)} = \dfrac{3x - 17}{(x+1)(x-3)}$
+
+$x \neq -1, 3$
+
+\vspace{0.2in}
+
+3. $\dfrac{x + 5 - 3}{x + 2} = \dfrac{x + 2}{x + 2} = 1$, \quad $x \neq -2$
+
+\end{frame}
+
+\end{document}

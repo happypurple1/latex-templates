@@ -1,0 +1,121 @@
+=\documentclass[12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{fancyhdr}
+\usepackage{tcolorbox}
+\usepackage{enumitem}
+\usepackage{multicol}
+
+% Page Layout
+\geometry{a4paper, margin=0.6in}
+
+% Header Settings
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\textbf{Algebra 2}\\Unit 6.2 Notes: Solving Cube Root Equations}
+\rhead{\textbf{Day 2: Notes}\\Complex Equations \& Applications}
+\setlength{\headheight}{24pt}
+
+\begin{document}
+
+% OBJECTIVE SECTION
+\begin{tcolorbox}[colback=gray!10, colframe=black, sharp corners, boxrule=0.5pt]
+\textbf{Objective:} I can solve multi-step cube root equations, equations with coefficients on both sides, and rational exponent equations.
+\end{tcolorbox}
+
+% REVIEW STEPS
+\section*{Quick Review: The Strategy}
+\begin{enumerate}[label=\textbf{\arabic*.}]
+    \item \textbf{ISOLATE:} Get the radical ($\sqrt[3]{x}$) or the rational exponent term ($(x)^{\frac{2}{3}}$) by itself.
+    \item \textbf{ELIMINATE:} Raise both sides to the \textbf{reciprocal power} to remove the exponent.
+    \item \textbf{SOLVE:} Finish using standard algebra.
+\end{enumerate}
+
+\noindent\hrulefill
+
+% PART 1: COEFFICIENTS ON BOTH SIDES
+\section*{Part 1: Coefficients on Both Sides (The "Trap")}
+\textit{When you have radicals on both sides with numbers in front, you must cube the \textbf{ENTIRE} side.}
+
+\begin{tcolorbox}[colback=white, colframe=black, title=\textbf{Key Concept: Distributing the Power}]
+When you cube a product, the power goes to \textbf{both} the number and the radical:
+\[ (a\sqrt[3]{b})^3 = a^3 \cdot b \]
+\end{tcolorbox}
+
+\begin{minipage}{0.45\textwidth}
+\textbf{Example A: Coefficients}
+\[ 4\sqrt[3]{x} = 2\sqrt[3]{x + 7} \]
+\textbf{Step 1: Cube BOTH sides}
+\[ (4\sqrt[3]{x})^3 = (2\sqrt[3]{x + 7})^3 \]
+\textbf{Step 2: Apply power to coefficients}
+\[ 4^3 \cdot x = 2^3 \cdot (x + 7) \]
+\[ 64x = 8(x + 7) \]
+\textbf{Step 3: Solve}
+\[ 64x = 8x + 56 \implies 56x = 56 \implies \mathbf{x = 1} \]
+\end{minipage}
+\hfill
+\begin{minipage}{0.5\textwidth}
+\begin{tcolorbox}[colback=gray!5, colframe=gray]
+\textbf{Watch Out!}
+A common mistake is forgetting to cube the 4 and the 2.
+\end{tcolorbox}
+\end{minipage}
+
+\vspace{0.5cm}
+\noindent\hrulefill
+\pagebreak
+
+% PART 2: RECIPROCAL POWERS
+\section*{Part 2: Rational Exponents (Reciprocal Powers)}
+When the exponent is a fraction like $\frac{2}{3}$, we raise both sides to the \textbf{reciprocal} (flip the fraction).
+
+\begin{tcolorbox}[colback=white, colframe=black, title=\textbf{Example B: Practice Problems}]
+\begin{multicols}{2}
+\textbf{1. Numerator is not 1}
+\[ x^{\frac{2}{3}} = 49 \]
+\vspace{4cm} % BLANK SPACE FOR NOTES
+\columnbreak
+
+\textbf{2. Coefficient \& Reciprocal}
+\[ 2x^{\frac{3}{2}} = 54 \]
+\vspace{4cm} % BLANK SPACE FOR NOTES
+
+\end{multicols}
+\end{tcolorbox}
+
+\begin{tcolorbox}[colback=gray!5, colframe=black, title=\textbf{Even Numerator Alert!}]
+If the \textbf{numerator} of the original exponent is \textbf{EVEN} (like $\frac{2}{3}$ or $\frac{4}{5}$), you are effectively taking an even root. This means you need $\mathbf{\pm}$ in your answer (just like $x^2=25 \to x=\pm 5$).
+\end{tcolorbox}
+
+% PART 3: MULTI-STEP
+\section*{Part 3: Multi-Step Practice}
+\textit{Isolate first, then use the reciprocal power.}
+
+\begin{multicols}{2}
+\noindent \textbf{1. Isolate First:}
+\[ 2(x)^{\frac{2}{3}} + 5 = 55 \]
+\vspace{3cm} % BLANK SPACE FOR NOTES
+
+\columnbreak
+
+\noindent \textbf{2. Grouped Expression:}
+\[ (x-2)^{\frac{4}{3}} = 16 \]
+\vspace{3cm} % BLANK SPACE FOR NOTES
+
+\end{multicols}
+
+\vspace{1in} % Spacer requested
+
+% PART 4: APPLICATIONS
+\section*{Part 4: Application}
+\begin{tcolorbox}[colback=white, colframe=black, title=\textbf{Biology Application}]
+The weight of a mammal $W$ (in kg) can be estimated by the formula $W = 0.5 C^{\frac{3}{2}}$, where $C$ is the circumference of its chest (in meters).
+\newline
+\textbf{Problem:} If a mammal weighs 32 kg, what is the circumference of its chest?
+\vspace{4cm} % Space for solving
+\end{tcolorbox}
+
+\end{document}

@@ -1,0 +1,288 @@
+\documentclass[11pt]{article}
+% FIXED: Increased top margin to 1in so header isn't too high
+\usepackage[left=0.7in, right=0.7in, top=1in, bottom=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usepackage{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{array}
+\usepackage{multicol}
+
+% Header/Footer Setup
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small Unit 7 Test 2 Review --- Advanced}
+\rhead{\small Algebra 2}
+\cfoot{\small Page \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% Spacing adjustments
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt} % Increased parskip slightly
+\setlength{\headsep}{15pt} % More space between header and text
+
+\setlist{nosep, leftmargin=0.35in, itemsep=4pt}
+
+\begin{document}
+
+% --- TITLE SECTION ---
+\begin{center}
+{\large \textbf{Unit 7 Test 2 Review --- Roots, Factors, Cubes, Grouping, \& Rational Root Theorem}}
+\end{center}
+
+\vspace{5pt}
+\textbf{Name:} \underline{\hspace{2.5in}} \hfill \textbf{Date:} \underline{\hspace{1.2in}} \hfill \textbf{Period:} \underline{\hspace{0.6in}}
+
+\vspace{10pt}
+
+% Formula Box
+\begin{tcolorbox}[colback=gray!10, colframe=gray!60, boxrule=0.5pt, arc=2pt, left=6pt, right=6pt, top=4pt, bottom=4pt]
+\small
+\textbf{Sum:} $a^3 + b^3 = (a+b)(a^2 - ab + b^2)$ \hfill \textbf{Diff:} $a^3 - b^3 = (a-b)(a^2 + ab + b^2)$\\[4pt]
+\textbf{SOAP:} Same, Opposite, Always Positive\\[4pt]
+\textbf{Rational Root Theorem:} possible roots $= \pm\frac{\text{factors of constant}}{\text{factors of leading coeff.}}$
+\end{tcolorbox}
+
+\vspace{10pt}
+
+% ---- PART 1 ----
+{\large \textbf{Part 1: Roots and Factors (A2.7.D)}}
+\vspace{2pt}
+\hrule
+\vspace{10pt}
+
+% PROBLEM 1: GRID FIX
+\textbf{1.}\; Find the real roots of $f(x) = x^3 - 6x^2 + 11x - 6$ and plot them on the grid below.
+
+\vspace{10pt}
+\begin{center}
+\begin{tikzpicture}[scale=0.5]
+    % Grid
+    \draw[help lines, gray!40] (-6,-6) grid (6,6);
+    % Axes
+    \draw[thick, <->] (-6.5,0) -- (6.5,0) node[right] {$x$};
+    \draw[thick, <->] (0,-6.5) -- (0,6.5) node[above] {$y$};
+    % Origin
+    \node[below left] at (0,0) {\tiny $0$};
+\end{tikzpicture}
+\end{center}
+\vspace{10pt}
+
+% PROBLEM 2: ALIGNMENT FIX
+\textbf{2.}\; Let $f(x) = x^3 - 3x^2 - 13x + 15$. Which statements are true? \textbf{Select TWO.}
+
+\vspace{5pt}
+% FIXED: Changed the second column to standard left alignment (p{3in})
+\begin{tabular}{p{3.5in} p{3in}}
+    A.\; $x+3$ is a linear factor of $f$ & D.\; $x = -5$ is a zero of $f$ \\[8pt]
+    B.\; $f(3) = 0$ & E.\; The remainder when $f(x) \div (x-3)$ is zero \\[8pt]
+    C.\; $(-3,0)$ is an $x$-intercept of $f$ & \\
+\end{tabular}
+
+\vspace{0.5in}
+
+% PROBLEM 3 & 4: ALIGNMENT FIX
+\noindent
+\begin{minipage}[t]{0.45\textwidth}
+\textbf{3.}\; Determine if each is a factor of \newline $f(x) = x^4 - 10x^2 + 9$.
+
+\vspace{5pt}
+\small
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|c|c|c|}
+\hline
+& \textbf{Factor} & \textbf{Not a Factor} \\
+\hline
+$(x-1)$ & \hspace{0.4in} & \hspace{0.4in} \\
+\hline
+$(x+3)$ & & \\
+\hline
+$(x^2+9)$ & & \\
+\hline
+$(x-3)$ & & \\
+\hline
+$(x+1)$ & & \\
+\hline
+$(x^2-1)$ & & \\
+\hline
+\end{tabular}
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.5\textwidth}
+% FIXED: Q4 alignment and choices
+\textbf{4.}\; Which is a factor of $y = x^4 - 625$?
+
+\vspace{10pt}
+\begin{tabular}{ll}
+A.\; $x^2 - 25$ & C.\; Both are factors \\[8pt]
+B.\; $x^2 + 25$ & D.\; Neither are factors
+\end{tabular}
+
+\vspace{1.5in}
+
+\textbf{5.}\; Sam says $x^4 - 256 = (x^2+16)(x^2-16)$.
+
+Alex says $x^4 - 256 = (x^2+16)(x+4)(x-4)$.
+
+Who is correct? Explain.
+\end{minipage}
+
+\vfill
+
+%\newpage
+
+% ---- PART 2 ----
+{\large \textbf{Part 2: Factoring by Grouping (A2.7.D / A2.7.E)}} --- Factor completely.
+\vspace{2pt}
+\hrule
+\vspace{10pt}
+
+\begin{multicols}{2}
+
+\textbf{6.}\; $2x^3 + x^2 - 50x - 25$
+
+\vspace{1.5 in}
+
+\textbf{7.}\; Factors of $6x^3 - 9x^2 - 2x + 3$?
+
+\vspace{5pt}
+{\small
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|c|c|c|}
+\hline
+$2x-3$ & $3x+1$ & $3x-1$ \\
+\hline
+$2x^2-1$ & $3x^2-1$ & $3x^2+1$ \\
+\hline
+\end{tabular}}
+
+\vspace{10pt}
+Linear Factor: \underline{\hspace{1.5in}}
+
+\vspace{5pt}
+Quadratic Factor: \underline{\hspace{1.5in}}
+
+\vspace{1in}
+
+\columnbreak
+
+\textbf{8.}\; Factors of $x^3 + 7x^2 + 2x + 14$? \textbf{Select TWO.}
+
+\vspace{10pt}
+\begin{enumerate}[label=\Alph*.]
+    \item $x+2$
+    \item $x+7$
+    \item $x^2+7$
+    \item $x^2+2$
+    \item $x-7$
+\end{enumerate}
+
+\vspace{1.5in}
+\mbox{}
+\end{multicols}
+
+\vspace{0.2in}
+
+% ---- PART 3 ----
+{\large \textbf{Part 3: Sum \& Difference of Cubes (A2.7.E)}}
+\vspace{2pt}
+\hrule
+\vspace{10pt}
+
+\textbf{9.}\; Select TWO factors of $27x^3 + 8y^6$:\\[5pt]
+A.\; $3x+2y^2$ \quad B.\; $3x+2y$ \quad C.\; $3x-2y^2$ \quad D.\; $9x^2-6xy^2+4y^4$ \quad E.\; $9x^2+6xy^2+4y^4$
+
+\vspace{0.5in}
+
+\begin{multicols}{2}
+
+\textbf{10.}\; Factor: $8x^3 - 27y^3$
+
+\vspace{2.in}
+
+\columnbreak
+
+\textbf{11.}\; Factor: $x^6 + 729$
+
+{\small (Hint: Rewrite as $(x^2)^3 + 9^3$)}
+
+
+
+\end{multicols}
+\vspace{.5in}
+%\vfill
+
+
+% ---- PART 4 ----
+{\large \textbf{Part 4: Rational Root Theorem (A2.7.D)}}
+\vspace{2pt}
+\hrule
+\vspace{15pt}
+
+\textbf{12.}\; $f(x) = 2x^3 - 5x^2 - 4x + 3$
+
+\vspace{5pt}
+\hspace{0.2in}a)\; List ALL possible rational roots: \underline{\hspace{3.5in}}
+
+\vspace{5pt}
+\hspace{0.2in}b)\; Find one root using synthetic division, then c)\; factor $f(x)$ completely.
+
+\vspace{1.5in}
+
+\textbf{13.}\; $g(x) = 3x^3 - x^2 - 12x + 4$
+
+\vspace{5pt}
+\hspace{0.2in}a)\; Possible rational roots: \underline{\hspace{3.5in}}
+
+\vspace{10pt}
+\hspace{0.2in}b)\; Use Rational Root Theorem + synthetic division to factor $g(x)$ completely.
+
+\vspace{1.5 in}
+
+% ---- PART 5 ----
+{\large \textbf{Part 5: Mixed Practice --- Choose Your Strategy!}}
+\vspace{2pt}
+\hrule
+\vspace{10pt}
+
+\begin{multicols}{3}
+
+\textbf{14.}\; $x^3 + 5x^2 - 9x - 45$
+
+\vspace{10pt}
+Strategy: \underline{\hspace{0.8in}}
+
+\vspace{1.5in}
+
+\columnbreak
+
+\textbf{15.}\; $216x^3 + 343$
+
+\vspace{10pt}
+Strategy: \underline{\hspace{0.8in}}
+
+\vspace{1.5in}
+
+\columnbreak
+
+\textbf{16.}\; $5x^3 - 15x^2 - 2x + 6$
+
+\vspace{10pt}
+Strategy: \underline{\hspace{0.8in}}
+
+\vspace{1.5in}
+
+\end{multicols}
+
+\vspace{10pt}
+\hrule
+\vspace{10pt}
+\textbf{BONUS:}\; Factor $(x+3)^3 - 64$ as a difference of cubes. Simplify each factor.
+
+\vspace{5pt}
+\hspace{0.3in}A.\; $(x-1)(x^2+10x+37)$ \quad B.\; $(x-1)(x^2+6x+37)$ \quad C.\; $(x+7)(x^2+10x+37)$ \quad D.\; $(x-1)(x^2+10x+25)$
+
+\vspace{1.5in}
+
+\end{document}

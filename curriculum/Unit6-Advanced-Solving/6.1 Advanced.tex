@@ -1,0 +1,168 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.5in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{array}
+\usepackage{colortbl}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage{helvet}
+\usepackage{multicol}
+\usepackage{wrapfig}
+\renewcommand{\familydefault}{\sfdefault}
+% Define colors
+\definecolor{lightblue}{RGB}{230,243,255}
+\definecolor{lightyellow}{RGB}{255,242,204}
+\definecolor{lightgreen}{RGB}{226,239,218}
+\definecolor{lightgray}{RGB}{240,240,240}
+\definecolor{lightorange}{RGB}{252,228,214}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\begin{document}
+{\LARGE \textbf{Algebra 2 \textcolor{blue}{[ADVANCED]}}}
+
+{\Large \textbf{Unit 6: Solving Cube Root Equations}}
+
+\medskip
+Day 1: Cube Root Equations \& Rational Exponents \hfill Name: \underline{\hspace{3in}}\\
+\textit{I can solve cube root equations and equations with rational exponents.}
+\bigskip
+
+% Rational Exponents Box
+\begin{tcolorbox}[colback=lightblue, colframe=black, title={\textbf{Rational Exponents}}]
+The cube root can be written as a rational exponent: \quad $\displaystyle \sqrt[3]{x} = x^{\frac{1}{3}}$
+
+More generally: \quad $\sqrt[n]{x} = x^{\frac{1}{n}}$ \quad and \quad $\sqrt[n]{x^m} = x^{\frac{m}{n}}$
+
+\textit{This notation becomes essential in calculus when differentiating radical functions.}
+\end{tcolorbox}
+
+\begin{tcolorbox}[colback=lightgreen, colframe=black, title={\textbf{Solving Principle: Inverse Operations}}]
+To undo a cube root: \textbf{CUBE both sides} \quad $(\sqrt[3]{x})^3 = x$
+
+To undo a cube: \textbf{take the CUBE ROOT} \quad $\sqrt[3]{x^3} = x$
+
+Using rational exponents: $(x^{\frac{1}{3}})^3 = x^{\frac{3}{3}} = x^1 = x$
+\end{tcolorbox}
+
+\begin{tcolorbox}[colback=lightyellow, colframe=black, title={\textbf{Why No Extraneous Solutions?}}]
+Unlike square roots, cube roots accept ALL real inputs (including negatives). Since the domain of $\sqrt[3]{x}$ is $(-\infty, \infty)$, cubing both sides never introduces invalid solutions.
+\end{tcolorbox}
+
+\bigskip
+
+{\large \textbf{Perfect Cubes Reference}}
+\medskip
+
+\noindent\resizebox{\textwidth}{!}{%
+\begin{tabular}{|>{\columncolor{lightgray}}c|>{\columncolor{lightgray}}c|>{\columncolor{lightgray}}c|>{\columncolor{lightgray}}c|>{\columncolor{lightgray}}c|>{\columncolor{lightgray}}c|>{\columncolor{lightgray}}c|>{\columncolor{lightgray}}c|>{\columncolor{lightgray}}c|}
+\hline
+$1^3$ & $2^3$ & $3^3$ & $4^3$ & $5^3$ & $(-2)^3$ & $(-3)^3$ & $(-4)^3$ & $(-5)^3$ \\
+\hline
+1 & 8 & 27 & 64 & 125 & $-8$ & $-27$ & $-64$ & $-125$ \\
+\hline
+\end{tabular}%
+}
+
+\bigskip
+
+{\large \textbf{Part 1: Basic Cube Root Equations}}
+\medskip
+
+\begin{multicols}{2}
+\textbf{1.} $\sqrt[3]{2x - 5} = 3$
+\vspace{2in}
+
+\textbf{2.} $4\sqrt[3]{x + 1} - 3 = 5$
+\vspace{1.3in}
+\end{multicols}
+\vspace{1in}
+{\large \textbf{Part 2: Rational Exponent Notation}}
+\medskip
+
+\begin{multicols}{2}
+\textbf{3.} $(x - 2)^{\frac{1}{3}} = -2$
+\vspace{1.3in}
+
+\textbf{4.} $3(x - 1)^{\frac{1}{3}} + 2 = 8$
+\vspace{1.3in}
+\end{multicols}
+
+\newpage
+
+{\large \textbf{Part 3: Extension --- Exponent $\frac{2}{3}$}}
+
+\begin{tcolorbox}[colback=lightorange, colframe=black]
+\textbf{Key Insight:} For $x^{\frac{2}{3}} = k$, raise both sides to the $\frac{3}{2}$ power. But be careful: $x$ could be positive OR negative since $(-a)^2 = a^2$!
+\end{tcolorbox}
+\medskip
+
+\begin{multicols}{2}
+\textbf{5.} $x^{\frac{2}{3}} = 4$
+
+
+\vspace{2in}
+
+\textbf{6.} $(x - 1)^{\frac{2}{3}} = 9$
+
+\end{multicols}
+\vspace{.8 in}
+\vspace{0.5in}
+
+% Answer bank on right side
+\begin{wrapfigure}{r}{1.3in}
+\vspace{-20pt}
+\begin{tcolorbox}[colback=lightgray, colframe=black, width=1.2in, title={\small\textbf{Answer Bank}}]
+\small
+\centering
+$-30, 24$\\[4pt]
+$-26, 28$\\[4pt]
+$-14$\\[4pt]
+$-8, 8$\\[4pt]
+$-6$\\[4pt]
+$-3$\\[4pt]
+$7$\\[4pt]
+$9$\\[4pt]
+$13$\\[4pt]
+$15$\\[4pt]
+$16$\\[4pt]
+$22$\\[4pt]
+$29$\\[4pt]
+$32$\\[4pt]
+$59$\\[4pt]
+
+
+\end{tcolorbox}
+\end{wrapfigure}
+
+\hrule
+{\Large \textbf{You Try!}}
+
+\begin{multicols}{2}
+\textbf{1.} $\sqrt[3]{3x - 2} = 4$
+\vspace{1.2in}
+
+\textbf{2.} $2\sqrt[3]{x - 5} + 1 = 7$
+\vspace{1.5in}
+
+\textbf{3.} $(2x + 1)^{\frac{1}{3}} = -3$
+\vspace{1.2in}
+
+\textbf{4.} $5(x - 2)^{\frac{1}{3}} = 15$
+\vspace{1.2in}
+
+\textbf{5.} $x^{\frac{2}{3}} = 4$
+\vspace{1.2in}
+
+\textbf{6.} $(x + 3)^{\frac{2}{3}} = 9$
+\vspace{1.2in}
+
+\textbf{7.} $(x-5)^{\frac{2}{3}}=4$
+\vspace{1.2in}
+
+\testbf{8.}$\sqrt[3]{2x-3}=3$
+\end{multicols}
+
+\end{document}

@@ -1,0 +1,278 @@
+\documentclass[12pt]{article}
+\usepackage[margin=0.5in]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{graphicx}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\tabcolsep}{0pt}
+
+\renewcommand{\arraystretch}{1}
+
+\begin{document}
+
+% Header
+\noindent\textbf{\large Circuit Training -- Polynomial Operations} \hfill Name\underline{\hspace{7cm}}\\[0.3cm]
+
+\noindent\textbf{Directions:} Beginning in the first cell marked \#1, find the requested information. To advance in the circuit, hunt for your answer and mark that cell \#2. Continue working in this manner until you complete the circuit.\\[0.4cm]
+
+% Grid of problems - Page 1 (8 cells: 4 rows x 2 columns)
+\begin{tabular}{|p{8.5cm}|p{8.5cm}|}
+\hline
+%%% ROW 1 %%%
+\begin{minipage}[t][5.5cm][t]{8.3cm}
+\vspace{0.15cm}
+\textbf{Ans:} $5$ \quad $\bigstar$\textit{START}\\[0.05cm]
+\textbf{\#}\underline{\hspace{0.4cm}\textbf{1}\hspace{0.4cm}}\\[0.25cm]
+Add the three polynomials:\\[0.15cm]
+$(4x^3 - 2x^2 + 5x - 1)$\\[0.08cm]
+$+ \; (-x^3 + 6x^2 - 3x + 4)$\\[0.08cm]
+$+ \; (2x^3 - x^2 - x - 7)$
+\vspace{0.2cm}
+\end{minipage}
+&
+\begin{minipage}[t][5.5cm][t]{8.3cm}
+\vspace{0.15cm}
+\textbf{Ans:} $x^2 + 5x - 4$
+\textbf{\#}\underline{\hspace{1cm}}\\
+Multiply:
+$(x + 4)(x - 1)(x + 2)$
+
+\vspace{0.2cm}
+\end{minipage}\\
+\hline
+%%% ROW 2 %%%
+\begin{minipage}[t][5.5cm][t]{8.3cm}
+\vspace{0.15cm}
+\textbf{Ans:} $5x^3 + 3x^2 + x - 4$\\[0.05cm]
+\textbf{\#}\underline{\hspace{1cm}}\\[0.25cm]
+Subtract:\\[0.15cm]
+$(8x^4 - 3x^3 + 2x - 9)$\\[0.08cm]
+$- \; (5x^4 + 2x^3 - 7x^2 - 2x + 1)$
+\vspace{0.2cm}
+\end{minipage}
+&
+\begin{minipage}[t][5.5cm][t]{8.3cm}
+\vspace{0.15cm}
+\textbf{Ans:} $3x^3 - 2x + 1$\\[0.05cm]
+\textbf{\#}\underline{\hspace{1cm}}\\[0.25cm]
+\textbf{CHALLENGE:} If $(x + 2)$ is a factor of a polynomial, what must the remainder be when you divide by $(x + 2)$?\\[0.15cm]
+Verify: Divide $(x^3 + 4x^2 + x - 6)$ by $(x + 2)$.\\[0.1cm]
+Quotient $= \; ?$
+\vspace{0.2cm}
+\end{minipage}\\
+\hline
+%%% ROW 3 %%%
+\begin{minipage}[t][5.5cm][t]{8.3cm}
+\vspace{0.15cm}
+\textbf{Ans:} $3x^4 - 5x^3 + 7x^2 + 4x - 10$\\[0.05cm]
+\textbf{\#}\underline{\hspace{1cm}}\\
+$(2x - 3)(x^2 + 4x - 5)$
+\vspace{0.2cm}
+\end{minipage}
+&
+\begin{minipage}[t][5.5cm][t]{8.3cm}
+\vspace{0.15cm}
+\textbf{Ans:} $12$\\[0.05cm]
+\textbf{\#}\underline{\hspace{1cm}}\\
+$-2x^2(3x^2 - 4x + 1) + 5x^3$
+
+\end{minipage}\\
+\hline
+%%% ROW 4 %%%
+\begin{minipage}[t][5.5cm][t]{8.3cm}
+\vspace{0.15cm}
+\textbf{Ans:} $2x^3 + 5x^2 - 22x + 15$\\
+\textbf{\#}\underline{\hspace{1cm}}\\
+$(6x^3 + 7x^2 - 9x + 2) \div (2x - 1)$
+\vspace{0.2cm}
+\end{minipage}
+&
+\begin{minipage}[t][5.5cm][t]{8.3cm}
+\vspace{0.12cm}
+\textbf{Ans:} $x^3 + 5x^2 + 2x - 8$\\
+\textbf{\#}\underline{\hspace{1cm}}\\
+
+$(4x^3 - x^2 + 3x + 5) \div (x - 1)$\\
+
+\end{minipage}\\
+\hline
+\end{tabular}
+
+\vfill
+\hfill\small Page 1 of 2
+
+\newpage
+
+% Header - Page 2
+\noindent\textbf{\large Circuit Training -- Polynomial Operations (continued)} \hfill Name\underline{\hspace{7cm}}\\[0.4cm]
+
+% Grid of problems - Page 2 (8 cells: 4 rows x 2 columns)
+\begin{tabular}{|p{8.5cm}|p{8.5cm}|}
+\hline
+%%% ROW 1 %%%
+\begin{minipage}[t][5.5cm][t]{8.3cm}
+\vspace{0.15cm}
+\textbf{Ans:} $3x^2 + 5x - 2$\\[0.05cm]
+\textbf{\#}\underline{\hspace{1cm}}\\[0.25cm]
+The expression\\[0.1cm]
+$(2x^2 - 5x + 3) + (ax^2 + bx - 7)$\\[0.1cm]
+simplifies to $6x^2 - 2x - 4$.\\[0.25cm]
+Find the values of $a$ and $b$, then calculate $a \cdot b$.
+\vspace{0.2cm}
+\end{minipage}
+&
+\begin{minipage}[t][5.5cm][t]{8.3cm}
+\vspace{0.15cm}
+\textbf{Ans:} $4x^2 + 3x + 6$ R $11$\\[0.05cm]
+\textbf{\#}\underline{\hspace{1cm}}\\[0.25cm]
+\textbf{ERROR ANALYSIS:}\\[0.08cm]
+Maya simplified the problem below. Find her mistake.\\[0.1cm]
+$(5x^2 - 3x + 2) - (2x^2 + 4x - 6)$\\[0.08cm]
+Maya's work:\\
+$5x^2 - 3x + 2 - 2x^2 + 4x - 6 = 3x^2 + x - 4$\\[0.15cm]
+Correct answer $= \; ?$
+\vspace{0.2cm}
+\end{minipage}\\
+\hline
+%%% ROW 2 %%%
+\begin{minipage}[t][5.5cm][t]{8.3cm}
+\vspace{0.15cm}
+\textbf{Ans:} $-6x^4 + 13x^3 - 2x^2$\\[0.05cm]
+\textbf{\#}\underline{\hspace{1cm}}\\[0.25cm]
+Divide:\\[0.15cm]
+$(18x^5 - 12x^3 + 6x^2) \div 6x^2$
+\vspace{0.2cm}
+\end{minipage}
+&
+\begin{minipage}[t][5.5cm][t]{8.3cm}
+\vspace{0.15cm}
+\textbf{Ans:} $x^2 + 2x - 3$\\[0.05cm]
+\textbf{\#}\underline{\hspace{1cm}}\\[0.25cm]
+Subtract, then simplify:\\[0.15cm]
+$\Big[(3x^2 + 2x - 1) - (x^2 - 4x + 5)\Big]$\\[0.08cm]
+$- \; (x^2 + x - 2)$
+\vspace{0.2cm}
+\end{minipage}\\
+\hline
+%%% ROW 3 %%%
+\begin{minipage}[t][5.5cm][t]{8.3cm}
+\vspace{0.15cm}
+\textbf{Ans:} $3x^2 - 7x + 8$\\[0.05cm]
+\textbf{\#}\underline{\hspace{1cm}}\\[0.25cm]
+Multiply (FOIL):\\[0.15cm]
+$(3x - 4)(x + 2)$
+\vspace{0.2cm}
+\end{minipage}
+&
+\begin{minipage}[t][5.5cm][t]{8.3cm}
+\vspace{0.15cm}
+\textbf{Ans:} $3x^2 + 2x - 8$\\[0.05cm]
+\textbf{\#}\underline{\hspace{1cm}}\\[0.25cm]
+Determine the difference of\\[0.1cm]
+$7x^2 + 4x - 3$ \quad and \quad $2x^2 - x + 5$
+\vspace{0.2cm}
+\end{minipage}\\
+\hline
+%%% ROW 4 %%%
+\begin{minipage}[t][5.5cm][t]{8.3cm}
+\vspace{0.15cm}
+\textbf{Ans:} $5x^2 + 5x - 8$\\[0.05cm]
+\textbf{\#}\underline{\hspace{1cm}}\\[0.25cm]
+Divide:\\[0.15cm]
+$(10x^3 - 15x^2 + 5x) \div 5x$
+\vspace{0.2cm}
+\end{minipage}
+&
+\begin{minipage}[t][5.5cm][t]{8.3cm}
+\vspace{0.15cm}
+\textbf{Ans:} $2x^2 - 3x + 1$\\[0.05cm]
+\textbf{\#}\underline{\hspace{1cm}}\\[0.25cm]
+The expression\\[0.1cm]
+$(2x^2 - 3x + 1) - (x^2 + x - 4)$\\[0.1cm]
+simplifies to $ax^2 + bx + c$.\\[0.25cm]
+Find $c$.
+\vspace{0.2cm}
+\end{minipage}\\
+\hline
+\end{tabular}
+
+\vfill
+\hfill\small Page 2 of 2
+
+\newpage
+
+% ANSWER KEY
+\begin{center}
+\textbf{\Large ANSWER KEY (Teacher Copy)}\\[0.3cm]
+\end{center}
+
+\noindent\textbf{Circuit Order:} $1 \to 2 \to 3 \to 4 \to 5 \to 6 \to 7 \to 8 \to 9 \to 10 \to 11 \to 12 \to 13 \to 14 \to 15 \to 16 \to$ back to 1\\[0.4cm]
+
+\begin{tabular}{|c|l|l|}
+\hline
+\textbf{\#} & \textbf{Problem Type} & \textbf{Answer (leads to next cell)} \\
+\hline
+1 & Add three polynomials & $5x^3 + 3x^2 + x - 4$ \\
+\hline
+2 & Subtract polynomials & $3x^4 - 5x^3 + 7x^2 + 4x - 10$ \\
+\hline
+3 & Binomial $\times$ trinomial & $2x^3 + 5x^2 - 22x + 15$ \\
+\hline
+4 & Box method division & $3x^2 + 5x - 2$ \\
+\hline
+5 & Find $a \cdot b$ & $12$ \quad ($a=4$, $b=3$) \\
+\hline
+6 & Distribute and simplify & $-6x^4 + 13x^3 - 2x^2$ \\
+\hline
+7 & Divide by monomial & $3x^3 - 2x + 1$ \\
+\hline
+8 & Factor preview / division & $x^2 + 2x - 3$ \quad (Remainder $=0$) \\
+\hline
+9 & Nested subtraction & $x^2 + 5x - 4$ \\
+\hline
+10 & Multiply three binomials & $x^3 + 5x^2 + 2x - 8$ \\
+\hline
+11 & Division with remainder & $4x^2 + 3x + 6$ R $11$ \\
+\hline
+12 & Error analysis (subtraction) & $3x^2 - 7x + 8$ \\
+\hline
+13 & FOIL multiplication & $3x^2 + 2x - 8$ \\
+\hline
+14 & ``Determine the difference'' & $5x^2 + 5x - 8$ \\
+\hline
+15 & Divide by monomial & $2x^2 - 3x + 1$ \\
+\hline
+16 & Find $c$ in $ax^2 + bx + c$ & $5$ \quad (loops back to \#1) \\
+\hline
+\end{tabular}\\[0.6cm]
+
+\textbf{Cell Location Key:}\\[0.2cm]
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Page} & \textbf{Left Column} & \textbf{Right Column} \\
+\hline
+\multirow{4}{*}{Page 1} & Ans: $5$ (START) $\to$ \textbf{\#1} & Ans: $x^2+5x-4$ $\to$ \textbf{\#10} \\
+& Ans: $5x^3+3x^2+x-4$ $\to$ \textbf{\#2} & Ans: $3x^3-2x+1$ $\to$ \textbf{\#8} \\
+& Ans: $3x^4-5x^3+...$ $\to$ \textbf{\#3} & Ans: $12$ $\to$ \textbf{\#6} \\
+& Ans: $2x^3+5x^2-22x+15$ $\to$ \textbf{\#4} & Ans: $x^3+5x^2+2x-8$ $\to$ \textbf{\#11} \\
+\hline
+\multirow{4}{*}{Page 2} & Ans: $3x^2+5x-2$ $\to$ \textbf{\#5} & Ans: $4x^2+3x+6$ R $11$ $\to$ \textbf{\#12} \\
+& Ans: $-6x^4+13x^3-2x^2$ $\to$ \textbf{\#7} & Ans: $x^2+2x-3$ $\to$ \textbf{\#9} \\
+& Ans: $3x^2-7x+8$ $\to$ \textbf{\#13} & Ans: $3x^2+2x-8$ $\to$ \textbf{\#14} \\
+& Ans: $5x^2+5x-8$ $\to$ \textbf{\#15} & Ans: $2x^2-3x+1$ $\to$ \textbf{\#16} \\
+\hline
+\end{tabular}\\[0.5cm]
+
+\textbf{Teaching Notes:}\\[0.1cm]
+$\bullet$ \textbf{Cell 8} previews the Remainder Theorem---great lead-in for synthetic division!\\
+$\bullet$ \textbf{Cells 12 \& 14} target subtraction sign errors (most common mistake)\\
+$\bullet$ \textbf{Cell 10} challenges strong students with three binomials\\
+$\bullet$ \textbf{Cell 14} uses ``determine the difference'' wording to match test format\\
+$\bullet$ Students who complete the circuit and return to \#1 have verified all 16 answers
+
+\end{document}

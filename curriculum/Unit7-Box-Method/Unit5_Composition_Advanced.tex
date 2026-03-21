@@ -1,0 +1,243 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.6in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{\textit{Unit 5: Verifying Inverses -- Advanced}}
+\cfoot{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% Reduce spacing
+\setlength{\parskip}{0pt}
+\tcbset{boxsep=3pt, left=4pt, right=4pt, top=3pt, bottom=3pt}
+
+\newcommand{\blank}[1]{\underline{\hspace{#1}}}
+
+\begin{document}
+
+% Title
+\begin{center}
+    {\LARGE \textbf{Verifying Inverses with Composition}}\\[0.1cm]
+    {\large Advanced Practice}\\[0.2cm]
+\end{center}
+
+\noindent Name: \blank{5cm} \hfill Date: \blank{2.5cm} \hfill Period: \blank{1.2cm}
+
+\vspace{0.2cm}
+
+\begin{tcolorbox}[colback=blue!10, colframe=blue!50!black, boxrule=1pt, title=\textbf{Reminder}]
+\small
+Two functions are inverses if \textbf{BOTH}:\\ $f(g(x)) = x$ AND $g(f(x)) = x$.
+
+If only ONE equals $x$, they are \textbf{NOT} inverses!
+\end{tcolorbox}
+
+
+
+\begin{tcolorbox}[colback=yellow!15, colframe=orange!70, boxrule=1pt, title=\textbf{Watch Out!}]
+\small
+\begin{itemize}[itemsep=0pt, topsep=0pt, leftmargin=*]
+    \item $\left(-\sqrt{x}\right)^2 = x$ \quad (negative disappears!)
+    \item $\sqrt{x^2} = |x|$ \quad (not just $x$!)
+    \item $-\sqrt{x^2} = -|x|$ \quad (negative stays)
+\end{itemize}
+\end{tcolorbox}
+
+
+\vspace{0.3cm}
+
+\noindent\textbf{Directions:} Find $f(g(x))$ AND $g(f(x))$. Determine if they are inverses.
+
+\vspace{0.3cm}
+
+%====================
+% PROBLEM 1
+%====================
+\noindent\textbf{1.} \quad $f(x) = \sqrt{x + 3} + 2$ \quad and \quad $g(x) = (x - 2)^2 - 3$
+
+\vspace{0.15cm}
+
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{Find $f(g(x))$:}
+\vspace{3cm}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{Find $g(f(x))$:}
+\vspace{3cm}
+\end{minipage}
+
+\noindent Inverses? \quad YES \quad / \quad NO \hfill Explain: \blank{7cm}
+
+\vspace{0.1cm}
+\hrule
+\vspace{0.3cm}
+
+%====================
+% PROBLEM 2
+%====================
+\noindent\textbf{2.} \quad $f(x) = \sqrt{x - 1} - 4$ \quad and \quad $g(x) = (x + 4)^2 + 1$
+
+\vspace{0.15cm}
+
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{Find $f(g(x))$:}
+\vspace{4cm}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{Find $g(f(x))$:}
+\vspace{4cm}
+\end{minipage}
+
+\noindent Inverses? \quad YES \quad / \quad NO \hfill Explain: \blank{7cm}
+
+\vspace{0.1cm}
+\hrule
+\vspace{0.3cm}
+
+%====================
+% PROBLEM 3 - TRICKY
+%====================
+\noindent\textbf{3.} \quad $f(x) = x^2 + 2$ \quad and \quad $g(x) = -\sqrt{x - 2}$
+
+\vspace{0.15cm}
+
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{Find $f(g(x))$:}
+\vspace{3 cm}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{Find $g(f(x))$:}
+\vspace{4cm}
+\end{minipage}
+
+\noindent Inverses? \quad YES \quad / \quad NO \hfill Explain: \blank{7cm}
+
+\newpage
+
+%====================
+% PROBLEM 4
+%====================
+\noindent\textbf{4.} \quad $f(x) = \sqrt{x + 4} - 1$ \quad and \quad $g(x) = (x + 1)^2 - 4$
+
+\vspace{0.15cm}
+
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{Find $f(g(x))$:}
+\vspace{2.2cm}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{Find $g(f(x))$:}
+\vspace{4cm}
+\end{minipage}
+
+\noindent Inverses? \quad YES \quad / \quad NO \hfill Explain: \blank{7cm}
+
+\vspace{0.1cm}
+\hrule
+\vspace{0.3cm}
+
+%====================
+% PROBLEM 5 - TRICKY
+%====================
+\noindent\textbf{5.} \quad $f(x) = x^2 - 3$ \quad and \quad $g(x) = -\sqrt{x + 3}$
+
+\vspace{0.15cm}
+
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{Find $f(g(x))$:}
+\vspace{2.2cm}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{Find $g(f(x))$:}
+\vspace{4cm}
+\end{minipage}
+
+\noindent Inverses? \quad YES \quad / \quad NO \hfill Explain: \blank{7cm}
+
+\vspace{0.4cm}
+\hrule
+\vspace{0.4cm}
+
+\begin{tcolorbox}[colback=green!10, colframe=green!50!black, boxrule=1pt, title=\textbf{Reflection}]
+What's the difference between problems 3 \& 5 and the others? Why does the negative square root cause issues?
+
+\vspace{2.5cm}
+\end{tcolorbox}
+
+%====================
+% ANSWER KEY
+%====================
+\newpage
+\begin{center}
+    {\LARGE \textbf{ANSWER KEY}}
+\end{center}
+
+\vspace{0.3cm}
+
+\noindent\textbf{1.} $f(x) = \sqrt{x + 3} + 2$ and $g(x) = (x - 2)^2 - 3$
+\begin{itemize}[itemsep=0pt, topsep=2pt]
+    \item $f(g(x)) = \sqrt{((x-2)^2 - 3) + 3} + 2 = \sqrt{(x-2)^2} + 2 = (x-2) + 2 = x$ \checkmark
+    \item $g(f(x)) = (\sqrt{x+3} + 2 - 2)^2 - 3 = (\sqrt{x+3})^2 - 3 = (x+3) - 3 = x$ \checkmark
+    \item \textbf{YES, inverses} -- Both equal $x$
+\end{itemize}
+
+\vspace{0.2cm}
+
+\noindent\textbf{2.} $f(x) = \sqrt{x - 1} - 4$ and $g(x) = (x + 4)^2 + 1$
+\begin{itemize}[itemsep=0pt, topsep=2pt]
+    \item $f(g(x)) = \sqrt{((x+4)^2 + 1) - 1} - 4 = \sqrt{(x+4)^2} - 4 = (x+4) - 4 = x$ \checkmark
+    \item $g(f(x)) = (\sqrt{x-1} - 4 + 4)^2 + 1 = (\sqrt{x-1})^2 + 1 = (x-1) + 1 = x$ \checkmark
+    \item \textbf{YES, inverses} -- Both equal $x$
+\end{itemize}
+
+\vspace{0.2cm}
+
+\noindent\textbf{3.} $f(x) = x^2 + 2$ and $g(x) = -\sqrt{x - 2}$ \hfill \textbf{$\leftarrow$ TRICKY!}
+\begin{itemize}[itemsep=0pt, topsep=2pt]
+    \item $f(g(x)) = (-\sqrt{x-2})^2 + 2 = (x-2) + 2 = x$ \checkmark
+    \item $g(f(x)) = -\sqrt{(x^2 + 2) - 2} = -\sqrt{x^2} = -|x|$ \textbf{$\boldsymbol{\times}$}
+    \item \textbf{NO, NOT inverses} -- $f(g(x)) = x$ but $g(f(x)) = -|x|$
+\end{itemize}
+
+\vspace{0.2cm}
+
+\noindent\textbf{4.} $f(x) = \sqrt{x + 4} - 1$ and $g(x) = (x + 1)^2 - 4$
+\begin{itemize}[itemsep=0pt, topsep=2pt]
+    \item $f(g(x)) = \sqrt{((x+1)^2 - 4) + 4} - 1 = \sqrt{(x+1)^2} - 1 = (x+1) - 1 = x$ \checkmark
+    \item $g(f(x)) = (\sqrt{x+4} - 1 + 1)^2 - 4 = (\sqrt{x+4})^2 - 4 = (x+4) - 4 = x$ \checkmark
+    \item \textbf{YES, inverses} -- Both equal $x$
+\end{itemize}
+
+\vspace{0.2cm}
+
+\noindent\textbf{5.} $f(x) = x^2 - 3$ and $g(x) = -\sqrt{x + 3}$ \hfill \textbf{$\leftarrow$ TRICKY!}
+\begin{itemize}[itemsep=0pt, topsep=2pt]
+    \item $f(g(x)) = (-\sqrt{x+3})^2 - 3 = (x+3) - 3 = x$ \checkmark
+    \item $g(f(x)) = -\sqrt{(x^2 - 3) + 3} = -\sqrt{x^2} = -|x|$ \textbf{$\boldsymbol{\times}$}
+    \item \textbf{NO, NOT inverses} -- $f(g(x)) = x$ but $g(f(x)) = -|x|$
+\end{itemize}
+
+\vspace{0.3cm}
+
+\begin{tcolorbox}[colback=yellow!15, colframe=orange!70, boxrule=1pt, title=\textbf{Reflection Answer}]
+\small
+In problems 3 and 5, the square root function has a \textbf{negative in front}.
+
+\textbf{When finding $f(g(x))$:} We square the negative square root, so $(-\sqrt{\ldots})^2$ becomes positive. The negative ``disappears'' and we get $x$. \checkmark
+
+\textbf{When finding $g(f(x))$:} We take $-\sqrt{x^2}$. Since $\sqrt{x^2} = |x|$, we get $-|x|$, not $x$. \textbf{$\boldsymbol{\times}$}
+
+\textbf{Key insight:} The actual inverse of $f(x) = x^2 + 2$ would be $g(x) = +\sqrt{x-2}$ (positive), not $-\sqrt{x-2}$.
+\end{tcolorbox}
+
+\end{document}

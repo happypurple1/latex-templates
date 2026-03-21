@@ -1,0 +1,346 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{booktabs}
+
+\definecolor{headblue}{HTML}{1B3A5C}
+\definecolor{secblue}{HTML}{2E5984}
+\definecolor{fillgray}{HTML}{E8E8E8}
+
+\titleformat{\section}{\Large\bfseries\color{headblue}}{}{0em}{}
+\titleformat{\subsection}{\large\bfseries\color{secblue}}{}{0em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{gray} Problem 5 --- Walkthrough Worksheet}
+\fancyfoot[C]{\small\color{gray} Page \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\newcommand{\blankline}{\par\vspace{8pt}\noindent\colorbox{fillgray}{\makebox[\linewidth-2\fboxsep][l]{\phantom{Xy}}}\vspace{8pt}}
+\newcommand{\bigblank}{\par\vspace{8pt}\noindent\colorbox{fillgray}{\makebox[\linewidth-2\fboxsep][l]{\rule{0pt}{24pt}}}\vspace{8pt}}
+\newcommand{\hugoblank}{\par\vspace{8pt}\noindent\colorbox{fillgray}{\makebox[\linewidth-2\fboxsep][l]{\rule{0pt}{48pt}}}\vspace{8pt}}
+\newcommand{\fillblank}[1]{\underline{\hspace{#1}}}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries\color{headblue} Problem 5 --- Walkthrough Worksheet}\\[8pt]
+{\Large\color{secblue} Journal Bearing Pressure Distribution}\\[6pt]
+{\normalsize Follow the professor's steps. Work each one, then check.}
+\end{center}
+
+\vspace{0.3cm}
+
+% ================================================================
+\section{Setup}
+% ================================================================
+
+Inner cylinder (radius $R$) rotates at $\omega$ inside a stationary outer cylinder. The gap is thin ($c \ll R$), so we ``unwrap'' it:
+\begin{itemize}[leftmargin=*]
+\item Along-gap coordinate: $x = R\theta$
+\item Across-gap coordinate: $y$ (from $0$ to $h$)
+\item Upper wall moves at: $U_0 = R\omega$
+\item Lower wall: stationary
+\item Gap function: $h(\theta) = c(1 - \epsilon\cos\theta)$
+\end{itemize}
+
+\textbf{Your turn:} Where is the gap thinnest? Where is it thickest?
+
+\medskip
+\noindent Thinnest: $\theta = $ \fillblank{2cm}, \quad $h_{\min} = $ \fillblank{3cm}
+
+\noindent Thickest: $\theta = $ \fillblank{2cm}, \quad $h_{\max} = $ \fillblank{3cm}
+
+\medskip
+\textbf{Answers:} Thinnest at $\theta = 0$, $h_{\min} = c(1-\epsilon)$. Thickest at $\theta = \pi$, $h_{\max} = c(1+\epsilon)$.
+
+\bigskip
+\hrule
+\bigskip
+
+% ================================================================
+\section{The Starting Point: Reynolds Equation}
+% ================================================================
+
+The lubrication approximation simplifies Navier--Stokes to $dp/dx = \mu\,\partial^2 u/\partial y^2$. Solving for $u(y)$ (Couette--Poiseuille), integrating across the gap, and applying mass conservation ($dQ/dx = 0$) gives the \textbf{Reynolds equation}:
+
+\begin{equation}
+\boxed{\frac{d}{dx}\!\left(h^3\frac{dP}{dx}\right) = 6\mu U_0 \frac{dh}{dx}}
+\tag{Reynolds}
+\end{equation}
+
+\textbf{Your turn:} Verify this makes sense dimensionally.
+
+\medskip
+\noindent Left side: $[h^3] \cdot [dP/dx]$ has units \fillblank{4cm}, and $d/dx$ of that gives \fillblank{4cm}
+
+\noindent Right side: $[\mu]\cdot[U_0]\cdot[dh/dx]$ has units \fillblank{4cm}
+
+\medskip
+\textbf{Answer:} Both sides have units of Pa (pressure). Left: $\text{m}^3 \cdot (\text{Pa/m}) / \text{m} = \text{Pa}\cdot\text{m}^2/\text{m} $... actually both sides have units of $\text{Pa}\cdot\text{m}$. The point is they match. \checkmark
+
+\bigskip
+\hrule
+\bigskip
+
+% ================================================================
+\section{Professor's Step 1: Plug in $dh/dx$}
+% ================================================================
+
+We need $dh/dx$. Since $h = c(1 - \epsilon\cos\theta)$ and $x = R\theta$:
+
+\textbf{Your turn:} Compute $dh/d\theta$, then convert to $dh/dx$ using $dx = R\,d\theta$.
+
+\bigblank
+
+\textbf{Answer:}
+\begin{equation}
+\frac{dh}{d\theta} = c\epsilon\sin\theta \qquad\Longrightarrow\qquad \frac{dh}{dx} = \frac{1}{R}\frac{dh}{d\theta} = \frac{c\epsilon\sin\theta}{R}
+\tag{S1}
+\end{equation}
+
+The Reynolds equation becomes:
+\begin{equation}
+\frac{d}{dx}\!\left(h^3\frac{dP}{dx}\right) = \frac{6\mu U_0 c\epsilon\sin\theta}{R}
+\tag{S1*}
+\end{equation}
+
+\bigskip
+\hrule
+\bigskip
+
+% ================================================================
+\section{Professor's Step 2: Integrate Once}
+% ================================================================
+
+Both sides of the Reynolds equation are $d/dx$ of something. The left side is explicitly a derivative. The right side: notice that $6\mu U_0\,dh/dx$ is also a derivative --- it's $\frac{d}{dx}(6\mu U_0\,h)$.
+
+\textbf{Your turn:} Verify that $\frac{d}{dx}(6\mu U_0\, h) = 6\mu U_0\frac{dh}{dx}$.
+
+\blankline
+
+(This works because $6\mu U_0$ is a constant with respect to $x$.)
+
+So integrating both sides with respect to $x$:
+
+\textbf{Your turn:} Write the result. Don't forget the constant of integration $C_1$.
+
+\bigblank
+
+\textbf{Answer:}
+\begin{equation}
+\boxed{h^3\frac{dP}{dx} = 6\mu U_0\, h + C_1}
+\tag{S2}
+\end{equation}
+
+\bigskip
+\hrule
+\bigskip
+
+% ================================================================
+\section{Professor's Step 3: Divide by $h^3$}
+% ================================================================
+
+\textbf{Your turn:} Divide both sides of (S2) by $h^3$ to isolate $dP/dx$.
+
+\bigblank
+
+\textbf{Answer:}
+\begin{equation}
+\boxed{\frac{dP}{dx} = \frac{6\mu U_0}{h^2} + \frac{C_1}{h^3}}
+\tag{S3}
+\end{equation}
+
+Or, switching to $\theta$ using $dP/dx = \frac{1}{R}\,dP/d\theta$:
+
+\begin{equation}
+\frac{dP}{d\theta} = \frac{6\mu U_0 R}{h^2} + \frac{C_1 R}{h^3}
+\tag{S3$\theta$}
+\end{equation}
+
+\bigskip
+\hrule
+\bigskip
+
+% ================================================================
+\section{Professor's Step 4: Integrate Again}
+% ================================================================
+
+\textbf{Your turn:} Integrate (S3$\theta$) with respect to $\theta$ to get $P(\theta)$. Don't forget the second constant $C_2$.
+
+\bigblank
+
+\textbf{Answer:}
+\begin{equation}
+\boxed{P(\theta) = 6\mu U_0 R\!\int_0^{\theta}\!\frac{d\theta'}{h^2} + C_1 R\!\int_0^{\theta}\!\frac{d\theta'}{h^3} + C_2}
+\tag{S4}
+\end{equation}
+
+where $h = c(1-\epsilon\cos\theta')$ inside the integrals.
+
+\bigskip
+\hrule
+\bigskip
+
+% ================================================================
+\section{Determining the Constants}
+% ================================================================
+
+We have two constants ($C_1$ and $C_2$) and two conditions:
+
+\subsection{Condition 1: Periodicity}
+
+$P(0) = P(2\pi)$ --- pressure must be the same after going all the way around.
+
+\textbf{Your turn:} Apply this to (S4). Since the $C_2$ cancels, what equation do you get for $C_1$?
+
+\bigblank
+
+\textbf{Answer:} Setting $P(2\pi) = P(0)$:
+\begin{equation}
+6\mu U_0 R\!\int_0^{2\pi}\!\frac{d\theta}{h^2} + C_1 R\!\int_0^{2\pi}\!\frac{d\theta}{h^3} = 0
+\end{equation}
+
+Solving for $C_1$:
+\begin{equation}
+\boxed{C_1 = -6\mu U_0\,\frac{\displaystyle\int_0^{2\pi}\frac{d\theta}{h^2}}{\displaystyle\int_0^{2\pi}\frac{d\theta}{h^3}}}
+\tag{C1}
+\end{equation}
+
+\subsection{Condition 2: Reference pressure}
+
+$C_2 = P(0) = P_0$ is simply the reference (ambient) pressure. Often taken as zero.
+
+\bigskip
+\hrule
+\bigskip
+
+% ================================================================
+\section{The Sommerfeld Integrals}
+% ================================================================
+
+Define the integrals that appear with $h = c(1-\epsilon\cos\theta)$:
+\begin{equation}
+I_n = \int_0^{2\pi}\frac{d\theta}{[1-\epsilon\cos\theta]^n}
+\end{equation}
+
+These have known closed forms:
+\begin{align}
+I_1 &= \frac{2\pi}{(1-\epsilon^2)^{1/2}} \tag{$I_1$} \\[8pt]
+I_2 &= \frac{2\pi}{(1-\epsilon^2)^{3/2}} \tag{$I_2$} \\[8pt]
+I_3 &= \frac{\pi(2+\epsilon^2)}{(1-\epsilon^2)^{5/2}} \tag{$I_3$}
+\end{align}
+
+\textbf{Your turn:} Using these, express $C_1$ in terms of $\epsilon$ and $c$.
+
+Note: $\int_0^{2\pi} d\theta/h^2 = (1/c^2)\,I_2$ and $\int_0^{2\pi} d\theta/h^3 = (1/c^3)\,I_3$.
+
+\bigblank
+
+\textbf{Answer:}
+\begin{equation}
+C_1 = -6\mu U_0\,\frac{I_2/c^2}{I_3/c^3} = -6\mu U_0\,c\,\frac{I_2}{I_3}
+\end{equation}
+
+Computing the ratio:
+\begin{equation}
+\frac{I_2}{I_3} = \frac{2\pi/(1-\epsilon^2)^{3/2}}{\pi(2+\epsilon^2)/(1-\epsilon^2)^{5/2}} = \frac{2(1-\epsilon^2)}{2+\epsilon^2}
+\end{equation}
+
+So:
+\begin{equation}
+\boxed{C_1 = -6\mu U_0\,c\,\frac{2(1-\epsilon^2)}{2+\epsilon^2}}
+\tag{C1 final}
+\end{equation}
+
+\bigskip
+\hrule
+\bigskip
+
+% ================================================================
+\section{Final Pressure Distribution}
+% ================================================================
+
+Substituting everything back into (S4):
+\begin{equation}
+\boxed{P(\theta) = P_0 + \frac{6\mu U_0 R}{c^2}\!\int_0^{\theta}\!\frac{d\theta'}{(1-\epsilon\cos\theta')^2} - \frac{6\mu U_0 R}{c^2}\cdot\frac{2(1-\epsilon^2)}{2+\epsilon^2}\!\int_0^{\theta}\!\frac{d\theta'}{(1-\epsilon\cos\theta')^3}}
+\tag{Final}
+\end{equation}
+
+The integrals can be evaluated analytically (via the Sommerfeld substitution) or numerically.
+
+\bigskip
+\hrule
+\bigskip
+
+% ================================================================
+\section{Physical Checks}
+% ================================================================
+
+\textbf{Your turn:} Verify the solution makes sense in limiting cases.
+
+\subsection{Check 1: Concentric cylinders ($\epsilon = 0$)}
+
+When $\epsilon = 0$: $h = c$ everywhere (uniform gap).
+
+\medskip
+\noindent $dh/dx = $ \fillblank{2cm}, so the right side of Reynolds equation $= $ \fillblank{2cm}
+
+\noindent Therefore $dP/dx = $ \fillblank{2cm} and $P = $ \fillblank{3cm}
+
+\medskip
+\textbf{Answer:} $dh/dx = 0$, RHS $= 0$, $dP/dx = 0$, $P = $ constant. No pressure variation, no load capacity. Pure Couette flow. \checkmark
+
+\subsection{Check 2: Where is pressure increasing/decreasing?}
+
+From (S3): $dP/dx = 6\mu U_0/h^2 + C_1/h^3$.
+
+Since $C_1 < 0$, the pressure gradient changes sign depending on $h$:
+\begin{itemize}
+\item In the \textbf{converging} region (gap getting thinner, $h$ decreasing): fluid is squeezed $\to$ pressure \fillblank{3cm}
+\item In the \textbf{diverging} region (gap getting wider, $h$ increasing): fluid expands $\to$ pressure \fillblank{3cm}
+\end{itemize}
+
+\textbf{Answer:} Pressure builds up (increases) in the converging region and drops (decreases) in the diverging region. This asymmetric pressure is what supports the load on the bearing.
+
+\subsection{Check 3: What happens as $\epsilon \to 1$?}
+
+\medskip
+\noindent $h_{\min} = c(1-\epsilon) \to $ \fillblank{2cm}
+
+\noindent Pressure magnitudes $\to$ \fillblank{3cm}
+
+\medskip
+\textbf{Answer:} $h_{\min} \to 0$ (contact!), pressures blow up. In practice, this means a heavily loaded bearing has very high peak pressures and needs strong materials.
+
+\bigskip
+\hrule
+\bigskip
+
+% ================================================================
+\section{Summary: The Solution in 5 Lines}
+% ================================================================
+
+Following the professor's steps:
+
+\begin{enumerate}
+\item \textbf{Start:} Reynolds equation $\dfrac{d}{dx}\!\left(h^3\dfrac{dP}{dx}\right) = 6\mu U_0 \dfrac{dh}{dx}$
+
+\item \textbf{Plug in} $dh/dx = c\epsilon\sin\theta / R$
+
+\item \textbf{Integrate once:} $h^3\dfrac{dP}{dx} = 6\mu U_0\,h + C_1$
+
+\item \textbf{Divide by $h^3$:} $\dfrac{dP}{dx} = \dfrac{6\mu U_0}{h^2} + \dfrac{C_1}{h^3}$
+
+\item \textbf{Integrate again:} $P(\theta) = 6\mu U_0 R\!\displaystyle\int\!\frac{d\theta}{h^2} + C_1 R\!\int\!\frac{d\theta}{h^3} + C_2$
+
+\item[] \textbf{Constants:} $C_1$ from periodicity, $C_2 = P_0$ from reference pressure.
+\end{enumerate}
+
+\end{document}

@@ -1,0 +1,200 @@
+\documentclass[handout]{beamer}
+
+% ===== PACKAGES =====
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tikz}
+
+% ===== CUSTOM SANDIES COLORS =====
+\definecolor{SandiesGold}{HTML}{CBA24A}
+\definecolor{SandiesBlack}{HTML}{000000}
+\definecolor{SandiesWhite}{HTML}{FFFFFF}
+\definecolor{SandiesGoldLight}{HTML}{E8D5A3}
+\definecolor{SandiesGoldDark}{HTML}{9A7A38}
+
+% ===== APPLY COLORS TO THEME =====
+\usetheme{Madrid}
+
+% Title page
+\setbeamercolor{title}{fg=SandiesWhite}
+\setbeamercolor{subtitle}{fg=SandiesGoldLight}
+\setbeamercolor{author}{fg=SandiesWhite}
+\setbeamercolor{institute}{fg=SandiesGoldLight}
+\setbeamercolor{date}{fg=SandiesGoldLight}
+\setbeamercolor{title page}{bg=SandiesBlack}
+
+% Frame titles
+\setbeamercolor{frametitle}{fg=SandiesWhite, bg=SandiesBlack}
+\setbeamercolor{framesubtitle}{fg=SandiesGold}
+
+% Header/footer
+\setbeamercolor{section in head/foot}{fg=SandiesWhite, bg=SandiesBlack}
+\setbeamercolor{subsection in head/foot}{fg=SandiesBlack, bg=SandiesGold}
+\setbeamercolor{author in head/foot}{fg=SandiesWhite, bg=SandiesBlack}
+\setbeamercolor{title in head/foot}{fg=SandiesBlack, bg=SandiesGold}
+\setbeamercolor{date in head/foot}{fg=SandiesWhite, bg=SandiesBlack}
+
+% Structure elements
+\setbeamercolor{structure}{fg=SandiesGold}
+\setbeamercolor{normal text}{fg=SandiesBlack}
+\setbeamercolor{alerted text}{fg=SandiesGoldDark}
+\setbeamercolor{example text}{fg=SandiesBlack}
+
+% Blocks
+\setbeamercolor{block title}{fg=SandiesWhite, bg=SandiesBlack}
+\setbeamercolor{block body}{fg=SandiesBlack, bg=SandiesGoldLight}
+\setbeamercolor{block title alerted}{fg=SandiesWhite, bg=SandiesGoldDark}
+\setbeamercolor{block body alerted}{fg=SandiesBlack, bg=SandiesGoldLight}
+\setbeamercolor{block title example}{fg=SandiesWhite, bg=SandiesGold}
+\setbeamercolor{block body example}{fg=SandiesBlack, bg=SandiesGoldLight}
+
+% ===== TITLE INFO =====
+\title{Transformações de Funções Cúbicas e de Raiz Cúbica}
+\subtitle{Unidade 6: Anotações Avançadas}
+\author{Profa. Goforth}
+\institute{Amarillo High School}
+\date{Álgebra 2 \textbullet{} 2026}
+
+% ===== DOCUMENT =====
+\begin{document}
+
+% --------------------------------------------------
+% OBJECTIVES
+% --------------------------------------------------
+\begin{frame}{Objetivos de Hoje}
+    \begin{itemize}
+        \item Identificar como $a$, $b$, $h$ e $k$ transformam funções cúbicas e de raiz cúbica
+        \item Transformar pontos de referência para construir gráficos
+        \item Escrever equações a partir de descrições verbais
+    \end{itemize}
+    
+    \vspace{1em}
+    
+    \textbf{Você vai precisar:} Seu material de anotações e um lápis!
+\end{frame}
+
+% --------------------------------------------------
+% TRANSFORMATION FORMS
+% --------------------------------------------------
+\begin{frame}{Formas de Transformação}
+    \textbf{Cúbica:}
+    $$f(x) = a\bigl(b(x - h)\bigr)^3 + k$$
+    
+    \vspace{1em}
+    
+    \textbf{Raiz cúbica:}
+    $$f(x) = a\sqrt[3]{b(x - h)} + k = a\bigl(b(x - h)\bigr)^{1/3} + k$$
+    
+    \vspace{1em}
+    
+    \begin{center}
+        \textit{Mesmos parâmetros, mesmos efeitos — apenas funções base diferentes!}
+    \end{center}
+\end{frame}
+
+% --------------------------------------------------
+% PARAMETER a
+% --------------------------------------------------
+\begin{frame}{Parâmetro: $a$ (Alongamento/Compressão Vertical e Reflexão)}
+    $$f(x) = \mathbf{a}\bigl(b(x - h)\bigr)^3 + k$$
+    
+    \begin{itemize}
+        \item $|a| > 1$: \textbf{Mais íngreme} (alongamento vertical)
+        \item $|a| < 1$: \textbf{Mais achatada} (compressão vertical)
+        \item $a < 0$: \textbf{Reflexão no eixo $x$}
+    \end{itemize}
+    
+    \begin{center}
+        \textit{$a$ afeta a saída (valores de $y$) — faz exatamente o que você espera!}
+    \end{center}
+\end{frame}
+
+% --------------------------------------------------
+% PARAMETER k
+% --------------------------------------------------
+\begin{frame}{Parâmetro: $k$ (Translação Vertical)}
+    $$f(x) = a\bigl(b(x - h)\bigr)^3 + \mathbf{k}$$
+    
+    \begin{itemize}
+        \item $k > 0$: Desloca para \textbf{cima}
+        \item $k < 0$: Desloca para \textbf{baixo}
+    \end{itemize}
+    
+    \begin{center}
+        \textit{$k$ está “fora” da função — faz o que você espera!}
+    \end{center}
+\end{frame}
+
+% --------------------------------------------------
+% PARAMETER h
+% --------------------------------------------------
+\begin{frame}{Parâmetro: $h$ (Translação Horizontal)}
+    $$f(x) = a\bigl(b(x - \mathbf{h})\bigr)^3 + k$$
+    
+    \begin{itemize}
+        \item $h > 0$: Desloca para a \textbf{direita}
+        \item $h < 0$: Desloca para a \textbf{esquerda}
+    \end{itemize}
+    
+    \begin{alertblock}{Atenção!}
+        O sinal é o oposto do que aparece na equação!\\
+        $(x - 3)$ significa $h = +3$ (direita)\\
+        $(x + 3) = (x - (-3))$ significa $h = -3$ (esquerda)
+    \end{alertblock}
+\end{frame}
+
+% --------------------------------------------------
+% PARAMETER b
+% --------------------------------------------------
+\begin{frame}{Parâmetro: $b$ (Alongamento/Compressão Horizontal)}
+    $$f(x) = a\bigl(\mathbf{b}(x - h)\bigr)^3 + k$$
+    
+    \begin{itemize}
+        \item $|b| > 1$: \textbf{Compressão horizontal} por $\frac{1}{b}$
+        \item $|b| < 1$: \textbf{Alongamento horizontal} por $\frac{1}{b}$
+    \end{itemize}
+    
+    \begin{alertblock}{Esse é traiçoeiro!}
+        $b$ funciona de forma \textbf{invertida} do que você espera.
+    \end{alertblock}
+\end{frame}
+
+% --------------------------------------------------
+% POINT TRANSFORMATION RULE
+% --------------------------------------------------
+\begin{frame}{Regra de Transformação de Pontos}
+    $$(x, y) \longrightarrow \left(\frac{x}{b} + h,\; ay + k\right)$$
+    
+    \textbf{Horizontal (no $x$):}
+    \begin{enumerate}
+        \item Divida $x$ por $b$
+        \item Depois some $h$
+    \end{enumerate}
+    
+    \textbf{Vertical (no $y$):}
+    \begin{enumerate}
+        \item Multiplique $y$ por $a$
+        \item Depois some $k$
+    \end{enumerate}
+    
+    \begin{block}{Ponto Central}
+        O centro (ponto de inflexão) está sempre em $(h, k)$
+    \end{block}
+\end{frame}
+
+% --------------------------------------------------
+% CLOSING
+% --------------------------------------------------
+\begin{frame}{Ideias Principais}
+    \begin{enumerate}
+        \item \textbf{Quatro parâmetros:} $a$, $b$, $h$, $k$
+        \item \textbf{Vertical} ($a$, $k$): comportamento esperado
+        \item \textbf{Horizontal} ($b$, $h$): funciona ao contrário
+        \item \textbf{Transformação de pontos:} $(x, y) \rightarrow \left(\frac{x}{b} + h,\; ay + k\right)$
+        \item \textbf{Centro:} sempre em $(h, k)$
+    \end{enumerate}
+\end{frame}
+
+\end{document}

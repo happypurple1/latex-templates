@@ -1,0 +1,173 @@
+\documentclass[12pt]{article}
+\usepackage[top=1.5cm,bottom=2cm,left=2cm,right=2cm]{geometry}
+\usepackage{titling}
+
+\setlength{\droptitle}{-3em}   % move title closer to top
+
+
+\usepackage{needspace}
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{} % clear defaults
+\fancyhead[L]{ME 5327}
+\fancyhead[C]{}
+\fancyhead[R]{Cynthia Goforth} % right side
+%\fancyfoot[C]{\thepage} % page number centered at bottom
+
+\usepackage{cancel}
+
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{bm}
+\usepackage{physics}    % provides \vb{}, \grad, \div, etc.
+\usepackage{enumitem}
+\usepackage{siunitx}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{hyperref}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,angles,quotes}
+\usepackage{graphicx}
+\usepackage{comment}
+\usepackage{float}
+\usepackage{tikz}
+\usetikzlibrary{calc,arrows.meta}
+\usepackage[dvipsnames]{xcolor} % for GreenYellow
+
+
+\usepackage{pgfplots} % Often needed with TikZ figures
+
+\pgfplotsset{compat=1.18} % Recommended for pgfplots compatibility
+% ------------------
+% Lists
+% ------------------
+\setlist[itemize]{leftmargin=1.5em}
+\setlist[enumerate]{leftmargin=1.5em}
+
+% ------------------
+% Handy symbols/macros
+% ------------------
+\newcommand{\ind}{\hspace{1em}}
+\newcommand{\cmark}{$\square$}
+\newcommand{\ccheck}{$\blacksquare$}
+\newcommand{\R}{\mathbb{R}}
+
+% Bold vectors and unit vectors
+% (physics.sty already defines \vb{}, so we just use it)
+\newcommand{\uhat}[1]{\hat{\mathbf{#1}}}
+\newcommand{\ehat}{\hat{\mathbf{e}}}
+\newcommand{\jhat}{\hat{\mathbf{j}}}
+\newcommand{\khat}{\hat{\mathbf{k}}}
+\newcommand{\rhat}{\hat{\mathbf r}}
+
+%greek letters
+\newcommand{\ka}{\kappa}
+
+% Cartesian shortcuts
+\newcommand{\xx}{x}\newcommand{\yy}{y}\newcommand{\zz}{z}
+\newcommand{\xone}{x_1}\newcommand{\xtwo}{x_2}\newcommand{\xthree}{x_3}
+
+% Radial stuff
+\newcommand{\rr}{r}                       % scalar r
+\newcommand{\rvec}{\vb{r}}                % vector r
+
+% Differential operators
+\newcommand{\gradop}{\nabla}              % avoid name clash with physics \grad
+\newcommand{\divg}{\nabla\!\cdot\,}
+\renewcommand{\curl}{\nabla\times}
+\newcommand{\lap}{\nabla^2}
+\renewcommand{\dd}{\mathrm{d}}
+\renewcommand{\dv}[2]{\frac{\dd #1}{\dd #2}}
+
+\newcommand{\dvv}[2]{\frac{\dd^2 #1}{\dd #2^2}}
+\newcommand{\pd}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\pdd}[2]{\frac{\partial^2 #1}{\partial #2^2}}
+\newcommand{\pdmix}[3]{\frac{\partial^2 #1}{\partial #2\,\partial #3}}
+\newcommand{\prx}[1]{\pd{#1}{x}}
+\newcommand{\pry}[1]{\pd{#1}{y}}
+\newcommand{\prz}[1]{\pd{#1}{z}}
+\newcommand{\prxi}[1]{\pd{#1}{x_i}}
+\newcommand{\kt}{\overline{\overline{\boldsymbol{\kappa}}}}
+
+% Evaluation and braces
+\newcommand{\evalat}[2]{\left.#1\right|_{#2}}
+\newcommand{\ub}[2]{\underbrace{#1}_{\text{#2}}}
+\newcommand{\ob}[2]{\overbrace{#1}^{\text{#2}}}
+\newenvironment{solution}{%
+  \noindent\textbf{Solution:}\ }{\hfill$\blacksquare$\par\medskip}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{geometry}
+\geometry{margin=1in}
+
+
+
+\begin{document}
+
+
+\title{ME 5327 : Midterm}
+\author{Cynthia Goforth}
+\date{November 2, 2025}
+
+%\maketitle
+
+\section*{Problem 1}
+\input{spheres}
+
+The heat conductivities $\kappa_i$ ($i = 1,2,3$) and the 
+heat-source density $\dot{q}$ are constant.\\
+  % Given things 
+\textbf{Governing equations (From the notes):}
+\begin{align*}
+\ka\cdot\lap(\vb{r})&=0\quad r>R \quad \text{(outside)}\\
+\ka\lap(r)&=-\dot \sigma_q \quad r<R \quad \text{(inside)}\\
+\end{align*}
+
+\noindent\textbf{Spherical Symmetry:}\qquad $T(\rvec)=\frac{dT_1}{dr}$\\
+\textbf{We have:}\\
+\begin{align*}
+\frac{1}{r^2}\frac{d}{dr}r^2\frac{d}{dr}\frac{dT_1}{dr}&=0,\quad r>R\\
+\frac{1}{r^2}\frac{d}{dr}r^2\frac{d}{dr}\frac{dT_1}{dr}&=-\dot\sigma_q,\quad r<R
+\end{align*}
+\noindent\textbf{Region I:} $0<r<R_1$, $\ka_1$, source $\dot q$\\[0.25em]
+\begin{align*}
+    \frac{1}{r^2}\frac{d}{dr}r^2\frac{dT_1}{dr}&=-\frac{\dot q}{\ka_1}\\
+    \frac{1}{r^2}\frac{d}{dr}r^2\frac{dT_1}{dr}+\frac{\dot q}{\ka_1}&=0\\
+        %---------Multiply by r^2
+r^2\left(\frac{1}{r^2}\frac{d}{dr}r^2\frac{dT_1}{dr}+\frac{\dot q}{\ka_1}\right)&=0\\
+\frac{d}{dr}r^2\frac{dT_1}{dr}+r^2\frac{\dot q}{\ka_1}&=0\\
+\frac{d}{dr}r^2\frac{dT_1}{dr}&=-r^2\frac{\dot q}{\ka_1}\\
+        %------------integral
+    \int \frac{d}{dr}r^2\frac{dT_1}{dr}&=\int -r^2\frac{\dot q}{\ka_1}\\
+    r^2\frac{dT_1}{dr}&=\frac{-r^3\dot q}{3\ka_1}+C\\
+        %------Solve for dT1/dr divide by r^2 
+\frac{dT_1}{dr}&=\frac{-r^3\dot q}{3r^2\ka_1}+\frac{C}{r^2}\\
+\frac{dT_1}{dr}&=\frac{-r\dot q}{3\ka_1}+\frac{C}{r^2}\\
+        %--------integral
+    \int \frac{dT_1}{dr}&=\int \frac{-r\dot q}{3\ka_1}+\int \frac{C}{r^2}\\
+    T_1(r)&=\frac{-\dot q}{3\ka_1}\frac{1}{2}r^2-\frac{C}{r}+C_2\\
+        %----------------Solution--------------
+&\boxed{T_1(r)=\frac{-\dot q}{6\ka_1}r^2-\frac{C}{r}+C_2}\quad \text{Region I}\\
+\end{align*}
+
+\noindent\textbf{Region II\quad $\ka_2$,\quad $R_1<r<R_2$}
+\begin{align*}
+   \frac{1}{r^2}\frac{d}{dr}r^2\frac{dT_2}{dr}&=0 \\
+   %----------Multiply by r^2
+   r^2\left(\frac{1}{r^2}\frac{d}{dr}r^2\frac{dT_2}{dr}\right)&=0\\
+   \frac{d}{dr}r^2\frac{dT_2}{dr}&=0\\
+   %-------------Integral
+   \int \frac{d}{dr}r^2\frac{dT_1}{dr}&=\int0\\
+   r^2\frac{d}{dr}\frac{dT_1}{dr}&=C_3\\
+   %-------Solve for dT
+   \frac{dT_2}{dr}&=\frac{C_3}{r^2}\\
+    %-----integral
+     \int \frac{dT_1}{dr}&=\int \frac{C_3}{r^2}\\
+  T_2(r)&=\frac{C_3}{r}+C_4\longrightarrow\boxed{T_2(r)=\frac{A}{r}+B}\\
+\end{align*}
+
+\end{document}
+
+

@@ -1,0 +1,154 @@
+\documentclass[12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath, amssymb}
+\usepackage{geometry}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{multicol}
+
+% Page geometry settings
+\geometry{a4paper, margin=1in}
+
+% Header settings
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{Algebra 2: Unit 7 Review}
+\rhead{Name: \underline{\hspace{4cm}}}
+\cfoot{\thepage}
+
+\begin{document}
+
+\section*{Unit 7 Review: Roots, Factors, and Polynomials}
+\textit{Instructions: Show all work for full credit. }
+
+\subsection*{Part 1: The Factor and Remainder Theorems}
+
+1. Let the function $f$ be defined by $f(x) = x^3 + 4x^2 - 9x - 36$.
+   \begin{enumerate}[label=\alph*.]
+       \item Evaluate $f(3)$. What does this value tell you about $(x-3)$?
+       \vspace{2cm}
+       \item Which of the following statements are **TRUE**? (Select all that apply)
+       \begin{itemize}
+           \item[$\square$] $x=3$ is a zero of the function $f$.
+           \item[$\square$] $(3, 0)$ is an x-intercept of the graph of $f$.
+           \item[$\square$] The remainder when $f(x)$ is divided by $(x-3)$ is 0.
+           \item[$\square$] $(x+3)$ is a factor of $f(x)$.
+       \end{itemize}
+   \end{enumerate}
+
+\subsection*{Part 2: Factoring by Grouping (4 Terms)}
+
+2. Factor the following polynomial completely by grouping:
+   $$x^3 + 6x^2 - 2x - 12$$
+   \vspace{4cm}
+
+3. Determine which of the following are linear factors of the polynomial $2x^3 - 5x^2 + 8x - 20$.
+   \begin{multicols}{2}
+   \begin{itemize}
+       \item[$\square$] $(2x-5)$
+       \item[$\square$] $(x-4)$
+       \item[$\square$] $(x^2+4)$
+       \item[$\square$] $(x+2)$
+   \end{itemize}
+   \end{multicols}
+   \vspace{1cm}
+
+\subsection*{Part 3: Sum and Difference of Cubes}
+\textit{Formulas: $a^3+b^3 = (a+b)(a^2-ab+b^2)$ and $a^3-b^3 = (a-b)(a^2+ab+b^2)$}
+
+4. Factor the expression $27x^3 - 8$ completely.
+   \vspace{3.5cm}
+
+5. Factor the expression $x^3 + 125$ completely.
+   \vspace{3.5cm}
+
+6. A student claims that one of the factors of $8x^3 + 27$ is $(2x - 3)$. Is the student correct? Explain why or why not using the sum of cubes formula.
+   \vspace{3cm}
+
+\subsection*{Part 4: Higher Degree Factoring}
+
+7. Two students are arguing about the factors of $x^4 - 16$.
+   \begin{itemize}
+       \item \textbf{Student A} says the completely factored form is $(x^2+4)(x^2-4)$.
+       \item \textbf{Student B} says the completely factored form is $(x^2+4)(x-2)(x+2)$.
+   \end{itemize}
+   Which student is correct and why?
+   \vspace{3cm}
+\newpage
+\subsection*{Part 5: Finding Factors from Roots}
+
+8. It is known that $x = 2$ and $x = -2$ are zeros of the function $f(x) = x^4 - x^3 - 11x^2 + 4x + 28$.
+   Using this information, find the remaining factors of $f(x)$.
+   \vspace{1cm}
+   \begin{enumerate}[label=\alph*.]
+       \item Use synthetic division with the first root ($x=2$).
+       \vspace{3cm}
+       \item Use synthetic division on your result with the second root ($x=-2$).
+       \vspace{3cm}
+       \item Factor the remaining quadratic to find the final two factors.
+       \vspace{2cm}
+   \end{enumerate}
+
+9. Select the **TWO** correct factors for the polynomial $3x^3 + 9x^2 + 4x + 12$.
+   \begin{itemize}
+       \item[$\square$] $(x+3)$
+       \item[$\square$] $(x-3)$
+       \item[$\square$] $(3x^2+4)$
+       \item[$\square$] $(3x^2-4)$
+       \item[$\square$] $(x+4)$
+   \end{itemize}
+
+\newpage
+\section*{Answer Key}
+
+\textbf{1. Factor and Remainder Theorem}
+\begin{itemize}
+    \item a. $f(3) = (3)^3 + 4(3)^2 - 9(3) - 36 = 27 + 36 - 27 - 36 = 0$. Since $f(3)=0$, $(x-3)$ is a factor.
+    \item b. All statements checked are true regarding $x=3$. However, check the math for $(x+3)$. $f(-3) = -27 + 36 + 27 - 36 = 0$.
+    \item \textbf{True Statements:}
+    \begin{itemize}
+        \item $x=3$ is a zero.
+        \item $(3,0)$ is an x-intercept.
+        \item The remainder is 0.
+        \item $(x+3)$ is ALSO a factor (student must check the math).
+    \end{itemize}
+\end{itemize}
+
+\textbf{2. Grouping}
+$$x^2(x+6) - 2(x+6) = (x^2-2)(x+6)$$
+
+\textbf{3. Linear Factors}
+Factor by grouping: $x^2(2x-5) + 4(2x-5) = (x^2+4)(2x-5)$.
+\begin{itemize}
+    \item The only linear factor listed is $(2x-5)$.
+\end{itemize}
+
+\textbf{4. Difference of Cubes}
+$a = 3x, b = 2$.
+$$(3x-2)(9x^2 + 6x + 4)$$
+
+\textbf{5. Sum of Cubes}
+$a = x, b = 5$.
+$$(x+5)(x^2 - 5x + 25)$$
+
+\textbf{6. Error Analysis}
+No. The polynomial is a \textbf{sum} of cubes. The linear factor should have the same sign as the original binomial. The correct factor is $(2x+3)$.
+
+\textbf{7. Higher Degree}
+Student B is correct. Student A stopped at difference of squares $(x^2-4)$, which can be factored further into $(x-2)(x+2)$.
+
+\textbf{8. Given Roots}
+\begin{itemize}
+    \item a. Synthetic division with 2: Result coefficients $1, 1, -9, -14$ (Remainder 0). Poly: $x^3 + x^2 - 9x - 14$.
+    \item b. Synthetic division with -2: Result coefficients $1, -1, -7$ (Remainder 0). Poly: $x^2 - x - 7$.
+    \item c. Factor $x^2 - x - 7$. This is prime over rationals (cannot factor simply).
+    \item Final Factors: $(x-2)(x+2)(x^2-x-7)$.
+\end{itemize}
+
+\textbf{9. Select Two}
+Factor by grouping: $3x^2(x+3) + 4(x+3) = (3x^2+4)(x+3)$.
+\begin{itemize}
+    \item Correct selections: $(x+3)$ and $(3x^2+4)$.
+\end{itemize}
+
+\end{document}

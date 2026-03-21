@@ -1,0 +1,25 @@
+\section{Advantages of Non-STB Methods}
+While the paper strongly advocates for Shake-The-Box (STB), it acknowledges that other methods like Tomo-PIV and Single-Camera approaches have distinct advantages in specific scenarios.
+
+\subsection{Tomographic PIV (Tomo-PIV)}
+\begin{itemize}
+    \item \textbf{Direct ``Grid'' Data (Eulerian):} Tomo-PIV naturally produces data on a regular, evenly spaced 3D grid. This is often easier for engineers to compare directly with computer simulations (CFD) without the extra math required to convert the ``scattered'' dots of STB into a readable map.
+    \item \textbf{Robustness:} The paper admits that Tomo-PIV has been the ``most commonly used and robust'' technique for a decade. It relies on cross-correlation (averaging a group of particles), which can be more stable in certain conditions than trying to pinpoint every single tiny particle individually.
+\end{itemize}
+
+\subsection{Single-Camera \& Holographic Methods}
+\begin{itemize}
+    \item \textbf{Limited Optical Access:} Standard 3D tracking (and STB) usually requires 3 to 6 cameras pointing at the flow from different angles. If you are testing inside a complex engine or a pipe with only one small window, you cannot use STB. Single-camera methods (like defocusing or holographic PTV) work with limited access.
+    \item \textbf{Simpler Hardware:} These methods do not require a massive array of synchronized high-speed cameras; often a single camera view is sufficient, significantly reducing costs and setup complexity.
+\end{itemize}
+
+\subsection{Scanning PIV / PTV}
+\begin{itemize}
+    \item \textbf{Higher Density in Slow Flows:} If the flow is moving slowly (low speed) or is stationary, scanning methods can achieve \textit{higher} particle densities and spatial resolution than even standard STB.
+    \item \textbf{Large Volumes:} Scanning methods allow for measuring massive volumes (e.g., the air around a full-scale cyclist) by stitching together many sub-volumes, which is difficult to achieve with a fixed multi-camera STB setup.
+\end{itemize}
+
+\subsection{Classic PTV (Low Density)}
+\begin{itemize}
+    \item \textbf{Algorithmic Simplicity:} While ``Classic'' PTV cannot handle crowds of particles (it fails above $\approx 0.005$ particles per pixel), it uses simpler triangulation methods. It does not require the complex ``prediction'' and ``shaking'' algorithms of STB, making it computationally lighter if you only need to track a few specific objects.
+\end{itemize}

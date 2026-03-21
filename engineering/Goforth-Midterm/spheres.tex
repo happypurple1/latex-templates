@@ -1,0 +1,59 @@
+% ===================== Figure: Problem 1 Geometry =====================
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}[scale=.9, line cap=round, line join=round]
+  %--- radii (in cm for drawing only) ---
+  \def\Rone{1.7}   % draw radius ~ R1
+  \def\Rtwo{3.5}   % draw radius ~ R2
+
+  %--- concentric circles (2D cross-section of spheres) ---
+  \draw[line width=0.8pt] (0,0) circle (\Rtwo); % r = R2
+  \draw[line width=0.8pt] (0,0) circle (\Rone); % r = R1
+
+  %--- region labels ---
+  \node at (0,.3) {\small  I};
+  \node at (2.6,.3) {\small II};
+  \node at (4,.3) {\small III};
+
+  %--- material properties & source ---
+  \node at (0,-0.9) {\footnotesize $\kappa_1$};
+  \node at (0,0.9)  {\footnotesize $\dot q$};  % volumetric generation
+
+  \node at (2.5,0.9) {\footnotesize $\kappa_2$};
+  \node at (5.2,0.9) {\footnotesize $\kappa_3$};
+
+  %--- ambient ---
+  \node[right] at (\Rtwo+1.2,-.3) {\footnotesize $T_\infty$ as $r\to\infty$};
+
+  %--- radial axis and ticks ---
+  \draw[->, line width=0.7pt] (0,0) -- (\Rtwo+1.0,0) node[below] {\small $r$};
+  \draw[line width=0.6pt] (\Rone,0.12) -- (\Rone,-0.12);
+  \node[below] at (\Rone+.3,0) {\footnotesize $R_1$};
+  \draw[line width=0.6pt] (\Rtwo,0.12) -- (\Rtwo,-0.12);
+  \node[below] at (\Rtwo+.3,-.2) {\footnotesize $R_2$};
+
+  %--- heat flux arrows (radial outward) ---
+  % inner region to shell interface
+  \foreach \a in {20, 60, 100, 140, 180, 220, 260, 300, 340}{
+    \draw[->, line width=0.5pt] ({(\Rone-0.45)*cos(\a)},{(\Rone-0.45)*sin(\a)})
+      -- ({(\Rone-0.05)*cos(\a)},{(\Rone-0.05)*sin(\a)});
+  }
+  % through shell toward outer interface
+  \foreach \a in {0, 45, 90, 135, 180, 225, 270, 315}{
+    \draw[->, line width=0.5pt] ({(\Rone+0.35)*cos(\a)},{(\Rone+0.35)*sin(\a)})
+      -- ({(\Rtwo-0.35)*cos(\a)},{(\Rtwo-0.35)*sin(\a)});
+  }
+  % into infinite medium
+  \foreach \a in {30, 150, 210, 330}{
+    \draw[->, line width=0.5pt] ({(\Rtwo+0.15)*cos(\a)},{(\Rtwo+0.15)*sin(\a)})
+      -- ({(\Rtwo+0.85)*cos(\a)},{(\Rtwo+0.85)*sin(\a)});
+  }
+
+  %--- region property annotations outside for clarity ---
+  \node at (-7,  1.8) {\footnotesize Region I: $0<r<R_1$,\; $\kappa_1$, \;source $\dot q$};
+  \node at (-7.6,  1.2) {\footnotesize Region II: $R_1<r<R_2$,\; $\kappa_2$};
+  \node at (-7.96,  0.6) {\footnotesize Region III: $r>R_2$,\; $\kappa_3$};
+\end{tikzpicture}
+\caption{Spherical fuel pellet with insulating shell embedded in an infinite medium.}
+\end{figure}
+% ======================================================================

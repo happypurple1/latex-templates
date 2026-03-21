@@ -1,0 +1,276 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{hyperref}
+\usepackage{caption}
+
+\definecolor{headblue}{HTML}{1B3A5C}
+\definecolor{secblue}{HTML}{2E5984}
+
+\titleformat{\section}{\Large\bfseries\color{headblue}}{}{0em}{}
+\titleformat{\subsection}{\large\bfseries\color{secblue}}{}{0em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{gray} Advanced Fluid Mechanics --- Homework 2, Problem 3}
+\fancyfoot[C]{\small\color{gray} Page \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries\color{headblue} Homework 2 --- Problem 3}\\[8pt]
+{\Large\color{secblue} Drag on a Sphere: Potential Flow vs.\ Creeping Flow}\\[6pt]
+{\normalsize\itshape Advanced Fluid Mechanics}
+\end{center}
+
+\vspace{0.3cm}
+
+% ================================================================
+\section{Problem Statement}
+% ================================================================
+
+Compare the solutions for drag on a sphere based on potential flow and from creeping flow. Compare the flow fields and drag. Why are these different and what can you say about them?
+
+
+% ================================================================
+\section{Setup}
+% ================================================================
+
+We consider a sphere of radius $a$ in a uniform stream of velocity $U$ along the $z$-axis. We use spherical coordinates $(r, \theta, \varphi)$ where $\theta$ is measured from the front stagnation point (the upstream pole). The flow is axisymmetric, so there is no dependence on $\varphi$.
+
+
+% ================================================================
+\section{Potential Flow Past a Sphere}
+% ================================================================
+
+\subsection{Governing Equation}
+
+For inviscid, irrotational, incompressible flow, we have $\mathbf{v} = \nabla\phi$ with:
+\begin{equation}
+\nabla^2\phi = 0
+\end{equation}
+
+\subsection{Velocity Potential}
+
+The solution that satisfies $\nabla^2\phi = 0$, gives uniform flow $\mathbf{v} \to U\hat{z}$ as $r \to \infty$, and satisfies the no-penetration condition $v_r = 0$ at $r = a$ is:
+\begin{equation}
+\boxed{\phi = -U\cos\theta\left(r + \frac{a^3}{2r^2}\right)}
+\end{equation}
+The first term is the uniform stream; the second is a \textbf{dipole} centered at the origin.
+
+\subsection{Velocity Field}
+
+\begin{align}
+v_r &= \frac{\partial\phi}{\partial r} = -U\cos\theta\left(1 - \frac{a^3}{r^3}\right) \label{eq:pot_vr}\\[6pt]
+v_\theta &= \frac{1}{r}\frac{\partial\phi}{\partial\theta} = U\sin\theta\left(1 + \frac{a^3}{2r^3}\right) \label{eq:pot_vt}
+\end{align}
+
+At the surface $r = a$:
+\begin{equation}
+v_r\big|_{r=a} = 0, \qquad v_\theta\big|_{r=a} = \frac{3}{2}U\sin\theta
+\end{equation}
+
+Note that $v_\theta \neq 0$ at the surface---the fluid \textbf{slips} along the sphere. This is the key feature of inviscid potential flow: there is no no-slip condition.
+
+\subsection{Pressure (Bernoulli)}
+
+Applying the steady Bernoulli equation:
+\begin{equation}
+p + \tfrac{1}{2}\rho|\mathbf{v}|^2 = p_\infty + \tfrac{1}{2}\rho U^2
+\end{equation}
+
+At the surface $r = a$ (where $|\mathbf{v}| = \frac{3}{2}U\sin\theta$):
+\begin{equation}
+\boxed{p\big|_{r=a} = p_\infty + \tfrac{1}{2}\rho U^2\left(1 - \tfrac{9}{4}\sin^2\theta\right)}
+\label{eq:pot_psurf}
+\end{equation}
+
+This pressure distribution is \textbf{symmetric about} $\theta = \pi/2$: replacing $\theta$ with $\pi - \theta$ leaves $\sin^2\theta$ unchanged. The front and rear halves of the sphere see identical pressure distributions.
+
+\subsection{Drag: d'Alembert's Paradox}
+
+The drag force on the sphere is obtained by integrating the pressure over the surface:
+\begin{equation}
+F_D = -\oint p\cos\theta\,dA = -\int_0^{2\pi}\int_0^{\pi} p\big|_{r=a}\cos\theta\,a^2\sin\theta\,d\theta\,d\varphi
+\end{equation}
+
+Since $p(r=a)$ depends only on $\sin^2\theta$, it is symmetric in $\cos\theta$. The integral of any function symmetric about $\theta = \pi/2$ multiplied by $\cos\theta$ (which is antisymmetric) over $[0, \pi]$ vanishes:
+\begin{equation}
+\boxed{F_D^{\text{potential}} = 0}
+\end{equation}
+
+This is \textbf{d'Alembert's Paradox}: potential flow theory predicts zero drag on any body in a steady, uniform, inviscid, irrotational flow. The front-half pressure (which decelerates the flow) is exactly balanced by the rear-half pressure (which should push the sphere forward, but identically cancels).
+
+
+% ================================================================
+\section{Stokes (Creeping) Flow Past a Sphere}
+% ================================================================
+
+\subsection{Governing Equations}
+
+For very slow, viscous flow ($\text{Re} = \rho Ua/\mu \ll 1$), the inertial terms in the Navier--Stokes equations are negligible compared to the viscous terms. The momentum equation reduces to the \textbf{Stokes equations}:
+\begin{equation}
+\nabla p = \mu\nabla^2\mathbf{v}, \qquad \nabla\cdot\mathbf{v} = 0
+\end{equation}
+
+\subsection{Velocity Field}
+
+The Stokes solution for a sphere of radius $a$ in a uniform stream $U$ (with both no-slip and no-penetration at $r = a$, and $\mathbf{v} \to U\hat{z}$ as $r \to \infty$):
+\begin{align}
+v_r &= U\cos\theta\left(1 - \frac{3a}{2r} + \frac{a^3}{2r^3}\right) \label{eq:stk_vr}\\[6pt]
+v_\theta &= -U\sin\theta\left(1 - \frac{3a}{4r} - \frac{a^3}{4r^3}\right) \label{eq:stk_vt}
+\end{align}
+
+At the surface $r = a$:
+\begin{equation}
+v_r\big|_{r=a} = 0, \qquad v_\theta\big|_{r=a} = 0
+\end{equation}
+
+Both components vanish---this is the \textbf{no-slip condition}, the defining feature of viscous flow that is absent in potential flow.
+
+\subsection{Pressure Field}
+
+The pressure in Stokes flow is:
+\begin{equation}
+\boxed{p = p_\infty - \frac{3\mu U a}{2r^2}\cos\theta}
+\label{eq:stk_pressure}
+\end{equation}
+
+At the surface $r = a$:
+\begin{equation}
+p\big|_{r=a} = p_\infty - \frac{3\mu U}{2a}\cos\theta
+\end{equation}
+
+This pressure is proportional to $\cos\theta$, which is \textbf{antisymmetric} about $\theta = \pi/2$: pressure is higher on the upstream face ($\theta < \pi/2$) and lower on the downstream face ($\theta > \pi/2$). This asymmetry produces a net force.
+
+\subsection{Drag: Stokes' Law}
+
+The drag on the sphere comes from two contributions:
+
+\textbf{Pressure (form) drag:}
+\begin{equation}
+F_p = -\oint p\cos\theta\,dA = 2\pi\mu a U
+\end{equation}
+
+\textbf{Viscous (friction) drag:}
+\begin{equation}
+F_f = -\oint \tau_{r\theta}\sin\theta\,dA = 4\pi\mu a U
+\end{equation}
+where the shear stress at the surface is $\tau_{r\theta}\big|_{r=a} = -\frac{3\mu U}{2a}\sin\theta$.
+
+The total drag is:
+\begin{equation}
+\boxed{F_D^{\text{Stokes}} = F_p + F_f = 2\pi\mu aU + 4\pi\mu aU = 6\pi\mu aU}
+\label{eq:stokes_drag}
+\end{equation}
+
+This is the famous \textbf{Stokes drag law}. Note that $1/3$ of the drag comes from the pressure asymmetry and $2/3$ from viscous shear stress.
+
+
+% ================================================================
+\section{Comparison of Flow Fields}
+% ================================================================
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{fig_p3_streamlines.png}
+\caption{Streamlines for potential flow (left) and Stokes flow (right) past a sphere. Note how the Stokes streamlines are deflected much farther from the sphere, reflecting the stronger far-field influence of the viscous solution.}
+\label{fig:streamlines}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{fig_p3_velocity.png}
+\caption{\textbf{Left:} Tangential velocity at the equator ($\theta = \pi/2$). Potential flow has $v_\theta = 3U/2$ at the surface (slip); Stokes flow has $v_\theta = 0$ (no-slip). \textbf{Right:} Radial velocity along the axis ($\theta = 0$). Stokes flow recovers the free stream much more slowly.}
+\label{fig:velocity}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{fig_p3_pressure.png}
+\caption{Surface pressure distributions. \textbf{Blue (potential):} symmetric about $\theta = 90^\circ$---front and rear pressures are mirror images, so the net force is zero. \textbf{Red (Stokes):} antisymmetric ($\sim\cos\theta$)---higher pressure on the upstream face and lower on the downstream face, producing a net drag.}
+\label{fig:pressure}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{fig_p3_farfield.png}
+\caption{Far-field velocity perturbation decay. Potential flow decays as $1/r^3$ (dipole), while Stokes flow decays as $1/r$ (Stokeslet). The viscous solution ``reaches'' much farther into the surrounding fluid.}
+\label{fig:farfield}
+\end{figure}
+
+
+% ================================================================
+\section{Summary of Differences}
+% ================================================================
+
+\begin{table}[H]
+\centering
+\caption{Comparison of potential flow and Stokes flow past a sphere.}
+\label{tab:compare}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Feature} & \textbf{Potential Flow} & \textbf{Stokes (Creeping) Flow} \\
+\midrule
+Governing equation & $\nabla^2\phi = 0$ & $\nabla p = \mu\nabla^2\mathbf{v}$ \\
+Viscosity & Ignored ($\mu = 0$) & Dominant ($\text{Re} \ll 1$) \\
+Surface velocity & Slip: $v_\theta = \frac{3}{2}U\sin\theta$ & No-slip: $v_\theta = 0$ \\
+Surface pressure & Symmetric: $\sim\sin^2\theta$ & Antisymmetric: $\sim\cos\theta$ \\
+Drag & $F_D = 0$ & $F_D = 6\pi\mu aU$ \\
+Far-field decay & $\sim 1/r^3$ (dipole) & $\sim 1/r$ (Stokeslet) \\
+Streamline deflection & Minimal & Large \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+% ================================================================
+\section{Why Are These Different?}
+% ================================================================
+
+\subsection{The Role of Viscosity and the No-Slip Condition}
+
+The fundamental reason for the difference is that \textbf{potential flow ignores viscosity entirely}, while \textbf{Stokes flow is dominated by it}. This has two critical consequences:
+
+\begin{enumerate}
+\item \textbf{Boundary condition at the surface:} Potential flow only enforces no-penetration ($v_r = 0$), allowing the fluid to slip freely along the sphere. Stokes flow enforces both no-penetration \emph{and} no-slip ($v_r = v_\theta = 0$), which requires the velocity to go from zero at the wall to $U$ far away. This creates large velocity gradients and shear stresses.
+
+\item \textbf{Pressure symmetry:} In potential flow, the governing equation ($\nabla^2\phi = 0$) is time-reversible and produces a fore-aft symmetric flow field. The pressure on the front of the sphere is mirrored exactly on the rear, so the net pressure force cancels. In Stokes flow, the viscous stress creates an asymmetric pressure distribution---higher pressure upstream (where the fluid is being decelerated) and lower pressure downstream.
+\end{enumerate}
+
+\subsection{Why Zero Drag is Unphysical}
+
+D'Alembert's paradox ($F_D = 0$ for potential flow) contradicts everyday experience: objects in real fluids experience drag. The paradox is resolved by recognizing that:
+
+\begin{itemize}
+\item Real fluids have nonzero viscosity ($\mu > 0$), no matter how small.
+\item Even a tiny amount of viscosity enforces the no-slip condition, creating a thin \textbf{boundary layer} near the surface where viscous effects are concentrated.
+\item The boundary layer can separate from the surface, creating a \textbf{wake} behind the body that breaks the fore-aft symmetry.
+\item It is this broken symmetry that produces the pressure drag absent in potential flow.
+\end{itemize}
+
+\subsection{Far-Field Decay and Physical Reach}
+
+The far-field velocity perturbation decays as $1/r^3$ for potential flow (a dipole field) but only as $1/r$ for Stokes flow (a Stokeslet). This means the viscous solution disturbs the fluid over a \emph{much} larger region than the inviscid solution. Physically, the no-slip condition forces the sphere to drag the surrounding fluid along with it via viscous diffusion, and this influence extends far from the body. The potential flow solution, with its slip condition, only displaces fluid locally around the sphere.
+
+\subsection{Complementary Limits}
+
+These two solutions represent opposite extremes of the Reynolds number:
+\begin{itemize}
+\item \textbf{Potential flow:} $\text{Re} \to \infty$ limit (inertia dominates, viscosity negligible everywhere except in thin boundary layers).
+\item \textbf{Stokes flow:} $\text{Re} \to 0$ limit (viscosity dominates, inertia negligible).
+\end{itemize}
+
+Neither solution is valid at moderate Reynolds numbers ($\text{Re} \sim 1$--$1000$), where both inertia and viscosity are important and the full Navier--Stokes equations must be solved. Real drag on a sphere transitions smoothly from the Stokes regime ($F_D = 6\pi\mu aU$ at low Re) through a complex intermediate regime to the high-Re regime where drag scales as $F_D \sim \frac{1}{2}\rho U^2 \pi a^2 C_D$ with a drag coefficient $C_D$ that depends on Re and boundary layer behavior.
+
+\end{document}

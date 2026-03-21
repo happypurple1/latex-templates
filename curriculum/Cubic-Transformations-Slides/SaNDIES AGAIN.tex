@@ -1,0 +1,705 @@
+\documentclass[handout]{beamer}
+
+% ===== PACKAGES =====
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tikz}
+
+% ===== CUSTOM SANDIES COLORS =====
+\definecolor{SandiesGold}{HTML}{CBA24A}
+\definecolor{SandiesBlack}{HTML}{000000}
+\definecolor{SandiesWhite}{HTML}{FFFFFF}
+\definecolor{SandiesGoldLight}{HTML}{E8D5A3}  % Lighter gold for backgrounds
+\definecolor{SandiesGoldDark}{HTML}{9A7A38}   % Darker gold for accents
+
+% ===== APPLY COLORS TO THEME =====
+\usetheme{Madrid}
+
+% Title page
+\setbeamercolor{title}{fg=SandiesWhite}
+\setbeamercolor{subtitle}{fg=SandiesWhite}
+\setbeamercolor{author}{fg=SandiesWhite}
+\setbeamercolor{institute}{fg=SandiesGoldLight}
+\setbeamercolor{date}{fg=SandiesGoldLight}
+\setbeamercolor{title page}{bg=SandiesBlack}
+
+% Frame titles
+\setbeamercolor{frametitle}{fg=SandiesWhite, bg=SandiesBlack}
+\setbeamercolor{framesubtitle}{fg=SandiesGold}
+
+% Header/footer
+\setbeamercolor{section in head/foot}{fg=SandiesWhite, bg=SandiesBlack}
+\setbeamercolor{subsection in head/foot}{fg=SandiesBlack, bg=SandiesGold}
+\setbeamercolor{author in head/foot}{fg=SandiesWhite, bg=SandiesBlack}
+\setbeamercolor{title in head/foot}{fg=SandiesBlack, bg=SandiesGold}
+\setbeamercolor{date in head/foot}{fg=SandiesWhite, bg=SandiesBlack}
+
+% Structure elements
+\setbeamercolor{structure}{fg=SandiesGold}
+\setbeamercolor{normal text}{fg=SandiesBlack}
+\setbeamercolor{alerted text}{fg=SandiesGoldDark}
+\setbeamercolor{example text}{fg=SandiesBlack}
+
+% Blocks
+\setbeamercolor{block title}{fg=SandiesWhite, bg=SandiesBlack}
+\setbeamercolor{block body}{fg=SandiesBlack, bg=SandiesGoldLight}
+\setbeamercolor{block title alerted}{fg=SandiesWhite, bg=SandiesGoldDark}
+\setbeamercolor{block body alerted}{fg=SandiesBlack, bg=SandiesGoldLight}
+\setbeamercolor{block title example}{fg=SandiesWhite, bg=SandiesGold}
+\setbeamercolor{block body example}{fg=SandiesBlack, bg=SandiesGoldLight}
+
+% Items/bullets
+\setbeamercolor{item}{fg=SandiesGold}
+\setbeamercolor{subitem}{fg=SandiesGoldDark}
+\setbeamercolor{itemize item}{fg=SandiesGold}
+\setbeamercolor{enumerate item}{fg=SandiesGold}
+
+% Navigation
+\setbeamercolor{navigation symbols}{fg=SandiesGold}
+\setbeamercolor{navigation symbols dimmed}{fg=SandiesGoldLight}
+
+% ===== FONTS (optional - makes it bolder) =====
+\setbeamerfont{frametitle}{series=\bfseries}
+\setbeamerfont{title}{series=\bfseries}
+
+% ===== FADED WATERMARK BACKGROUND =====
+% This creates a faded Sandies logo in the background of all regular slides
+% Adjust the opacity (0.08) to make it more or less visible
+% Adjust the height (6cm) to change the size
+\setbeamertemplate{background}{%
+    \begin{tikzpicture}[remember picture, overlay]
+        \node[opacity=0.06] at (current page.center) {%
+            \includegraphics[height=8cm]{Amarillo-Sandies-large.png}%
+        };
+    \end{tikzpicture}%
+}
+
+% ===== TITLE INFO =====
+\title{Cubic \& Cube Root Transformations}
+\subtitle{Unit 6: Advanced Notes}
+\author{Ms. Goforth}
+\institute{Amarillo High School}
+\date{Algebra 2 \textbullet{} 2026}
+
+% Logo on all slides (except title)
+\logo{\includegraphics[height=0.8cm]{Amarillo-Sandies-large.png}}
+
+% ===== DOCUMENT =====
+\begin{document}
+
+% --------------------------------------------------
+% TITLE SLIDE
+% --------------------------------------------------
+{
+\setbeamercolor{background canvas}{bg=SandiesBlack}
+\setbeamertemplate{background}{}  % No watermark on title slide
+\logo{}  % Hide automatic logo on title slide
+\begin{frame}
+    \begin{center}
+        % White circle behind the logo so it's visible on black background
+        \begin{tikzpicture}
+            \fill[white] (0,0) circle (1.4cm);
+            \node at (0,0) {\includegraphics[height=2.5cm]{Amarillo-Sandies-large.png}};
+        \end{tikzpicture}
+    \end{center}
+    \vspace{-0.5em}
+    \titlepage
+\end{frame}
+}
+
+% --------------------------------------------------
+% OBJECTIVES
+% --------------------------------------------------
+\begin{frame}{Today's Objectives}
+    \begin{itemize}
+        \item Identify how $a$, $b$, $h$, and $k$ transform cubic and cube root functions
+        \item Transform anchor points to graph functions
+        \item Write equations from verbal descriptions
+    \end{itemize}
+    
+    \vspace{1em}
+    
+    \pause
+    
+    \textbf{You'll need:} Your notes packet and pencil!
+\end{frame}
+
+% --------------------------------------------------
+% TRANSFORMATION FORMS
+% --------------------------------------------------
+\begin{frame}{Transformation Forms}
+    \textbf{Cubic:}
+    $$f(x) = a\bigl(b(x - h)\bigr)^3 + k$$
+    
+    \pause
+    \vspace{1em}
+    
+    \textbf{Cube Root:}
+    $$f(x) = a\sqrt[3]{b(x - h)} + k = a\bigl(b(x - h)\bigr)^{1/3} + k$$
+    
+    \pause
+    \vspace{1em}
+    
+    \begin{center}
+        \textit{Same parameters, same effects---just different parent functions!}
+    \end{center}
+\end{frame}
+
+% --------------------------------------------------
+% PARAMETERS: a (VERTICAL)
+% --------------------------------------------------
+\begin{frame}{Parameter: $a$ (Vertical Stretch/Compress \& Reflection)}
+    $$f(x) = \mathbf{a}\bigl(b(x - h)\bigr)^3 + k$$
+    
+    \vspace{1em}
+    
+    \begin{itemize}
+        \item<2-> $|a| > 1$: \textbf{Steeper} (vertical stretch)
+        \item<3-> $|a| < 1$: \textbf{Flatter} (vertical compression)
+        \item<4-> $a < 0$: \textbf{Reflect over $x$-axis}
+    \end{itemize}
+    
+    \vspace{1em}
+    
+    \onslide<5->{
+        \begin{center}
+            \textit{$a$ affects the output (y-values)---does what you expect!}
+        \end{center}
+    }
+\end{frame}
+
+% --------------------------------------------------
+% PARAMETERS: k (VERTICAL SHIFT)
+% --------------------------------------------------
+\begin{frame}{Parameter: $k$ (Vertical Shift)}
+    $$f(x) = a\bigl(b(x - h)\bigr)^3 + \mathbf{k}$$
+    
+    \vspace{1em}
+    
+    \begin{itemize}
+        \item<2-> $k > 0$: Shift \textbf{up}
+        \item<3-> $k < 0$: Shift \textbf{down}
+    \end{itemize}
+    
+    \vspace{1em}
+    
+    \onslide<4->{
+        \begin{center}
+            \textit{$k$ is ``outside'' the function---does what you expect!}
+        \end{center}
+    }
+\end{frame}
+
+% --------------------------------------------------
+% PARAMETERS: h (HORIZONTAL SHIFT)
+% --------------------------------------------------
+\begin{frame}{Parameter: $h$ (Horizontal Shift)}
+    $$f(x) = a\bigl(b(x - \mathbf{h})\bigr)^3 + k$$
+    
+    \vspace{1em}
+    
+    \begin{itemize}
+        \item<2-> $h > 0$: Shift \textbf{right}
+        \item<3-> $h < 0$: Shift \textbf{left}
+    \end{itemize}
+    
+    \vspace{1em}
+    
+    \onslide<4->{
+        \begin{alertblock}{Watch Out!}
+            Opposite of the sign in the equation!\\
+            $(x - 3)$ means $h = +3$ (right)\\
+            $(x + 3) = (x - (-3))$ means $h = -3$ (left)
+        \end{alertblock}
+    }
+\end{frame}
+
+% --------------------------------------------------
+% PARAMETERS: b (HORIZONTAL STRETCH/COMPRESS)
+% --------------------------------------------------
+\begin{frame}{Parameter: $b$ (Horizontal Stretch/Compress)}
+    $$f(x) = a\bigl(\mathbf{b}(x - h)\bigr)^3 + k$$
+    
+    \vspace{1em}
+    
+    \begin{itemize}
+        \item<2-> $|b| > 1$: Horizontal \textbf{compression} by $\frac{1}{b}$
+        \item<3-> $|b| < 1$: Horizontal \textbf{stretch} by $\frac{1}{b}$
+    \end{itemize}
+    
+    \vspace{1em}
+    
+    \onslide<4->{
+        \begin{alertblock}{This one's tricky!}
+            $b$ works \textbf{backwards} from what you'd expect...\\
+            But why?
+        \end{alertblock}
+    }
+\end{frame}
+
+% --------------------------------------------------
+% WHY DOES b WORK BACKWARDS? (STEP BY STEP)
+% --------------------------------------------------
+\begin{frame}{Why Does $b$ Work Backwards?}
+    Let's think about $f(x) = (2x)^3$
+    
+    \pause
+    \vspace{1em}
+    
+    \textbf{Question:} When does this function output $y = 8$?
+    
+    \pause
+    \vspace{1em}
+    
+    In the \textbf{parent} $y = x^3$:
+    \begin{itemize}
+        \item $y = 8$ when $x = 2$
+    \end{itemize}
+    
+    \pause
+    \vspace{1em}
+    
+    In $f(x) = (2x)^3$:
+    \begin{itemize}
+        \item $f(1) = (2 \cdot 1)^3 = 2^3 = 8$
+        \item $y = 8$ when $x = 1$
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Why Does $b$ Work Backwards?}
+    \begin{center}
+        \begin{tabular}{ccc}
+            \textbf{Parent} & & \textbf{$f(x) = (2x)^3$} \\
+            $y = 8$ at $x = 2$ & $\longrightarrow$ & $y = 8$ at $x = 1$ \\
+        \end{tabular}
+    \end{center}
+    
+    \pause
+    \vspace{1em}
+    
+    You reach the same $y$-value at \textbf{half} the $x$-value!
+    
+    \pause
+    \vspace{1em}
+    
+    \begin{block}{Key Insight}
+        The $b$ multiplies the \textbf{input}, so the graph reaches each $y$-value $b$ times \textbf{faster}.
+        
+        \vspace{0.5em}
+        
+        Faster $=$ Compressed horizontally!
+    \end{block}
+\end{frame}
+
+\begin{frame}{$b$ Values: Quick Reference}
+    \begin{center}
+        \renewcommand{\arraystretch}{1.5}
+        \begin{tabular}{c|l|l}
+            \textbf{If $b = $} & \textbf{Then the graph is...} & \textbf{Example} \\
+            \hline
+            $2$ & Compressed by $\frac{1}{2}$ (half as wide) & $(2x)^3$ \\
+            \pause
+            $3$ & Compressed by $\frac{1}{3}$ (third as wide) & $(3x)^3$ \\
+            \pause
+            $\frac{1}{2}$ & Stretched by $2$ (twice as wide) & $\left(\frac{1}{2}x\right)^3$ \\
+        \end{tabular}
+    \end{center}
+    
+    \pause
+    \vspace{1em}
+    
+    \begin{center}
+        \textbf{Memory trick:} Horizontal transformations are ``inside'' the function, so they work \textbf{backwards}!
+    \end{center}
+\end{frame}
+
+% --------------------------------------------------
+% PARENT FUNCTION ANCHOR POINTS
+% --------------------------------------------------
+\begin{frame}{Parent Function Anchor Points}
+    \begin{center}
+        \renewcommand{\arraystretch}{1.4}
+        \begin{tabular}{c|c}
+            \textbf{Cubic:} $y = x^3$ & \textbf{Cube Root:} $y = \sqrt[3]{x}$ \\
+            \hline
+            $(-2, -8)$ & $(-8, -2)$ \\
+            $(-1, -1)$ & $(-1, -1)$ \\
+            $(0, 0)$ & $(0, 0)$ \\
+            $(1, 1)$ & $(1, 1)$ \\
+            $(2, 8)$ & $(8, 2)$ \\
+        \end{tabular}
+    \end{center}
+    
+    \pause
+    \vspace{1em}
+    
+    \begin{center}
+        \textit{Notice: The points are swapped! (Inverse functions)}
+    \end{center}
+\end{frame}
+
+% --------------------------------------------------
+% POINT TRANSFORMATION RULE
+% --------------------------------------------------
+\begin{frame}{Point Transformation Rule}
+    $$(x, y) \longrightarrow \left(\frac{x}{b} + h, \; ay + k\right)$$
+    
+    \pause
+    \vspace{1em}
+    
+    \textbf{Horizontal (do to $x$):}
+    \begin{enumerate}
+        \item Divide $x$ by $b$
+        \item Then add $h$
+    \end{enumerate}
+    
+    \pause
+    \vspace{0.5em}
+    
+    \textbf{Vertical (do to $y$):}
+    \begin{enumerate}
+        \item Multiply $y$ by $a$
+        \item Then add $k$
+    \end{enumerate}
+    
+    \pause
+    \vspace{1em}
+    
+    \begin{block}{Center Point}
+        The center (inflection point) is always at $(h, k)$
+    \end{block}
+\end{frame}
+
+% --------------------------------------------------
+% EXAMPLE 1: SETUP
+% --------------------------------------------------
+\begin{frame}{Example 1}
+    $$f(x) = 2\sqrt[3]{3(x - 1)} + 4$$
+    
+    \pause
+    \vspace{1em}
+    
+    \textbf{Identify the parameters:}
+    
+    \vspace{0.5em}
+    
+    \begin{tabular}{llll}
+        $a = $ \pause $2$ \quad & $b = $ \pause $3$ \quad & $h = $ \pause $1$ \quad & $k = $ \pause $4$
+    \end{tabular}
+    
+    \pause
+    \vspace{1em}
+    
+    \textbf{Center:} $(h, k) = $ \pause $(1, 4)$
+    
+    \pause
+    \vspace{1em}
+    
+    \textbf{Transformation rule:}
+    $$(x, y) \rightarrow \left(\frac{x}{3} + 1, \; 2y + 4\right)$$
+\end{frame}
+
+% --------------------------------------------------
+% EXAMPLE 1: TRANSFORM POINTS
+% --------------------------------------------------
+\begin{frame}{Example 1: Transform the Points}
+    $$f(x) = 2\sqrt[3]{3(x - 1)} + 4 \qquad (x, y) \rightarrow \left(\frac{x}{3} + 1, \; 2y + 4\right)$$
+    
+    \vspace{0.5em}
+    
+    \begin{center}
+        \renewcommand{\arraystretch}{1.3}
+        \begin{tabular}{c|c}
+            \textbf{Parent} & \textbf{New} \\
+            \hline
+            $(-8, -2)$ & \pause $\left(\frac{-8}{3} + 1, \; 2(-2) + 4\right) = \left(-\frac{5}{3}, 0\right)$ \\
+            \pause
+            $(-1, -1)$ & \pause $\left(\frac{-1}{3} + 1, \; 2(-1) + 4\right) = \left(\frac{2}{3}, 2\right)$ \\
+            \pause
+            $(0, 0)$ & \pause $\left(\frac{0}{3} + 1, \; 2(0) + 4\right) = (1, 4)$ \\
+            \pause
+            $(1, 1)$ & \pause $\left(\frac{1}{3} + 1, \; 2(1) + 4\right) = \left(\frac{4}{3}, 6\right)$ \\
+            \pause
+            $(8, 2)$ & \pause $\left(\frac{8}{3} + 1, \; 2(2) + 4\right) = \left(\frac{11}{3}, 8\right)$ \\
+        \end{tabular}
+    \end{center}
+\end{frame}
+
+% --------------------------------------------------
+% EXAMPLE 1: Y-INTERCEPT
+% --------------------------------------------------
+\begin{frame}{Example 1: Finding the $y$-intercept}
+    $$f(x) = 2\sqrt[3]{3(x - 1)} + 4$$
+    
+    \pause
+    \vspace{1em}
+    
+    Set $x = 0$:
+    \begin{align*}
+        f(0) &= 2\sqrt[3]{3(0 - 1)} + 4 \\
+        \pause
+        &= 2\sqrt[3]{-3} + 4 \\
+        \pause
+        &= 2 \cdot (-\sqrt[3]{3}) + 4 \\
+        \pause
+        &= -2\sqrt[3]{3} + 4 \\
+        \pause
+        &\approx 1.12
+    \end{align*}
+    
+    \pause
+    
+    \textbf{$y$-intercept:} $(0, -2\sqrt[3]{3} + 4)$ or approximately $(0, 1.12)$
+\end{frame}
+
+% --------------------------------------------------
+% EXAMPLE 2: SETUP
+% --------------------------------------------------
+\begin{frame}{Example 2}
+    $$f(x) = -\frac{1}{2}\left(\frac{1}{2}(x + 3)\right)^3 - 1$$
+    
+    \pause
+    \vspace{1em}
+    
+    \textbf{Identify the parameters:}
+    
+    \vspace{0.5em}
+    
+    \begin{tabular}{llll}
+        $a = $ \pause $-\frac{1}{2}$ \quad & $b = $ \pause $\frac{1}{2}$ \quad & $h = $ \pause $-3$ \quad & $k = $ \pause $-1$
+    \end{tabular}
+    
+    \pause
+    \vspace{1em}
+    
+    \textbf{Center:} $(h, k) = $ \pause $(-3, -1)$
+    
+    \pause
+    \vspace{1em}
+    
+    \textbf{Transformation rule:}
+    $$(x, y) \rightarrow \left(\frac{x}{1/2} + (-3), \; -\frac{1}{2}y + (-1)\right) = \left(2x - 3, \; -\frac{1}{2}y - 1\right)$$
+\end{frame}
+
+% --------------------------------------------------
+% EXAMPLE 2: TRANSFORM POINTS
+% --------------------------------------------------
+\begin{frame}{Example 2: Transform the Points}
+    $$f(x) = -\frac{1}{2}\left(\frac{1}{2}(x + 3)\right)^3 - 1 \qquad (x, y) \rightarrow \left(2x - 3, \; -\frac{1}{2}y - 1\right)$$
+    
+    \vspace{0.5em}
+    
+    \begin{center}
+        \renewcommand{\arraystretch}{1.3}
+        \begin{tabular}{c|c}
+            \textbf{Parent} & \textbf{New} \\
+            \hline
+            $(-2, -8)$ & \pause $\left(2(-2) - 3, \; -\frac{1}{2}(-8) - 1\right) = (-7, 3)$ \\
+            \pause
+            $(-1, -1)$ & \pause $\left(2(-1) - 3, \; -\frac{1}{2}(-1) - 1\right) = \left(-5, -\frac{1}{2}\right)$ \\
+            \pause
+            $(0, 0)$ & \pause $\left(2(0) - 3, \; -\frac{1}{2}(0) - 1\right) = (-3, -1)$ \\
+            \pause
+            $(1, 1)$ & \pause $\left(2(1) - 3, \; -\frac{1}{2}(1) - 1\right) = \left(-1, -\frac{3}{2}\right)$ \\
+            \pause
+            $(2, 8)$ & \pause $\left(2(2) - 3, \; -\frac{1}{2}(8) - 1\right) = (1, -5)$ \\
+        \end{tabular}
+    \end{center}
+\end{frame}
+
+% --------------------------------------------------
+% EXAMPLE 2: Y-INTERCEPT
+% --------------------------------------------------
+\begin{frame}{Example 2: Finding the $y$-intercept}
+    $$f(x) = -\frac{1}{2}\left(\frac{1}{2}(x + 3)\right)^3 - 1$$
+    
+    \pause
+    \vspace{1em}
+    
+    Set $x = 0$:
+    \begin{align*}
+        f(0) &= -\frac{1}{2}\left(\frac{1}{2}(0 + 3)\right)^3 - 1 \\
+        \pause
+        &= -\frac{1}{2}\left(\frac{3}{2}\right)^3 - 1 \\
+        \pause
+        &= -\frac{1}{2} \cdot \frac{27}{8} - 1 \\
+        \pause
+        &= -\frac{27}{16} - 1 = -\frac{43}{16}
+    \end{align*}
+    
+    \pause
+    
+    \textbf{$y$-intercept:} $\left(0, -\frac{43}{16}\right)$ or approximately $(0, -2.69)$
+\end{frame}
+
+% --------------------------------------------------
+% EXAMPLE 3: EQUATION FROM DESCRIPTION
+% --------------------------------------------------
+\begin{frame}{Example 3: Write the Equation}
+    A \textbf{cubic} function that is:
+    \begin{itemize}
+        \item Vertically stretched by 3
+        \item Horizontally compressed by $\frac{1}{2}$
+        \item Reflected over the $x$-axis
+        \item Shifted right 2
+        \item Shifted down 4
+    \end{itemize}
+    
+    \pause
+    \vspace{1em}
+    
+    \textbf{Identify the parameters:}
+    
+    \pause
+    
+    \begin{tabular}{ll}
+        Vertical stretch by 3, reflected: & $a = -3$ \\
+        \pause
+        Horizontal compress by $\frac{1}{2}$: & $b = 2$ \\
+        \pause
+        Right 2: & $h = 2$ \\
+        \pause
+        Down 4: & $k = -4$ \\
+    \end{tabular}
+\end{frame}
+
+\begin{frame}{Example 3: Write the Equation}
+    $$a = -3, \quad b = 2, \quad h = 2, \quad k = -4$$
+    
+    \pause
+    \vspace{1em}
+    
+    \textbf{Cubic form:} $f(x) = a\bigl(b(x - h)\bigr)^3 + k$
+    
+    \pause
+    \vspace{1em}
+    
+    $$f(x) = -3\bigl(2(x - 2)\bigr)^3 - 4$$
+\end{frame}
+
+% --------------------------------------------------
+% EXAMPLE 4: EQUATION FROM DESCRIPTION
+% --------------------------------------------------
+\begin{frame}{Example 4: Write the Equation}
+    A \textbf{cube root} function that is:
+    \begin{itemize}
+        \item Vertically compressed by $\frac{1}{2}$
+        \item Horizontally stretched by 4
+        \item Shifted left 5
+        \item Shifted up 2
+    \end{itemize}
+    
+    \pause
+    \vspace{1em}
+    
+    \textbf{Identify the parameters:}
+    
+    \pause
+    
+    \begin{tabular}{ll}
+        Vertical compress by $\frac{1}{2}$: & $a = \frac{1}{2}$ \\
+        \pause
+        Horizontal stretch by 4: & $b = \frac{1}{4}$ \\
+        \pause
+        Left 5: & $h = -5$ \\
+        \pause
+        Up 2: & $k = 2$ \\
+    \end{tabular}
+\end{frame}
+
+\begin{frame}{Example 4: Write the Equation}
+    $$a = \frac{1}{2}, \quad b = \frac{1}{4}, \quad h = -5, \quad k = 2$$
+    
+    \pause
+    \vspace{1em}
+    
+    \textbf{Cube root form:} $f(x) = a\sqrt[3]{b(x - h)} + k$
+    
+    \pause
+    \vspace{1em}
+    
+    $$f(x) = \frac{1}{2}\sqrt[3]{\frac{1}{4}(x + 5)} + 2$$
+\end{frame}
+
+% --------------------------------------------------
+% VERTICAL VS HORIZONTAL SUMMARY
+% --------------------------------------------------
+\begin{frame}{Vertical vs. Horizontal: Summary}
+    \begin{center}
+        \renewcommand{\arraystretch}{1.5}
+        \begin{tabular}{l|c|c}
+            & \textbf{Vertical} & \textbf{Horizontal} \\
+            \hline
+            \textbf{Parameters} & $a$ and $k$ & $b$ and $h$ \\
+            \pause
+            \textbf{Affects} & $y$-values (output) & $x$-values (input) \\
+            \pause
+            \textbf{Behavior} & Does what you expect & \textbf{Opposite!} \\
+            \pause
+            \textbf{Stretch} & $|a| > 1$ stretches & $|b| > 1$ \textit{compresses} \\
+        \end{tabular}
+    \end{center}
+    
+    \pause
+    \vspace{1em}
+    
+    \begin{block}{Memory Trick}
+        Horizontal transformations are ``inside'' the function, so they work \textbf{backwards}!
+    \end{block}
+\end{frame}
+
+% --------------------------------------------------
+% RATIONAL EXPONENT REMINDER
+% --------------------------------------------------
+\begin{frame}{Rational Exponent Reminder}
+    $$\sqrt[3]{x} = x^{1/3} \qquad \text{and} \qquad \sqrt[3]{x^2} = x^{2/3}$$
+    
+    \pause
+    \vspace{1em}
+    
+    \textbf{Example:}
+    \begin{align*}
+        \sqrt[3]{8} &= 8^{1/3} \\
+        \pause
+        &= (2^3)^{1/3} \\
+        \pause
+        &= 2^{3 \cdot \frac{1}{3}} \\
+        \pause
+        &= 2^1 = 2
+    \end{align*}
+\end{frame}
+
+% --------------------------------------------------
+% CLOSING
+% --------------------------------------------------
+\begin{frame}{Key Takeaways}
+    \begin{enumerate}
+        \item<1-> \textbf{Four parameters:} $a$, $b$, $h$, $k$
+        \item<2-> \textbf{Vertical} ($a$, $k$) = does what you expect
+        \item<3-> \textbf{Horizontal} ($b$, $h$) = works backwards
+        \item<4-> \textbf{Transform points:} $(x, y) \rightarrow \left(\frac{x}{b} + h, \; ay + k\right)$
+        \item<5-> \textbf{Center:} Always at $(h, k)$
+    \end{enumerate}
+\end{frame}
+
+% --------------------------------------------------
+% GO SANDIES CLOSING (optional fun slide)
+% --------------------------------------------------
+{
+\setbeamercolor{background canvas}{bg=SandiesBlack}
+\setbeamertemplate{background}{}  % No watermark on closing slide
+\logo{}  % Hide logo on this slide
+\begin{frame}
+    \centering
+    \vspace{2cm}
+    {\Huge \textcolor{SandiesGold}{\textbf{Go Sandies!}}}
+    
+    \vspace{1cm}
+    
+    {\large \textcolor{SandiesWhite}{Once a Sandie, Always a Sandie}}
+\end{frame}
+}
+
+\end{document}

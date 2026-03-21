@@ -1,0 +1,287 @@
+\documentclass{beamer}
+
+% ===== THE MAGIC LINE =====
+\usetheme{Goforth V2 3}
+
+% ===== PACKAGES FOR MATH =====
+\usepackage{amsmath}
+\usepackage{amssymb}
+
+% ===== TITLE INFO =====
+\title{Cubic \& Cube Root Transformations}
+\subtitle{Unit 6: Advanced Notes}
+\author{Ms. Goforth}
+\institute{Amarillo High School}
+\date{Algebra 2 \textbullet{} 2026}
+
+\begin{document}
+
+% --------------------------------------------------
+% TITLE SLIDE - Still polished and professional!
+% --------------------------------------------------
+\begin{goforthTitle}
+\end{goforthTitle}
+
+% --------------------------------------------------
+% OBJECTIVES - Notice the graph paper background!
+% --------------------------------------------------
+\begin{frame}{Today's Objectives}
+    \begin{itemize}
+        \item Identify how $a$, $b$, $h$, and $k$ transform cubic and cube root functions
+        \item Transform anchor points to graph functions
+        \item Write equations from verbal descriptions
+    \end{itemize}
+    
+    \vspace{1em}
+    
+    \begin{protip}
+        Keep your notes packet handy --- we're going to work through these together!
+    \end{protip}
+\end{frame}
+
+% --------------------------------------------------
+% TRANSFORMATION FORMS
+% --------------------------------------------------
+\begin{frame}{Transformation Forms}
+    
+    \begin{keyidea}[The Two Forms]
+        \textbf{Cubic:} \quad $f(x) = a\bigl(b(x - h)\bigr)^3 + k$
+        
+        \vspace{0.5em}
+        
+        \textbf{Cube Root:} \quad $f(x) = a\sqrt[3]{b(x - h)} + k$
+    \end{keyidea}
+    
+    \vspace{1em}
+    
+    Same parameters, same effects --- just different parent functions!
+\end{frame}
+
+% --------------------------------------------------
+% VERTICAL PARAMETERS
+% --------------------------------------------------
+\begin{frame}{Parameters $a$ and $k$}
+    These are your \textbf{vertical} transformations:
+    
+    \vspace{0.5em}
+    
+    \begin{itemize}
+        \item $|a| > 1$: Steeper (vertical stretch)
+        \item $|a| < 1$: Flatter (vertical compression)  
+        \item $a < 0$: Reflect over $x$-axis
+        \item $k$: Shift up (positive) or down (negative)
+    \end{itemize}
+    
+    \vspace{1em}
+    
+    \begin{protip}
+        Vertical transformations do what you expect! Add $k$? Goes up. Multiply by $2$? Gets taller.
+    \end{protip}
+\end{frame}
+
+% --------------------------------------------------
+% HORIZONTAL PARAMETERS
+% --------------------------------------------------
+\begin{frame}{Parameters $b$ and $h$}
+    These are your \textbf{horizontal} transformations:
+    
+    \vspace{0.5em}
+    
+    \begin{itemize}
+        \item $|b| > 1$: Horizontal \textit{compression}
+        \item $|b| < 1$: Horizontal \textit{stretch}
+        \item $h > 0$: Shift right
+        \item $h < 0$: Shift left
+    \end{itemize}
+    
+    \vspace{1em}
+    
+    \begin{watchout}
+        Horizontal transformations work \textbf{backwards}! $(x - 3)$ means right, not left. Multiply by $2$ makes it skinnier, not wider!
+    \end{watchout}
+\end{frame}
+
+% --------------------------------------------------
+% WHY DOES b WORK BACKWARDS?
+% --------------------------------------------------
+\begin{frame}{Why Does $b$ Work Backwards?}
+    Let's think about $f(x) = (2x)^3$
+    
+    \vspace{1em}
+    
+    \begin{thinkaboutit}
+        In the parent $y = x^3$, we get $y = 8$ when $x = 2$.
+        
+        \vspace{0.5em}
+        
+        In $f(x) = (2x)^3$, when do we get $y = 8$?
+    \end{thinkaboutit}
+    
+    \pause
+    \vspace{1em}
+    
+    $f(1) = (2 \cdot 1)^3 = 2^3 = 8$ \quad $\leftarrow$ We hit it at \textbf{half} the $x$-value!
+    
+    \vspace{0.5em}
+    
+    The $b$ makes the function reach each $y$-value \textit{faster}.
+\end{frame}
+
+% --------------------------------------------------
+% POINT TRANSFORMATION RULE
+% --------------------------------------------------
+\begin{frame}{Point Transformation Rule}
+    
+    \begin{keyidea}[The Formula]
+        $$(x, y) \longrightarrow \left(\frac{x}{b} + h, \; ay + k\right)$$
+    \end{keyidea}
+    
+    \vspace{0.5em}
+    
+    \textbf{For $x$:} Divide by $b$, then add $h$
+    
+    \textbf{For $y$:} Multiply by $a$, then add $k$
+    
+    \vspace{1em}
+    
+    \begin{remember}
+        The center (inflection point) is always at $(h, k)$!
+    \end{remember}
+\end{frame}
+
+% --------------------------------------------------
+% PARENT FUNCTION ANCHOR POINTS
+% --------------------------------------------------
+\begin{frame}{Parent Function Anchor Points}
+    
+    \begin{center}
+        \renewcommand{\arraystretch}{1.4}
+        \begin{tabular}{c|c}
+            \textbf{Cubic:} $y = x^3$ & \textbf{Cube Root:} $y = \sqrt[3]{x}$ \\
+            \hline
+            $(-2, -8)$ & $(-8, -2)$ \\
+            $(-1, -1)$ & $(-1, -1)$ \\
+            $(0, 0)$ & $(0, 0)$ \\
+            $(1, 1)$ & $(1, 1)$ \\
+            $(2, 8)$ & $(8, 2)$ \\
+        \end{tabular}
+    \end{center}
+    
+    \vspace{0.5em}
+    
+    \begin{protip}
+        Notice the points are swapped! That's because they're inverse functions.
+    \end{protip}
+\end{frame}
+
+% --------------------------------------------------
+% EXAMPLE 1
+% --------------------------------------------------
+\begin{frame}{Example 1 // Setup}
+    $$f(x) = 2\sqrt[3]{3(x - 1)} + 4$$
+    
+    \vspace{1em}
+    
+    \textbf{Identify the parameters:}
+    
+    \vspace{0.5em}
+    
+    \begin{tabular}{llll}
+        $a = 2$ & $b = 3$ & $h = 1$ & $k = 4$
+    \end{tabular}
+    
+    \vspace{1em}
+    
+    \textbf{Center:} $(h, k) = (1, 4)$
+    
+    \vspace{1em}
+    
+    \textbf{Transformation rule:}
+    $$(x, y) \rightarrow \left(\frac{x}{3} + 1, \; 2y + 4\right)$$
+\end{frame}
+
+% --------------------------------------------------
+% EXAMPLE 1 CONTINUED
+% --------------------------------------------------
+\begin{frame}{Example 1 // Transform the Points}
+    $$(x, y) \rightarrow \left(\frac{x}{3} + 1, \; 2y + 4\right)$$
+    
+    \vspace{0.5em}
+    
+    \begin{center}
+        \renewcommand{\arraystretch}{1.3}
+        \begin{tabular}{c|c}
+            \textbf{Parent} & \textbf{New} \\
+            \hline
+            $(-8, -2)$ & $\left(-\frac{5}{3}, 0\right)$ \\
+            $(-1, -1)$ & $\left(\frac{2}{3}, 2\right)$ \\
+            $(0, 0)$ & $(1, 4)$ \\
+            $(1, 1)$ & $\left(\frac{4}{3}, 6\right)$ \\
+            $(8, 2)$ & $\left(\frac{11}{3}, 8\right)$ \\
+        \end{tabular}
+    \end{center}
+\end{frame}
+
+% --------------------------------------------------
+% YOU TRY
+% --------------------------------------------------
+\begin{frame}{Your Turn!}
+    
+    \begin{youtry}
+        Transform the cubic function:
+        $$f(x) = -\frac{1}{2}\left(\frac{1}{2}(x + 3)\right)^3 - 1$$
+        
+        \begin{enumerate}
+            \item Identify $a$, $b$, $h$, and $k$
+            \item Find the center point
+            \item Write the transformation rule
+            \item Transform at least 3 anchor points
+        \end{enumerate}
+    \end{youtry}
+    
+\end{frame}
+
+% --------------------------------------------------
+% CHALLENGE
+% --------------------------------------------------
+\begin{frame}{Extension Problem}
+    
+    \begin{challenge}[For Early Finishers]
+        Write the equation for a \textbf{cube root} function that:
+        \begin{itemize}
+            \item Is vertically compressed by $\frac{1}{2}$
+            \item Is horizontally stretched by 4
+            \item Is shifted left 5 and up 2
+        \end{itemize}
+        
+        \vspace{0.5em}
+        
+        Then find the exact $y$-intercept.
+    \end{challenge}
+    
+\end{frame}
+
+% --------------------------------------------------
+% KEY TAKEAWAYS
+% --------------------------------------------------
+\begin{frame}{Key Takeaways}
+    
+    \begin{remember}
+        \begin{enumerate}
+            \item \textbf{Four parameters:} $a$, $b$, $h$, $k$
+            \item \textbf{Vertical} ($a$, $k$) = does what you expect
+            \item \textbf{Horizontal} ($b$, $h$) = works backwards!
+            \item \textbf{Transform points:} $(x, y) \rightarrow \left(\frac{x}{b} + h, \; ay + k\right)$
+            \item \textbf{Center:} Always at $(h, k)$
+        \end{enumerate}
+    \end{remember}
+    
+\end{frame}
+
+% --------------------------------------------------
+% CLOSING
+% --------------------------------------------------
+\begin{goforthClosing}{Go Sandies!}{Once a Sandie, Always a Sandie}
+\end{goforthClosing}
+
+\end{document}

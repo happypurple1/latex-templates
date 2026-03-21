@@ -1,0 +1,148 @@
+\documentclass[12pt, a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[portuguese]{babel}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{geometry}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{tabularx}
+\usepackage{mdframed}
+
+% Configuração das margens
+\geometry{top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm}
+
+% Cabeçalho
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{Alg2 ONL - Unidade 7: Raízes/Fatoração}
+\rhead{Rascunho - 001}
+\cfoot{\thepage}
+
+\begin{document}
+
+\section*{Avaliação: Raízes e Fatoração}
+
+% Questão 1
+\noindent\textbf{1. Resposta Selecionada} \hfill \textit{DOK 2 | A2.7.D [S]}
+
+\noindent Seja a função $f$ definida por $f(x)=x^{3}+5x^{2}-11x-55$. Quais das afirmações são verdadeiras?
+
+\noindent \textbf{Selecione DUAS respostas corretas.}
+
+\begin{enumerate}[label=\Alph*.]
+    \item $x+5$ é um fator linear da função $f$.
+    \item $f(5)=0$.
+    \item $(5,0)$ é um intercepto em $x$ do gráfico de $f$.
+    \item $x=5$ é um zero da função $f$.
+    \item O resto quando $f(x)$ é dividido por $x+5$ é zero.
+\end{enumerate}
+
+\vspace{0.5cm}
+\hrule
+\vspace{0.5cm}
+
+% Questão 2
+\noindent\textbf{2. Resposta Interativa: Tabela de Correspondência} \hfill \textit{DOK 2 | A2.7.D [S]}
+
+\noindent Considere o polinômio de terceiro grau $x^{3}-5x^{2}-4x+20$. Quais destes fatores são fatores lineares deste polinômio?
+
+\noindent \textbf{Selecione a resposta correta em cada linha.}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|c|c|c|}
+    \hline
+    \textbf{Fator} & \textbf{É Fator Linear} & \textbf{Não é Fator Linear} \\
+    \hline
+    $(x+2)$ & $\square$ & $\square$ \\
+    \hline
+    $(x+5)$ & $\square$ & $\square$ \\
+    \hline
+    $(x-2)$ & $\square$ & $\square$ \\
+    \hline
+    $(x-5)$ & $\square$ & $\square$ \\
+    \hline
+\end{tabular}
+\end{center}
+
+\vspace{0.5cm}
+\hrule
+\vspace{0.5cm}
+
+% Questão 3
+\noindent\textbf{3. Resposta Construída} \hfill \textit{DOK 2 | A2.7.D [S]}
+
+\noindent Fatore a seguinte expressão por agrupamento:
+$$3x^{3}+7x^{2}-12x-28$$
+
+\vspace{3cm} % Espaço para resposta
+
+\newpage
+
+% Questão 4
+\noindent\textbf{4. Resposta Selecionada} \hfill \textit{DOK 2 | A2.7.E [R]}
+
+\noindent Selecione \textbf{DOIS} fatores para o seguinte polinômio: $64x^{3}-125$
+
+\begin{enumerate}[label=\Alph*.]
+    \item $4x-5$
+    \item $4x+5$
+    \item $16x^{2}+20x+25$
+    \item $16x^{2}-20x+25$
+    \item $16x^{2}-20x-25$
+\end{enumerate}
+
+\vspace{0.5cm}
+\hrule
+\vspace{0.5cm}
+
+% Questão 5
+\noindent\textbf{5. Resposta Interativa: Preencher as Lacunas} \hfill \textit{DOK 2 | A2.7.E [R]}
+
+\noindent Quais são os fatores de $x^{3}+64$?
+
+\noindent \textit{Banco de Respostas (Nem todas serão usadas):}
+\begin{center}
+    \framebox[1.1\width]{$x+4$} \quad \framebox[1.1\width]{$x-4$} \quad \framebox[1.1\width]{$x^{2}+4x+16$} \quad \framebox[1.1\width]{$x^{2}-4x+16$} \quad \framebox[1.1\width]{$x^{2}-4x-16$}
+\end{center}
+
+\noindent O fator linear é \underline{\hspace{4cm}} e o fator quadrático é \underline{\hspace{4cm}}.
+
+\vspace{0.5cm}
+\hrule
+\vspace{0.5cm}
+
+% Questão 6
+\noindent\textbf{6. Resposta Interativa: Preencher as Lacunas} \hfill \textit{DOK 2 | A2.7.E [R]}
+
+\noindent Quais são os fatores de $10x^{3}-4x^{2}-15x+6$?
+
+\noindent \textit{Banco de Respostas (Nem todas serão usadas):}
+\begin{center}
+    \framebox[1.1\width]{$2x-5$} \quad \framebox[1.1\width]{$5x+2$} \quad \framebox[1.1\width]{$5x-2$} \quad \framebox[1.1\width]{$3x^{2}-2$} \quad \framebox[1.1\width]{$2x^{2}-3$} \quad \framebox[1.1\width]{$2x^{2}+3$}
+\end{center}
+
+\noindent O fator linear é \underline{\hspace{4cm}} e o fator quadrático é \underline{\hspace{4cm}}.
+
+\vspace{0.5cm}
+\hrule
+\vspace{0.5cm}
+
+% Questão 7
+\noindent\textbf{7. Resposta Selecionada} \hfill \textit{DOK 2 | A2.7.E [R]}
+
+\noindent Quais são os fatores de $x^{3}+5x^{2}+x+5$?
+
+\noindent \textbf{Selecione DUAS respostas corretas.}
+
+\begin{enumerate}[label=\Alph*.]
+    \item $x+1$
+    \item $x+5$
+    \item $x^{2}+5$
+    \item $x^{2}+1$
+    \item $x$
+\end{enumerate}
+
+\end{document}

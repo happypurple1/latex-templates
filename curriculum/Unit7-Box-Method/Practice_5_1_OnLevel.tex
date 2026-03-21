@@ -1,0 +1,227 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.75in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{colortbl}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{tcolorbox}
+
+% Define colors
+\definecolor{lightgray}{RGB}{232,232,232}
+\definecolor{lightyellow}{RGB}{255,249,230}
+
+% Header setup
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{Algebra 2}
+\rhead{Name: \underline{\hspace{2.5in}} Period: \underline{\hspace{0.5in}}}
+\renewcommand{\headrulewidth}{0pt}
+
+% Custom commands
+\newcommand{\sectionbox}[1]{\colorbox{lightgray}{\parbox{\dimexpr\textwidth-2\fboxsep}{\textbf{#1}}}}
+\newcommand{\blank}{\underline{\hspace{1.25in}}}
+\newcommand{\shortblank}{\underline{\hspace{0.75in}}}
+
+\begin{document}
+
+\begin{center}
+{\Large \textbf{5.1 Practice: Graphing Square Root Functions}}
+\end{center}
+
+\vspace{0.15in}
+
+%% PART 1
+\sectionbox{Part 1: The Parent Function $f(x) = \sqrt{x}$}
+
+\vspace{0.1in}
+
+\textit{Complete the table, plot the points, and answer the questions.}
+
+\vspace{0.1in}
+
+\begin{center}
+\begin{tabular}{|>{\columncolor{lightgray}}c|c|c|c|c|c|}
+\hline
+$x$ & 0 & 1 & 4 & 9 & 16 \\
+\hline
+$f(x) = \sqrt{x}$ & & & & & \\[0.25in]
+\hline
+\end{tabular}
+\end{center}
+
+\vspace{0.1in}
+
+\begin{enumerate}
+\item What is the endpoint of $f(x) = \sqrt{x}$? \blank
+\item Domain: \blank \hspace{0.5in} Range: \blank
+\item As $x$ gets larger, what happens to $f(x)$? \underline{\hspace{3in}}
+\end{enumerate}
+
+\vspace{0.15in}
+
+%% PART 2
+\sectionbox{Part 2: Identify the Transformations}
+
+\vspace{0.1in}
+
+\textit{For each function, identify what transformation(s) occurred from the parent function $f(x) = \sqrt{x}$.}
+
+\vspace{0.1in}
+
+\begin{center}
+\begin{tabular}{|p{2in}|p{2in}|p{2in}|}
+\hline
+\textbf{4.} $f(x) = \sqrt{x} + 4$ & \textbf{5.} $f(x) = \sqrt{x} - 3$ & \textbf{6.} $f(x) = \sqrt{x-2}$ \\[0.1in]
+Transformation: & Transformation: & Transformation: \\[0.15in]
+\blank & \blank & \blank \\[0.15in]
+\hline
+\textbf{7.} $f(x) = \sqrt{x+5}$ & \textbf{8.} $f(x) = -\sqrt{x}$ & \textbf{9.} $f(x) = 3\sqrt{x}$ \\[0.1in]
+Transformation: & Transformation: & Transformation: \\[0.15in]
+\blank & \blank & \blank \\[0.15in]
+\hline
+\end{tabular}
+\end{center}
+
+\vspace{0.15in}
+
+%% PART 3
+\sectionbox{Part 3: Find the Endpoint, Domain, and Range}
+
+\vspace{0.1in}
+
+\textit{Find the endpoint by setting the radicand equal to zero. Then state the domain and range.}
+
+\vspace{0.1in}
+
+\begin{center}
+\begin{tabular}{|p{3.1in}|p{3.1in}|}
+\hline
+\textbf{10.} $f(x) = \sqrt{x-4} + 1$ & \textbf{11.} $f(x) = \sqrt{x+3} - 2$ \\[0.1in]
+Find $h$: $x - 4 = 0 \to x =$ \shortblank & Find $h$: $x + 3 = 0 \to x =$ \shortblank \\[0.15in]
+Find $k$: $k =$ \shortblank & Find $k$: $k =$ \shortblank \\[0.15in]
+Endpoint: $(\shortblank, \shortblank)$ & Endpoint: $(\shortblank, \shortblank)$ \\[0.15in]
+Domain: \blank & Domain: \blank \\[0.15in]
+Range: \blank & Range: \blank \\[0.1in]
+\hline
+\textbf{12.} $f(x) = -\sqrt{x-1} + 5$ & \textbf{13.} $f(x) = 2\sqrt{x+2} - 4$ \\[0.1in]
+Find $h$: $x - 1 = 0 \to x =$ \shortblank & Find $h$: \blank \\[0.15in]
+Find $k$: $k =$ \shortblank & Find $k$: \blank \\[0.15in]
+Endpoint: $(\shortblank, \shortblank)$ & Endpoint: $(\shortblank, \shortblank)$ \\[0.15in]
+Domain: \blank & Domain: \blank \\[0.15in]
+Range: \blank & Range: \blank \\[0.1in]
+\textit{\small (Hint: negative in front = range goes DOWN)} & \\[0.05in]
+\hline
+\end{tabular}
+\end{center}
+
+\newpage
+
+%% PART 4
+\sectionbox{Part 4: Graph Using a Table of Values}
+
+\vspace{0.1in}
+
+\textit{Complete the table starting from the endpoint, then graph. State the domain and range.}
+
+\vspace{0.15in}
+
+\textbf{14.} $f(x) = \sqrt{x-1} + 2$
+
+\vspace{0.1in}
+
+Endpoint: $(\shortblank, \shortblank)$ \hspace{0.25in} \textit{Start your table at the endpoint!}
+
+\vspace{0.1in}
+
+\begin{center}
+\begin{tabular}{|>{\columncolor{lightgray}}c|c|c|c|c|c|}
+\hline
+$x$ & 1 & 2 & 5 & 10 & 17 \\
+\hline
+$f(x)$ & & & & & \\[0.3in]
+\hline
+\end{tabular}
+\end{center}
+
+\vspace{0.1in}
+
+Domain: \blank \hspace{0.5in} Range: \blank
+
+Transformations: \underline{\hspace{4in}}
+
+\textit{\small (Graph on graph paper or use the grid provided by your teacher)}
+
+\vspace{0.25in}
+
+\textbf{15.} $f(x) = -\sqrt{x+2} + 3$
+
+\vspace{0.1in}
+
+Endpoint: $(\shortblank, \shortblank)$
+
+\vspace{0.1in}
+
+\begin{center}
+\begin{tabular}{|>{\columncolor{lightgray}}c|c|c|c|c|c|}
+\hline
+$x$ & $-2$ & $-1$ & 2 & 7 & 14 \\
+\hline
+$f(x)$ & & & & & \\[0.3in]
+\hline
+\end{tabular}
+\end{center}
+
+\vspace{0.1in}
+
+Domain: \blank \hspace{0.5in} Range: \blank
+
+Transformations: \underline{\hspace{4in}}
+
+\vspace{0.25in}
+
+\textbf{16.} $f(x) = 2\sqrt{x} - 1$
+
+\vspace{0.1in}
+
+Endpoint: $(\shortblank, \shortblank)$
+
+\vspace{0.1in}
+
+\begin{center}
+\begin{tabular}{|>{\columncolor{lightgray}}c|c|c|c|c|c|}
+\hline
+$x$ & 0 & 1 & 4 & 9 & 16 \\
+\hline
+$f(x)$ & & & & & \\[0.3in]
+\hline
+\end{tabular}
+\end{center}
+
+\vspace{0.1in}
+
+Domain: \blank \hspace{0.5in} Range: \blank
+
+Transformations: \underline{\hspace{4in}}
+
+\vspace{0.25in}
+
+\begin{tcolorbox}[colback=lightyellow, colframe=black, boxrule=2pt, title=\textbf{CHALLENGE (Optional)}]
+\textbf{17.} A square root function has an endpoint at $(3, -2)$ and passes through the point $(7, 2)$.
+
+\vspace{0.1in}
+
+\hspace{0.25in} a) What is the domain? \blank
+
+\vspace{0.1in}
+
+\hspace{0.25in} b) What is the range? \blank
+
+\vspace{0.1in}
+
+\hspace{0.25in} c) Can you write the equation? \blank
+\end{tcolorbox}
+
+\end{document}

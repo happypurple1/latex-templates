@@ -1,0 +1,744 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{array}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{tcolorbox}
+\usepackage{tabularx}
+\usepackage{colortbl}
+\usepackage{xcolor}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5em}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{TSIA2 Activity Sheet}
+\rhead{Name:\ \underline{\hspace{2.4in}}}
+\cfoot{\thepage}
+
+\newcommand{\DayTitle}[1]{\vspace{0.2em}\hrule\vspace{0.5em}{\Large \textbf{#1}}\vspace{0.2em}\hrule\vspace{0.6em}}
+\newcommand{\SectionTitle}[1]{{\large \textbf{#1}}\vspace{0.3em}}
+\newcommand{\workspace}[1]{\vspace{#1}}
+\newcommand{\answerline}{\underline{\hspace{1.5in}}}
+
+\newtcolorbox{instrbox}{
+  colback=gray!8,
+  colframe=black,
+  boxrule=0.8pt,
+  left=6pt, right=6pt, top=4pt, bottom=4pt
+}
+
+\newtcolorbox{problembox}[1][]{
+  colback=white,
+  colframe=black,
+  boxrule=0.5pt,
+  left=6pt, right=6pt, top=6pt, bottom=6pt,
+  title={#1},
+  fonttitle=\bfseries
+}
+
+\begin{document}
+
+% ===================== ACTIVITY 1 =====================
+\DayTitle{Day 1 Activity --- ``Find My Mistake'' (Error Analysis)}
+
+\begin{instrbox}
+\textbf{Directions:} Each problem below has been ``solved'' by a student---but \textbf{every single one has a mistake}. Your job:
+\begin{enumerate}[label=\arabic*., nosep]
+\item \textbf{Circle} the exact step where the error happens.
+\item \textbf{Write the correct solution} in the space provided.
+\end{enumerate}
+Work with your partner. You have 12 minutes. Go.
+\end{instrbox}
+
+\vspace{0.5em}
+
+\begin{minipage}[t]{0.48\textwidth}
+\begin{problembox}[Problem 1: Solve $2x + 9 = 31$]
+\begin{tabular}{rl}
+Step 1: & $2x + 9 = 31$ \\
+Step 2: & $2x = 40$ \quad {\small (added 9)} \\
+Step 3: & $x = 20$ \\
+\end{tabular}
+
+\vspace{0.3em}
+Error at Step: \underline{\hspace{0.5in}}\\
+Correct answer: $x=$ \underline{\hspace{0.7in}}\\
+Show your work:\\
+\workspace{0.9in}
+\end{problembox}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\begin{problembox}[Problem 2: Simplify $3(2x - 5) + 4$]
+\begin{tabular}{rl}
+Step 1: & $3(2x - 5) + 4$ \\
+Step 2: & $6x - 5 + 4$ \quad {\small (distributed 3)} \\
+Step 3: & $6x - 1$ \\
+\end{tabular}
+
+\vspace{0.3em}
+Error at Step: \underline{\hspace{0.5in}}\\
+Correct answer: \underline{\hspace{1in}}\\
+Show your work:\\
+\workspace{0.9in}
+\end{problembox}
+\end{minipage}
+
+\vspace{0.5em}
+
+\begin{minipage}[t]{0.48\textwidth}
+\begin{problembox}[Problem 3: Solve $4(x - 3) = 28$]
+\begin{tabular}{rl}
+Step 1: & $4(x - 3) = 28$ \\
+Step 2: & $4x - 12 = 28$ \\
+Step 3: & $4x = 16$ \quad {\small (subtracted 12)} \\
+Step 4: & $x = 4$ \\
+\end{tabular}
+
+\vspace{0.3em}
+Error at Step: \underline{\hspace{0.5in}}\\
+Correct answer: $x=$ \underline{\hspace{0.7in}}\\
+Show your work:\\
+\workspace{0.9in}
+\end{problembox}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\begin{problembox}[Problem 4: $\frac{3}{4} + \frac{1}{3}$]
+\begin{tabular}{rl}
+Step 1: & $\frac{3}{4} + \frac{1}{3}$ \\[0.3em]
+Step 2: & $\frac{4}{7}$ \quad {\small (added tops and bottoms)} \\
+\end{tabular}
+
+\vspace{0.3em}
+Error at Step: \underline{\hspace{0.5in}}\\
+Correct answer: \underline{\hspace{1in}}\\
+Show your work:\\
+\workspace{0.9in}
+\end{problembox}
+\end{minipage}
+
+\vspace{0.5em}
+
+\begin{minipage}[t]{0.48\textwidth}
+\begin{problembox}[Problem 5: $25\%$ of $\$80$]
+\begin{tabular}{rl}
+Step 1: & $25\% = 25$ \\
+Step 2: & $25 \times 80 = 2000$ \\
+\end{tabular}
+
+\vspace{0.3em}
+Error at Step: \underline{\hspace{0.5in}}\\
+Correct answer: \underline{\hspace{1in}}\\
+Show your work:\\
+\workspace{0.9in}
+\end{problembox}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\begin{problembox}[Problem 6: Solve $\frac{x}{4} = 6$]
+\begin{tabular}{rl}
+Step 1: & $\frac{x}{4} = 6$ \\[0.3em]
+Step 2: & $x = \frac{6}{4}$ \quad {\small (divided by 4)} \\[0.3em]
+Step 3: & $x = 1.5$ \\
+\end{tabular}
+
+\vspace{0.3em}
+Error at Step: \underline{\hspace{0.5in}}\\
+Correct answer: $x=$ \underline{\hspace{0.7in}}\\
+Show your work:\\
+\workspace{0.9in}
+\end{problembox}
+\end{minipage}
+
+\vspace{0.5em}
+
+\begin{minipage}[t]{0.48\textwidth}
+\begin{problembox}[Problem 7: Proportions]
+3 cups flour for 8 muffins.\\How many cups for 24 muffins?
+\begin{tabular}{rl}
+Step 1: & $\frac{3}{8} = \frac{x}{24}$ \\[0.3em]
+Step 2: & $8x = 3 \times 24 = 72$ \\
+Step 3: & $x = 8$ \\
+\end{tabular}
+
+\vspace{0.3em}
+Error at Step: \underline{\hspace{0.5in}}\\
+Correct answer: $x=$ \underline{\hspace{0.7in}}\\
+\workspace{0.5in}
+\end{problembox}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\begin{problembox}[Problem 8: Order of Operations]
+Simplify: $2^3 + 4(6 - 2)$
+\begin{tabular}{rl}
+Step 1: & $2^3 + 4(6-2)$ \\
+Step 2: & $6 + 4(4)$ \quad {\small ($2^3=6$)} \\
+Step 3: & $6 + 16 = 22$ \\
+\end{tabular}
+
+\vspace{0.3em}
+Error at Step: \underline{\hspace{0.5in}}\\
+Correct answer: \underline{\hspace{1in}}\\
+Show your work:\\
+\workspace{0.5in}
+\end{problembox}
+\end{minipage}
+
+\newpage
+
+% ===================== ACTIVITY 2 =====================
+\DayTitle{Day 2 Activity --- Partner Relay}
+
+\begin{instrbox}
+\textbf{How it works:}
+\begin{enumerate}[label=\arabic*., nosep]
+\item Partner A solves Problem A1. Partner B solves Problem B1. \textbf{At the same time.}
+\item When Partner A finishes A1, their \textbf{answer becomes a number Partner B needs} for B2.
+\item When Partner B finishes B1, their \textbf{answer becomes a number Partner A needs} for A2.
+\item \textbf{You cannot move on} until your partner gives you their answer.
+\item If your answers don't work in the next problem, one of you made an error---go back and check!
+\end{enumerate}
+\textbf{Time limit: 12 minutes. GO.}
+\end{instrbox}
+
+\vspace{0.3em}
+\begin{center}
+\textbf{--- CUT OR FOLD HERE ---}\\[-0.5em]
+\rule{\textwidth}{1pt}
+\end{center}
+\vspace{0.3em}
+
+\begin{minipage}[t]{0.47\textwidth}
+\SectionTitle{$\bigstar$ Partner A}\\
+Name: \underline{\hspace{1.5in}}
+
+\vspace{0.5em}
+\textbf{A1.} Factor: $x^2 + 5x + 6$
+
+Answer: $(x+\underline{\;\;\;\;})(x+\underline{\;\;\;\;})$
+
+The \textbf{larger} number in your answer $=$ \underline{\hspace{0.5in}}
+
+$\longrightarrow$ \textit{Give this number to Partner B for B2.}
+
+\workspace{1in}
+
+\textbf{A2.} Take Partner B's answer from B1. Call it $k$.
+
+Solve: $kx - 4 = 23$
+
+\workspace{1.3in}
+
+$x =$ \underline{\hspace{0.7in}}
+
+$\longrightarrow$ \textit{Give $x$ to Partner B for B3.}
+
+\vspace{0.5em}
+\textbf{A3.} Take Partner B's answer from B2. Call it $n$.
+
+Factor: $x^2 + nx + 4$
+
+\workspace{1.3in}
+
+Answer: $(x+\underline{\;\;\;\;})(x+\underline{\;\;\;\;})$
+
+$\longrightarrow$ \textit{Give the \textbf{smaller} number to Partner B for B4.}
+
+\vspace{0.5em}
+\textbf{A4.} Take Partner B's answer from B3. Call it $p$.
+
+Solve the system:\\
+$y = px$ \quad and \quad $x + y = 14$
+
+\workspace{1.4in}
+
+$x =$ \underline{\hspace{0.5in}}, $y =$ \underline{\hspace{0.5in}}
+
+\end{minipage}
+\hfill
+\vrule
+\hfill
+\begin{minipage}[t]{0.47\textwidth}
+\SectionTitle{$\bigstar$ Partner B}\\
+Name: \underline{\hspace{1.5in}}
+
+\vspace{0.5em}
+\textbf{B1.} Solve: $5(x - 2) = 35$
+
+\workspace{1in}
+
+$x =$ \underline{\hspace{0.7in}}
+
+$\longrightarrow$ \textit{Give $x$ to Partner A for A2.}
+
+\vspace{0.5em}
+\textbf{B2.} Take Partner A's answer from A1. Call it $m$.
+
+Factor: $x^2 + mx - 4$
+
+\textit{Hint: two numbers that multiply to $-4$ and add to $m$}
+
+\workspace{1.3in}
+
+Answer: $(x+\underline{\;\;\;\;})(x-\underline{\;\;\;\;})$
+
+The \textbf{positive} number $=$ \underline{\hspace{0.5in}}
+
+$\longrightarrow$ \textit{Give this to Partner A for A3.}
+
+\vspace{0.5em}
+\textbf{B3.} Take Partner A's answer from A2. Call it $q$.
+
+Solve: $2x + q = 15$
+
+\workspace{1.3in}
+
+$x =$ \underline{\hspace{0.7in}}
+
+$\longrightarrow$ \textit{Give $x$ to Partner A for A4.}
+
+\vspace{0.5em}
+\textbf{B4.} Take Partner A's answer from A3. Call it $r$.
+
+Solve the system:\\
+$y = x + r$ \quad and \quad $3x + y = 18$
+
+\workspace{1.4in}
+
+$x =$ \underline{\hspace{0.5in}}, $y =$ \underline{\hspace{0.5in}}
+
+\end{minipage}
+
+\newpage
+
+% ===================== ACTIVITY 3 =====================
+\DayTitle{Day 3 Activity --- Problem Chain (``Unlock the Next Clue'')}
+
+\begin{instrbox}
+\textbf{Directions:} Solve Problem 1 first. Your answer unlocks Problem 2. That answer unlocks Problem 3. And so on. \textbf{If your chain breaks} (an answer doesn't make sense in the next problem), go back---you made an error somewhere.\\[0.3em]
+Work independently first, then check with your partner. \textbf{12 minutes.}
+\end{instrbox}
+
+\vspace{0.5em}
+
+\textbf{Chain 1 (Problems 1--4):}
+
+\begin{enumerate}[label=\textbf{Link \arabic*:}, leftmargin=2.2cm, itemsep=0em]
+
+\item If $f(x) = 3x + 1$, find $f(2)$. \hfill Answer $= $ \underline{\hspace{0.8in}} $= A$
+
+\workspace{0.8in}
+
+\item Solve: $2n + A = 17$
+
+\hfill $n = $ \underline{\hspace{0.8in}} $= B$
+
+\workspace{1in}
+
+\item A line has slope $B$ and $y$-intercept $1$. Write the equation. Then find $y$ when $x = 3$.
+
+Equation: \underline{\hspace{1.5in}} \hfill $y = $ \underline{\hspace{0.8in}} $= C$
+
+\workspace{1in}
+
+\item A population starts at $C$ organisms and doubles every 5 years.\\
+Write the expression for the population after $t$ years.\\
+Find the population after 10 years.
+
+Expression: \underline{\hspace{1.8in}} \hfill Population after 10 years $=$ \underline{\hspace{0.8in}}
+
+\workspace{1.2in}
+
+\end{enumerate}
+
+\hrule
+\vspace{0.5em}
+
+\textbf{Chain 2 (Problems 5--8):}
+
+\begin{enumerate}[label=\textbf{Link \arabic*:}, leftmargin=2.2cm, itemsep=0em, start=5]
+
+\item Slope from $(1, 3)$ to $(5, 11)$: $m = $ \underline{\hspace{0.8in}} $= D$
+
+\workspace{0.8in}
+
+\item Solve: $Dx + 7 = 23$ \hfill $x = $ \underline{\hspace{0.8in}} $= E$
+
+\workspace{1in}
+
+\item Translate and solve: ``$E$ less than three times a number is $13$.''
+
+\hfill The number $=$ \underline{\hspace{0.8in}} $= F$
+
+\workspace{1in}
+
+\item Write a function for a taxi that charges $\$F$ base fee plus $\$1.50$ per mile.\\
+$C(x) = $ \underline{\hspace{1.5in}}\\
+Find the cost for $8$ miles: $C(8) = $ \underline{\hspace{0.8in}}
+
+\workspace{1in}
+
+\end{enumerate}
+
+\newpage
+
+% ===================== ACTIVITY 4 =====================
+\DayTitle{Day 4 Activity --- Four Stations Rotation}
+
+\begin{instrbox}
+\textbf{Directions:} Rotate through all 4 stations. Spend \textbf{3 minutes} at each station. When your teacher says ``rotate,'' move to the next station \textbf{even if you're not done}. You can finish after.\\[0.2em]
+\textbf{Show all work in the space provided.}
+\end{instrbox}
+
+\vspace{0.5em}
+
+\begin{minipage}[t]{0.48\textwidth}
+\begin{problembox}[Station 1: Geometry]
+\begin{enumerate}[label=\alph*), nosep, itemsep=0.3em]
+\item A triangle has base $14$ and height $9$.\\
+Area $=$ \underline{\hspace{0.8in}}
+
+\workspace{0.7in}
+
+\item A cylinder has $r = 3$ and $h = 7$.\\
+Volume $=$ \underline{\hspace{0.8in}}\\
+{\small (Use $V = \pi r^2 h$)}
+
+\workspace{0.7in}
+
+\item A right triangle has legs $5$ and $12$.\\
+Hypotenuse $=$ \underline{\hspace{0.8in}}
+
+\workspace{0.7in}
+\end{enumerate}
+\end{problembox}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\begin{problembox}[Station 2: SOH CAH TOA]
+Use this triangle for all parts:\\[0.3em]
+\begin{tikzpicture}[scale=0.75]
+\draw[thick] (0,0) -- (4,0) -- (4,3) -- cycle;
+\draw (3.7,0) -- (3.7,0.3) -- (4,0.3);
+\node[below] at (2,0) {$4$};
+\node[right] at (4,1.5) {$3$};
+\node[above left] at (1.8,1.7) {$5$};
+\node[below left] at (0.3,0.15) {$A$};
+\node[above right] at (3.85,2.85) {$B$};
+\end{tikzpicture}
+
+\begin{enumerate}[label=\alph*), nosep, itemsep=0.3em]
+\item $\sin(A) = $ \underline{\hspace{0.8in}}
+\item $\cos(A) = $ \underline{\hspace{0.8in}}
+\item $\tan(A) = $ \underline{\hspace{0.8in}}
+\item $\cos(B) = $ \underline{\hspace{0.8in}}
+\end{enumerate}
+\end{problembox}
+\end{minipage}
+
+\vspace{0.5em}
+
+\begin{minipage}[t]{0.48\textwidth}
+\begin{problembox}[Station 3: Reading Graphs]
+\begin{tikzpicture}[scale=0.65]
+\begin{axis}[
+    ybar,
+    bar width=16pt,
+    ylabel={Score},
+    symbolic x coords={Quiz 1,Quiz 2,Quiz 3,Quiz 4},
+    xtick=data,
+    ymin=0, ymax=105,
+    ytick={0,20,40,60,80,100},
+    width=7.5cm, height=5cm,
+    title={\small\textbf{Student's Quiz Scores}},
+    enlarge x limits=0.2,
+    x tick label style={font=\tiny},
+]
+\addplot coordinates {(Quiz 1,70) (Quiz 2,85) (Quiz 3,60) (Quiz 4,90)};
+\end{axis}
+\end{tikzpicture}
+
+\begin{enumerate}[label=\alph*), nosep, itemsep=0.3em]
+\item What was the highest score?\\
+\underline{\hspace{0.8in}}
+\item What is the mean of all 4 scores?\\
+\underline{\hspace{0.8in}}
+\item The student needs an average of $80$ to pass. Did they pass? Show why.\\
+\workspace{0.5in}
+\end{enumerate}
+\end{problembox}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\begin{problembox}[Station 4: Probability]
+A bag contains 4 red marbles, 6 blue marbles, and 2 green marbles.
+
+\begin{enumerate}[label=\alph*), nosep, itemsep=0.3em]
+\item $P(\text{blue}) = $ \underline{\hspace{0.8in}}
+
+\item $P(\text{NOT green}) = $ \underline{\hspace{0.8in}}
+
+\workspace{0.6in}
+
+\item You draw a marble and \textbf{keep it}. It's red. Now what is $P(\text{red})$ on the next draw?
+
+\underline{\hspace{0.8in}}
+
+\workspace{0.6in}
+
+\item You flip a coin 3 times. $P(\text{all heads}) = $ \underline{\hspace{0.8in}}
+
+\workspace{0.6in}
+\end{enumerate}
+\end{problembox}
+\end{minipage}
+
+\newpage
+
+% ===================== ACTIVITY 5 =====================
+\DayTitle{Day 5 Activity --- Mini Mock TSI (Multiple Choice)}
+
+\begin{instrbox}
+\textbf{Directions:} This is a practice version of the real TSI format. All questions are \textbf{multiple choice}. Circle your answer. You may use a \textbf{basic calculator} where marked.\\[0.2em]
+\textbf{The real TSI CRC has 20 questions. So does this.}\\[0.2em]
+\textbf{Time: 18 minutes. Remember: on the real test there's no time limit, but you CAN'T go back.}
+\end{instrbox}
+
+\vspace{0.5em}
+
+\begin{enumerate}[label=\textbf{\arabic*.}, itemsep=0.5em]
+
+\item If $n$ is the least of two consecutive odd integers, which represents their sum?\\
+\begin{tabular}{llll}
+(A) $n+1$ & (B) $n+2$ & (C) $2n+1$ & (D) $2n+2$
+\end{tabular}
+
+\item A bakery sold $w$ loaves last year. This year it sold $2w+3$. If next year it sells twice this year's amount, how many loaves next year?\\
+\begin{tabular}{llll}
+(A) $2w$ & (B) $2w+3$ & (C) $4w+3$ & (D) $4w+6$
+\end{tabular}
+
+\item Manuel deposits $25\%$ of $\$130$ into savings. What is the deposit? \hfill {\small\textit{(calc OK)}}\\
+\begin{tabular}{llll}
+(A) $\$5.20$ & (B) $\$25.00$ & (C) $\$32.50$ & (D) $\$97.50$
+\end{tabular}
+
+\item Water runs from a pump at $1.5$ gallons per minute. How long to fill a $150$-gallon tub? \hfill {\small\textit{(calc OK)}}\\
+\begin{tabular}{llll}
+(A) 10 min & (B) 100 min & (C) 225 min & (D) 2{,}250 min
+\end{tabular}
+
+\item Which is \textbf{NOT} equivalent to $(3x-12)(x+4)$?\\
+\begin{tabular}{ll}
+(A) $3(x^2-8x+16)$ & (B) $3(x^2-16)$\\
+(C) $3x^2-48$ & (D) $3x(x+4)-12(x+4)$
+\end{tabular}
+
+\item Factor: $x^2 - 7x + 12$\\
+\begin{tabular}{llll}
+(A) $(x-3)(x-4)$ & (B) $(x+3)(x+4)$ & (C) $(x-2)(x-6)$ & (D) $(x+3)(x-4)$
+\end{tabular}
+
+\item Solve the system: $y = 2x$ and $x + y = 15$\\
+\begin{tabular}{llll}
+(A) $(3, 6)$ & (B) $(5, 10)$ & (C) $(7.5, 15)$ & (D) $(10, 5)$
+\end{tabular}
+
+\item Under ideal conditions, a population of $100$ doubles every $9$ years. Which expression gives the population after $t$ years?\\
+\begin{tabular}{ll}
+(A) $2 \times 100^{9t}$ & (B) $100 \times 2^{9t}$\\
+(C) $100 \times 2^{t/9}$ & (D) $9 \times 100 \times 2^t$
+\end{tabular}
+
+\item If $f(x) = x^2 - 4x$, what is $f(6)$?\\
+\begin{tabular}{llll}
+(A) $8$ & (B) $12$ & (C) $20$ & (D) $60$
+\end{tabular}
+
+\item If $7p - 4 = 8$, what is the value of $p$? \hfill {\small\textit{(calc OK)}}\\
+\begin{tabular}{llll}
+(A) $\dfrac{4}{7}$ & (B) $\dfrac{7}{12}$ & (C) $\dfrac{12}{7}$ & (D) $\dfrac{7}{4}$
+\end{tabular}
+
+\vspace{0.3em}
+
+\item The slope of $y = mx - 4$ is less than the slope of $y = x - 4$. What must be true about $m$?\\
+\begin{tabular}{llll}
+(A) $m = -1$ & (B) $m = 1$ & (C) $m < 1$ & (D) $m > 1$
+\end{tabular}
+
+\item A triangle has area $21$. Its base is $(x+1)$ and its height is $x$. What is $x$?\\
+\begin{tabular}{llll}
+(A) $3$ & (B) $6$ & (C) $7$ & (D) $11$
+\end{tabular}
+
+\item A cylinder has $r = 2b$ and $h = 5b + 3$. What is the volume in terms of $b$?\\
+{\small ($V = \pi r^2 h$)}\\
+\begin{tabular}{ll}
+(A) $10\pi b^2 + 6\pi b$ & (B) $20\pi b^3 + 12\pi b^2$\\
+(C) $20\pi^2 b^3 + 12\pi^2 b^2$ & (D) $50\pi b^3 + 20\pi b^2 + 90\pi b$
+\end{tabular}
+
+\item In right triangle $ABC$ (right angle at $C$), $\cos A = \dfrac{5}{8}$. What is $\cos B$?\\[0.3em]
+\begin{tabular}{llll}
+(A) $\dfrac{3}{8}$ & (B) $\dfrac{5}{8}$ & (C) $\dfrac{\sqrt{39}}{8}$ & (D) $\dfrac{\sqrt{89}}{8}$
+\end{tabular}
+
+\vspace{0.3em}
+
+\item A class has 12 tenth graders (avg 77) and 9 eleventh graders (avg 91). What is the class average? \hfill {\small\textit{(calc OK)}}\\
+\begin{tabular}{llll}
+(A) $82$ & (B) $83$ & (C) $84$ & (D) $85$
+\end{tabular}
+
+\vspace{0.5em}
+
+\textbf{Use the bar graph below for questions 16 and 17.}
+
+\begin{tikzpicture}[scale=0.7]
+\begin{axis}[
+    ybar,
+    bar width=16pt,
+    ylabel={Sales (in thousands)},
+    symbolic x coords={Q1,Q2,Q3,Q4},
+    xtick=data,
+    ymin=0, ymax=55,
+    ytick={0,10,20,30,40,50},
+    width=7cm, height=4.5cm,
+    title={\small\textbf{Quarterly Sales}},
+    enlarge x limits=0.25,
+    nodes near coords,
+    every node near coord/.append style={font=\tiny},
+]
+\addplot coordinates {(Q1,20) (Q2,35) (Q3,30) (Q4,45)};
+\end{axis}
+\end{tikzpicture}
+
+\item What were the total sales for the year?\\
+\begin{tabular}{llll}
+(A) $\$130$ & (B) $\$1{,}300$ & (C) $\$13{,}000$ & (D) $\$130{,}000$
+\end{tabular}
+
+\item From Q2 to Q3, sales \emph{decreased} by what amount?\\
+\begin{tabular}{llll}
+(A) $\$500$ & (B) $\$5{,}000$ & (C) $\$30{,}000$ & (D) $\$35{,}000$
+\end{tabular}
+
+\item A bag contains 4 red and 6 white tiles. If one tile is drawn at random, what is $P(\text{red})$?\\
+\begin{tabular}{llll}
+(A) $\dfrac{1}{6}$ & (B) $\dfrac{1}{4}$ & (C) $\dfrac{2}{5}$ & (D) $\dfrac{3}{5}$
+\end{tabular}
+
+\vspace{0.3em}
+
+\item A jar has 8 marbles: 3 green, 3 blue, and 2 yellow. You draw one marble and \textbf{keep it}. It is green. What is the probability the next marble is also green?\\
+\begin{tabular}{llll}
+(A) $\dfrac{3}{8}$ & (B) $\dfrac{2}{8}$ & (C) $\dfrac{2}{7}$ & (D) $\dfrac{3}{7}$
+\end{tabular}
+
+\vspace{0.3em}
+
+\item You flip a fair coin 3 times. What is the probability of getting heads all 3 times?\\
+\begin{tabular}{llll}
+(A) $\dfrac{1}{3}$ & (B) $\dfrac{1}{6}$ & (C) $\dfrac{1}{8}$ & (D) $\dfrac{3}{8}$
+\end{tabular}
+
+\end{enumerate}
+
+\newpage
+
+% ===================== ACTIVITY ANSWER KEYS =====================
+\DayTitle{Activity Answer Keys --- TEACHER ONLY}
+
+\SectionTitle{Day 1: Error Analysis}
+\begin{enumerate}[label=\arabic*., nosep]
+\item Error at Step 2 (should \textbf{subtract} 9, not add). Correct: $2x=22$, $x = 11$
+\item Error at Step 2 (only distributed to first term; should be $6x - 15$). Correct: $6x - 11$
+\item Error at Step 3 (should \textbf{add} 12, not subtract). Correct: $4x = 40$, $x = 10$
+\item Error at Step 2 (added numerators AND denominators). Correct: LCD $= 12$, answer $= \frac{13}{12}$
+\item Error at Step 1 ($25\% = 0.25$, not $25$). Correct: $0.25 \times 80 = \$20$
+\item Error at Step 2 (should \textbf{multiply} both sides by 4). Correct: $x = 24$
+\item Error at Step 3 ($72 \div 8 = 9$, not $8$). Correct: $x = 9$ cups
+\item Error at Step 2 ($2^3 = 8$, not $6$). Correct: $8 + 16 = 24$
+\end{enumerate}
+
+\vspace{0.5em}
+\SectionTitle{Day 2: Partner Relay --- Full Solution Trace}
+
+\begin{tabular}{lll}
+\textbf{Problem} & \textbf{Solution} & \textbf{Passes} \\
+\hline
+A1 & $x^2+5x+6=(x+3)(x+2)$, larger $= 3$ & $3 \to$ B for B2 \\
+B1 & $5(x-2)=35 \to x=9$ & $9 \to$ A for A2 \\
+A2 & $9x-4=23 \to x=3$ & $3 \to$ B for B3 \\
+B2 & $x^2+3x-4=(x+4)(x-1)$, positive $= 4$ & $4 \to$ A for A3 \\
+A3 & $x^2+4x+4=(x+2)^2$, smaller $= 2$ & $2 \to$ B for B4 \\
+B3 & $2x+3=15 \to x=6$ & $6 \to$ A for A4 \\
+A4 & $y=6x,\; x+y=14 \to x=2,\; y=12$ & Final \\
+B4 & $y=x+2,\; 3x+y=18 \to x=4,\; y=6$ & Final \\
+\end{tabular}
+
+\vspace{0.5em}
+\SectionTitle{Day 3: Problem Chains}
+
+\textbf{Chain 1:}
+\begin{enumerate}[label=Link \arabic*:, nosep]
+\item $f(2)=3(2)+1=7$. $A=7$
+\item $2n+7=17 \to n=5$. $B=5$
+\item $y=5x+1$; $y(3)=16$. $C=16$
+\item $P(t)=16\cdot 2^{t/5}$; $P(10)=16 \cdot 4 = 64$
+\end{enumerate}
+
+\textbf{Chain 2:}
+\begin{enumerate}[label=Link \arabic*:, nosep, start=5]
+\item $m=\frac{11-3}{5-1}=2$. $D=2$
+\item $2x+7=23 \to x=8$. $E=8$
+\item $3n-8=13 \to n=7$. $F=7$
+\item $C(x)=1.50x+7$; $C(8)=19$
+\end{enumerate}
+
+\vspace{0.5em}
+\SectionTitle{Day 4: Stations}
+
+\textbf{Station 1:} (a) $63$ \quad (b) $63\pi \approx 197.9$ \quad (c) $13$\\
+\textbf{Station 2:} (a) $\sin A=\frac{3}{5}$ \quad (b) $\cos A=\frac{4}{5}$ \quad (c) $\tan A=\frac{3}{4}$ \quad (d) $\cos B=\frac{3}{5}$\\
+\textbf{Station 3:} (a) $90$ \quad (b) $\frac{70+85+60+90}{4}=76.25$ \quad (c) No, $76.25 < 80$\\
+\textbf{Station 4:} (a) $\frac{6}{12}=\frac{1}{2}$ \quad (b) $\frac{10}{12}=\frac{5}{6}$ \quad (c) $\frac{3}{11}$ \quad (d) $\frac{1}{8}$
+
+\vspace{0.5em}
+\SectionTitle{Day 5: Mock TSI}
+\begin{multicols}{3}
+\begin{enumerate}[label=\arabic*., nosep]
+\item D
+\item D
+\item C
+\item B
+\item A
+\item A
+\item B
+\item C
+\item B
+\item C
+\item C
+\item B
+\item B
+\item C
+\item B
+\item D \textit{($20+35+30+45=130$ thousands)}
+\item B \textit{($35-30=5$ thousands)}
+\item C \textit{($4/10=2/5$)}
+\item C \textit{($2$ green left out of $7$)}
+\item C \textit{($1/2 \times 1/2 \times 1/2$)}
+\end{enumerate}
+\end{multicols}
+
+\end{document}

@@ -1,0 +1,87 @@
+% ===== THEME: Ms. G Sandies (clean + classroom) =====
+\usetheme{Madrid} % ok to keep; we’ll neutralize the “conference” feel
+
+% --- Colors (keep Sandies, soften the canvas) ---
+\definecolor{SandiesGold}{HTML}{CBA24A}
+\definecolor{SandiesBlack}{HTML}{111111} % softened black (less harsh than 000000)
+\definecolor{SandiesPaper}{HTML}{FBF7ED} % warm off-white
+\definecolor{SandiesInk}{HTML}{1A1A1A}
+\definecolor{SandiesGoldLight}{HTML}{F3E8CC}
+\definecolor{SandiesGoldDark}{HTML}{8A6B2B}
+
+% Optional “Ms. G” accent (stormy-teal works with gold)
+\definecolor{MsGAccent}{HTML}{1F6F78}
+\definecolor{MsGAccentLight}{HTML}{D9EEF0}
+
+% --- Global text/background ---
+\setbeamercolor{normal text}{fg=SandiesInk,bg=SandiesPaper}
+\setbeamercolor{structure}{fg=SandiesGoldDark}
+
+% --- Frametitling (ditch the thick black bar look) ---
+\setbeamercolor{frametitle}{fg=SandiesInk,bg=SandiesPaper}
+\setbeamerfont{frametitle}{series=\bfseries,size=\Large}
+\setbeamertemplate{frametitle}{
+  \vspace{0.25em}
+  \insertframetitle\par
+  \vspace{0.2em}
+  {\color{SandiesGold}\rule{\linewidth}{0.6pt}}
+}
+
+% --- Remove navigation symbols (cleaner) ---
+\setbeamertemplate{navigation symbols}{}
+
+% --- Footer: useful + unobtrusive ---
+% Customize these two so you can reuse the theme all year
+\newcommand{\UnitTag}{Algebra 2}
+\newcommand{\LessonTag}{Unit 6}
+
+\setbeamercolor{author in head/foot}{fg=SandiesInk,bg=SandiesGoldLight}
+\setbeamercolor{title in head/foot}{fg=SandiesInk,bg=SandiesPaper}
+\setbeamercolor{date in head/foot}{fg=SandiesInk,bg=SandiesPaper}
+
+\setbeamertemplate{footline}{
+  \leavevmode
+  \hbox{
+    \begin{beamercolorbox}[wd=.72\paperwidth,ht=2.6ex,dp=1.1ex,leftskip=1.2ex]{author in head/foot}
+      \small \UnitTag\ \textbullet\ \LessonTag\ \textbullet\ \insertshorttitle
+    \end{beamercolorbox}
+    \begin{beamercolorbox}[wd=.28\paperwidth,ht=2.6ex,dp=1.1ex,rightskip=1.2ex]{date in head/foot}
+      \small \insertframenumber{} / \inserttotalframenumber
+    \end{beamercolorbox}
+  }
+}
+
+% --- Title page (keep your bold look) ---
+\setbeamercolor{title}{fg=SandiesPaper}
+\setbeamercolor{subtitle}{fg=SandiesGoldLight}
+\setbeamercolor{author}{fg=SandiesGoldLight}
+\setbeamercolor{institute}{fg=SandiesGoldLight}
+\setbeamercolor{date}{fg=SandiesGoldLight}
+\setbeamercolor{title page}{bg=SandiesBlack}
+
+% --- Blocks: your personal “system” ---
+\setbeamerfont{block title}{series=\bfseries}
+\setbeamerfont{block body}{size=\normalsize}
+
+% Rule / Definition
+\setbeamercolor{block title}{fg=SandiesInk,bg=SandiesGoldLight}
+\setbeamercolor{block body}{fg=SandiesInk,bg=SandiesPaper}
+
+% Example (teal accent)
+\setbeamercolor{block title example}{fg=SandiesPaper,bg=MsGAccent}
+\setbeamercolor{block body example}{fg=SandiesInk,bg=MsGAccentLight}
+
+% Watch Out (alert, but not screaming)
+\setbeamercolor{block title alerted}{fg=SandiesPaper,bg=SandiesGoldDark}
+\setbeamercolor{block body alerted}{fg=SandiesInk,bg=SandiesGoldLight}
+
+% --- Itemize bullets: gold, but restrained ---
+\setbeamercolor{item}{fg=SandiesGoldDark}
+\setbeamercolor{subitem}{fg=SandiesGoldDark}
+
+% --- Logo policy (default OFF; enable only where you want) ---
+\logo{} % default: no logo
+
+% Helper macros:
+\newcommand{\LogoOn}{\logo{\includegraphics[height=0.7cm]{Amarillo-Sandies-large.png}}}
+\newcommand{\LogoOff}{\logo{}}

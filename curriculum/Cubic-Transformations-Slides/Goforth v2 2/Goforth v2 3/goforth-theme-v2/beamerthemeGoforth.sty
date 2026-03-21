@@ -1,0 +1,241 @@
+% ============================================================
+% beamerthemeGoforth.sty
+% A custom Beamer theme for Ms. Goforth - Amarillo High School
+% "Old lady teaching the unwilling" edition
+% 
+% Usage: \usetheme{Goforth}
+% ============================================================
+
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{beamerthemeGoforth}[2026/01/01 Goforth Beamer Theme]
+
+% ===== REQUIRED PACKAGES =====
+\RequirePackage{tikz}
+\RequirePackage{graphicx}
+\RequirePackage{fontawesome5}  % For fun icons
+\RequirePackage{tcolorbox}
+\tcbuselibrary{skins, breakable}
+
+% ===== BASE THEME =====
+\usetheme{default}  % Start minimal
+
+% ===== LOAD THEME COMPONENTS =====
+\usecolortheme{Goforth}
+\useinnertheme{Goforth}
+\useoutertheme{Goforth}
+\usefonttheme{Goforth}
+
+% ===== THEME OPTIONS =====
+\newif\if@goforthgraphpaper
+\@goforthgraphpapertrue  % Graph paper ON by default
+
+\DeclareOption{nographpaper}{\@goforthgraphpaperfalse}
+\DeclareOption{graphpaper}{\@goforthgraphpapertrue}
+\ProcessOptions\relax
+
+% ===== GRAPH PAPER BACKGROUND =====
+\if@goforthgraphpaper
+    \setbeamertemplate{background}{%
+        \begin{tikzpicture}[remember picture, overlay]
+            % Light cream/white base
+            \fill[SandiesWhite] (current page.south west) rectangle (current page.north east);
+            
+            % Draw light grid lines
+            \begin{scope}[opacity=0.15, SandiesGold]
+                % Vertical lines
+                \foreach \x in {-6,-5.5,...,6} {
+                    \draw[line width=0.3pt] ([xshift=\x cm]current page.center |- current page.south) -- 
+                                            ([xshift=\x cm]current page.center |- current page.north);
+                }
+                % Horizontal lines
+                \foreach \y in {-5,-4.5,...,5} {
+                    \draw[line width=0.3pt] ([yshift=\y cm]current page.center -| current page.west) -- 
+                                            ([yshift=\y cm]current page.center -| current page.east);
+                }
+            \end{scope}
+            
+            % Slightly darker major grid lines every 1cm
+            \begin{scope}[opacity=0.25, SandiesGold]
+                \foreach \x in {-6,-5,...,6} {
+                    \draw[line width=0.5pt] ([xshift=\x cm]current page.center |- current page.south) -- 
+                                            ([xshift=\x cm]current page.center |- current page.north);
+                }
+                \foreach \y in {-5,-4,...,5} {
+                    \draw[line width=0.5pt] ([yshift=\y cm]current page.center -| current page.west) -- 
+                                            ([yshift=\y cm]current page.center -| current page.east);
+                }
+            \end{scope}
+        \end{tikzpicture}%
+    }
+\fi
+
+% Command to disable graph paper for a single frame
+\newcommand{\nographpaper}{%
+    \setbeamertemplate{background}{}%
+}
+
+% ===== TITLE SLIDE ENVIRONMENT =====
+\newcommand{\goforthwatermarkfile}{Amarillo-Sandies-large.png}
+\newcommand{\setWatermarkFile}[1]{\renewcommand{\goforthwatermarkfile}{#1}}
+
+\newenvironment{goforthTitle}{%
+    \setbeamercolor{background canvas}{bg=SandiesBlack}%
+    \setbeamertemplate{background}{}%
+    \logo{}%
+    \begin{frame}[plain]%
+        \begin{center}%
+            \begin{tikzpicture}%
+                \fill[white] (0,0) circle (1.4cm);%
+                \node at (0,0) {\includegraphics[height=2.5cm]{\goforthwatermarkfile}};%
+            \end{tikzpicture}%
+        \end{center}%
+        \vspace{-0.5em}%
+        \titlepage%
+}{%
+    \end{frame}%
+}
+
+% ===== CLOSING SLIDE ENVIRONMENT =====
+\newenvironment{goforthClosing}[2]{%
+    \setbeamercolor{background canvas}{bg=SandiesBlack}%
+    \setbeamertemplate{background}{}%
+    \logo{}%
+    \begin{frame}[plain]%
+        \centering%
+        \vspace{2cm}%
+        {\Huge \textcolor{SandiesGold}{\textbf{#1}}}%
+        
+        \vspace{1cm}%
+        {\large \textcolor{SandiesWhite}{#2}}%
+}{%
+    \end{frame}%
+}
+
+% ===== FUN CALLOUT BOXES =====
+
+% Pro Tip - for helpful hints (lightbulb)
+\newtcolorbox{protip}[1][Pro Tip]{%
+    enhanced,
+    colback=SandiesGoldLight,
+    colframe=SandiesGold,
+    coltitle=SandiesBlack,
+    fonttitle=\bfseries,
+    title={\faLightbulb\hspace{0.5em}#1},
+    boxrule=2pt,
+    arc=4pt,
+    left=6pt,
+    right=6pt,
+    top=4pt,
+    bottom=4pt,
+    shadow={1pt}{-1pt}{0pt}{black!30}
+}
+
+% Watch Out - for common mistakes (warning triangle)
+\newtcolorbox{watchout}[1][Watch Out!]{%
+    enhanced,
+    colback=SandiesGoldLight,
+    colframe=SandiesGoldDark,
+    coltitle=SandiesWhite,
+    fonttitle=\bfseries,
+    title={\faExclamationTriangle\hspace{0.5em}#1},
+    boxrule=2pt,
+    arc=4pt,
+    left=6pt,
+    right=6pt,
+    top=4pt,
+    bottom=4pt,
+    shadow={1pt}{-1pt}{0pt}{black!30}
+}
+
+% Think About It - for reflection questions (thought bubble)
+\newtcolorbox{thinkaboutit}[1][Think About It]{%
+    enhanced,
+    colback=white,
+    colframe=SandiesBlack,
+    coltitle=SandiesWhite,
+    fonttitle=\bfseries,
+    title={\faComments\hspace{0.5em}#1},
+    boxrule=2pt,
+    arc=4pt,
+    left=6pt,
+    right=6pt,
+    top=4pt,
+    bottom=4pt,
+    shadow={1pt}{-1pt}{0pt}{black!30}
+}
+
+% Challenge - for extension problems (trophy)
+\newtcolorbox{challenge}[1][Challenge]{%
+    enhanced,
+    colback=SandiesBlack!5,
+    colframe=SandiesBlack,
+    coltitle=SandiesGold,
+    fonttitle=\bfseries,
+    title={\faTrophy\hspace{0.5em}#1},
+    boxrule=2pt,
+    arc=4pt,
+    left=6pt,
+    right=6pt,
+    top=4pt,
+    bottom=4pt,
+    shadow={1pt}{-1pt}{0pt}{black!30}
+}
+
+% You Try - for practice problems (pencil)
+\newtcolorbox{youtry}[1][You Try!]{%
+    enhanced,
+    colback=white,
+    colframe=SandiesGold,
+    coltitle=SandiesBlack,
+    fonttitle=\bfseries,
+    title={\faPencilAlt\hspace{0.5em}#1},
+    boxrule=2pt,
+    arc=4pt,
+    left=6pt,
+    right=6pt,
+    top=4pt,
+    bottom=4pt,
+    shadow={1pt}{-1pt}{0pt}{black!30}
+}
+
+% Key Idea - for main concepts (key)
+\newtcolorbox{keyidea}[1][Key Idea]{%
+    enhanced,
+    colback=SandiesGold!20,
+    colframe=SandiesGold,
+    coltitle=SandiesBlack,
+    fonttitle=\bfseries,
+    title={\faKey\hspace{0.5em}#1},
+    boxrule=2pt,
+    arc=4pt,
+    left=6pt,
+    right=6pt,
+    top=4pt,
+    bottom=4pt,
+    shadow={1pt}{-1pt}{0pt}{black!30}
+}
+
+% Remember - for stuff they should memorize (brain)
+\newtcolorbox{remember}[1][Remember]{%
+    enhanced,
+    colback=SandiesGoldLight,
+    colframe=SandiesGoldDark,
+    coltitle=SandiesWhite,
+    fonttitle=\bfseries,
+    title={\faBrain\hspace{0.5em}#1},
+    boxrule=2pt,
+    arc=4pt,
+    left=6pt,
+    right=6pt,
+    top=4pt,
+    bottom=4pt,
+    shadow={1pt}{-1pt}{0pt}{black!30}
+}
+
+% ===== DISABLE NAVIGATION SYMBOLS =====
+\setbeamertemplate{navigation symbols}{}
+
+% ===== NO LOGO BY DEFAULT (title slide has its own) =====
+\logo{}
+
+\endinput

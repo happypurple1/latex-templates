@@ -1,0 +1,600 @@
+
+\documentclass[12pt]{article}
+\usepackage[top=1.5cm,bottom=2cm,left=2cm,right=2cm]{geometry}
+\usepackage{titling}
+
+\setlength{\droptitle}{-3em}   % move title closer to top
+
+\title{Heat Transfer Homework Set 3}
+\author{Cynthia Goforth}
+\date{Due 10-08-2025}
+
+
+\usepackage{cancel}
+
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{bm}
+\usepackage{physics}    % provides \vb{}, \grad, \div, etc.
+\usepackage{enumitem}
+\usepackage{siunitx}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{hyperref}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,angles,quotes}
+\usepackage{graphicx}
+\usepackage{comment}
+\usepackage{float}
+\usepackage{tikz}
+\usetikzlibrary{calc,arrows.meta}
+\usepackage[dvipsnames]{xcolor} % for GreenYellow
+
+
+\usepackage{pgfplots} % Often needed with TikZ figures
+
+\pgfplotsset{compat=1.18} % Recommended for pgfplots compatibility
+% ------------------
+% Lists
+% ------------------
+\setlist[itemize]{leftmargin=1.5em}
+\setlist[enumerate]{leftmargin=1.5em}
+
+% ------------------
+% Handy symbols/macros
+% ------------------
+\newcommand{\ind}{\hspace{1em}}
+\newcommand{\cmark}{$\square$}
+\newcommand{\ccheck}{$\blacksquare$}
+\newcommand{\R}{\mathbb{R}}
+
+% Bold vectors and unit vectors
+% (physics.sty already defines \vb{}, so we just use it)
+\newcommand{\uhat}[1]{\hat{\mathbf{#1}}}
+\newcommand{\ehat}{\hat{\mathbf{e}}}
+\newcommand{\jhat}{\hat{\mathbf{j}}}
+\newcommand{\khat}{\hat{\mathbf{k}}}
+\newcommand{\rhat}{\hat{\mathbf r}}
+
+% Cartesian shortcuts
+\newcommand{\xx}{x}\newcommand{\yy}{y}\newcommand{\zz}{z}
+\newcommand{\xone}{x_1}\newcommand{\xtwo}{x_2}\newcommand{\xthree}{x_3}
+
+% Radial stuff
+\newcommand{\rr}{r}                       % scalar r
+\newcommand{\rvec}{\vb{r}}                % vector r
+
+% Differential operators
+\newcommand{\gradop}{\nabla}              % avoid name clash with physics \grad
+\newcommand{\divg}{\nabla\!\cdot\,}
+\renewcommand{\curl}{\nabla\times}
+\newcommand{\lap}{\nabla^2}
+\renewcommand{\dd}{\mathrm{d}}
+\renewcommand{\dv}[2]{\frac{\dd #1}{\dd #2}}
+
+\newcommand{\dvv}[2]{\frac{\dd^2 #1}{\dd #2^2}}
+\newcommand{\pd}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\pdd}[2]{\frac{\partial^2 #1}{\partial #2^2}}
+\newcommand{\pdmix}[3]{\frac{\partial^2 #1}{\partial #2\,\partial #3}}
+\newcommand{\prx}[1]{\pd{#1}{x}}
+\newcommand{\pry}[1]{\pd{#1}{y}}
+\newcommand{\prz}[1]{\pd{#1}{z}}
+\newcommand{\prxi}[1]{\pd{#1}{x_i}}
+\newcommand{\kt}{\overline{\overline{\boldsymbol{\kappa}}}}
+
+% Evaluation and braces
+\newcommand{\evalat}[2]{\left.#1\right|_{#2}}
+\newcommand{\ub}[2]{\underbrace{#1}_{\text{#2}}}
+\newcommand{\ob}[2]{\overbrace{#1}^{\text{#2}}}
+\begin{document}
+\newenvironment{solution}{%
+  \noindent\textbf{Solution:}\ }{\hfill$\blacksquare$\par\medskip}
+\section*{Derivation of Green's First Identity}
+
+Let $V$ be a region in $\mathbb{R}^n$ with boundary $\partial V$ and outward unit normal $\hat{n}$. Let $\varphi$ and $\psi$ be sufficiently smooth scalar fields.
+
+Recall the divergence theorem:
+\[
+\int_V \nabla \cdot \mathbf{F} \, dV = \int_{\partial V} \mathbf{F} \cdot \hat{n} \, dS
+\]
+
+Choose the vector field $\mathbf{F} = \psi \nabla \varphi$:
+\[
+\nabla \cdot (\psi \nabla \varphi) = \psi \nabla \cdot \nabla \varphi + \nabla \psi \cdot \nabla \varphi
+= \psi \Delta \varphi + \nabla \psi \cdot \nabla \varphi
+\]
+where $\Delta \varphi = \nabla \cdot \nabla \varphi$ is the Laplacian.
+
+Apply the divergence theorem:
+\[
+\int_V \nabla \cdot (\psi \nabla \varphi) \, dV = \int_{\partial V} \psi \nabla \varphi \cdot \hat{n} \, dS
+\]
+
+Substitute the expansion:
+\[
+\int_V \psi \Delta \varphi \, dV + \int_V \nabla \psi \cdot \nabla \varphi \, dV = \int_{\partial V} \psi \nabla \varphi \cdot \hat{n} \, dS
+\]
+
+Rearrange to get Green's first identity:
+\[
+\boxed{
+\int_V \psi \Delta \varphi \, dV
+= \int_{\partial V} \psi \nabla \varphi \cdot \hat{n} \, dS
+- \int_V \nabla \psi \
+}\]
+\pagebreak\section*{Problem 2: Uniqueness with Robin Boundary Conditions}
+
+We consider
+\[
+\nabla\!\cdot(\kappa\nabla T) = -\dot q \quad \text{in } V,
+\qquad
+a\,T + \hat n\!\cdot\nabla T = g \quad \text{on } \partial V,
+\]
+with $\kappa(\mathbf r)>0$ in $V$ and $a(\mathbf r)\ge 0$ on $\partial V$.
+
+\subsection*{Proof by Contradiction for $a(\mathbf r)\ge 0$}
+Assume, for contradiction, that there exist two distinct solutions $T_1\neq T_2$ with the same data.  
+Let 
+\[
+w := T_2 - T_1.
+\]
+Then $w$ solves the homogeneous problem
+\[
+\nabla\!\cdot(\kappa\nabla w) = 0 \quad \text{in } V,
+\qquad
+a\,w + \hat n\!\cdot\nabla w = 0 \quad \text{on } \partial V.
+\]
+
+Multiply the PDE by $w$ and integrate:
+\[
+\int_V w\,\nabla\!\cdot(\kappa\nabla w)\,dV=0.
+\]
+Applying Green’s first identity with $\psi=\phi=w$ gives
+\[
+0 = -\int_V \kappa|\nabla w|^2\,dV
++ \int_{\partial V} \kappa w\,(\nabla w\!\cdot\!\hat n)\,dS.
+\]
+Using the boundary condition $\nabla w\!\cdot\!\hat n=-a\,w$,
+\[
+0 = -\int_V \kappa|\nabla w|^2\,dV - \int_{\partial V}\kappa a w^2\,dS.
+\tag{*}
+\]
+
+Since $\kappa>0$ and $a\ge 0$, both integrals in $(*)$ are nonnegative, so each must vanish.  
+Thus $\nabla w \equiv 0$ in $V$ (so $w$ is constant), and $w\equiv 0$ on $\partial V$ (so the constant is $0$).  
+Hence $w\equiv 0$, contradicting $T_1\neq T_2$.  
+Therefore, the solution is unique when $a(\mathbf r)\ge 0$.
+
+\subsection*{Failure of Uniqueness for $a(\mathbf r)<0$}
+The derivation of $(*)$ is valid for any $a(\mathbf r)$, but the sign argument relies on $a\ge 0$.  
+If $a<0$ on part of the boundary, then
+\[
+-\int_{\partial V}\kappa a w^2\,dS
+\]
+can be negative, and may cancel the interior term $\int_V \kappa|\nabla w|^2\,dV$.  
+In this case $(*)$ does not force $w\equiv 0$, and uniqueness is not guaranteed.
+
+\subsection*{Counterexample in 1D}
+Take $V=(0,L)$, $\kappa\equiv 1$.  
+The homogeneous problem is
+\[
+w''(x)=0,\qquad
+a w(0)-w'(0)=0,\qquad
+a w(L)+w'(L)=0.
+\]
+General solution: $w(x)=Ax+B$.  
+From the first BC: $A=aB$.  
+From the second BC:
+\[
+a\,(AL+B)+A=0 \;\;\Rightarrow\;\; aB(aL+2)=0.
+\]
+
+If $a=-\tfrac{2}{L}<0$, then for any $B\neq 0$ we have a nontrivial solution
+\[
+w(x)=aBx+B.
+\]
+Thus the homogeneous problem has infinitely many solutions, so the original Robin problem is \emph{not unique} when $a<0$.
+
+\subsection*{Conclusion}
+The contradiction proof guarantees uniqueness only for $a(\mathbf r)\ge 0$.  
+If $a(\mathbf r)<0$, the sign argument fails, and explicit counterexamples (such as the 1D case with $a=-2/L$) show that uniqueness does not hold.
+
+\pagebreak
+\section*{Problem 3 — Full derivation}
+
+\paragraph{Geometry \& data.}
+Two uniform media in the half-space $x\ge0$:
+\[
+\kappa(x)=
+\begin{cases}
+\kappa_1, & 0\le x < x_1,\\
+\kappa_2, & x\ge x_1,
+\end{cases}
+\qquad
+T(0,y)=T_0\sin y,\qquad
+T(x\to\infty,y)\to 0,
+\]
+with $z$-independence. In each region $\nabla\!\cdot(\kappa\nabla T)=0\Rightarrow \nabla^2T=0$.
+
+\paragraph{Separated ansatz (single lateral Fourier mode).}
+Because the boundary data is a single sine in $y$, set
+\[
+T(x,y)=f(x)\,\sin y.
+\]
+Laplace’s equation gives $f''(x)-f(x)=0$, hence $f(x)=A e^{x}+B e^{-x}$ in each region.
+
+\paragraph{General form by region.}
+\[
+\boxed{
+\begin{aligned}
+&\text{Region 1 }(0\le x < x_1): && T_1(x,y)=\big(A_1 e^{x}+B_1 e^{-x}\big)\,\sin y,\\[2pt]
+&\text{Region 2 }(x\ge x_1):     && T_2(x,y)=C\,e^{-(x-x_1)}\,\sin y
+\end{aligned}}
+\]
+where the decaying branch is chosen in Region 2 to satisfy $T\to0$ as $x\to\infty$.
+
+\paragraph{Boundary and interface conditions.}
+\begin{enumerate}[label=(\alph*)]
+\item At $x=0$ (Dirichlet):
+\[
+T_1(0,y)=(A_1+B_1)\sin y=T_0\sin y \quad\Rightarrow\quad \boxed{A_1+B_1=T_0}. \tag{BC0}
+\]
+\item At $x=x_1$ (continuity of $T$):
+\[
+T_1(x_1,y)=T_2(x_1,y)\ \Rightarrow\ (A_1 e^{x_1}+B_1 e^{-x_1})\sin y=C\sin y
+\ \Rightarrow\ \boxed{C=A_1 e^{x_1}+B_1 e^{-x_1}}. \tag{C1}
+\]
+\item At $x=x_1$ (continuity of normal heat flux $-\kappa\,\partial_x T$):
+\[
+\kappa_1\,\partial_x T_1\!\big|_{x_1}=\kappa_2\,\partial_x T_2\!\big|_{x_1}.
+\]
+Compute the $x$-derivatives:
+\[
+\partial_x T_1=(A_1 e^{x}-B_1 e^{-x})\sin y, 
+\qquad
+\partial_x T_2=-C\,e^{-(x-x_1)}\sin y.
+\]
+At $x=x_1$ this gives
+\[
+\kappa_1(A_1 e^{x_1}-B_1 e^{-x_1})\sin y
+=\kappa_2(-C)\sin y
+\ \Rightarrow\ 
+\boxed{\kappa_1(A_1 e^{x_1}-B_1 e^{-x_1})=-\kappa_2 C}. \tag{C2}
+\]
+\end{enumerate}
+
+\paragraph{Solving the linear system for $(A_1,B_1,C)$.}
+From \textup{(C2)} and \textup{(C1)}:
+\[
+\kappa_1(A_1 e^{x_1}-B_1 e^{-x_1})
+=-\kappa_2(A_1 e^{x_1}+B_1 e^{-x_1}).
+\]
+Collect the $A_1$ and $B_1$ terms:
+\[
+(\kappa_1+\kappa_2)A_1 e^{x_1}+(-\kappa_1+\kappa_2)B_1 e^{-x_1}=0
+\ \Rightarrow\
+(\kappa_1+\kappa_2)A_1 e^{x_1}=(\kappa_1-\kappa_2)B_1 e^{-x_1}.
+\]
+Thus
+\[
+A_1=\frac{\kappa_1-\kappa_2}{\kappa_1+\kappa_2}\,e^{-2x_1}\,B_1
+\ :=: \ R\,B_1,
+\qquad
+R:=\frac{\kappa_1-\kappa_2}{\kappa_1+\kappa_2}\,e^{-2x_1}.
+\]
+Use \textup{(BC0)}: $A_1+B_1=T_0\Rightarrow (R+1)B_1=T_0$, so
+\[
+\boxed{B_1=\frac{T_0}{1+R}},\qquad
+\boxed{A_1=\frac{R\,T_0}{1+R}}.
+\]
+Then from \textup{(C1)}:
+\[
+C=A_1 e^{x_1}+B_1 e^{-x_1}
+=\frac{T_0}{1+R}\Big(R e^{x_1}+e^{-x_1}\Big).
+\]
+
+\paragraph{Algebraic simplification (closed forms without $R$).}
+Since
+\[
+1+R=\frac{(\kappa_1+\kappa_2)+(\kappa_1-\kappa_2)e^{-2x_1}}{\kappa_1+\kappa_2},
+\]
+we obtain
+\[
+\boxed{
+\begin{aligned}
+A_1&=\frac{T_0(\kappa_1-\kappa_2)e^{-2x_1}}{(\kappa_1+\kappa_2)+(\kappa_1-\kappa_2)e^{-2x_1}}
+ \;=\; \frac{T_0(\kappa_1-\kappa_2)}{\ (\kappa_1-\kappa_2)+(\kappa_1+\kappa_2)e^{2x_1}\ },\\[6pt]
+B_1&=\frac{T_0(\kappa_1+\kappa_2)}{(\kappa_1+\kappa_2)+(\kappa_1-\kappa_2)e^{-2x_1}}
+ \;=\; \frac{T_0(\kappa_1+\kappa_2)e^{2x_1}}{\ (\kappa_1-\kappa_2)+(\kappa_1+\kappa_2)e^{2x_1}\ },\\[6pt]
+C  &=\frac{T_0\big(R e^{x_1}+e^{-x_1}\big)}{1+R}
+ \;=\; \frac{2T_0\,\kappa_1\,e^{x_1}}{\ (\kappa_1-\kappa_2)+(\kappa_1+\kappa_2)e^{2x_1}\ }.
+\end{aligned}}
+\]
+
+\paragraph{Final temperature field.}
+\[
+\boxed{
+T(x,y)=
+\begin{cases}
+\big(A_1 e^{x}+B_1 e^{-x}\big)\,\sin y,& 0\le x < x_1,\\[4pt]
+C\,e^{-(x-x_1)}\,\sin y,& x\ge x_1,
+\end{cases}}
+\]
+with $A_1,B_1,C$ given above.
+
+\paragraph{Sanity check (no interface).}
+If $\kappa_1=\kappa_2$, then $A_1=0$, $B_1=T_0$, $C=T_0 e^{-x_1}$, and
+\[
+T(x,y)=T_0 e^{-x}\sin y \quad \text{for all } x\ge0,
+\]
+as expected for a single uniform half-space driven by $T(0,y)=T_0\sin y$.
+
+\pagebreak
+
+\section*{Problem 4 — Connection to Problem 3}
+
+From Problem 3, I know that when the boundary condition at $x=0$ is a single sinusoidal mode in $y$, the solution inside the half-space has the same sinusoidal shape in $y$ multiplied by an exponential decay in $x$. In particular, if
+\[
+T(0,y)=A\sin(ky),
+\]
+then the separated solution of Laplace’s equation gives
+\[
+T(x,y)=A e^{-kx}\sin(ky),
+\]
+and likewise for cosine modes. In other words, every Fourier component in $y$ penetrates into the half-space with an exponential factor $e^{-kx}$. The key point is that Laplace’s equation is linear, so any boundary data that can be written as a sum of sinusoidal modes can be solved by summing the corresponding exponential decays.
+
+Turning to Problem 4, the boundary condition at $x=0$ is no longer a single sinusoid, but a square wave:
+\[
+T(0,y)=
+\begin{cases}
+T_0, & jL < y < (j+\tfrac12)L,\\[2pt]
+0,   & (j+\tfrac12)L < y < (j+1)L,
+\end{cases}
+\qquad j\in\mathbb Z.
+\]
+This function is $L$-periodic in $y$, so the natural way to handle it is with a Fourier series. Computing the Fourier coefficients:
+\subsection*{Fourier series of the boundary data at $x=0$}
+
+I work on one period $y\in(0,L)$ with the $L$-periodic function
+\[
+f(y)=
+\begin{cases}
+T_0, & 0<y<\dfrac{L}{2},\\[4pt]
+0,   & \dfrac{L}{2}<y<L,
+\end{cases}
+\qquad f(y+L)=f(y).
+\]
+I expand $f$ in the real Fourier basis
+\[
+f(y)=\frac{a_0}{2}+\sum_{n=1}^\infty\Big[a_n\cos(k_n y)+b_n\sin(k_n y)\Big],
+\quad k_n:=\frac{2\pi n}{L}.
+\]
+
+\paragraph{Mean (zeroth) coefficient.}
+\[
+a_0=\frac{2}{L}\int_0^L f(y)\,dy
+=\frac{2}{L}\Big(T_0\cdot\frac{L}{2}\Big)=T_0.
+\]
+
+\paragraph{Cosine coefficients.}
+\[
+a_n=\frac{2}{L}\int_0^L f(y)\cos(k_n y)\,dy
+=\frac{2T_0}{L}\int_{0}^{L/2}\cos(k_n y)\,dy
+=\frac{2T_0}{L}\cdot\frac{\sin(k_n y)}{k_n}\Big|_{0}^{L/2}.
+\]
+Since \(k_n L/2=\pi n\) and \(\sin(\pi n)=0\), it follows that
+\[
+\boxed{\,a_n=0\quad \text{for all }n\ge1.\,}
+\]
+
+\paragraph{Sine coefficients.}
+\[
+b_n=\frac{2}{L}\int_0^L f(y)\sin(k_n y)\,dy
+=\frac{2T_0}{L}\int_{0}^{L/2}\sin(k_n y)\,dy
+=\frac{2T_0}{L}\cdot\frac{1-\cos(k_n L/2)}{k_n}.
+\]
+Again \(k_n L/2=\pi n\), so \(\cos(k_n L/2)=\cos(\pi n)=(-1)^n\). Hence
+\[
+b_n=\frac{2T_0}{L}\cdot\frac{1-(-1)^n}{k_n}
+=\frac{2T_0}{L}\cdot\frac{1-(-1)^n}{2\pi n/L}
+=\frac{T_0}{\pi n}\big(1-(-1)^n\big).
+\]
+Therefore
+\[
+\boxed{\;
+b_n=\begin{cases}
+\dfrac{2T_0}{\pi n}, & n \text{ odd},\\[6pt]
+0, & n \text{ even}.
+\end{cases}}
+\]
+
+\paragraph{Fourier series.}
+Putting everything together,
+\[
+\boxed{\;
+f(y)=\frac{T_0}{2}
++\frac{2T_0}{\pi}\sum_{\substack{n=1\\ n\ \mathrm{odd}}}^{\infty}
+\frac{1}{n}\,\sin\!\Big(\frac{2\pi n}{L}\,y\Big). \;}
+\]
+
+\begin{figure}[H] % needs \usepackage{float}; you already loaded it
+  \centering
+  % width options: \linewidth, 0.9\linewidth, 12cm, etc.
+  \includegraphics[width=\linewidth]{square.png} % <-- no \input or \include
+  \caption{Square-wave boundary $T(0,y)$ and smoothing into the half-space.}
+  \label{fig:square}
+\end{figure}
+
+
+\paragraph{Notes on convergence (useful to mention).}
+At continuity points \(y\notin\{(j+\tfrac12)L:\,j\in\mathbb Z\}\), the series converges to \(f(y)\).
+At the jump points \(y=(j+\tfrac12)L\), the series converges to the midpoint value
+\(\tfrac{1}{2}(T_0+0)=T_0/2\) (Gibbs phenomenon near the jumps is expected).
+
+\paragraph{(Optional) Complex-form coefficients.}
+If I use \(f(y)=\sum_{n\in\mathbb Z} c_n e^{ik_n y}\) with \(k_n=2\pi n/L\), then
+\[
+c_0=\frac{1}{L}\int_0^L f(y)\,dy=\frac{T_0}{2},\qquad
+c_n=\frac{1}{L}\int_0^L f(y)e^{-ik_n y}\,dy
+=\frac{T_0}{i\,2\pi n}\,\big(1-(-1)^n\big),\ \ n\ne0.
+\]
+Equivalently, \(c_n=0\) for even \(n\), and for odd \(n\) we have
+\(c_n=\dfrac{T_0}{i\,\pi n}\).
+
+\[
+f(y)=\frac{T_0}{2}+\frac{2T_0}{\pi}\sum_{\substack{n=1\\ n\ \text{odd}}}^{\infty}\frac{1}{n}\,\sin\!\Big(\frac{2\pi n}{L}y\Big).
+\]
+That is, the square wave can be written as a constant term ($T_0/2$) plus an infinite series of odd sine harmonics.
+
+Now I can apply the result from Problem 3 mode by mode. Each sinusoidal term at the surface with wavenumber $k_n=\tfrac{2\pi n}{L}$ produces an exponential decay factor $e^{-k_n x}$ into the material. The constant term is unaffected by $x$, because its “wavenumber” is zero. Therefore, the solution for Problem 4 is
+\[
+T(x,y)=\frac{T_0}{2}
++\frac{2T_0}{\pi}\sum_{\substack{n=1\\ n\ \text{odd}}}^{\infty}
+\frac{1}{n}\,e^{-(2\pi n/L)x}\,\sin\!\Big(\frac{2\pi n}{L}y\Big).
+\]
+
+Physically, this means the sharp square-wave boundary pattern at $x=0$ immediately starts to smooth out as we move into the material. The high-frequency harmonics (large $n$) decay very rapidly with $x$, so their contribution disappears close to the surface. Only the lower-frequency modes survive deeper inside. Far from the boundary, all oscillations vanish and the solution approaches the constant average $T=T_0/2$, which makes sense because that is the mean value of the boundary temperature.
+\pagebreak
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\section*{Problem 5: Stationary Temperature Distribution in an Anisotropic Half-Space}
+
+\subsection*{Governing Equation and Boundary Data}
+
+The half-space $x\ge 0$ is filled with a uniform \emph{anisotropic} conductor with
+\[
+\kt=\begin{bmatrix}
+\kappa_1 & 0 & 0\\
+0 & \kappa_2 & 0\\
+0 & 0 & \kappa_2
+\end{bmatrix},
+\qquad \kappa_1>0,\ \kappa_2>0.
+\]
+The steady (source-free) heat equation is
+\[
+\nabla\!\cdot(\kt\,\nabla T)=\kappa_1\,T_{xx}+\kappa_2\,T_{yy}+\kappa_2\,T_{zz}=0
+\quad\text{for }x>0,
+\]
+with boundary conditions
+\[
+T(0,y,z)=T_0\sin(ky)\sin(kz),\qquad \lim_{x\to\infty}T(x,y,z)=0.
+\]
+
+\subsection*{Strategy and connection to Problem 3}
+
+From \textbf{Problem 3}, I know that a single sinusoidal mode along a tangential coordinate decays exponentially into the half-space. In the isotropic case the decay rate is the lateral wavenumber $k$ (for one tangential dimension) or $\sqrt{k_y^2+k_z^2}$ (for two tangential dimensions with a separable product). Here the physics is the same, but the tensor $\kt$ rescales how curvature in $x$ competes with curvature in $y$ and $z$. Concretely, separation of variables will give me an $x$-ODE in which $\kappa_1$ multiplies $X''$ while $\kappa_2$ multiplies $-k^2 X$ (twice, for $y$ and $z$), so the decay rate will be $k\sqrt{2\kappa_2/\kappa_1}$ instead of $k\sqrt{2}$.
+
+\subsection*{Separation of variables and solution of the $x$-ODE}
+
+I match the boundary periodicity and try
+\[
+T(x,y,z)=X(x)\,\sin(ky)\,\sin(kz).
+\]
+Then
+\[
+T_{xx}=X''(x)\sin(ky)\sin(kz),\quad
+T_{yy}=-k^2 X(x)\sin(ky)\sin(kz),\quad
+T_{zz}=-k^2 X(x)\sin(ky)\sin(kz).
+\]
+Substituting into $\nabla\!\cdot(\kt\nabla T)=0$ and cancelling the nonzero factor $\sin(ky)\sin(kz)$ gives
+\[
+\kappa_1 X''(x)-2\kappa_2 k^2\,X(x)=0.
+\]
+Let $\lambda:=\kappa_2/\kappa_1$ and define the decay constant
+\[
+\beta:=k\sqrt{2\lambda}=k\sqrt{\frac{2\kappa_2}{\kappa_1}}.
+\]
+The characteristic equation is $r^2-\beta^2=0$, so $X(x)=C_1 e^{-\beta x}+C_2 e^{\beta x}$.
+The far-field condition $T\to 0$ as $x\to\infty$ kills the growing branch: $C_2=0$.
+The surface condition at $x=0$ fixes $C_1=T_0$. Therefore,
+\[
+\boxed{\,T(x,y,z)=T_0\,e^{-\beta x}\,\sin(ky)\,\sin(kz),\qquad
+\beta=k\sqrt{\frac{2\kappa_2}{\kappa_1}}.\,}
+\]
+
+\subsection*{Checks, limits, and a coordinate-stretch sanity check}
+
+\begin{itemize}
+\item \textbf{Isotropic limit.} If $\kappa_1=\kappa_2$ then $\beta=k\sqrt{2}$, exactly the isotropic result for the mode $\sin(ky)\sin(kz)$ (two tangential wavenumbers of magnitude $k$).
+\item \textbf{Small/large anisotropy.} If $\lambda\!\uparrow$ (tangential conduction larger than normal), then $\beta$ increases and the mode dies out faster with $x$; the disturbance is confined near the surface. If $\lambda\!\downarrow$ (normal conduction larger than tangential), then $\beta$ decreases and the mode penetrates deeper.
+\item \textbf{Dimensional check.} $k$ has units $1/\text{length}$ and $\kappa_2/\kappa_1$ is dimensionless $\Rightarrow$ $\beta$ has units $1/\text{length}$, as required for an exponential decay rate.
+\item \textbf{Coordinate stretch argument (independent confirmation).} Define stretched tangential variables
+\[
+y'=\sqrt{\frac{\kappa_1}{\kappa_2}}\,y,\qquad z'=\sqrt{\frac{\kappa_1}{\kappa_2}}\,z.
+\]
+Then
+\(
+\kappa_1 T_{xx}+\kappa_2 T_{yy}+\kappa_2 T_{zz}
+=\kappa_1\big(T_{xx}+T_{y'y'}+T_{z'z'}\big).
+\)
+So in $(x,y',z')$ the PDE is isotropic Laplace. The boundary mode
+$\sin(ky)\sin(kz)=\sin\big(k\sqrt{\kappa_2/\kappa_1}\,y'\big)\sin\big(k\sqrt{\kappa_2/\kappa_1}\,z'\big)$
+has isotropic wavenumber magnitude $\sqrt{(k\sqrt{\lambda})^2+(k\sqrt{\lambda})^2}=k\sqrt{2\lambda}$,
+which reproduces $\beta$ above. This is a nice one-line sanity check.
+\end{itemize}
+
+\subsection*{Surface heat flux and power (useful physical diagnostics)}
+
+The heat flux is $\vb q=-\kt\nabla T$. For this mode,
+\[
+\partial_x T=-\beta T_0 e^{-\beta x}\sin(ky)\sin(kz)
+\quad\Rightarrow\quad
+q_x(x,y,z)=-\kappa_1\,\partial_x T
+=\kappa_1\beta\,T_0 e^{-\beta x}\sin(ky)\sin(kz).
+\]
+At the surface,
+\[
+q_x(0,y,z)=\kappa_1\beta\,T_0\,\sin(ky)\sin(kz)
+= T_0\,\kappa_1\,k\sqrt{\frac{2\kappa_2}{\kappa_1}}\;\sin(ky)\sin(kz)
+= T_0\,k\sqrt{2\kappa_1\kappa_2}\;\sin(ky)\sin(kz).
+\]
+Averaging over one $y$–$z$ period (i.e., integrating $\sin^2$ factors to $1/2$ each) gives the mean surface power flux
+\[
+\langle q_x(0,\cdot)\rangle
+= \frac{1}{2}\cdot\frac{1}{2}\,T_0\,k\sqrt{2\kappa_1\kappa_2}
+= \frac{T_0\,k}{2\sqrt{2}}\sqrt{\kappa_1\kappa_2}.
+\]
+This is a handy knob-check: larger $k$ (finer spatial variation) or larger geometric mean $\sqrt{\kappa_1\kappa_2}$ increases injected power; increasing anisotropy at fixed product $\kappa_1\kappa_2$ mainly redistributes \emph{where} the power goes (near-surface vs deeper), consistent with the behavior of~$\beta$.
+
+\subsection*{What the anisotropy is doing (my read)}
+
+It’s the same “Problem 3” story---single lateral mode $\Rightarrow$ exponential normal decay---but the tensor rescales the competition between normal curvature (weighted by $\kappa_1$) and tangential curvature (weighted by $\kappa_2$). The ratio
+\[
+\lambda=\frac{\kappa_2}{\kappa_1}
+\]
+sets the decay scale:
+\[
+\beta=k\sqrt{2\lambda}.
+\]
+\begin{itemize}
+\item If $\lambda>1$ (tangential conduction stronger), the material spreads heat efficiently \emph{along} the interface and resists normal transport; the field amplitude collapses quickly with $x$ ($\beta$ large).
+\item If $\lambda<1$ (normal conduction stronger), the material conducts easily into the bulk; the field decays more slowly ($\beta$ small), so the signal penetrates deeper.
+\item The $\lambda=1$ case sits in the middle: isotropic conductivity, decay $k\sqrt{2}$ for this two-direction sinusoid.
+\end{itemize}
+Net: anisotropy doesn’t change the sinusoidal shape along $y$ and $z$; it just sets how quickly the envelope dies off with depth.
+
+\begin{figure}[H] % needs \usepackage{float}; you already loaded it
+  \centering
+  % width options: \linewidth, 0.9\linewidth, 12cm, etc.
+  \includegraphics[width=\linewidth]{decay.png} % <-- no \input or \include
+  \caption{Square-wave boundary $T(0,y)$ and smoothing into the half-space.}
+  \label{fig:square}
+\end{figure}
+
+
+
+\end{document}

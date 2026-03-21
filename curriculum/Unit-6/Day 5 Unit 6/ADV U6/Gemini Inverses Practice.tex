@@ -1,0 +1,434 @@
+\documentclass[12pt]{article}
+\usepackage[margin=0.4in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage{array}
+\usepackage{multicol}
+\usepackage{tcolorbox}
+\usepackage{enumitem}
+\pgfplotsset{compat=1.18}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\pagestyle{empty}
+
+\begin{document}
+
+% --- PAGE 1 ---
+
+\begin{minipage}[t]{0.55\textwidth}
+\textbf{\large 6.7 Cubic \& Cube Root Inverses — Practice}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.43\textwidth}
+\raggedleft
+Name: \underline{\hspace{1.3in}} Period: \underline{\hspace{0.4in}}
+\end{minipage}
+
+\vspace{0.03in}
+\hrule
+\vspace{0.08in}
+
+\textbf{Part 1: Graphing Function and Inverse}
+
+For each: (a) find the inverse algebraically, (b) complete the point tables, (c) graph both on the grid.
+
+\vspace{0.1in}
+
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{1.} $f(x) = (x + 3)^3$
+
+\vspace{0.08in}
+$f^{-1}(x) = $ \underline{\hspace{1.5in}}
+
+\vspace{0.1in}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{|c|c|}
+\hline
+$f(x)$ points & $f^{-1}(x)$ points \\
+\hline
+$(\quad, \quad)$ & $(\quad, \quad)$ \\
+\hline
+$(\quad, \quad)$ & $(\quad, \quad)$ \\
+\hline
+$(\quad, \quad)$ & $(\quad, \quad)$ \\
+\hline
+$(\quad, \quad)$ & $(\quad, \quad)$ \\
+\hline
+$(\quad, \quad)$ & $(\quad, \quad)$ \\
+\hline
+\end{tabular}
+
+\vspace{0.1in}
+\begin{tikzpicture}[scale=0.42]
+\draw[gray!40, thin] (-6,-6) grid (6,6);
+\draw[thick, ->] (-6.3,0) -- (6.5,0) node[right] {\small$x$};
+\draw[thick, ->] (0,-6.3) -- (0,6.5) node[above] {\small$y$};
+\draw[dashed, gray] (-6,-6) -- (6,6);
+\foreach \x in {-6,-4,-2,2,4,6} \draw (\x,0.12) -- (\x,-0.12) node[below, font=\small] {\x};
+\foreach \y in {-6,-4,-2,2,4,6} \draw (0.12,\y) -- (-0.12,\y) node[left, font=\small] {\y};
+\node[font=\small, gray] at (4.5,5.5) {$y=x$};
+\end{tikzpicture}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{2.} $f(x) = \sqrt[3]{2x}$
+
+\vspace{0.08in}
+$f^{-1}(x) = $ \underline{\hspace{1.5in}}
+
+\vspace{0.1in}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{|c|c|}
+\hline
+$f(x)$ points & $f^{-1}(x)$ points \\
+\hline
+$(\quad, \quad)$ & $(\quad, \quad)$ \\
+\hline
+$(\quad, \quad)$ & $(\quad, \quad)$ \\
+\hline
+$(\quad, \quad)$ & $(\quad, \quad)$ \\
+\hline
+$(\quad, \quad)$ & $(\quad, \quad)$ \\
+\hline
+$(\quad, \quad)$ & $(\quad, \quad)$ \\
+\hline
+\end{tabular}
+
+\vspace{0.1in}
+\begin{tikzpicture}[scale=0.42]
+\draw[gray!40, thin] (-6,-6) grid (6,6);
+\draw[thick, ->] (-6.3,0) -- (6.5,0) node[right] {\small$x$};
+\draw[thick, ->] (0,-6.3) -- (0,6.5) node[above] {\small$y$};
+\draw[dashed, gray] (-6,-6) -- (6,6);
+\foreach \x in {-6,-4,-2,2,4,6} \draw (\x,0.12) -- (\x,-0.12) node[below, font=\small] {\x};
+\foreach \y in {-6,-4,-2,2,4,6} \draw (0.12,\y) -- (-0.12,\y) node[left, font=\small] {\y};
+\node[font=\small, gray] at (4.5,5.5) {$y=x$};
+\end{tikzpicture}
+\end{minipage}
+
+\vspace{0.15in}
+
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{3.} $f(x) = x^3 - 2$
+
+\vspace{0.08in}
+$f^{-1}(x) = $ \underline{\hspace{1.5in}}
+
+\vspace{0.1in}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{|c|c|}
+\hline
+$f(x)$ points & $f^{-1}(x)$ points \\
+\hline
+$(\quad, \quad)$ & $(\quad, \quad)$ \\
+\hline
+$(\quad, \quad)$ & $(\quad, \quad)$ \\
+\hline
+$(\quad, \quad)$ & $(\quad, \quad)$ \\
+\hline
+$(\quad, \quad)$ & $(\quad, \quad)$ \\
+\hline
+$(\quad, \quad)$ & $(\quad, \quad)$ \\
+\hline
+\end{tabular}
+
+\vspace{0.1in}
+\begin{tikzpicture}[scale=0.42]
+\draw[gray!40, thin] (-6,-6) grid (6,6);
+\draw[thick, ->] (-6.3,0) -- (6.5,0) node[right] {\small$x$};
+\draw[thick, ->] (0,-6.3) -- (0,6.5) node[above] {\small$y$};
+\draw[dashed, gray] (-6,-6) -- (6,6);
+\foreach \x in {-6,-4,-2,2,4,6} \draw (\x,0.12) -- (\x,-0.12) node[below, font=\small] {\x};
+\foreach \y in {-6,-4,-2,2,4,6} \draw (0.12,\y) -- (-0.12,\y) node[left, font=\small] {\y};
+\node[font=\small, gray] at (4.5,5.5) {$y=x$};
+\end{tikzpicture}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{4.} Sketch $f^{-1}(x)$ for the shifted cubic below.
+
+\vspace{0.08in}
+The inflection point of $f(x)$ is $(1, 2)$.
+
+\vspace{0.05in}
+Inflection point of $f^{-1}(x)$: \underline{\hspace{1in}}
+
+\vspace{0.1in}
+\begin{tikzpicture}[scale=0.42]
+\draw[gray!40, thin] (-6,-6) grid (6,6);
+\draw[thick, ->] (-6.3,0) -- (6.5,0) node[right] {\small$x$};
+\draw[thick, ->] (0,-6.3) -- (0,6.5) node[above] {\small$y$};
+\draw[dashed, gray] (-6,-6) -- (6,6);
+\foreach \x in {-6,-4,-2,2,4,6} \draw (\x,0.12) -- (\x,-0.12) node[below, font=\small] {\x};
+\foreach \y in {-6,-4,-2,2,4,6} \draw (0.12,\y) -- (-0.12,\y) node[left, font=\small] {\y};
+\draw[blue, very thick, domain=-0.5:2.5, samples=50] plot (\x, {(\x-1)^3 + 2});
+\fill[blue] (1,2) circle (4pt);
+\fill[blue] (0,1) circle (3pt);
+\fill[blue] (2,3) circle (3pt);
+\node[font=\small, gray] at (4.5,5.5) {$y=x$};
+\end{tikzpicture}
+\end{minipage}
+
+\newpage
+
+% --- PAGE 2 ---
+
+\begin{minipage}[t]{0.55\textwidth}
+\textbf{\large Cubic \& Cube Root Inverses — Practice (page 2)}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.43\textwidth}
+\raggedleft
+Name: \underline{\hspace{1.3in}}
+\end{minipage}
+
+\vspace{0.03in}
+\hrule
+\vspace{0.1in}
+
+\textbf{Part 2: Algebraic Mastery}
+
+Find the inverse of each function algebraically. Show your 4 steps clearly.
+
+\vspace{0.1in}
+
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{5.} $f(x) = \sqrt[3]{5x + 9}$
+
+\vspace{0.9in}
+
+$f^{-1}(x) = $ \underline{\hspace{1.5in}}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{6.} $f(x) = (x - 5)^3 + 1$
+
+\vspace{0.9in}
+
+$f^{-1}(x) = $ \underline{\hspace{1.5in}}
+\end{minipage}
+
+\vspace{0.15in}
+
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{7.} $f(x) = \frac{1}{3}\sqrt[3]{x + 7}$
+
+\vspace{0.9in}
+
+$f^{-1}(x) = $ \underline{\hspace{1.5in}}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{8.} $f(x) = 64x^3 + 3$
+
+\vspace{0.9in}
+
+$f^{-1}(x) = $ \underline{\hspace{1.5in}}
+\end{minipage}
+
+\vspace{0.15in}
+
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{9.} $f(x) = 216(x - 2)^3$
+
+\vspace{0.9in}
+
+$f^{-1}(x) = $ \underline{\hspace{1.5in}}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{10.} $f(x) = \sqrt[3]{x + 8} - 6$
+
+\vspace{0.9in}
+
+$f^{-1}(x) = $ \underline{\hspace{1.5in}}
+\end{minipage}
+
+\vspace{0.15in}
+
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{11.} $f(x) = -2(x + 4)^3 - 5$
+
+\vspace{0.9in}
+
+$f^{-1}(x) = $ \underline{\hspace{1.5in}}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{12.} $f(x) = \sqrt[3]{3(x - 1)} + 2$
+
+\vspace{0.9in}
+
+$f^{-1}(x) = $ \underline{\hspace{1.5in}}
+\end{minipage}
+
+\newpage
+
+% --- PAGE 3 ---
+
+\begin{minipage}[t]{0.55\textwidth}
+\textbf{\large Cubic \& Cube Root Inverses — Practice (page 3)}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.43\textwidth}
+\raggedleft
+Name: \underline{\hspace{1.3in}}
+\end{minipage}
+
+\vspace{0.03in}
+\hrule
+\vspace{0.1in}
+
+\textbf{Part 3: Short Answer}
+
+\vspace{0.08in}
+
+\textbf{13.} What line are a function and its inverse reflected across? \hfill Answer: \underline{\hspace{1.5in}}
+
+\vspace{0.15in}
+
+\textbf{14.} If the point $(4, 64)$ is on $f(x) = x^3$, what point must be on $f^{-1}(x)$? \hfill Answer: \underline{\hspace{1.2in}}
+
+\vspace{0.15in}
+
+\textbf{15.} Explain in your own words why swapping $x$ and $y$ in an equation gives you the inverse.
+
+\vspace{0.4in}
+
+\textbf{16.} The functions $f(x) = 8x^3$ and $g(x) = (2x)^3$ produce identical graphs. Explain why algebraically.
+
+\vspace{0.4in}
+
+\hrule
+\vspace{0.1in}
+
+\textbf{Part 4: Application}
+
+The volume of a cone where the radius equals the height is given by $V = \frac{1}{3}\pi h^3$.
+
+\vspace{0.1in}
+
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{17a.} Solve for $h$ in terms of $V$ (find the inverse).
+
+\vspace{1.2in}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{17b.} Find $h$ when $V = 2300$ in$^3$. Round to the nearest tenth.
+
+\vspace{1.2in}
+\end{minipage}
+
+\hrule
+\vspace{0.1in}
+
+\textbf{Part 5: Extension — Domain Restrictions}
+
+The graph below shows a polynomial function $h(x)$. Because this graph "turns," it fails the \textbf{Horizontal Line Test}, meaning it does not have an inverse function over its entire domain.
+
+\vspace{0.1in}
+
+\begin{minipage}[t]{0.48\textwidth}
+\begin{tikzpicture}[scale=0.85]
+\draw[gray!40, thin] (-3,-3) grid (3,5);
+\draw[thick, ->] (-3.3,0) -- (3.5,0) node[right] {\small$x$};
+\draw[thick, ->] (0,-3.3) -- (0,5.3) node[above] {\small$y$};
+\foreach \x in {-2,-1,1,2} \draw (\x,0.08) -- (\x,-0.08) node[below, font=\small] {\x};
+\foreach \y in {-2,-1,1,2,3,4} \draw (0.08,\y) -- (-0.08,\y) node[left, font=\small] {\y};
+\draw[purple, very thick, domain=-2.2:2.2, samples=100] plot (\x, {0.5*\x*\x*\x - 1.5*\x + 1});
+\fill[black] (-1,2) circle (2.5pt) node[above left, font=\small] {Local Max};
+\fill[black] (1,0) circle (2.5pt) node[below right, font=\small] {Local Min};
+\node[font=\small] at (0,-2.5) {Graph of $h(x)$};
+\end{tikzpicture}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{18.} Identify three intervals for $x$ where $h(x)$ would be one-to-one (invertible).
+
+\vspace{0.1in}
+Interval 1: \underline{\hspace{1.5in}}
+
+\vspace{0.1in}
+Interval 2: \underline{\hspace{1.5in}}
+
+\vspace{0.1in}
+Interval 3: \underline{\hspace{1.5in}}
+
+\vspace{0.15in}
+\textbf{19.} On the middle section, is the function increasing or decreasing?
+
+\vspace{0.1in}
+Answer: \underline{\hspace{1.5in}}
+\end{minipage}
+
+\vspace{0.1in}
+
+\textbf{20.} Why does $f(x) = x^3$ not require a domain restriction to have an inverse, but $h(x)$ does?
+
+\vspace{0.6in}
+
+\newpage
+
+% --- PAGE 4 ---
+
+\begin{minipage}[t]{0.55\textwidth}
+\textbf{\large Cubic \& Cube Root Inverses — Practice (page 4)}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.43\textwidth}
+\raggedleft
+Name: \underline{\hspace{1.3in}}
+\end{minipage}
+
+\vspace{0.03in}
+\hrule
+\vspace{0.1in}
+
+\textbf{Part 6: Challenge Problems}
+
+\vspace{0.1in}
+
+\begin{multicols}{2}
+
+\textbf{21.} A cubic function has its inflection point at $(-2, 5)$ and passes through the point $(-1, 3)$. Write the equation of the function.
+
+\vspace{1.5in}
+
+\textbf{22.} Find the inverse of $f(x) = \sqrt[3]{\dfrac{x-4}{2}} + 3$. Show all steps.
+
+\vspace{1.5in}
+
+\textbf{23.} If $f(x) = (x + a)^3 + b$ and $f^{-1}(x) = \sqrt[3]{x - 2} - 5$, find the values of $a$ and $b$.
+
+\vspace{0.5in}
+
+$a = $ \underline{\hspace{1in}}
+
+\vspace{0.2in}
+$b = $ \underline{\hspace{1in}}
+
+\vspace{0.5in}
+
+\columnbreak
+
+\textbf{24.} A cube root function has its inflection point at $(3, -1)$. If $f(11) = 1$, find the value of $a$ and write the equation.
+
+\vspace{1in}
+
+$a = $ \underline{\hspace{1in}}
+
+\vspace{0.2in}
+$f(x) = $ \underline{\hspace{1.5in}}
+
+\vspace{0.6in}
+
+\textbf{25.} Verify that $f(x) = 2x^3 + 5$ and $g(x) = \sqrt[3]{\dfrac{x-5}{2}}$ are inverses by showing that $f(g(x)) = x$.
+
+\vspace{1.5in}
+
+\end{multicols}
+
+\end{document}

@@ -1,0 +1,510 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.4in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{array}
+\usepackage{fancyhdr}
+
+\definecolor{keyconcept}{RGB}{226,239,218}
+\definecolor{tip}{RGB}{252,228,214}
+\definecolor{cuberootblue}{RGB}{189,215,238}
+\definecolor{cubicgreen}{RGB}{198,239,206}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+
+\setlength{\parindent}{0pt}
+
+\newcommand{\cuberoot}[1]{\sqrt[3]{#1}}
+% Define a command for red answer text
+\newcommand{\ans}[1]{\textcolor{red}{\textbf{#1}}}
+
+\begin{document}
+
+\begin{flushleft}
+\textbf{Unit 6.5: Cubic \& Cube Root Functions} \hfill Name: \ans{ANSWER KEY}
+
+\textbf{Translations Practice} \hfill Period: \underline{\hspace{0.8in}}
+\end{flushleft}
+
+\vspace{-0.1in}
+
+\begin{tcolorbox}[colback=tip,colframe=red!50!black,boxsep=2pt,left=3pt,right=3pt,top=2pt,bottom=2pt]
+\small\textbf{Process:} (1) Find $h$ and $k$ \quad (2) Plot center point $(h, k)$ \quad (3) Shift anchor points \quad (4) Draw the curve
+\end{tcolorbox}
+
+\vspace{0.1in}
+
+%% PROBLEM 1 %%
+\noindent
+\textbf{1.} $f(x) = (x - 3)^3 + 2$ \hfill \textbf{Verbal Desc:} \ans{Right 3, Up 2}
+
+\vspace{0.05in}
+\begin{minipage}{0.35\textwidth}
+$h = $ \ans{3} \quad $k = $ \ans{2}
+
+\vspace{0.08in}
+Center point: \ans{(3, 2)}
+
+\vspace{0.08in}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Parent} & \textbf{Shifted} \\
+\hline
+$(-2, -8)$ & \ans{(1, -6)} \\
+\hline
+$(-1, -1)$ & \ans{(2, 1)} \\
+\hline
+$(0, 0)$ & \ans{(3, 2)} \\
+\hline
+$(1, 1)$ & \ans{(4, 3)} \\
+\hline
+$(2, 8)$ & \ans{(5, 10)} \\
+\hline
+\end{tabular}
+\end{minipage}
+\hfill
+\begin{minipage}{0.6\textwidth}
+\begin{center}
+\begin{tikzpicture}[scale=0.38]
+% Grid
+\draw[gray!50, thin] (-2,-10) grid (8,12);
+\draw[thick, ->] (-2,0) -- (8.5,0) node[right] {\tiny$x$};
+\draw[thick, ->] (0,-10) -- (0,12.5) node[above] {\tiny$y$};
+\foreach \x in {-1,1,2,3,4,5,6,7,8}
+    \draw (\x,0.1) -- (\x,-0.1) node[below, font=\tiny] {\x};
+\foreach \y in {-8,-6,-4,-2,2,4,6,8,10}
+    \draw (0.1,\y) -- (-0.1,\y) node[left, font=\tiny] {\y};
+
+% PARENT FUNCTION (Dashed)
+\draw[dashed, black!60, thick, domain=-2.1:2.2, samples=50] plot (\x, {\x^3});
+
+% ANSWER (Red)
+\draw[red, very thick, domain=0.85:5.1, samples=50] plot (\x, {(\x-3)^3 + 2});
+\fill[red] (3,2) circle (5pt); % Center point
+\end{tikzpicture}
+\end{center}
+\end{minipage}
+
+\vspace{0.1in}
+\hrule
+\vspace{0.1in}
+
+%% PROBLEM 2 %%
+\noindent
+\textbf{2.} $f(x) = \cuberoot{x + 1} - 3$ \hfill \textbf{Verbal Desc:} \ans{Left 1, Down 3}
+
+\vspace{0.05in}
+\begin{minipage}{0.35\textwidth}
+$h = $ \ans{-1} \quad $k = $ \ans{-3}
+
+\vspace{0.08in}
+Center point: \ans{(-1, -3)}
+
+\vspace{0.08in}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Parent} & \textbf{Shifted} \\
+\hline
+$(-8, -2)$ & \ans{(-9, -5)} \\
+\hline
+$(-1, -1)$ & \ans{(-2, -4)} \\
+\hline
+$(0, 0)$ & \ans{(-1, -3)} \\
+\hline
+$(1, 1)$ & \ans{(0, -2)} \\
+\hline
+$(8, 2)$ & \ans{(7, -1)} \\
+\hline
+\end{tabular}
+\end{minipage}
+\hfill
+\begin{minipage}{0.6\textwidth}
+\begin{center}
+\begin{tikzpicture}[scale=0.38]
+% Grid
+\draw[gray!50, thin] (-10,-6) grid (8,2);
+\draw[thick, ->] (-10,0) -- (8.5,0) node[right] {\tiny$x$};
+\draw[thick, ->] (0,-6) -- (0,2.5) node[above] {\tiny$y$};
+\foreach \x in {-9,-8,-7,-6,-5,-4,-3,-2,-1,1,2,3,4,5,6,7}
+    \draw (\x,0.1) -- (\x,-0.1) node[below, font=\tiny] {\x};
+\foreach \y in {-5,-4,-3,-2,-1,1,2}
+    \draw (0.1,\y) -- (-0.1,\y) node[left, font=\tiny] {\y};
+
+% PARENT FUNCTION (Dashed)
+\draw[dashed, black!60, thick, domain=0:8, samples=50] plot (\x, {\x^(1/3)});
+\draw[dashed, black!60, thick, domain=-10:0, samples=50] plot (\x, {-abs(\x)^(1/3)});
+
+% ANSWER (Red)
+% Plotting in two pieces for cube root negative handling
+\draw[red, very thick, domain=-1:8, samples=50] plot (\x, {(\x+1)^(1/3) - 3});
+\draw[red, very thick, domain=-10:-1, samples=50] plot (\x, {-abs(\x+1)^(1/3) - 3});
+\fill[red] (-1,-3) circle (5pt);
+\end{tikzpicture}
+\end{center}
+\end{minipage}
+
+\vspace{0.1in}
+\hrule
+\vspace{0.1in}
+
+%% PROBLEM 3 %%
+\noindent
+\textbf{3.} $f(x) = \cuberoot{x - 4} + 1$ \hfill \textbf{Verbal Desc:} \ans{Right 4, Up 1}
+
+\vspace{0.05in}
+\begin{minipage}{0.35\textwidth}
+$h = $ \ans{4} \quad $k = $ \ans{1}
+
+\vspace{0.08in}
+Center point: \ans{(4, 1)}
+
+\vspace{0.08in}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Parent} & \textbf{Shifted} \\
+\hline
+$(-8, -2)$ & \ans{(-4, -1)} \\
+\hline
+$(-1, -1)$ & \ans{(3, 0)} \\
+\hline
+$(0, 0)$ & \ans{(4, 1)} \\
+\hline
+$(1, 1)$ & \ans{(5, 2)} \\
+\hline
+$(8, 2)$ & \ans{(12, 3)} \\
+\hline
+\end{tabular}
+\end{minipage}
+\hfill
+\begin{minipage}{0.6\textwidth}
+\begin{center}
+\begin{tikzpicture}[scale=0.38]
+% Grid
+\draw[gray!50, thin] (-6,-2) grid (14,4);
+\draw[thick, ->] (-6,0) -- (14.5,0) node[right] {\tiny$x$};
+\draw[thick, ->] (0,-2) -- (0,4.5) node[above] {\tiny$y$};
+\foreach \x in {-4,-2,2,4,6,8,10,12}
+    \draw (\x,0.1) -- (\x,-0.1) node[below, font=\tiny] {\x};
+\foreach \y in {-1,1,2,3}
+    \draw (0.1,\y) -- (-0.1,\y) node[left, font=\tiny] {\y};
+
+% PARENT FUNCTION (Dashed)
+\draw[dashed, black!60, thick, domain=0:14, samples=60] plot (\x, {\x^(1/3)});
+\draw[dashed, black!60, thick, domain=-6:0, samples=50] plot (\x, {-abs(\x)^(1/3)});
+
+% ANSWER (Red)
+\draw[red, very thick, domain=4:14, samples=50] plot (\x, {(\x-4)^(1/3) + 1});
+\draw[red, very thick, domain=-5:4, samples=50] plot (\x, {-abs(\x-4)^(1/3) + 1});
+\fill[red] (4,1) circle (5pt);
+\end{tikzpicture}
+\end{center}
+\end{minipage}
+
+\newpage
+
+%% PROBLEM 4 %%
+\noindent
+\textbf{4.} $f(x) = (x + 2)^3 - 4$ \hfill \textbf{Verbal Desc:} \ans{Left 2, Down 4}
+
+\vspace{0.05in}
+\begin{minipage}{0.35\textwidth}
+$h = $ \ans{-2} \quad $k = $ \ans{-4}
+
+\vspace{0.08in}
+Center point: \ans{(-2, -4)}
+
+\vspace{0.08in}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Parent} & \textbf{Shifted} \\
+\hline
+$(-2, -8)$ & \ans{(-4, -12)} \\
+\hline
+$(-1, -1)$ & \ans{(-3, -5)} \\
+\hline
+$(0, 0)$ & \ans{(-2, -4)} \\
+\hline
+$(1, 1)$ & \ans{(-1, -3)} \\
+\hline
+$(2, 8)$ & \ans{(0, 4)} \\
+\hline
+\end{tabular}
+\end{minipage}
+\hfill
+\begin{minipage}{0.6\textwidth}
+\begin{center}
+\begin{tikzpicture}[scale=0.38]
+% Grid
+\draw[gray!50, thin] (-5,-14) grid (3,6);
+\draw[thick, ->] (-5,0) -- (3.5,0) node[right] {\tiny$x$};
+\draw[thick, ->] (0,-14) -- (0,6.5) node[above] {\tiny$y$};
+\foreach \x in {-4,-3,-2,-1,1,2,3}
+    \draw (\x,0.1) -- (\x,-0.1) node[below, font=\tiny] {\x};
+\foreach \y in {-12,-10,-8,-6,-4,-2,2,4}
+    \draw (0.1,\y) -- (-0.1,\y) node[left, font=\tiny] {\y};
+
+% PARENT FUNCTION (Dashed)
+\draw[dashed, black!60, thick, domain=-2.4:1.8, samples=50] plot (\x, {\x^3});
+
+% ANSWER (Red)
+\draw[red, very thick, domain=-4.1:0.1, samples=50] plot (\x, {(\x+2)^3 - 4});
+\fill[red] (-2,-4) circle (5pt);
+\end{tikzpicture}
+\end{center}
+\end{minipage}
+
+\vspace{0.1in}
+\hrule
+\vspace{0.1in}
+
+
+%% PROBLEM 5 %%
+\noindent
+\textbf{5.} $f(x) = x^3 - 5$ \hfill \textbf{Verbal Desc:} \ans{Down 5}
+
+\vspace{0.05in}
+\begin{minipage}{0.35\textwidth}
+$h = $ \ans{0} \quad $k = $ \ans{-5}
+
+\vspace{0.08in}
+Center point: \ans{(0, -5)}
+
+\vspace{0.08in}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Parent} & \textbf{Shifted} \\
+\hline
+$(-2, -8)$ & \ans{(-2, -13)} \\
+\hline
+$(-1, -1)$ & \ans{(-1, -6)} \\
+\hline
+$(0, 0)$ & \ans{(0, -5)} \\
+\hline
+$(1, 1)$ & \ans{(1, -4)} \\
+\hline
+$(2, 8)$ & \ans{(2, 3)} \\
+\hline
+\end{tabular}
+\end{minipage}
+\hfill
+\begin{minipage}{0.6\textwidth}
+\begin{center}
+\begin{tikzpicture}[scale=0.38]
+\draw[gray!50, thin] (-4,-14) grid (4,6);
+\draw[thick, ->] (-4,0) -- (4.5,0) node[right] {\tiny$x$};
+\draw[thick, ->] (0,-14) -- (0,6.5) node[above] {\tiny$y$};
+\foreach \x in {-3,-2,-1,1,2,3}
+    \draw (\x,0.1) -- (\x,-0.1) node[below, font=\tiny] {\x};
+\foreach \y in {-13,-11,-9,-7,-5,-3,-1,1,3}
+    \draw (0.1,\y) -- (-0.1,\y) node[left, font=\tiny] {\y};
+
+% ANSWER (Red)
+\draw[red, very thick, domain=-2.1:2.2, samples=50] plot (\x, {(\x)^3 - 5});
+\fill[red] (0,-5) circle (5pt);
+\end{tikzpicture}
+\end{center}
+\end{minipage}
+
+\vspace{0.1in}
+\hrule
+\vspace{0.1in}
+
+%% PROBLEM 6 %%
+\noindent
+\textbf{6.} $f(x) = \cuberoot{x + 8}+1$ \hfill \textbf{Verbal Desc:} \ans{Left 8, Up 1}
+
+\vspace{0.05in}
+\begin{minipage}{0.35\textwidth}
+$h = $ \ans{-8} \quad $k = $ \ans{1}
+
+\vspace{0.08in}
+Center point: \ans{(-8, 1)}
+
+\vspace{0.08in}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Parent} & \textbf{Shifted} \\
+\hline
+$(-8, -2)$ & \ans{(-16, -1)} \\
+\hline
+$(-1, -1)$ & \ans{(-9, 0)} \\
+\hline
+$(0, 0)$ & \ans{(-8, 1)} \\
+\hline
+$(1, 1)$ & \ans{(-7, 2)} \\
+\hline
+$(8, 2)$ & \ans{(0, 3)} \\
+\hline
+\end{tabular}
+\end{minipage}
+\hfill
+\begin{minipage}{0.6\textwidth}
+\begin{center}
+\begin{tikzpicture}[scale=0.38]
+\draw[gray!50, thin] (-18,-4) grid (2,4);
+\draw[thick, ->] (-18,0) -- (2.5,0) node[right] {\tiny$x$};
+\draw[thick, ->] (0,-4) -- (0,4.5) node[above] {\tiny$y$};
+\foreach \x in {-16,-14,-12,-10,-8,-6,-4,-2}
+    \draw (\x,0.1) -- (\x,-0.1) node[below, font=\tiny] {\x};
+\foreach \y in {-3,-2,-1,1,2,3}
+    \draw (0.1,\y) -- (-0.1,\y) node[left, font=\tiny] {\y};
+
+% ANSWER (Red)
+\draw[red, very thick, domain=-8:2, samples=50] plot (\x, {(\x+8)^(1/3) + 1});
+\draw[red, very thick, domain=-17:-8, samples=50] plot (\x, {-abs(\x+8)^(1/3) + 1});
+\fill[red] (-8,1) circle (5pt);
+\end{tikzpicture}
+\end{center}
+\end{minipage}
+
+\newpage
+
+\begin{flushleft}
+\textbf{Translations Practice (continued)} \hfill Name: \ans{ANSWER KEY}
+\end{flushleft}
+
+\vspace{0.05in}
+
+%% PROBLEM 7 %%
+\noindent
+\textbf{7.} $f(x) = (x - 1)^3 - 1$ \hfill \textbf{Verbal Desc:} \ans{Right 1, Down 1}
+
+\vspace{0.05in}
+\begin{minipage}{0.35\textwidth}
+$h = $ \ans{1} \quad $k = $ \ans{-1}
+
+\vspace{0.08in}
+Center point: \ans{(1, -1)}
+
+\vspace{0.08in}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Parent} & \textbf{Shifted} \\
+\hline
+$(-2, -8)$ & \ans{(-1, -9)} \\
+\hline
+$(-1, -1)$ & \ans{(0, -2)} \\
+\hline
+$(0, 0)$ & \ans{(1, -1)} \\
+\hline
+$(1, 1)$ & \ans{(2, 0)} \\
+\hline
+$(2, 8)$ & \ans{(3, 7)} \\
+\hline
+\end{tabular}
+\end{minipage}
+\hfill
+\begin{minipage}{0.6\textwidth}
+\begin{center}
+\begin{tikzpicture}[scale=0.38]
+\draw[gray!50, thin] (-3,-10) grid (5,8);
+\draw[thick, ->] (-3,0) -- (5.5,0) node[right] {\tiny$x$};
+\draw[thick, ->] (0,-10) -- (0,8.5) node[above] {\tiny$y$};
+\foreach \x in {-2,-1,1,2,3,4}
+    \draw (\x,0.1) -- (\x,-0.1) node[below, font=\tiny] {\x};
+\foreach \y in {-9,-7,-5,-3,-1,1,3,5,7}
+    \draw (0.1,\y) -- (-0.1,\y) node[left, font=\tiny] {\y};
+
+% ANSWER (Red)
+\draw[red, very thick, domain=-1.1:3.1, samples=50] plot (\x, {(\x-1)^3 - 1});
+\fill[red] (1,-1) circle (5pt);
+\end{tikzpicture}
+\end{center}
+\end{minipage}
+
+\vspace{0.1in}
+\hrule
+\vspace{0.1in}
+
+%% PROBLEM 8 %%
+\noindent
+\textbf{8.} $f(x) = \cuberoot{x - 1} + 2$ \hfill \textbf{Verbal Desc:} \ans{Right 1, Up 2}
+
+\vspace{0.05in}
+\begin{minipage}{0.35\textwidth}
+$h = $ \ans{1} \quad $k = $ \ans{2}
+
+\vspace{0.08in}
+Center point: \ans{(1, 2)}
+
+\vspace{0.08in}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Parent} & \textbf{Shifted} \\
+\hline
+$(-8, -2)$ & \ans{(-7, 0)} \\
+\hline
+$(-1, -1)$ & \ans{(0, 1)} \\
+\hline
+$(0, 0)$ & \ans{(1, 2)} \\
+\hline
+$(1, 1)$ & \ans{(2, 3)} \\
+\hline
+$(8, 2)$ & \ans{(9, 4)} \\
+\hline
+\end{tabular}
+\end{minipage}
+\hfill
+\begin{minipage}{0.6\textwidth}
+\begin{center}
+\begin{tikzpicture}[scale=0.38]
+\draw[gray!50, thin] (-8,-1) grid (10,5);
+\draw[thick, ->] (-8,0) -- (10.5,0) node[right] {\tiny$x$};
+\draw[thick, ->] (0,-1) -- (0,5.5) node[above] {\tiny$y$};
+\foreach \x in {-7,-5,-3,-1,1,3,5,7,9}
+    \draw (\x,0.1) -- (\x,-0.1) node[below, font=\tiny] {\x};
+\foreach \y in {1,2,3,4}
+    \draw (0.1,\y) -- (-0.1,\y) node[left, font=\tiny] {\y};
+
+% ANSWER (Red)
+\draw[red, very thick, domain=1:10, samples=50] plot (\x, {(\x-1)^(1/3) + 2});
+\draw[red, very thick, domain=-8:1, samples=50] plot (\x, {-abs(\x-1)^(1/3) + 2});
+\fill[red] (1,2) circle (5pt);
+\end{tikzpicture}
+\end{center}
+\end{minipage}
+
+\vspace{0.25in}
+\hrule
+\vspace{0.15in}
+
+%% SUMMARY QUESTIONS %%
+\textbf{Summary Questions:}
+
+\vspace{0.1in}
+\textbf{9.} Write the equation of a cubic function with center point at $(-3, 5)$.
+
+\ans{$f(x) = (x + 3)^3 + 5$}
+
+\vspace{0.15in}
+\rule{\linewidth}{0.4pt}
+
+\vspace{0.15in}
+\textbf{10.} Write the equation of a cube root function with center point at $(4, -2)$.
+
+\ans{$f(x) = \cuberoot{x - 4} - 2$}
+
+\vspace{0.15in}
+\rule{\linewidth}{0.4pt}
+
+\vspace{0.15in}
+\textbf{11.} A student says that $f(x) = (x + 5)^3$ shifts the graph \textit{right} 5 units. Are they correct? Explain.
+
+\ans{No. Inside the function (with $x$), the shift is opposite. $(x+5)$ shifts LEFT 5 units.}
+
+\vspace{0.15in}
+\rule{\linewidth}{0.4pt}
+
+\end{document}

@@ -1,0 +1,369 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{booktabs}
+
+\definecolor{headblue}{HTML}{1B3A5C}
+\definecolor{secblue}{HTML}{2E5984}
+\definecolor{fillgray}{HTML}{E8E8E8}
+
+\titleformat{\section}{\Large\bfseries\color{headblue}}{}{0em}{}
+\titleformat{\subsection}{\large\bfseries\color{secblue}}{}{0em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{gray} Problem 3 --- Walkthrough Worksheet}
+\fancyfoot[C]{\small\color{gray} Page \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\newcommand{\blankline}{\par\vspace{8pt}\noindent\colorbox{fillgray}{\makebox[\linewidth-2\fboxsep][l]{\phantom{Xy}}}\vspace{8pt}}
+\newcommand{\bigblank}{\par\vspace{8pt}\noindent\colorbox{fillgray}{\makebox[\linewidth-2\fboxsep][l]{\rule{0pt}{24pt}}}\vspace{8pt}}
+\newcommand{\hugoblank}{\par\vspace{8pt}\noindent\colorbox{fillgray}{\makebox[\linewidth-2\fboxsep][l]{\rule{0pt}{48pt}}}\vspace{8pt}}
+\newcommand{\fillblank}[1]{\underline{\hspace{#1}}}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries\color{headblue} Problem 3 --- Walkthrough Worksheet}\\[8pt]
+{\Large\color{secblue} Drag on a Sphere: Potential Flow vs.\ Stokes Flow}\\[6pt]
+{\normalsize Work through each step. Answers follow each section.}
+\end{center}
+
+\vspace{0.3cm}
+
+% ================================================================
+\section{Setup}
+% ================================================================
+
+Sphere of radius $a$, stationary, in a uniform stream $U$ along the $z$-axis. Spherical coordinates $(r, \theta)$ where $\theta = 0$ is the front stagnation point (nose facing the flow). Axisymmetric --- no $\varphi$ dependence.
+
+We solve the same physical problem two ways:
+\begin{itemize}[leftmargin=*]
+\item \textbf{Potential flow:} inviscid, irrotational ($\nabla^2\phi = 0$, $\mathbf{v} = \nabla\phi$)
+\item \textbf{Stokes flow:} very viscous, $\text{Re} \ll 1$ ($\nabla p = \mu\nabla^2\mathbf{v}$)
+\end{itemize}
+
+\subsection{Step 1: Boundary conditions}
+
+\textbf{Your turn:} Fill in the surface BCs for each case.
+
+\medskip
+
+\noindent Potential flow at $r = a$: \quad $v_r = $ \fillblank{2cm}, \quad $v_\theta = $ \fillblank{3cm}
+
+\noindent Stokes flow at $r = a$: \quad $v_r = $ \fillblank{2cm}, \quad $v_\theta = $ \fillblank{2cm}
+
+\noindent Both cases as $r \to \infty$: \quad $\mathbf{v} \to $ \fillblank{3cm}
+
+\medskip
+
+\textbf{Answers:} Potential: $v_r = 0$, $v_\theta$ is free (no-penetration only). Stokes: $v_r = 0$, $v_\theta = 0$ (no-slip). Both: $\mathbf{v} \to U\hat{z}$ at infinity.
+
+\bigskip
+\hrule
+\bigskip
+
+% ================================================================
+\section{Potential Flow Solution}
+% ================================================================
+
+\subsection{Step 2: The velocity potential}
+
+For $\nabla^2\phi = 0$ with uniform flow at infinity and $v_r = 0$ at $r = a$, the solution is:
+\begin{equation}
+\phi = -U\cos\theta\left(r + \frac{a^3}{2r^2}\right)
+\tag{PF1}
+\end{equation}
+
+The first term ($-Ur\cos\theta$) is just uniform flow. The second term ($-Ua^3\cos\theta/2r^2$) is a \textbf{dipole} that ensures no penetration.
+
+\subsection{Step 3: Compute the velocity at the surface}
+
+\textbf{Your turn:} Compute $v_r = \partial\phi/\partial r$ and $v_\theta = \frac{1}{r}\partial\phi/\partial\theta$. Then evaluate at $r = a$.
+
+\hugoblank
+
+You should get:
+\begin{align}
+v_r &= -U\cos\theta\left(1 - \frac{a^3}{r^3}\right) \tag{PF2} \\[4pt]
+v_\theta &= U\sin\theta\left(1 + \frac{a^3}{2r^3}\right) \tag{PF3}
+\end{align}
+
+At $r = a$:
+\begin{equation}
+v_r\big|_{r=a} = 0 \quad\checkmark, \qquad v_\theta\big|_{r=a} = \frac{3}{2}U\sin\theta \quad\text{(not zero --- the fluid \textbf{slips}!)}
+\tag{PF4}
+\end{equation}
+
+\subsection{Step 4: Surface pressure from Bernoulli}
+
+At the surface, $|\mathbf{V}| = |v_\theta| = \frac{3}{2}U\sin\theta$ (since $v_r = 0$).
+
+\textbf{Your turn:} Plug into Bernoulli ($p + \frac{1}{2}\rho|\mathbf{V}|^2 = p_\infty + \frac{1}{2}\rho U^2$) to get $p|_{r=a}$.
+
+\bigblank
+
+You should get:
+\begin{equation}
+p\big|_{r=a} = p_\infty + \frac{1}{2}\rho U^2\!\left(1 - \frac{9}{4}\sin^2\theta\right)
+\tag{PF5}
+\end{equation}
+
+\subsection{Step 5: Symmetry of the pressure}
+
+\textbf{Your turn:} The pressure depends on $\sin^2\theta$. Evaluate:
+
+\medskip
+\noindent $\sin^2(\pi - \theta) = $ \fillblank{3cm}
+
+\medskip
+\noindent Is the pressure the same at $\theta$ and $\pi - \theta$ (front and back)? \fillblank{3cm}
+
+\medskip
+\textbf{Answer:} $\sin^2(\pi - \theta) = \sin^2\theta$. Yes --- the pressure is \textbf{perfectly symmetric} front-to-back.
+
+\subsection{Step 6: Drag integral}
+
+Drag is the net force in the flow direction:
+\begin{equation}
+F_D = -\oint p\cos\theta\,dA = -\int_0^{2\pi}\!\int_0^{\pi} p\big|_{r=a}\cos\theta\;a^2\sin\theta\,d\theta\,d\varphi
+\tag{PF6}
+\end{equation}
+
+\textbf{Your turn:} The pressure $p(\theta)$ is symmetric (same at $\theta$ and $\pi - \theta$). The factor $\cos\theta$ is antisymmetric ($\cos(\pi-\theta) = -\cos\theta$). What does symmetric $\times$ antisymmetric integrate to over $[0, \pi]$?
+
+\blankline
+
+\textbf{Answer:}
+\begin{equation}
+\boxed{F_D^{\text{potential}} = 0}
+\tag{PF7}
+\end{equation}
+
+This is \textbf{d'Alembert's Paradox}: no drag in inviscid potential flow.
+
+\bigskip
+\hrule
+\bigskip
+
+% ================================================================
+\section{Stokes Flow Solution}
+% ================================================================
+
+\subsection{Step 7: The Stokes velocity field}
+
+For $\nabla p = \mu\nabla^2\mathbf{v}$ with no-slip at $r = a$ and uniform flow at infinity:
+\begin{align}
+v_r &= U\cos\theta\left(1 - \frac{3a}{2r} + \frac{a^3}{2r^3}\right) \tag{SF1} \\[4pt]
+v_\theta &= -U\sin\theta\left(1 - \frac{3a}{4r} - \frac{a^3}{4r^3}\right) \tag{SF2}
+\end{align}
+
+\textbf{Your turn:} Verify no-slip by evaluating at $r = a$:
+
+\medskip
+\noindent $v_r\big|_{r=a} = U\cos\theta\,(1 - 3/2 + 1/2) = $ \fillblank{2cm}
+
+\noindent $v_\theta\big|_{r=a} = -U\sin\theta\,(1 - 3/4 - 1/4) = $ \fillblank{2cm}
+
+\medskip
+\textbf{Answer:} Both are zero. No-slip satisfied. \checkmark
+
+\subsection{Step 8: Stokes pressure field}
+
+The pressure in Stokes flow is:
+\begin{equation}
+p = p_\infty - \frac{3\mu U a}{2r^2}\cos\theta
+\tag{SF3}
+\end{equation}
+
+\textbf{Your turn:} Evaluate at $r = a$:
+
+\blankline
+
+You should get:
+\begin{equation}
+p\big|_{r=a} = p_\infty - \frac{3\mu U}{2a}\cos\theta
+\tag{SF4}
+\end{equation}
+
+\subsection{Step 9: Symmetry of the Stokes pressure}
+
+\textbf{Your turn:} The pressure depends on $\cos\theta$. Evaluate:
+
+\medskip
+\noindent $\cos(\pi - \theta) = $ \fillblank{3cm}
+
+\medskip
+\noindent Is the pressure the same at $\theta$ and $\pi - \theta$? \fillblank{4cm}
+
+\medskip
+\textbf{Answer:} $\cos(\pi - \theta) = -\cos\theta$. No --- the pressure is \textbf{antisymmetric}. Higher on the front ($\theta < \pi/2$), lower on the back ($\theta > \pi/2$).
+
+\subsection{Step 10: Stokes drag}
+
+The total drag has two parts:
+
+\textbf{Pressure drag} (from the antisymmetric pressure):
+\begin{equation}
+F_p = -\oint p\cos\theta\,dA
+\end{equation}
+
+\textbf{Your turn:} The integrand is $\cos\theta \times \cos\theta = \cos^2\theta$ (antisymmetric $\times$ antisymmetric = symmetric). Does this integrate to zero or nonzero?
+
+\blankline
+
+\textbf{Answer:} Nonzero! The result is $F_p = 2\pi\mu aU$.
+
+\medskip
+
+\textbf{Friction drag} (from shear stress at the surface):
+
+Because the fluid goes from $v = 0$ at the wall to $v \sim U$ far away, there are large velocity gradients creating shear stress $\tau_{r\theta}$ on the surface. Integrating:
+\begin{equation}
+F_f = 4\pi\mu aU
+\end{equation}
+
+\textbf{Total Stokes drag:}
+\begin{equation}
+\boxed{F_D = F_p + F_f = 2\pi\mu aU + 4\pi\mu aU = 6\pi\mu aU}
+\tag{SF5}
+\end{equation}
+
+\textbf{Your turn:} What fraction is pressure drag? \fillblank{2cm} \quad Friction drag? \fillblank{2cm}
+
+\medskip
+\textbf{Answer:} 1/3 pressure, 2/3 friction.
+
+\bigskip
+\hrule
+\bigskip
+
+% ================================================================
+\section{Far-Field Decay}
+% ================================================================
+
+\subsection{Step 11: How quickly does the disturbance die off?}
+
+\textbf{Potential flow:} Look at (PF3). Far from the sphere ($r \gg a$), the perturbation term $a^3/(2r^3)$ decays as:
+
+\medskip
+\noindent $\delta v \sim $ \fillblank{3cm}
+
+\medskip
+
+\textbf{Stokes flow:} Look at (SF2). The slowest-decaying perturbation term is $3a/(4r)$, which decays as:
+
+\medskip
+\noindent $\delta v \sim $ \fillblank{3cm}
+
+\medskip
+
+\textbf{Answers:} Potential: $1/r^3$ (dipole --- fast decay). Stokes: $1/r$ (Stokeslet --- slow decay).
+
+\medskip
+
+\textbf{Your turn:} At $r = 10a$, how much has the perturbation decayed for each?
+
+\medskip
+\noindent Potential: $\delta v / U \sim (a/10a)^3 = $ \fillblank{2cm}
+
+\noindent Stokes: $\delta v / U \sim a/10a = $ \fillblank{2cm}
+
+\medskip
+\textbf{Answer:} Potential: $1/1000$ (basically gone). Stokes: $1/10$ (still 10\% of $U$!). The viscous solution reaches \emph{much} farther.
+
+\bigskip
+\hrule
+\bigskip
+
+% ================================================================
+\section{Summary: Fill in the Table}
+% ================================================================
+
+\textbf{Your turn:} Complete this from memory, then check against the answers below.
+
+\bigskip
+
+\begin{center}
+\renewcommand{\arraystretch}{2.0}
+\begin{tabular}{|l|c|c|}
+\hline
+& \textbf{Potential Flow} & \textbf{Stokes Flow} \\
+\hline
+Governing equation & \fillblank{3cm} & \fillblank{3cm} \\
+\hline
+Viscosity & \fillblank{3cm} & \fillblank{3cm} \\
+\hline
+Surface BC & \fillblank{3cm} & \fillblank{3cm} \\
+\hline
+$v_\theta$ at $r = a$ & \fillblank{3cm} & \fillblank{3cm} \\
+\hline
+Surface pressure & \fillblank{3cm} & \fillblank{3cm} \\
+\hline
+Pressure symmetry & \fillblank{3cm} & \fillblank{3cm} \\
+\hline
+Drag & \fillblank{3cm} & \fillblank{3cm} \\
+\hline
+Far-field decay & \fillblank{3cm} & \fillblank{3cm} \\
+\hline
+\end{tabular}
+\end{center}
+
+\bigskip
+
+\textbf{Answer key:}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|l|l|l|}
+\hline
+& \textbf{Potential Flow} & \textbf{Stokes Flow} \\
+\hline
+Governing eq. & $\nabla^2\phi = 0$ & $\nabla p = \mu\nabla^2\mathbf{v}$ \\
+\hline
+Viscosity & Ignored ($\mu = 0$) & Dominant ($\text{Re} \ll 1$) \\
+\hline
+Surface BC & No-penetration ($v_r = 0$ only) & No-slip ($v_r = v_\theta = 0$) \\
+\hline
+$v_\theta$ at surface & $\frac{3}{2}U\sin\theta$ (slip!) & $0$ (stuck) \\
+\hline
+Surface pressure & $p_\infty + \frac{1}{2}\rho U^2(1-\frac{9}{4}\sin^2\theta)$ & $p_\infty - \frac{3\mu U}{2a}\cos\theta$ \\
+\hline
+Symmetry & Symmetric ($\sin^2\theta$) & Antisymmetric ($\cos\theta$) \\
+\hline
+Drag & $F_D = 0$ (d'Alembert) & $F_D = 6\pi\mu aU$ \\
+\hline
+Far-field decay & $\sim 1/r^3$ (dipole) & $\sim 1/r$ (Stokeslet) \\
+\hline
+\end{tabular}
+\end{center}
+
+\bigskip
+\hrule
+\bigskip
+
+% ================================================================
+\section{The Punchline: Why Are They Different?}
+% ================================================================
+
+\textbf{Your turn:} Write one sentence explaining why potential flow gives zero drag but Stokes flow gives $6\pi\mu aU$.
+
+\hugoblank
+
+\textbf{Answer:} Potential flow ignores viscosity, so there is no no-slip condition, the fluid slides freely past the sphere, the pressure is symmetric front-to-back, and the drag is zero. Stokes flow includes viscosity, which enforces no-slip, breaks the pressure symmetry, creates shear stress, and produces drag.
+
+\medskip
+
+The chain of causation is:
+
+$$\text{viscosity} \;\longrightarrow\; \text{no-slip BC} \;\longrightarrow\; \text{broken symmetry} \;\longrightarrow\; \text{drag}$$
+
+Remove any link in the chain (i.e., set $\mu = 0$) and the drag vanishes.
+
+\end{document}

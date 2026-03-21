@@ -1,0 +1,121 @@
+\documentclass[12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{multicol}
+
+% Page Layout - 0.5in margins
+\geometry{letterpaper, margin=0.5in}
+
+% Header Settings
+\fancypagestyle{firstpage}{
+  \fancyhf{}
+  \lhead{\textbf{Advanced Algebra 2}\\Unit 6.2: Advanced Radical Equations}
+  \rhead{\textbf{Day 2: Advanced Notes}\\Quadratics \& Literal Equations}
+}
+
+\begin{document}
+
+% Apply header only to the first page
+\thispagestyle{firstpage}
+
+% OBJECTIVE
+\noindent\textbf{Objective:} I can solve equations where the inverse power results in a quadratic function, handle extraneous solutions, and manipulate literal equations.
+\vspace{0.2cm}
+\hrule
+
+% PART 1: RESULTING IN QUADRATICS
+\section*{Part 1: When the Result is Quadratic}
+\textit{Sometimes, eliminating the radical leaves you with an $x^2$ term. You must set the equation to zero and solve.}
+
+\subsection*{Example A: Teacher Model}
+\begin{multicols}{2}
+\textbf{1. Factoring Required}
+\[ \sqrt[3]{x^2 - 4x} = \sqrt[3]{12} \]
+\vspace*{4.5cm} \null
+
+\columnbreak
+
+\textbf{2. Quadratic Formula Required}
+\[ \sqrt[3]{x^2 - 6x} = \sqrt[3]{9} \]
+\vspace*{4.5cm} \null 
+\end{multicols}
+
+
+
+\subsection*{Practice: Resulting in Quadratics}
+\begin{multicols}{2}
+\textbf{1. Variable on Outside}\\
+$ \sqrt{2x + 15} = x$ 
+\vspace*{5.5cm} \null
+
+\columnbreak
+
+\textbf{2. Cube Root Quadratic}\\
+$ 2(x^2 + 5x)^{\frac{1}{3}} = 4 $
+\vspace*{5.5cm} \null
+\end{multicols}
+
+\newpage
+\thispagestyle{empty} 
+
+% PART 2: THE EVEN NUMERATOR TRAP
+\section*{Part 2: The Even Numerator "Two Case" Scenario}
+When the numerator of the exponent is \textbf{EVEN} (e.g., $\frac{2}{3}$), taking the reciprocal root creates a $\pm$ situation.
+
+\subsection*{Example B }
+\begin{multicols}{2}
+\textbf{1. Standard Even Root}
+\[ (x-1)^{\frac{2}{3}} = 9 \]
+\vspace*{1.cm} \null
+
+\columnbreak
+
+\textbf{2. Complex Even Root}
+\[ 2(x^2 - 14)^{\frac{2}{3}} = 50 \]
+\vspace*{1.cm} \null
+\end{multicols}
+
+
+
+% PART 3: LITERAL EQUATIONS
+\section*{Part 3: Literal Equations}
+\textit{Isolate the specific variable requested. Do not plug in numbers.}
+
+\subsection*{Practice: Isolating Variables}
+\begin{multicols}{2}
+\textbf{5. Biology (Kleiber's Law)}\\
+Solve this equation for $\mathbf{m}$.
+\[ M = k \cdot m^{\frac{3}{4}} \]
+
+\vspace*{2cm} \null
+
+\columnbreak
+
+
+
+
+\vspace*{2cm} \null
+\end{multicols}
+
+
+
+% PART 4: CHALLENGE
+\section*{Part 4: Challenge Application}
+
+\textbf{Planetary Motion:} Kepler's Third Law states that the square of the orbital period $P$ (in years) is equal to the cube of the average distance $a$ (in AU) from the Sun:
+\[ P = a^{\frac{3}{2}} \]
+
+\textbf{Problem:} A newly discovered asteroid has an orbital period $P$ of 125 years.
+\begin{enumerate}
+    \item Write an equation and solve for the average distance $a$.\\
+    \vspace{.5cm}
+    \item If a planet is 4 times further from the sun than the asteroid ($4a$), what is its period?
+\end{enumerate}
+
+
+\end{document}

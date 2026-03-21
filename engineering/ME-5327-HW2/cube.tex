@@ -1,0 +1,81 @@
+\begin{tikzpicture}[scale=1.5, line join=round, line cap=round]
+\tikzset{edgelabel/.style={font=\Huge, inner sep=1pt, fill=white, fill opacity=0.8, text opacity=1}}
+
+  % ---- Tunables ----
+  \def\a{3.0}     % cube edge (front face)
+  \def\dx{1.2}    % back-face x shift (depth projection)
+  \def\dy{0.9}    % back-face y shift (depth projection)
+  \def\ax{2.0}    % arrow length along +/-x
+  \def\ay{2.0}    % arrow length along +/-y
+  \def\az{2.1}    % arrow length along +/-z (along projection vector)
+
+  % ---- Front face vertices ----
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (\a,0);
+  \coordinate (C) at (\a,\a);
+  \coordinate (D) at (0,\a);
+
+  % ---- Back face vertices (translated by (dx,dy)) ----
+  \coordinate (A') at ($(A)+(\dx,\dy)$);
+  \coordinate (B') at ($(B)+(\dx,\dy)$);
+  \coordinate (C') at ($(C)+(\dx,\dy)$);
+  \coordinate (D') at ($(D)+(\dx,\dy)$);
+
+  % ---- Face centers (for arrows) ----
+  \coordinate (CF) at ($(A)!0.5!(C)$);
+  \coordinate (CB) at ($(A')!0.5!(C')$);
+  \coordinate (R1) at ($(B)!0.5!(C)$);
+  \coordinate (R2) at ($(B')!0.5!(C')$);
+  \coordinate (CR) at ($(R1)!0.5!(R2)$);
+  \coordinate (L1) at ($(A)!0.5!(D)$);
+  \coordinate (L2) at ($(A')!0.5!(D')$);
+  \coordinate (CL) at ($(L1)!0.5!(L2)$);
+  \coordinate (T1) at ($(C)!0.5!(D)$);
+  \coordinate (T2) at ($(C')!0.5!(D')$);
+  \coordinate (CT) at ($(T1)!0.5!(T2)$);
+  \coordinate (B1) at ($(A)!0.5!(B)$);
+  \coordinate (B2) at ($(A')!0.5!(B')$);
+  \coordinate (CBot) at ($(B1)!0.5!(B2)$);
+
+  % ---- Filled faces ----
+  \fill[GreenYellow!100] (A') -- (B') -- (C') -- (D') -- cycle; 
+  \fill[GreenYellow!100] (B) -- (C) -- (C') -- (B') -- cycle; 
+  \fill[GreenYellow!100] (D) -- (C) -- (C') -- (D') -- cycle; 
+  \fill[GreenYellow!100] (A) -- (B) -- (C) -- (D) -- cycle; 
+  \fill[GreenYellow!100] (A) -- (D) -- (D') -- (A') -- cycle; 
+  \fill[GreenYellow!100] (A) -- (B) -- (B') -- (A') -- cycle; 
+% ---- Edge differential labels ----
+\tikzset{edgelabel/.style={font=\Large, inner sep=1pt}}
+
+% dy along vertical edges 
+\node[edgelabel, rotate=90, anchor=west] at ($(B)!0.5!(C)+(0.25,0)$) {$dy$};   % front right edge
+\node[edgelabel, rotate=90, anchor=east] at ($(A)!0.5!(D)+(-0.25,0)$) {$dy$};  % front left edge
+
+% dz along depth edges 
+\node[edgelabel, anchor=west] at ($(B)!0.5!(B')+(0.2,0)$) {$dz$};              % bottom right edge
+\node[edgelabel, anchor=west] at ($(C)!0.5!(C')+(-.75,0)$) {$dz$};              % top right edge
+
+% dx along horizontal edges (nudged up/down)
+\node[edgelabel, anchor=north] at ($(A)!0.5!(B)+(0,0.4)$) {$dx$};             % bottom front edge
+\node[edgelabel, anchor=south] at ($(D)!0.7!(C)+(0,0.05)$) {$dx$};            % top front edge
+
+  % ---- Edges ----
+  \draw[line width=1.5pt] (A)--(B)--(C)--(D)--cycle;
+  \draw[line width=1.5pt] (B)--(B') (C)--(C') (D)--(D') (D')--(C') (B')--(C');
+  \draw[line width=1.5pt,dotted,opacity=0.4]  (D)--(D') (A)--(A') (A')--(B') (D')--(A');    
+
+  % ---- Face-normal arrows and labels ----
+  \draw[->,line width=2pt] (CR) -- ++(\ax,0) node[anchor=west,font=\Huge] {$+x$};
+  \draw[->,line width=2pt] (CL) -- ++(-\ax,0) node[anchor=east,font=\Huge] {$-x$};
+
+  \draw[->,line width=2pt] (CT) -- ++(0,\ay) node[anchor=south,font=\Huge] {$+y$};
+  \draw[->,line width=2pt] (CBot) -- ++(0,-\ay) node[anchor=north,font=\Huge] {$-y$};
+
+  \draw[->,line width=2pt] (CF) -- +(-\az*\dx,-\az*\dy) node[anchor=north east,font=\Huge] {$+z$};
+  \draw[->,line width=2pt,dashed] (CB) -- +(\az*\dx,\az*\dy) node[anchor=south west,font=\Huge] {$-z$};
+% ---- Edge differential labels ----
+\tikzset{edgelabel/.style={font=\scriptsize, inner sep=1pt, fill=white, fill opacity=0.8, text opacity=1, draw=none}}
+
+
+
+\end{tikzpicture}

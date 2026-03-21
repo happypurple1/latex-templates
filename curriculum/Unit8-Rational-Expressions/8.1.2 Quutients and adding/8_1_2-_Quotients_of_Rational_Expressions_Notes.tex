@@ -1,0 +1,199 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.6in]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{array}
+\usepackage{colortbl}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{tcolorbox}
+\usepackage{multicol}
+\usepackage{cancel}
+
+% Define colors
+\definecolor{lightgreen}{RGB}{226,239,217}
+\definecolor{lightgray}{RGB}{217,217,217}
+\definecolor{lightyellow}{RGB}{255,242,204}
+\definecolor{lightblue}{RGB}{222,234,246}
+
+% Remove paragraph indent
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+\begin{document}
+
+% ===== HEADER =====
+{\Large \textbf{8.1.2 -- Quotients of Rational Expressions}} \hfill \textbf{Notes}\\
+On-Level Algebra 2
+
+\vspace{0.08in}
+
+\begin{tabular}{|p{4.2in}|p{2.5in}|}
+\hline
+\cellcolor{lightgreen} \textbf{I can} divide rational expressions by multiplying by the reciprocal, factoring, canceling, and expressing the result in simplest form. & 
+Name: \underline{\hspace{1.5in}} \\
+& Period: \underline{\hspace{0.5in}} \\
+\hline
+\end{tabular}
+
+\vspace{0.03in}
+
+\textbf{TEKS 2A.7F:} \textit{Determine the quotient of rational expressions with integral exponents of degree one and degree two}
+
+\vspace{0.1in}
+
+% ===== BUILDING ON DAY 1 =====
+\colorbox{lightgray}{\parbox{\textwidth}{\textbf{Building on Day 1: What's NEW Today?}}}
+
+\vspace{0.08in}
+
+\begin{tabular}{|p{3.3in}|p{3.3in}|}
+\hline
+\cellcolor{lightblue}\textbf{Day 1: Multiplication} & \cellcolor{lightyellow}\textbf{Day 2: Division} \\
+\hline
+$\dfrac{x+3}{x-2} \times \dfrac{x+5}{x+1}$ & $\dfrac{x+3}{x-2} \div \dfrac{x+1}{x+5}$ \\[0.25in]
+Factor $\rightarrow$ Cancel $\rightarrow$ Multiply & \textbf{KCF} $\rightarrow$ Factor $\rightarrow$ Cancel $\rightarrow$ Multiply \\
+\hline
+\end{tabular}
+
+\vspace{0.08in}
+
+\begin{tcolorbox}[colback=lightyellow!50, colframe=orange!50!black, title=\textbf{The Big Idea}]
+\textbf{Division is just ONE extra step!} After you do KCF, it becomes a multiplication problem — exactly like yesterday.
+\end{tcolorbox}
+
+\vspace{0.1in}
+
+% ===== KCF =====
+\colorbox{lightgray}{\parbox{\textwidth}{\textbf{KCF: Keep, Change, Flip}}}
+
+\vspace{0.08in}
+
+To divide fractions: \textbf{Keep} the first fraction, \textbf{Change} $\div$ to $\times$, \textbf{Flip} the second fraction.
+
+\vspace{0.08in}
+
+\textbf{Numerical Example:} $\dfrac{2}{3} \div \dfrac{4}{5} = \dfrac{2}{3} \times \dfrac{5}{4} = \dfrac{10}{12} = \dfrac{5}{6}$
+
+\vspace{0.08in}
+
+\textbf{Algebraic Example:} $\dfrac{x+3}{x-2} \div \dfrac{x+1}{x+5} = \dfrac{x+3}{x-2} \times \dfrac{x+5}{x+1}$
+
+\vspace{0.1in}
+
+% ===== THE PROCESS =====
+\colorbox{lightgray}{\parbox{\textwidth}{\textbf{The Process: Dividing Rational Expressions}}}
+
+\vspace{0.08in}
+
+\begin{tcolorbox}[colback=lightblue!30, colframe=blue!50!black, title=\textbf{Steps to Divide Rational Expressions}]
+\begin{enumerate}[itemsep=2pt, topsep=2pt]
+\item \textbf{KCF} -- Keep first, Change $\div$ to $\times$, Flip second
+\item \textbf{FACTOR} all numerators and denominators completely
+\item \textbf{FIND EXCLUDED VALUES} (set each denominator factor = 0) \textit{from BOTH original denominators AND the flipped numerator}
+\item \textbf{CANCEL} common factors
+\item \textbf{MULTIPLY} remaining factors
+\end{enumerate}
+\end{tcolorbox}
+
+\vspace{0.1in}
+
+% ===== EXAMPLE 1 =====
+\colorbox{lightgray}{\parbox{\textwidth}{\textbf{Example 1: Already Factored}}}
+
+\vspace{0.08in}
+
+Simplify: $\dfrac{x+4}{x-3} \div \dfrac{x+4}{x+2}$
+
+\vspace{0.08in}
+
+\textbf{Step 1: KCF} $= \dfrac{x+4}{x-3} \times \dfrac{x+2}{x+4}$
+
+\textbf{Step 2: Factor} (already factored)
+
+\textbf{Step 3: Find Excluded Values}
+\begin{itemize}[itemsep=0pt, topsep=0pt]
+\item Original denominators: $x - 3 = 0 \Rightarrow x \neq 3$ \quad and \quad $x + 4 = 0 \Rightarrow x \neq -4$
+\item Flipped denominator: $x + 2 = 0 \Rightarrow x \neq -2$ (This was a numerator that's now in the denominator!)
+\end{itemize}
+
+\textbf{Step 4: Cancel:} $\dfrac{\cancel{(x+4)}}{x-3} \times \dfrac{x+2}{\cancel{(x+4)}} = \dfrac{x+2}{x-3}$
+
+\textbf{Answer:} $\dfrac{x+2}{x-3}$, \quad $x \neq 3, -4, -2$
+
+\vspace{0.1in}
+
+\colorbox{lightyellow}{\parbox{\textwidth}{\textbf{You Try \#1:} Simplify: $\dfrac{x-5}{x+1} \div \dfrac{x-5}{x+7}$ \hfill Answer: \underline{\hspace{1.2in}}, $x \neq$ \underline{\hspace{0.6in}}}}
+
+\vspace{0.15in}
+
+% ===== EXAMPLE 2 =====
+\colorbox{lightgray}{\parbox{\textwidth}{\textbf{Example 2: Factoring Required}}}
+
+\vspace{0.08in}
+
+Simplify: $\dfrac{x^2 - 4}{x + 3} \div \dfrac{x - 2}{x^2 + 5x + 6}$
+
+\vspace{0.08in}
+
+\textbf{Step 1: KCF} $= \dfrac{x^2 - 4}{x + 3} \times \dfrac{x^2 + 5x + 6}{x - 2}$
+
+\textbf{Step 2: Factor}
+\begin{itemize}[itemsep=0pt, topsep=0pt]
+\item $x^2 - 4 = (x+2)(x-2)$ \quad (Difference of squares)
+\item $x^2 + 5x + 6 = (x+2)(x+3)$ \quad (Trinomial: $2 \times 3 = 6$, $2 + 3 = 5$)
+\end{itemize}
+
+Rewrite: $\dfrac{(x+2)(x-2)}{x+3} \times \dfrac{(x+2)(x+3)}{x-2}$
+
+\textbf{Step 3: Excluded Values:} $x \neq -3, 2, -2$ \quad (from $x+3$, $x-2$, and $x+2$ in denominators)
+
+\textbf{Step 4: Cancel:} $\dfrac{(x+2)\cancel{(x-2)}}{\cancel{(x+3)}} \times \dfrac{(x+2)\cancel{(x+3)}}{\cancel{(x-2)}} = (x+2)(x+2) = (x+2)^2$
+
+\textbf{Answer:} $(x+2)^2$ or $x^2 + 4x + 4$, \quad $x \neq -3, 2, -2$
+
+\vspace{0.1in}
+
+\colorbox{lightyellow}{\parbox{\textwidth}{\textbf{You Try \#2:} Simplify: $\dfrac{x^2 - 9}{x + 1} \div \dfrac{x + 3}{x^2 + 2x + 1}$ \hfill Answer: \underline{\hspace{1.2in}}, $x \neq$ \underline{\hspace{0.6in}}}}
+
+\textit{Hint: $x^2 + 2x + 1 = (x+1)^2$ is a perfect square trinomial.}
+
+\vspace{0.15in}
+
+% ===== EXAMPLE 3 =====
+\colorbox{lightgray}{\parbox{\textwidth}{\textbf{Example 3: GCF and Trinomials}}}
+
+\vspace{0.08in}
+
+Simplify: $\dfrac{x^2 + 3x}{x^2 - 1} \div \dfrac{x}{x - 1}$
+
+\vspace{0.08in}
+
+\textbf{Step 1: KCF} $= \dfrac{x^2 + 3x}{x^2 - 1} \times \dfrac{x - 1}{x}$
+
+\textbf{Step 2: Factor}
+\begin{itemize}[itemsep=0pt, topsep=0pt]
+\item $x^2 + 3x = x(x+3)$ \quad (GCF)
+\item $x^2 - 1 = (x+1)(x-1)$ \quad (Difference of squares)
+\end{itemize}
+
+Rewrite: $\dfrac{x(x+3)}{(x+1)(x-1)} \times \dfrac{x-1}{x}$
+
+\textbf{Step 3: Excluded Values:} $x \neq -1, 1, 0$
+
+\textbf{Step 4: Cancel:} $\dfrac{\cancel{x}(x+3)}{(x+1)\cancel{(x-1)}} \times \dfrac{\cancel{(x-1)}}{\cancel{x}} = \dfrac{x+3}{x+1}$
+
+\textbf{Answer:} $\dfrac{x+3}{x+1}$, \quad $x \neq -1, 1, 0$
+
+\vspace{0.15in}
+
+% ===== KEY TAKEAWAYS =====
+\begin{tcolorbox}[colback=lightgreen!50, colframe=green!50!black, title=\textbf{Key Takeaways}]
+\begin{itemize}[itemsep=2pt, topsep=2pt]
+\item \textbf{KCF first!} Keep, Change, Flip turns division into multiplication
+\item \textbf{After KCF}, the process is \textit{exactly} the same as Day 1
+\item \textbf{Extra excluded value:} The numerator you flip becomes a denominator, so set it $= 0$ too!
+\item \textbf{Common error:} Forgetting to flip OR flipping the wrong fraction
+\end{itemize}
+\end{tcolorbox}
+
+\end{document}

@@ -1,0 +1,135 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.5in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{array}
+\usepackage{colortbl}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage{helvet}
+\usepackage{multicol}
+\usepackage{tikz}
+\renewcommand{\familydefault}{\sfdefault}
+% Define colors
+\definecolor{lightblue}{RGB}{230,243,255}
+\definecolor{lightyellow}{RGB}{255,242,204}
+\definecolor{lightgreen}{RGB}{226,239,218}
+\definecolor{lightgray}{RGB}{240,240,240}
+\definecolor{lightpurple}{RGB}{230,220,240}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+
+\newcommand{\cuberoot}[1]{\sqrt[3]{#1}}
+
+\begin{document}
+{\LARGE \textbf{Algebra 2 (Advanced)}}
+
+{\Large \textbf{Unit 6: Solving Cube Root Equations}}
+
+\medskip
+Day 2: Applications \& Connections \hfill Name: \underline{\hspace{2.5in}}\\
+\textit{I can solve applied cube root problems and explain the difference between even and odd roots.}
+
+\bigskip
+
+{\large \textbf{Part 1: Applications}}
+
+\textit{For each problem, set up and solve the equation. Show your work and include units in your answer.}
+
+\vspace{0.15in}
+
+\textbf{1.} A team of aerospace engineers models the mass ($M$) of a satellite's core payload, in kilograms, based on the diameter ($D$) of its power generator, in meters:
+\[M = 2\cuberoot{D + 3} - 1\]
+If the mission requires a core payload mass of 5 kg, what must the diameter of the power generator be?
+
+\vspace{1.4in}
+
+\textbf{2.} The minimum curing time ($T$), in hours, for a specialized concrete mixture to reach its required strength depends on the stress load ($L$), in tons per square meter, according to:
+\[T = 4\cuberoot{2L + 5}\]
+If a beam must withstand a stress load of 11 tons/m$^2$, what is the minimum curing time? Round to the nearest hour.
+
+\vspace{1.4in}
+
+\textbf{3.} A manufacturing plant models the maximum depth of tool wear ($W$), in millimeters, as a function of operational lifespan ($L$), in thousands of cycles:
+\[W = \frac{3}{\cuberoot{L}}\]
+If the maximum acceptable tool wear is 0.5 mm, what is the maximum operational lifespan in thousands of cycles?
+
+\vspace{1.4in}
+
+\textbf{4.} The flow rate ($Q$), in cubic meters per second, through a pipe depends on its radius ($r$), in meters:
+\[Q = 5r^3 + 2\]
+If the desired flow rate is 42 m$^3$/s, what must the radius of the pipe be?
+
+\newpage
+
+{\large \textbf{Part 2: Conceptual Connection --- Cubing vs. Squaring}}
+
+\vspace{0.1in}
+
+\textbf{5.} Compare what happens to the sign of a number when it is \textbf{cubed} versus when it is \textbf{squared}.
+
+\vspace{0.1in}
+
+\begin{tabular}{|p{2.8in}|p{2.8in}|}
+\hline
+\textbf{Cubing a negative number:} & \textbf{Squaring a negative number:} \\
+& \\
+Example: $(-3)^3 = $ \underline{\hspace{0.8in}} & Example: $(-3)^2 = $ \underline{\hspace{0.8in}} \\
+& \\
+The result is \underline{\hspace{1.2in}} & The result is \underline{\hspace{1.2in}} \\
+& \\
+\hline
+\end{tabular}
+
+\vspace{0.2in}
+
+\textbf{6.} Use your answer to \#5 to explain why $x^{2/3} = 4$ has \textbf{two} solutions, but $x^{1/3} = 2$ has only \textbf{one} solution.
+
+\vspace{0.1in}
+\rule{\linewidth}{0.4pt}
+
+\vspace{0.8in}
+
+\hrule
+\vspace{0.15in}
+
+{\large \textbf{Part 3: Rational Exponents with Two Solutions}}
+
+\begin{tcolorbox}[colback=lightpurple, colframe=purple!50!black]
+\textbf{Key Insight:} When the exponent has an \textbf{even numerator} (like $\frac{2}{3}$ or $\frac{4}{3}$), there may be \textbf{two solutions} — one positive and one negative.
+
+\medskip
+\textbf{Example:} $x^{2/3} = 4$ means $(x^{1/3})^2 = 4$, so $x^{1/3} = \pm 2$, giving $x = 8$ or $x = -8$
+\end{tcolorbox}
+
+\vspace{0.1in}
+
+\begin{multicols}{2}
+\textbf{7.} $x^{2/3} = 9$
+
+\vspace{1.5in}
+
+\textbf{8.} $(x - 1)^{2/3} = 4$
+
+\vspace{1.5in}
+\end{multicols}
+
+\vspace{0.2in}
+
+\hrule
+\vspace{0.15in}
+
+{\large \textbf{Part 4: Reflection}}
+
+\vspace{0.1in}
+
+\textbf{9.} A classmate says, ``I don't need to check my answers when solving cube root equations because there are no extraneous solutions.'' Is this always true? Explain, and consider whether it applies to equations with rational exponents like $x^{2/3} = k$.
+
+\vspace{0.1in}
+\rule{\linewidth}{0.4pt}
+
+\vspace{0.8in}
+
+\end{document}

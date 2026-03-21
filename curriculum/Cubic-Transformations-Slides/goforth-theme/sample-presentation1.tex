@@ -1,0 +1,153 @@
+\documentclass[handout]{beamer}
+
+% ===== USE THE GOFORTH THEME =====
+% That's it! One line to get all the Sandies styling!
+\usetheme{Goforth}
+
+% ===== OPTIONAL: Customize the watermark =====
+% Uncomment these to adjust the background watermark:
+% \setWatermarkOpacity{0.10}    % Make it more visible (default: 0.08)
+% \setWatermarkSize{8cm}        % Make it bigger (default: 6cm)
+
+% ===== TITLE INFO =====
+\title{Sample Presentation}
+\subtitle{Using the Goforth Theme}
+\author{Ms. Goforth}
+\institute{Amarillo High School}
+\date{Algebra 2 \textbullet{} 2026}
+
+% ===== DOCUMENT =====
+\begin{document}
+
+% --------------------------------------------------
+% TITLE SLIDE (using the custom environment)
+% --------------------------------------------------
+\begin{goforthTitle}
+\end{goforthTitle}
+
+% --------------------------------------------------
+% OBJECTIVES
+% --------------------------------------------------
+\begin{frame}{Today's Objectives}
+    \begin{itemize}
+        \item Learn how to use the Goforth theme
+        \item See examples of different slide elements
+        \item Create beautiful math presentations!
+    \end{itemize}
+    
+    \vspace{1em}
+    
+    \textbf{This is bold text} and this is normal text.
+\end{frame}
+
+% --------------------------------------------------
+% MATH EXAMPLE
+% --------------------------------------------------
+\begin{frame}{Math Equations Look Great}
+    The quadratic formula:
+    $$x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}$$
+    
+    \pause
+    \vspace{1em}
+    
+    Or inline math like $f(x) = x^2 + 3x - 7$.
+\end{frame}
+
+% --------------------------------------------------
+% BLOCKS
+% --------------------------------------------------
+\begin{frame}{Block Examples}
+    \begin{block}{Standard Block}
+        This is a regular block for definitions or key concepts.
+    \end{block}
+    
+    \pause
+    
+    \begin{alertblock}{Alert Block}
+        Use this for warnings or important notes!
+    \end{alertblock}
+    
+    \pause
+    
+    \begin{exampleblock}{Example Block}
+        Great for worked examples.
+    \end{exampleblock}
+\end{frame}
+
+% --------------------------------------------------
+% TWO COLUMNS
+% --------------------------------------------------
+\begin{frame}{Two-Column Layout}
+    \begin{columns}
+        \begin{column}{0.5\textwidth}
+            \textbf{Left Column}
+            \begin{itemize}
+                \item First point
+                \item Second point
+                \item Third point
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.5\textwidth}
+            \textbf{Right Column}
+            \begin{enumerate}
+                \item Step one
+                \item Step two
+                \item Step three
+            \end{enumerate}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% --------------------------------------------------
+% TABLE EXAMPLE
+% --------------------------------------------------
+\begin{frame}{Tables}
+    \begin{center}
+        \renewcommand{\arraystretch}{1.4}
+        \begin{tabular}{c|c|c}
+            \textbf{$x$} & \textbf{$f(x)$} & \textbf{$f'(x)$} \\
+            \hline
+            $-1$ & $2$ & $-3$ \\
+            $0$ & $1$ & $0$ \\
+            $1$ & $2$ & $3$ \\
+            $2$ & $5$ & $6$ \\
+        \end{tabular}
+    \end{center}
+\end{frame}
+
+% --------------------------------------------------
+% NO WATERMARK EXAMPLE
+% --------------------------------------------------
+{
+\nowatermark  % Disable watermark for this slide only
+\begin{frame}{Slide Without Watermark}
+    Sometimes you might want a clean background.
+    
+    \vspace{1em}
+    
+    Use \texttt{\textbackslash nowatermark} before the frame.
+    
+    \vspace{1em}
+    
+    The watermark will return on the next slide automatically!
+\end{frame}
+}
+
+% --------------------------------------------------
+% WATERMARK RETURNS
+% --------------------------------------------------
+\begin{frame}{Watermark Returns}
+    See? The watermark is back on this slide.
+    
+    \vspace{1em}
+    
+    The theme handles everything for you!
+\end{frame}
+
+% --------------------------------------------------
+% CLOSING SLIDE (using the custom environment)
+% --------------------------------------------------
+\begin{goforthClosing}{Go Sandies!}{Once a Sandie, Always a Sandie}
+\end{goforthClosing}
+
+\end{document}

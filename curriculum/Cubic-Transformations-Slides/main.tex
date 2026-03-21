@@ -1,0 +1,126 @@
+\documentclass{beamer}
+
+% ===== THEME CHOICES =====
+% Try different looks by changing these:
+\usetheme{Madrid}           % Other options: Berlin, Singapore, Boadilla, CambridgeUS
+\usecolortheme{default}     % Other options: seahorse, rose, orchid, crane
+
+% ===== PACKAGES =====
+\usepackage{amsmath}        % Better math formatting
+
+% ===== TITLE SLIDE INFO =====
+\title{Solving Quadratic Equations}
+\subtitle{Three Methods}
+\author{Mrs./Mr. [Your Name]}
+\institute{[Your School]}
+\date{Algebra 2}
+
+% ===== DOCUMENT STARTS =====
+\begin{document}
+
+% --- Title Slide ---
+\begin{frame}
+    \titlepage
+\end{frame}
+
+% --- Outline Slide (optional) ---
+\begin{frame}{Today's Objectives}
+    \begin{itemize}
+        \item Solve quadratics by factoring
+        \item Solve quadratics using the quadratic formula
+        \item Solve quadratics by completing the square
+    \end{itemize}
+\end{frame}
+
+% --- Content Slide: Simple ---
+\begin{frame}{Method 1: Factoring}
+    Solve: $x^2 + 5x + 6 = 0$
+    
+    \vspace{1em} % adds vertical space
+    
+    \textbf{Steps:}
+    \begin{enumerate}
+        \item Factor the left side: $(x + 2)(x + 3) = 0$
+        \item Set each factor equal to zero
+        \item Solve: $x = -2$ or $x = -3$
+    \end{enumerate}
+\end{frame}
+
+% --- Content Slide: With Pause (reveals one at a time) ---
+\begin{frame}{Method 2: Quadratic Formula}
+    For $ax^2 + bx + c = 0$:
+    
+    \pause % click to reveal next part
+    
+    $$x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}$$
+    
+    \pause
+    
+    \textbf{Example:} Solve $2x^2 + 7x + 3 = 0$
+    
+    \pause
+    
+    $$x = \frac{-7 \pm \sqrt{49 - 24}}{4} = \frac{-7 \pm 5}{4}$$
+    
+    \pause
+    
+    $$x = -\frac{1}{2} \quad \text{or} \quad x = -3$$
+\end{frame}
+
+% --- Content Slide: Two Columns ---
+\begin{frame}{Method 3: Completing the Square}
+    \begin{columns}
+        \begin{column}{0.5\textwidth}
+            \textbf{Steps:}
+            \begin{enumerate}
+                \item Move constant to right
+                \item Take half of $b$, square it
+                \item Add to both sides
+                \item Factor left side
+                \item Solve
+            \end{enumerate}
+        \end{column}
+        
+        \begin{column}{0.5\textwidth}
+            \textbf{Example:} $x^2 + 6x + 5 = 0$
+            \begin{align*}
+                x^2 + 6x &= -5 \\
+                x^2 + 6x + 9 &= 4 \\
+                (x + 3)^2 &= 4 \\
+                x + 3 &= \pm 2 \\
+                x &= -1, -5
+            \end{align*}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% --- Practice Slide ---
+\begin{frame}{You Try!}
+    Solve each equation using any method:
+    
+    \vspace{1em}
+    
+    \begin{enumerate}
+        \item $x^2 - 9x + 20 = 0$
+        \vspace{1em}
+        \item $3x^2 - 5x - 2 = 0$
+        \vspace{1em}
+        \item $x^2 + 4x - 1 = 0$
+    \end{enumerate}
+\end{frame}
+
+% --- Summary Slide ---
+\begin{frame}{When to Use Each Method}
+    \begin{itemize}
+        \item \textbf{Factoring:} When the equation factors nicely
+        \item \textbf{Quadratic Formula:} Always works! Use when factoring is hard
+        \item \textbf{Completing the Square:} Useful for vertex form or deriving the formula
+    \end{itemize}
+    
+    \vspace{1em}
+    
+    \centering
+    \textit{Homework: p. 142 \#1--15 odd}
+\end{frame}
+
+\end{document}

@@ -1,0 +1,166 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.5in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{array}
+\usepackage{fancyhdr}
+
+\definecolor{keyconcept}{RGB}{226,239,218}
+\definecolor{tip}{RGB}{252,228,214}
+\definecolor{cuberootblue}{RGB}{189,215,238}
+\definecolor{cubicgreen}{RGB}{198,239,206}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+
+\setlength{\parindent}{0pt}
+
+\newcommand{\cuberoot}[1]{\sqrt[3]{#1}}
+
+\begin{document}
+
+\begin{flushleft}
+\textbf{Unit 6: Cubic \& Cube Root Functions} \hfill Name: \underline{\hspace{2in}}
+\end{flushleft}
+
+\begin{center}
+\textbf{\Large All Transformations --- Quick Reference}
+\end{center}
+
+\vspace{0.1in}
+
+\begin{tcolorbox}[colback=keyconcept,colframe=green!50!black,title=The Complete Form,boxsep=4pt,left=5pt,right=5pt]
+\begin{center}
+{\Large $f(x) = a(x - h)^3 + k$ \hspace{0.5in} $f(x) = a\cuberoot{x-h} + k$}
+\end{center}
+
+\vspace{0.1in}
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Parameter} & \textbf{What It Controls} & \textbf{How to Apply} \\
+\hline
+$h$ & Horizontal shift (left/right) & Add $h$ to each $x$-coordinate \\
+\hline
+$k$ & Vertical shift (up/down) & Add $k$ to each $y$-coordinate \\
+\hline
+$a$ & Stretch/compress AND reflection & Multiply each $y$-coordinate by $a$ \\
+\hline
+\end{tabular}
+\end{tcolorbox}
+
+\vspace{0.15in}
+
+\begin{minipage}{0.48\textwidth}
+\begin{tcolorbox}[colback=cubicgreen,colframe=green!50!black,title=Cubic Anchor Points,boxsep=3pt]
+\begin{center}
+$f(x) = x^3$
+
+\vspace{0.1in}
+$(-2, -8)$, $(-1, -1)$, $(0, 0)$, $(1, 1)$, $(2, 8)$
+
+\vspace{0.1in}
+\textbf{TALL ``S''} --- steep far from origin
+\end{center}
+\end{tcolorbox}
+\end{minipage}
+\hfill
+\begin{minipage}{0.48\textwidth}
+\begin{tcolorbox}[colback=cuberootblue,colframe=blue!50!black,title=Cube Root Anchor Points,boxsep=3pt]
+\begin{center}
+$f(x) = \cuberoot{x}$
+
+\vspace{0.1in}
+$(-8, -2)$, $(-1, -1)$, $(0, 0)$, $(1, 1)$, $(8, 2)$
+
+\vspace{0.1in}
+\textbf{WIDE ``S''} --- flat far from origin
+\end{center}
+\end{tcolorbox}
+\end{minipage}
+
+\vspace{0.15in}
+
+\begin{tcolorbox}[colback=tip,colframe=red!50!black,title=The Graphing Process,boxsep=4pt,left=5pt,right=5pt]
+\textbf{Step 1:} Identify $a$, $h$, and $k$ from the equation.
+
+\textbf{Step 2:} Find the center point $(h, k)$ --- this is where $(0, 0)$ moves to.
+
+\textbf{Step 3:} Transform the anchor points:
+\begin{itemize}
+    \item Multiply each $y$ by $a$ (stretch/compress/reflect)
+    \item Add $h$ to each $x$ (shift left/right)
+    \item Add $k$ to each $y$ (shift up/down)
+\end{itemize}
+
+\textbf{Step 4:} Plot points and draw a smooth curve.
+
+\textbf{Step 5:} Find the $y$-intercept by plugging in $x = 0$.
+\end{tcolorbox}
+
+\vspace{0.15in}
+
+\begin{tcolorbox}[colback=white,colframe=black,title=Example: $f(x) = -2(x+1)^3 + 3$,boxsep=4pt,left=5pt,right=5pt]
+\begin{minipage}{0.55\textwidth}
+$a = -2$ \quad $h = -1$ \quad $k = 3$
+
+\vspace{0.08in}
+Center point: $(-1, 3)$
+
+\vspace{0.08in}
+Transformations:
+\begin{itemize}
+    \item Reflected (negative $a$)
+    \item Stretched by factor of 2
+    \item Shifted left 1
+    \item Shifted up 3
+\end{itemize}
+
+\vspace{0.08in}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Parent} & \textbf{$\times (-2)$} & \textbf{$+(-1, 3)$} \\
+\hline
+$(-2, -8)$ & $(-2, 16)$ & $(-3, 19)$ \\
+\hline
+$(-1, -1)$ & $(-1, 2)$ & $(-2, 5)$ \\
+\hline
+$(0, 0)$ & $(0, 0)$ & $(-1, 3)$ \\
+\hline
+$(1, 1)$ & $(1, -2)$ & $(0, 1)$ \\
+\hline
+$(2, 8)$ & $(2, -16)$ & $(1, -13)$ \\
+\hline
+\end{tabular}
+
+\vspace{0.08in}
+$y$-intercept: $f(0) = -2(0+1)^3 + 3 = -2(1) + 3 = 1$
+\end{minipage}
+\hfill
+\begin{minipage}{0.42\textwidth}
+\begin{center}
+\begin{tikzpicture}[scale=0.25]
+\draw[gray!50, thin] (-5,-16) grid (3,20);
+\draw[thick, ->] (-5,0) -- (3.5,0) node[right] {\tiny$x$};
+\draw[thick, ->] (0,-16) -- (0,20.5) node[above] {\tiny$y$};
+\foreach \x in {-4,-3,-2,-1,1,2}
+    \draw (\x,0.1) -- (\x,-0.1) node[below, font=\tiny] {\x};
+\foreach \y in {-15,-10,-5,5,10,15}
+    \draw (0.1,\y) -- (-0.1,\y) node[left, font=\tiny] {\y};
+% Transformed cubic (reflected and shifted)
+\draw[red, very thick] (-3,19) .. controls (-2.5,12) and (-2.2,6) .. (-2,5)
+    .. controls (-1.5,4) .. (-1,3)
+    .. controls (-0.5,2) .. (0,1)
+    .. controls (0.5,-4) and (0.8,-10) .. (1,-13);
+\fill[red] (-1,3) circle (5pt);
+\node[red, font=\tiny] at (-1.8,3) {center};
+\end{tikzpicture}
+\end{center}
+\end{minipage}
+\end{tcolorbox}
+
+\end{document}

@@ -1,0 +1,363 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.5in]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{array}
+\usepackage{colortbl}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{tcolorbox}
+\usepackage{multicol}
+
+% Define colors
+\definecolor{lightgreen}{RGB}{226,239,217}
+\definecolor{lightgray}{RGB}{217,217,217}
+\definecolor{lightyellow}{RGB}{255,242,204}
+\definecolor{lightblue}{RGB}{222,234,246}
+\definecolor{lightred}{RGB}{255,199,206}
+\definecolor{lightorange}{RGB}{255,230,204}
+
+% Remove paragraph indent
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+
+\begin{document}
+
+% ===== HEADER =====
+{\Large \textbf{8.2.4 -- Horizontal Asymptotes}} \hfill \textbf{Practice}\\
+On-Level Algebra 2
+
+\vspace{0.08in}
+
+\begin{tabular}{|p{4.2in}|p{2.5in}|}
+\hline
+\cellcolor{lightorange} \textbf{I can} find horizontal asymptotes by comparing the degrees of the numerator and denominator. & 
+Name: \underline{\hspace{1.5in}} \\
+& Period: \underline{\hspace{0.5in}} \\
+\hline
+\end{tabular}
+
+\vspace{0.1in}
+
+% ===== WHO WINS BOX =====
+\begin{tcolorbox}[colback=lightyellow!50, colframe=orange!50!black, title=\textbf{Quick Reference: ``Who Wins?''}]
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Compare Degrees} & \textbf{Who Wins?} & \textbf{HA} \\
+\hline
+Bottom bigger & Bottom wins & $y = 0$ \\
+\hline
+Same degree & Tie & $y = \dfrac{\text{lead coeff top}}{\text{lead coeff bottom}}$ \\[0.1in]
+\hline
+Top bigger & Top wins & No HA \\
+\hline
+\end{tabular}
+\end{center}
+\end{tcolorbox}
+
+\vspace{0.1in}
+
+% ===== SECTION 1: IDENTIFY DEGREES =====
+\colorbox{lightgray}{\parbox{\textwidth}{\textbf{Section 1: Identify the Degrees}}}
+
+\vspace{0.06in}
+
+\textbf{Write the degree of the numerator and denominator.}
+
+\begin{multicols}{2}
+\begin{enumerate}[itemsep=0.2in]
+\item $f(x) = \dfrac{3x + 1}{x^2 - 4}$
+
+Top degree: \underline{\hspace{0.5in}} \quad Bottom degree: \underline{\hspace{0.5in}}
+
+\item $f(x) = \dfrac{2x^2 + x}{5x^2 - 1}$
+
+Top degree: \underline{\hspace{0.5in}} \quad Bottom degree: \underline{\hspace{0.5in}}
+
+\item $f(x) = \dfrac{x^3}{x + 2}$
+
+Top degree: \underline{\hspace{0.5in}} \quad Bottom degree: \underline{\hspace{0.5in}}
+
+\item $f(x) = \dfrac{7}{x^2 + 1}$
+
+Top degree: \underline{\hspace{0.5in}} \quad Bottom degree: \underline{\hspace{0.5in}}
+\end{enumerate}
+\end{multicols}
+
+\vspace{0.08in}
+
+% ===== SECTION 2: BOTTOM WINS =====
+\colorbox{lightgray}{\parbox{\textwidth}{\textbf{Section 2: Bottom Wins (Bottom Degree Bigger) $\Rightarrow$ HA: $y = 0$}}}
+
+\vspace{0.06in}
+
+\textbf{Find the horizontal asymptote.}
+
+\begin{multicols}{2}
+\begin{enumerate}[resume, itemsep=0.25in]
+\item $f(x) = \dfrac{5}{x + 3}$
+
+Degrees: Top \underline{\hspace{0.3in}} vs Bottom \underline{\hspace{0.3in}}
+
+\textbf{HA:} $y = $ \underline{\hspace{0.5in}}
+
+\item $f(x) = \dfrac{2x + 1}{x^2 - 9}$
+
+Degrees: Top \underline{\hspace{0.3in}} vs Bottom \underline{\hspace{0.3in}}
+
+\textbf{HA:} $y = $ \underline{\hspace{0.5in}}
+
+\item $f(x) = \dfrac{4}{x^2}$
+
+\textbf{HA:} $y = $ \underline{\hspace{0.5in}}
+
+\item $f(x) = \dfrac{x - 1}{x^3 + x}$
+
+\textbf{HA:} $y = $ \underline{\hspace{0.5in}}
+\end{enumerate}
+\end{multicols}
+
+\vspace{0.08in}
+
+% ===== SECTION 3: TIE =====
+\colorbox{lightgray}{\parbox{\textwidth}{\textbf{Section 3: Tie (Same Degree) $\Rightarrow$ HA: $y = \dfrac{\text{leading coefficients}}{}$}}}
+
+\vspace{0.06in}
+
+\textbf{Find the horizontal asymptote by dividing leading coefficients.}
+
+\begin{multicols}{2}
+\begin{enumerate}[resume, itemsep=0.25in]
+\item $f(x) = \dfrac{4x + 1}{2x - 5}$
+
+Leading coeffs: \underline{\hspace{0.3in}} and \underline{\hspace{0.3in}}
+
+\textbf{HA:} $y = $ \underline{\hspace{0.5in}}
+
+\item $f(x) = \dfrac{6x^2 - x}{3x^2 + 2}$
+
+Leading coeffs: \underline{\hspace{0.3in}} and \underline{\hspace{0.3in}}
+
+\textbf{HA:} $y = $ \underline{\hspace{0.5in}}
+
+\item $f(x) = \dfrac{x - 7}{x + 4}$
+
+\textbf{HA:} $y = $ \underline{\hspace{0.5in}}
+
+\item $f(x) = \dfrac{-3x^2 + 1}{x^2 - 5}$
+
+\textbf{HA:} $y = $ \underline{\hspace{0.5in}}
+
+\item $f(x) = \dfrac{3x - 4}{2x + 5}$
+
+\textit{(Answer may be a fraction!)}
+
+\textbf{HA:} $y = $ \underline{\hspace{0.5in}}
+
+\item $f(x) = \dfrac{5x + 1}{4x - 3}$
+
+\textbf{HA:} $y = $ \underline{\hspace{0.5in}}
+
+\item $f(x) = \dfrac{2x^2 - 7}{3x^2 + 1}$
+
+\textbf{HA:} $y = $ \underline{\hspace{0.5in}}
+\end{enumerate}
+\end{multicols}
+
+\vspace{0.08in}
+
+% ===== SECTION 4: TOP WINS =====
+\colorbox{lightgray}{\parbox{\textwidth}{\textbf{Section 4: Top Wins (Top Degree Bigger) $\Rightarrow$ No HA}}}
+
+\vspace{0.06in}
+
+\begin{multicols}{2}
+\begin{enumerate}[resume, itemsep=0.25in]
+\item $f(x) = \dfrac{x^2 + 1}{x - 3}$
+
+Degrees: Top \underline{\hspace{0.3in}} vs Bottom \underline{\hspace{0.3in}}
+
+\textbf{HA:} \underline{\hspace{0.8in}}
+
+\item $f(x) = \dfrac{x^3 - 2x}{x^2 + 1}$
+
+\textbf{HA:} \underline{\hspace{0.8in}}
+\end{enumerate}
+\end{multicols}
+
+\vspace{0.08in}
+
+% ===== SECTION 5: MIXED PRACTICE =====
+\colorbox{lightgray}{\parbox{\textwidth}{\textbf{Section 5: Mixed Practice}}}
+
+\vspace{0.06in}
+
+\textbf{Find the horizontal asymptote (or write ``No HA'').}
+
+\begin{multicols}{2}
+\begin{enumerate}[resume, itemsep=0.25in]
+\item $f(x) = \dfrac{1}{x}$
+
+\textbf{HA:} \underline{\hspace{0.8in}}
+
+\item $f(x) = \dfrac{5x - 2}{x + 1}$
+
+\textbf{HA:} \underline{\hspace{0.8in}}
+
+\item $f(x) = \dfrac{x^2}{3x - 1}$
+
+\textbf{HA:} \underline{\hspace{0.8in}}
+
+\item $f(x) = \dfrac{2x + 3}{4x^2 - 1}$
+
+\textbf{HA:} \underline{\hspace{0.8in}}
+
+\item $f(x) = \dfrac{x^2 + 5x + 6}{x^2 - 9}$
+
+\textbf{HA:} \underline{\hspace{0.8in}}
+
+\item $f(x) = \dfrac{3x - 1}{x^2 + 2x - 8}$
+
+\textbf{HA:} \underline{\hspace{0.8in}}
+
+\item $f(x) = \dfrac{2x^2 + x - 3}{5x^2 - 4x + 1}$
+
+\textbf{HA:} \underline{\hspace{0.8in}}
+
+\item $f(x) = \dfrac{x^2 - 4x - 5}{x + 7}$
+
+\textbf{HA:} \underline{\hspace{0.8in}}
+
+\item $f(x) = \dfrac{4x + 9}{x^2 + 3x - 10}$
+
+\textbf{HA:} \underline{\hspace{0.8in}}
+
+\item $f(x) = \dfrac{6x^2 - x + 2}{4x^2 + 5}$
+
+\textbf{HA:} \underline{\hspace{0.8in}}
+\end{enumerate}
+\end{multicols}
+
+\vspace{0.12in}
+
+% ===== REFLECTION =====
+\colorbox{lightgray}{\parbox{\textwidth}{\textbf{Reflection}}}
+
+\vspace{0.05in}
+
+\begin{tabular}{|p{6.3in}|}
+\hline
+Explain in your own words: Why is a horizontal asymptote written as ``$y = $'' while a vertical asymptote is written as ``$x = $''? \\
+\\
+\\
+\hline
+\end{tabular}
+
+\newpage
+
+% ===== ANSWER KEY =====
+{\Large \textbf{8.2.4 -- Horizontal Asymptotes}} \hfill \textbf{ANSWER KEY}
+
+\vspace{0.15in}
+
+\textbf{Section 1: Identify the Degrees}
+
+\begin{enumerate}
+\item $f(x) = \dfrac{3x + 1}{x^2 - 4}$: Top degree: 1, Bottom degree: 2
+
+\item $f(x) = \dfrac{2x^2 + x}{5x^2 - 1}$: Top degree: 2, Bottom degree: 2
+
+\item $f(x) = \dfrac{x^3}{x + 2}$: Top degree: 3, Bottom degree: 1
+
+\item $f(x) = \dfrac{7}{x^2 + 1}$: Top degree: 0 (constant), Bottom degree: 2
+\end{enumerate}
+
+\vspace{0.1in}
+
+\textbf{Section 2: Bottom Wins}
+
+\begin{enumerate}[resume]
+\item $f(x) = \dfrac{5}{x + 3}$: Top 0 vs Bottom 1, Bottom wins. \textbf{HA: $y = 0$}
+
+\item $f(x) = \dfrac{2x + 1}{x^2 - 9}$: Top 1 vs Bottom 2, Bottom wins. \textbf{HA: $y = 0$}
+
+\item $f(x) = \dfrac{4}{x^2}$: Top 0 vs Bottom 2, Bottom wins. \textbf{HA: $y = 0$}
+
+\item $f(x) = \dfrac{x - 1}{x^3 + x}$: Top 1 vs Bottom 3, Bottom wins. \textbf{HA: $y = 0$}
+\end{enumerate}
+
+\vspace{0.1in}
+
+\textbf{Section 3: Tie}
+
+\begin{enumerate}[resume]
+\item $f(x) = \dfrac{4x + 1}{2x - 5}$: Top 1 vs Bottom 1, Tie. Leading coeffs: 4 and 2.
+
+\textbf{HA: $y = \dfrac{4}{2} = 2$}
+
+\item $f(x) = \dfrac{6x^2 - x}{3x^2 + 2}$: Top 2 vs Bottom 2, Tie. Leading coeffs: 6 and 3.
+
+\textbf{HA: $y = \dfrac{6}{3} = 2$}
+
+\item $f(x) = \dfrac{x - 7}{x + 4}$: Top 1 vs Bottom 1, Tie. Leading coeffs: 1 and 1.
+
+\textbf{HA: $y = \dfrac{1}{1} = 1$}
+
+\item $f(x) = \dfrac{-3x^2 + 1}{x^2 - 5}$: Top 2 vs Bottom 2, Tie. Leading coeffs: $-3$ and 1.
+
+\textbf{HA: $y = \dfrac{-3}{1} = -3$}
+
+\item $f(x) = \dfrac{3x - 4}{2x + 5}$: Top 1 vs Bottom 1, Tie. Leading coeffs: 3 and 2.
+
+\textbf{HA: $y = \dfrac{3}{2}$} (stays a fraction!)
+
+\item $f(x) = \dfrac{5x + 1}{4x - 3}$: Top 1 vs Bottom 1, Tie. Leading coeffs: 5 and 4.
+
+\textbf{HA: $y = \dfrac{5}{4}$}
+
+\item $f(x) = \dfrac{2x^2 - 7}{3x^2 + 1}$: Top 2 vs Bottom 2, Tie. Leading coeffs: 2 and 3.
+
+\textbf{HA: $y = \dfrac{2}{3}$}
+\end{enumerate}
+
+\vspace{0.1in}
+
+\textbf{Section 4: Top Wins}
+
+\begin{enumerate}[resume]
+\item $f(x) = \dfrac{x^2 + 1}{x - 3}$: Top 2 vs Bottom 1, Top wins. \textbf{No HA}
+
+\item $f(x) = \dfrac{x^3 - 2x}{x^2 + 1}$: Top 3 vs Bottom 2, Top wins. \textbf{No HA}
+\end{enumerate}
+
+\vspace{0.1in}
+
+\textbf{Section 5: Mixed Practice}
+
+\begin{enumerate}[resume]
+\item $f(x) = \dfrac{1}{x}$: Top 0 vs Bottom 1, Bottom wins. \textbf{HA: $y = 0$}
+
+\item $f(x) = \dfrac{5x - 2}{x + 1}$: Top 1 vs Bottom 1, Tie. \textbf{HA: $y = \dfrac{5}{1} = 5$}
+
+\item $f(x) = \dfrac{x^2}{3x - 1}$: Top 2 vs Bottom 1, Top wins. \textbf{No HA}
+
+\item $f(x) = \dfrac{2x + 3}{4x^2 - 1}$: Top 1 vs Bottom 2, Bottom wins. \textbf{HA: $y = 0$}
+
+\item $f(x) = \dfrac{x^2 + 5x + 6}{x^2 - 9}$: Top 2 vs Bottom 2, Tie. Leading coeffs: 1 and 1. \textbf{HA: $y = 1$}
+
+\item $f(x) = \dfrac{3x - 1}{x^2 + 2x - 8}$: Top 1 vs Bottom 2, Bottom wins. \textbf{HA: $y = 0$}
+
+\item $f(x) = \dfrac{2x^2 + x - 3}{5x^2 - 4x + 1}$: Top 2 vs Bottom 2, Tie. Leading coeffs: 2 and 5. \textbf{HA: $y = \dfrac{2}{5}$}
+
+\item $f(x) = \dfrac{x^2 - 4x - 5}{x + 7}$: Top 2 vs Bottom 1, Top wins. \textbf{No HA}
+
+\item $f(x) = \dfrac{4x + 9}{x^2 + 3x - 10}$: Top 1 vs Bottom 2, Bottom wins. \textbf{HA: $y = 0$}
+
+\item $f(x) = \dfrac{6x^2 - x + 2}{4x^2 + 5}$: Top 2 vs Bottom 2, Tie. Leading coeffs: 6 and 4. \textbf{HA: $y = \dfrac{6}{4} = \dfrac{3}{2}$}
+\end{enumerate}
+
+\vspace{0.1in}
+
+\textbf{Reflection:} A horizontal asymptote is written as ``$y = $'' because it's a horizontal LINE (constant $y$-value). The HA tells us what OUTPUT value the function approaches as $x$ gets very large. A vertical asymptote is ``$x = $'' because it's a vertical LINE (constant $x$-value) showing a forbidden INPUT.
+
+\end{document}

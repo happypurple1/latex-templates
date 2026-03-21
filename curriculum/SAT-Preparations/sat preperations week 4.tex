@@ -1,0 +1,780 @@
+\documentclass[12pt]{article}
+\usepackage[letterpaper, margin=1in, top=0.85in, bottom=0.85in]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{tcolorbox}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{multicol}
+\usepackage{tikz}
+%\usepackage{pifont}
+\usepackage{colortbl}
+%\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+
+% Colors
+\definecolor{navy}{HTML}{1A3A5C}
+\definecolor{ltblue}{HTML}{EAF0F7}
+\definecolor{ltgreen}{HTML}{E8F5E9}
+\definecolor{ltyellow}{HTML}{FFF8E1}
+\definecolor{ltpurple}{HTML}{EDE7F6}
+\definecolor{ltred}{HTML}{FFF0F0}
+\definecolor{teal}{HTML}{00796B}
+\definecolor{darkgold}{HTML}{B8860B}
+
+% tcolorbox styles
+\tcbset{
+  tipbox/.style={colback=ltyellow, colframe=darkgold!60, fonttitle=\bfseries\color{darkgold}, left=6pt, right=6pt, top=4pt, bottom=4pt, boxrule=0.5pt},
+  desmosbox/.style={colback=ltgreen, colframe=teal!60, fonttitle=\bfseries\color{teal}, left=6pt, right=6pt, top=4pt, bottom=4pt, boxrule=0.5pt},
+  stratbox/.style={colback=ltpurple, colframe=violet!40, left=6pt, right=6pt, top=4pt, bottom=4pt, boxrule=0.5pt},
+  exbox/.style={colback=ltgreen, colframe=teal!40, left=6pt, right=6pt, top=4pt, bottom=4pt, boxrule=0.5pt},
+  alertbox/.style={colback=ltred, colframe=red!50, left=6pt, right=6pt, top=4pt, bottom=4pt, boxrule=1pt},
+  dayheader/.style={colback=navy, colframe=navy, colupper=white, left=8pt, right=8pt, top=6pt, bottom=6pt, boxrule=0pt, sharp corners},
+  mathbox/.style={colback=blue!5, colframe=blue!30, left=6pt, right=6pt, top=4pt, bottom=4pt, boxrule=0.5pt},
+}
+
+% Headers/Footers
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{\small\textit{\color{gray}SAT Math Review \textbullet\ Full Period}}
+\cfoot{\small\color{gray}Page \thepage}
+\renewcommand{\headrulewidth}{0pt}
+
+% Custom commands
+\newcommand{\namedate}{%
+  \noindent\begin{tabularx}{\textwidth}{@{}X X@{}}
+  Name: \hrulefill & Date: \underline{\hspace{1.5in}} \quad Period: \underline{\hspace{0.6in}}
+  \end{tabularx}
+  \vspace{0.3cm}
+}
+
+\newcommand{\sectiontitle}[1]{%
+  \vspace{0.4cm}
+  \noindent{\large\bfseries\color{navy}#1}
+  \vspace{2pt}
+  \noindent\textcolor{navy}{\rule{\textwidth}{1pt}}
+  \vspace{0.2cm}
+}
+
+\newcommand{\workspace}[1][2in]{%
+  \par\noindent\hspace{0.3in}{\small\textit{\color{gray}Show your work:}}
+  \vspace{#1}
+  \par\noindent\textcolor{gray!30}{\dotfill}
+  \vspace{0.15cm}
+}
+
+\newcommand{\workspacens}[1][2in]{%
+  \par\noindent\hspace{0.3in}{\small\textit{\color{gray}Show your work:}}
+  \vspace{#1}
+}
+
+\newcommand{\choices}[4]{%
+  \par\vspace{0.1cm}
+  \begin{tabular}{@{\hspace{0.5in}}l@{\hspace{0.7in}}l}
+  \textbf{\color{navy}A)} #1 & \textbf{\color{navy}B)} #2 \\[4pt]
+  \textbf{\color{navy}C)} #3 & \textbf{\color{navy}D)} #4
+  \end{tabular}
+  \par\vspace{0.1cm}
+}
+
+\newcommand{\choicesvert}[4]{%
+  \par\vspace{0.1cm}
+  \begin{itemize}[leftmargin=0.6in, labelsep=6pt, itemsep=2pt, label={}]
+  \item \textbf{\color{navy}A)} #1
+  \item \textbf{\color{navy}B)} #2
+  \item \textbf{\color{navy}C)} #3
+  \item \textbf{\color{navy}D)} #4
+  \end{itemize}
+  \par\vspace{0.1cm}
+}
+
+\newcommand{\prob}[2]{\par\vspace{0.25cm}\noindent\textbf{\color{navy}#1.}\quad #2}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+\begin{document}
+
+% ============================================================
+%  DAY 1: WORK SMARTER
+% ============================================================
+\begin{tcolorbox}[dayheader]
+{\LARGE\bfseries DAY 1}\\[4pt]
+{\large\itshape Work Smarter --- Test Strategies + the Plug-In Method}
+\end{tcolorbox}
+\vspace{0.2cm}
+\namedate
+
+\begin{tcolorbox}[alertbox]
+\textbf{\color{red!70!black}REAL TALK:} On the SAT, you don't get extra points for solving things the ``right'' way. You get points for getting the right \textbf{ANSWER}. Today you're learning strategies that let you get answers even when you're not sure how to ``solve'' the problem.
+\end{tcolorbox}
+
+% --- Strategy 1 ---
+\sectiontitle{Strategy 1: Plug In Your Own Numbers}
+
+When a problem uses \textbf{variables} instead of numbers and the answer choices are \textbf{expressions with variables}, you can PICK a number, plug it in, and test the choices.
+
+\begin{tcolorbox}[exbox]
+\textbf{\color{teal}EXAMPLE:} At a track meet, the ratio of coaches to athletes is 1 to 26. If there are $x$ coaches, which expression gives the number of athletes?
+
+\quad A) $\dfrac{x}{26}$ \qquad B) $26x$ \qquad C) $x+26$ \qquad D) $\dfrac{26}{x}$
+
+\textbf{\color{teal}STRATEGY:} Pick $x = 2$ coaches. Then there should be $52$ athletes (because $1:26$ ratio).
+
+Test each choice with $x = 2$:
+
+\quad A) $2/26 = 0.077$ \ding{55} \qquad B) $26(2) = 52$ \checkmark \qquad C) $2+26=28$ \ding{55} \qquad D) $26/2=13$ \ding{55}
+
+\textbf{\color{teal}Answer: B}
+\end{tcolorbox}
+
+\begin{tcolorbox}[desmosbox]
+\textbf{\color{teal}DESMOS:} After picking a number, type each answer choice into Desmos and see which one gives the right value. Faster than hand-checking!
+\end{tcolorbox}
+
+\vspace{0.2cm}
+{\bfseries\color{navy}YOUR TURN --- use Plug In on these:}
+
+\prob{1}{A store marks up the wholesale price $p$ of a shirt by 40\% to get the retail price. Which expression represents the retail price?}
+\choices{$0.40p$}{$p + 40$}{$1.40p$}{$p/0.40$}
+\workspace[1.5in]
+
+\prob{2}{Kaylani used 5 yards of fabric to make each suit. The equation $y - 5x = 6$ relates the number of suits $x$ to the total fabric purchased $y$ (in yards). What is the best interpretation of 6 in this equation?}
+\choicesvert{Kaylani made 6 suits.}{Kaylani purchased a total of 6 yards of fabric.}{Kaylani used 6 yards of fabric to make the suits.}{Kaylani purchased 6 yards more fabric than she used to make the suits.}
+\workspace[1.5in]
+
+\newpage
+
+% --- Strategy 2 ---
+\sectiontitle{Strategy 2: Back-Solve from Answer Choices}
+
+When the answer choices are \textbf{NUMBERS} (not expressions), start by \textbf{plugging in the answer choices} and see which one works. Start with choice B or C (the middle values).
+
+\begin{tcolorbox}[exbox]
+\textbf{\color{teal}EXAMPLE:} The result of increasing the quantity $x$ by 400\% is 60. What is the value of $x$?
+
+\quad A) 12 \qquad B) 15 \qquad C) 240 \qquad D) 340
+
+\textbf{\color{teal}STRATEGY:} ``Increasing by 400\%'' means $x + 4x = 5x$. So $5x = 60$.
+
+Try B) 15: $5(15)=75$ \ding{55} (too big) \qquad Try A) 12: $5(12)=60$ \checkmark
+
+\textbf{\color{teal}Answer: A}
+\end{tcolorbox}
+
+\prob{3}{If $4x - 28 = -24$, what is the value of $x - 7$\,?}
+\choices{$-24$}{$-22$}{$-6$}{$-1$}
+\workspace[1.5in]
+
+\prob{4}{A customer buys a total of 10 items at a bake sale. Cupcakes cost \$2 each and cookies cost \$1.50 each. If the customer spends exactly \$17.00, how many cupcakes did the customer buy?}
+\choices{3}{4}{6}{7}
+\workspace[1.8in]
+
+% --- Strategy 3 ---
+\sectiontitle{Strategy 3: Eliminate \& Skip}
+
+\begin{tcolorbox}[stratbox]
+\textbf{\color{violet}THE 30-SECOND RULE:} If you read a problem and have NO IDEA how to start after 30 seconds, \textbf{SKIP IT}. Mark it and come back. There are easier points waiting for you later. Every question is worth the same --- a hard question is worth exactly as much as an easy one.
+\end{tcolorbox}
+\vspace{0.2cm}
+\begin{tcolorbox}[stratbox]
+\textbf{\color{violet}ELIMINATE FIRST:} Even if you can't solve a problem, you can often eliminate 1--2 wrong answers. There is \textbf{NO penalty for guessing} on the SAT. Eliminate what you can, then guess from what's left. Going from 4 choices to 2 choices \textbf{doubles your odds}.
+\end{tcolorbox}
+
+\vspace{0.2cm}
+{\bfseries\color{navy}PRACTICE: Eliminate wrong answers, then solve or guess strategically.}
+
+\prob{5}{For a snowstorm, the minimum snowfall rate recorded was 0.6~in/hr and the maximum was 1.8~in/hr. Which inequality is true for all recorded rates $s$?}
+\choices{$s \geq 2.4$}{$s \geq 1.8$}{$0 \leq s \leq 0.6$}{$0.6 \leq s \leq 1.8$}
+\workspace[1.2in]
+
+\prob{6}{The equation $x + y = 1{,}440$ represents daylight minutes $x$ and non-daylight minutes $y$ in a day. If there are 670 minutes of daylight, how many minutes of non-daylight are there?}
+\choices{670}{770}{1,373}{1,440}
+\workspace[1.2in]
+
+\newpage
+
+% --- Strategy 4 ---
+\sectiontitle{Strategy 4: Literal Equations --- Just Plug In Numbers}
+
+When a problem asks you to solve for one variable in a formula with \textbf{LOTS of variables}, you don't have to do the algebra. Pick numbers for everything EXCEPT the variable it asks for, solve with those numbers, and check the choices.
+
+\begin{tcolorbox}[exbox]
+\textbf{\color{teal}EXAMPLE:} The formula $A = P(1 + rt)$ gives the amount $A$ in an account with principal $P$, rate $r$, and time $t$. Which equation gives $P$ in terms of $A$, $r$, and $t$?
+
+\quad A) $P = A - 1 - rt$ \qquad B) $P = \dfrac{A}{1+rt}$ \qquad C) $P = A(1+rt)$ \qquad D) $P = A - rt$
+
+\textbf{\color{teal}STRATEGY:} Pick $P=100$, $r=0.05$, $t=2$. Then $A = 100(1+0.1) = 110$.
+
+Now which choice gives $P = 100$ when $A=110$, $r=0.05$, $t=2$?
+
+B) $\dfrac{110}{1+0.1} = \dfrac{110}{1.1} = 100$ \checkmark
+
+\textbf{\color{teal}Answer: B}
+\end{tcolorbox}
+
+\begin{tcolorbox}[desmosbox]
+\textbf{\color{teal}DESMOS:} Type the original formula and your chosen numbers into Desmos to calculate $A$. Then test each answer choice the same way.
+\end{tcolorbox}
+
+\prob{7}{The formula for the volume of a cone is $V = \dfrac{1}{3}\pi r^2 h$. Which equation gives $h$ in terms of $V$ and $r$?}
+\choices{$h = \dfrac{3V}{\pi r^2}$}{$h = \dfrac{V}{3\pi r^2}$}{$h = 3V\pi r^2$}{$h = \dfrac{V\pi r^2}{3}$}
+\workspace[2in]
+
+\prob{8}{The formula $C = \dfrac{5}{9}(F - 32)$ converts Fahrenheit to Celsius. Which equation gives $F$ in terms of $C$?}
+\choices{$F = \dfrac{9}{5}C + 32$}{$F = \dfrac{5}{9}C + 32$}{$F = \dfrac{9C}{5} - 32$}{$F = \dfrac{(C+32) \cdot 9}{5}$}
+\workspace[2in]
+
+
+% ============================================================
+%  DAY 2: DATA ANALYSIS
+% ============================================================
+\newpage
+\begin{tcolorbox}[dayheader]
+{\LARGE\bfseries DAY 2}\\[4pt]
+{\large\itshape Data Analysis --- Mean, Median, Mode \& Interpreting Data}
+\end{tcolorbox}
+\vspace{0.2cm}
+\namedate
+
+\sectiontitle{Guided Notes --- Fill In the Blanks}
+
+\begin{tcolorbox}[mathbox]
+\textbf{Mean:} Add up all the values and divide by \rule{3in}{0.5pt}\\[8pt]
+\textbf{Median:} Put values in order. The middle value is the \rule{2.5in}{0.5pt}\\[4pt]
+\hspace{0.5in}\textit{If there's an even number of values, the median is the} \rule{2in}{0.5pt} \textit{of the two middle values.}\\[8pt]
+\textbf{Mode:} The value that appears \rule{3in}{0.5pt}\\[8pt]
+\textbf{Range:} \rule{2in}{0.5pt} $-$ \rule{2in}{0.5pt}
+\end{tcolorbox}
+
+\begin{tcolorbox}[desmosbox]
+\textbf{\color{teal}DESMOS:} Type a list like \texttt{[23, 27, 27, 32, 35, 36, 52]}. Then type \texttt{mean(~)}, \texttt{median(~)}, and put the list name inside the parentheses. Desmos does the work!
+\end{tcolorbox}
+
+\sectiontitle{Worked Example}
+
+\begin{tcolorbox}[exbox]
+\textbf{\color{teal}Data set: 23, 27, 27, 32, 35, 36, 52}
+
+\textbf{Mean:} $(23+27+27+32+35+36+52) \div 7 = 232 \div 7 \approx 33.14$
+
+\textbf{Median:} Already in order. Middle value (4th of 7) $= 32$
+
+\textbf{Mode:} 27 (appears twice; all others appear once)
+
+\textbf{Range:} $52 - 23 = 29$
+\end{tcolorbox}
+
+\sectiontitle{Practice: Calculate the Statistics}
+
+\prob{1}{Data set: 14, 18, 22, 22, 25, 31, 40
+
+Mean: \rule{1in}{0.5pt} \quad Median: \rule{1in}{0.5pt} \quad Mode: \rule{1in}{0.5pt} \quad Range: \rule{1in}{0.5pt}}
+\workspace[1.5in]
+
+\prob{2}{Data set: 85, 90, 75, 90, 80, 95 \quad \textit{(Careful --- put them in order first!)}
+
+Mean: \rule{1in}{0.5pt} \quad Median: \rule{1in}{0.5pt} \quad Mode: \rule{1in}{0.5pt} \quad Range: \rule{1in}{0.5pt}}
+\workspace[1.5in]
+
+\prob{3}{Five sea turtles laid these numbers of eggs: 149, 144, 148, 136, 139. A sixth nest with 121 eggs is added. Which is true?}
+\choicesvert{The mean of the original data set is greater than the mean of the new data set.}{The mean of the original data set is less than the mean of the new data set.}{The means of both data sets are equal.}{There is not enough information to compare.}
+\workspace[1.8in]
+
+\newpage
+\sectiontitle{Interpreting Scatterplots \& Line of Best Fit}
+
+\begin{tcolorbox}[tipbox]
+\textbf{KEY IDEA:} A data point \textbf{ABOVE} the line of best fit means the actual $y$-value is \textbf{GREATER} than what the line predicts. A point \textbf{BELOW} the line means the actual value is \textbf{LESS} than predicted.
+\end{tcolorbox}
+
+\prob{4}{A scatterplot shows 10 data points with a line of best fit. You count that 4 points are above the line and 6 are below. For how many data points is the actual $y$-value greater than predicted?}
+\choices{3}{4}{6}{7}
+\workspace[1in]
+
+\prob{5}{Argon is placed in a container. A graph shows that at 200 kelvins the pressure is about 6~psi, and the relationship is linear. At 600 kelvins, the estimated pressure is closest to:}
+\choices{6 psi}{12 psi}{18 psi}{24 psi}
+\workspace[1.5in]
+
+\sectiontitle{Proportional Reasoning from Samples}
+
+\begin{tcolorbox}[tipbox]
+\textbf{SAT PATTERN:} They give you a sample and ask you to estimate for the whole population. Set up a proportion:
+$$\frac{\text{part in sample}}{\text{sample size}} = \frac{x}{\text{population size}}$$
+\end{tcolorbox}
+
+\prob{6}{Scott selected 20 employees at random from 400. He found 16 are enrolled in exactly 3 courses. What is the best estimate for the company?}
+\choices{4}{320}{380}{384}
+\workspace[1.5in]
+
+\prob{7}{A teacher surveyed 30 random students from 600. 18 of the 30 prefer math over science. How many of the 600 students likely prefer math?}
+\workspace[1.5in]
+
+\sectiontitle{Basic Probability}
+
+\begin{tcolorbox}[tipbox]
+\textbf{PROBABILITY:} $P(\text{event}) = \dfrac{\text{favorable outcomes}}{\text{total outcomes}}$. All probabilities add up to 1.
+\end{tcolorbox}
+
+\prob{8}{At a movie theater, 350 customers are in theaters A, B, or C. $P(A) = 0.48$ and $P(B) = 0.24$. How many customers are in theater C?}
+\choices{28}{40}{84}{98}
+\workspace[1.5in]
+
+\prob{9}{A jar has 15 red, 10 blue, and 5 green marbles. If one is selected at random, what is the probability it is NOT red?}
+\workspace[1.3in]
+
+\prob{10}{In a survey of 200 students, 45\% prefer online learning. How many students prefer online learning?}
+\workspacens[1in]
+
+
+% ============================================================
+%  DAY 3: WORD PROBLEMS & LINEAR MODELS
+% ============================================================
+\newpage
+\begin{tcolorbox}[dayheader]
+{\LARGE\bfseries DAY 3}\\[4pt]
+{\large\itshape Word Problems \& Linear Models --- Translating English to Math}
+\end{tcolorbox}
+\vspace{0.2cm}
+\namedate
+
+\sectiontitle{The Translation Guide --- Copy This Down}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|>{\bfseries}p{2.5in}|p{3.5in}|}
+\hline
+\rowcolor{navy}\textcolor{white}{\textbf{English Phrase}} & \textcolor{white}{\textbf{Math Meaning}} \\
+\hline
+``per'' / ``for each'' / ``every'' & MULTIPLY (this is the \textbf{slope} / rate) \\
+\hline
+``initial'' / ``starting'' / ``flat fee'' & This is the \textbf{$y$-intercept} ($b$ in $y = mx + b$) \\
+\hline
+``total'' / ``in all'' & This is what you're solving for (usually $y$ or $C$) \\
+\hline
+``more than'' / ``in addition to'' & ADD ($+$) \\
+\hline
+``fewer than'' / ``less than'' & SUBTRACT ($-$) \\
+\hline
+``twice'' / ``double'' & MULTIPLY BY 2 \\
+\hline
+``is'' / ``was'' / ``will be'' & EQUALS ($=$) \\
+\hline
+\end{tabular}
+\end{center}
+
+\sectiontitle{Practice: Write the Equation}
+
+\begin{tcolorbox}[exbox]
+\textbf{\color{teal}EXAMPLE:} A vet recommends a rabbit eat 25 calories per pound of body weight, plus 11 extra calories per day. Write an equation for total daily calories $c$ if the rabbit weighs $x$ pounds.
+
+``25 calories \textbf{per} pound'' $\rightarrow 25x$ \quad (rate $\times$ variable = slope $\times x$)
+
+``\textbf{plus} 11 extra'' $\rightarrow +\,11$ \quad (flat addition = $y$-intercept)
+
+\textbf{\color{teal}Answer:} $c = 25x + 11$
+\end{tcolorbox}
+
+\prob{1}{A phone plan charges \$18/month plus \$0.05 per text. Write an equation for the total monthly cost $C$ when $t$ texts are sent.
+
+$C =$ \rule{3in}{0.5pt}}
+\workspace[1in]
+
+\prob{2}{A gym membership costs \$50 to join plus \$30 per month. Write an equation for total cost $C$ after $m$ months.
+
+$C =$ \rule{3in}{0.5pt}}
+\workspace[1in]
+
+\prob{3}{A pool has 1,200 gallons of water. A drain removes 15 gallons per minute. Write an equation for water remaining $W$ after $t$ minutes.
+
+$W =$ \rule{3in}{0.5pt}}
+\workspace[1in]
+
+\newpage
+\sectiontitle{Interpreting Slope and $Y$-Intercept in Context}
+
+\begin{tcolorbox}[tipbox]
+\textbf{SAT PATTERN:} The SAT loves asking ``What does the 18 represent?'' The \textbf{slope} is ALWAYS the rate of change (per unit). The \textbf{$y$-intercept} is the STARTING value (when $x = 0$).
+\end{tcolorbox}
+
+\prob{4}{The equation $C = 0.05t + 18$ represents total monthly cost $C$ (dollars) when $t$ texts are sent. What does $0.05$ represent?}
+\workspace[1.2in]
+
+\prob{5}{Same equation: $C = 0.05t + 18$. What does $18$ represent?}
+\workspace[1.2in]
+
+\prob{6}{The equation $y = -15t + 1200$ models water $y$ (gallons) in a pool $t$ minutes after a drain opens. What does $-15$ represent? What does $1200$ represent?}
+\workspace[1.5in]
+
+\sectiontitle{SAT-Style Word Problems}
+
+\begin{tcolorbox}[desmosbox]
+\textbf{\color{teal}DESMOS:} For systems from word problems, graph BOTH equations and find the \textbf{intersection point}. That's your answer!
+\end{tcolorbox}
+
+\prob{7}{On the first day of a semester, a film club has 90 members. Each day, 10 new members join. How many total members 4 days after the first day?}
+\choices{400}{130}{94}{90}
+\workspace[1.5in]
+
+\prob{8}{A store sells small blueberry containers for \$4.51 and large for \$6.07. The equation $4.51x + 6.07y = 896.86$ represents total sales. What is the price of each smaller container?}
+\workspace[1.3in]
+
+\prob{9}{Friend A starts with \$40 and saves \$15/week. Friend B starts with \$100 and saves \$5/week. After how many weeks will they have the same amount? \textit{(Set up two equations and solve, or graph in Desmos!)}}
+\workspace[2in]
+
+\prob{10}{Rental company A charges \$25 flat fee plus \$0.40/mile. Company B charges \$0.65/mile with no flat fee. For how many miles will both charge the same total?}
+\workspacens[2in]
+
+
+% ============================================================
+%  DAY 4: FUNCTIONS, QUADRATICS & PERCENTS
+% ============================================================
+\newpage
+\begin{tcolorbox}[dayheader]
+{\LARGE\bfseries DAY 4}\\[4pt]
+{\large\itshape Functions, Quadratics \& Percents}
+\end{tcolorbox}
+\vspace{0.2cm}
+\namedate
+
+\sectiontitle{Part A: Function Notation --- What $f(x)$ Actually Means}
+
+\begin{tcolorbox}[mathbox]
+\begin{center}
+{\Large $f(x) = 4x - 3$}
+\end{center}
+\vspace{4pt}
+$f(x)$ is \textbf{NOT} ``$f$ times $x$.'' It means ``the output of function $f$ when the input is $x$.''
+
+$f(10)$ means: replace every $x$ with 10. So $f(10) = 4(10) - 3 = 40 - 3 = 37$.
+\end{tcolorbox}
+
+\prob{1}{$f(x) = 4x - 3$. What is $f(10)$?}
+\choices{$-30$}{37}{40}{43}
+\workspace[1.2in]
+
+\prob{2}{$g(x) = x^2 + 3x - 5$. What is $g(-2)$?}
+\workspace[1.5in]
+
+\prob{3}{$h(x) = 7x + 12$. For what value of $x$ does $h(x) = 40$? \quad \textit{(Set $7x + 12 = 40$ and solve.)}}
+\workspace[1.5in]
+
+\sectiontitle{Part B: Quadratics --- The Essentials}
+
+\begin{tcolorbox}[tipbox]
+\textbf{3 THINGS THE SAT ASKS:} (1) What are the zeros/$x$-intercepts? (2) What is the vertex/max/min? (3) Which way does the parabola open? \textbf{That's it.}
+\end{tcolorbox}
+
+\begin{tcolorbox}[exbox]
+\textbf{\color{teal}EXAMPLE:} $f(x) = (x-3)(x+7)$
+
+\textbf{Zeros:} Set each factor $= 0$. \quad $x-3=0 \rightarrow x=3$. \quad $x+7=0 \rightarrow x=-7$.
+
+The $x$-intercepts are $(3,\,0)$ and $(-7,\,0)$.
+\end{tcolorbox}
+
+\begin{tcolorbox}[desmosbox]
+\textbf{\color{teal}DESMOS:} Type the function in. Click on the $x$-intercepts to see the zeros. Click on the peak/valley for the vertex.
+\end{tcolorbox}
+
+\prob{4}{$f(x) = (x+5)(x-2)$. What are the zeros of $f$?}
+\workspace[1.3in]
+
+\prob{5}{$f(x) = -2(x-3)^2 + 8$. What is the vertex? Does $f$ have a max or min? What is that value?}
+\workspace[1.5in]
+
+\prob{6}{$f(x) = x^2 - 6x - 16$. What are the $x$-intercepts? \textit{(Factor it, or type it into Desmos.)}}
+\workspace[1.8in]
+
+\newpage
+\sectiontitle{Part C: Percents --- The Free Points}
+
+\begin{tcolorbox}[tipbox]
+\textbf{PERCENT CHEAT SHEET:}\\[4pt]
+``What is 20\% of 440?'' $\rightarrow$ Multiply: $0.20 \times 440 = 88$\\[4pt]
+``Increase by 15\%'' $\rightarrow$ Multiply by $1.15$\\[4pt]
+``Decrease by 30\%'' $\rightarrow$ Multiply by $0.70$ (you KEEP 70\%)\\[4pt]
+``Increase by 400\%'' $\rightarrow$ The new total is $5x$ (original $+$ 4 times original)
+\end{tcolorbox}
+
+\begin{tcolorbox}[desmosbox]
+\textbf{\color{teal}DESMOS:} Just type \texttt{0.20 * 440} in Desmos. Or for 15\% increase: \texttt{480 * 1.15}.
+\end{tcolorbox}
+
+\prob{7}{What is 20\% of 440?}
+\choices{44}{88}{880}{1,760}
+\workspace[1in]
+
+\prob{8}{A jacket costs \$85. It goes on sale for 30\% off. What is the sale price?}
+\workspace[1.3in]
+
+\prob{9}{A school had 480 students last year. Enrollment increased by 15\%. How many students now?}
+\workspace[1.3in]
+
+\prob{10}{The result of increasing the quantity $x$ by 400\% is 60. What is the value of $x$?}
+\choices{12}{15}{240}{340}
+\workspacens[1.5in]
+
+
+% ============================================================
+%  DAY 5: MINI SAT MODULE (TIMED)
+% ============================================================
+\newpage
+\begin{tcolorbox}[dayheader]
+{\LARGE\bfseries DAY 5}\\[4pt]
+{\large\itshape Mini SAT Math Module --- TIMED PRACTICE}
+\end{tcolorbox}
+\vspace{0.2cm}
+\namedate
+
+\begin{tcolorbox}[alertbox]
+\begin{center}
+{\large\bfseries\color{red!70!black}25 MINUTES \quad\textbullet\quad 20 QUESTIONS \quad\textbullet\quad CALCULATOR + DESMOS ALLOWED}
+\end{center}
+\vspace{4pt}
+\textbf{Rules:} (1) Don't spend more than 90 seconds on any one problem. (2) Skip it and come back. (3) Use your strategies: plug in, back-solve, eliminate. (4) Use Desmos. (5) Every question is worth the same --- grab the easy ones first.
+\end{tcolorbox}
+
+\vspace{0.3cm}
+
+\prob{1}{If $6n = 12$, what is the value of $n + 4$?}
+\workspace[0.8in]
+
+\prob{2}{What is 35\% of 260?}
+\workspace[0.8in]
+
+\prob{3}{$f(x) = 4x - 3$. What is $f(10)$?}
+\choices{$-30$}{37}{40}{43}
+\workspace[0.8in]
+
+\prob{4}{Data: 14, 18, 22, 22, 25, 31, 40. What is the median?}
+\workspace[0.8in]
+
+\prob{5}{Line $r$ has slope 4 and passes through $(0,\,6)$. Which equation defines line $r$?}
+\choices{$y = -6x+4$}{$y = 6x+4$}{$y = 4x-6$}{$y = 4x+6$}
+\workspace[0.8in]
+
+\prob{6}{A club starts with 90 members. Each day, 10 new members join. How many members 4 days later?}
+\choices{400}{130}{94}{90}
+\workspace[0.7in]
+
+\prob{7}{$s + 7r = 27$ and $r = 3$. What is $(r,\,s)$?}
+\choices{$(6,\,3)$}{$(3,\,6)$}{$(3,\,27)$}{$(27,\,3)$}
+\workspace[0.8in]
+
+\prob{8}{350 customers in theaters A, B, C. $P(A)=0.48$, $P(B)=0.24$. How many in C?}
+\choices{28}{40}{84}{98}
+\workspace[0.8in]
+
+\newpage
+
+\prob{9}{If $4x - 28 = -24$, what is $x - 7$?}
+\choices{$-24$}{$-22$}{$-6$}{$-1$}
+\workspace[1in]
+
+\prob{10}{Snowstorm: min rate 0.6~in/hr, max 1.8~in/hr. Which is true for all $s$?}
+\choices{$s \geq 2.4$}{$s \geq 1.8$}{$0 \leq s \leq 0.6$}{$0.6 \leq s \leq 1.8$}
+\workspace[0.8in]
+
+\prob{11}{Table: $x = -1, 0, 1, 2$ and $f(x) = 16, 17, 18, 19$. Which describes $f$?}
+\choices{Decreasing linear}{Increasing linear}{Decreasing exponential}{Increasing exponential}
+\workspace[0.8in]
+
+\prob{12}{Small blueberry containers cost \$4.51, large cost \$6.07. What is the price of each smaller container?}
+\workspace[0.7in]
+
+\prob{13}{Gym: \$50 to join $+$ \$30/month. Write the equation for $C$ after $m$ months, then find $C$ when $m=6$.}
+\workspace[1.3in]
+
+\prob{14}{$g(x) = x^2 + 3x - 10$. What are the zeros of $g$? \textit{(Factor or use Desmos.)}}
+\workspace[1.5in]
+
+\prob{15}{Jacket: \$85 marked down 30\%. Sale price?}
+\workspace[1in]
+
+\prob{16}{$5y = 10x + 11$ and $-5y = 5x - 21$. What is $30x$? \textit{(Hint: add the equations.)}}
+\workspace[1.5in]
+
+\prob{17}{$f(x) = -2(x-5)^2 + 8$. What is the maximum value of $f(x)$?}
+\workspace[1in]
+
+\prob{18}{A right circular cylinder: diameter 22~cm, height 6~cm. Volume?}
+\choices{$132\pi$}{$264\pi$}{$726\pi$}{$2{,}904\pi$}
+\workspace[1.3in]
+
+\prob{19}{Ratio of coaches to athletes is $1:26$. If $x$ coaches, which gives the number of athletes?}
+\choices{$x/26$}{$26x$}{$x+26$}{$26/x$}
+\workspace[0.8in]
+
+\prob{20}{Rectangular prism: height 9~in, base length $x$~in (7~in more than width). Which gives volume?}
+\choices{$V(x) = x(x+9)(x+7)$}{$V(x) = x(x+9)(x-7)$}{$V(x) = 9x(x+7)$}{$V(x) = 9x(x-7)$}
+\workspacens[1.3in]
+
+
+% ============================================================
+%  ANSWER KEY
+% ============================================================
+\newpage
+\begin{center}
+{\LARGE\bfseries\color{navy}ANSWER KEY --- TEACHER COPY}\\[6pt]
+{\normalsize\itshape Answers with brief solution notes}
+\end{center}
+\vspace{0.3cm}
+
+\sectiontitle{Day 1: Work Smarter --- Test Strategies}
+
+\begin{enumerate}[leftmargin=0.4in, itemsep=3pt]
+\item \textbf{C) $1.40p$} --- Pick $p=100$. 40\% markup $= \$140$. Only C gives 140.
+\item \textbf{D) Purchased 6 yards more} --- $y = 5x + 6$. The $+6$ is extra fabric.
+\item \textbf{C) $-6$} --- $4(x-7) = -24 \Rightarrow x-7 = -6$.
+\item \textbf{B) 4} --- 4 cupcakes $= \$8$, 6 cookies $= \$9$, total $= \$17$. \checkmark
+\item \textbf{D) $0.6 \leq s \leq 1.8$} --- All rates between min and max.
+\item \textbf{B) 770} --- $1440 - 670 = 770$.
+\item \textbf{A) $h = 3V/(\pi r^2)$} --- Plug in $r=3, h=2$: $V = 6\pi$. Test A: $3(6\pi)/(\pi \cdot 9) = 2$. \checkmark
+\item \textbf{A) $F = \frac{9}{5}C + 32$} --- Plug in $F=212$: $C=100$. Test A: $\frac{9}{5}(100)+32 = 212$. \checkmark
+\end{enumerate}
+
+\sectiontitle{Day 2: Data Analysis}
+
+\begin{enumerate}[leftmargin=0.4in, itemsep=3pt]
+\item Mean $\approx 24.57$, Median $= 22$, Mode $= 22$, Range $= 26$
+\item Mean $\approx 85.83$, Median $= 87.5$, Mode $= 90$, Range $= 20$ \quad (Ordered: 75, 80, 85, 90, 90, 95)
+\item \textbf{A)} --- Original mean $= 143.2$, new mean $= 139.5$. Adding 121 pulls it down.
+\item \textbf{B) 4} --- Points above line = actual $>$ predicted.
+\item \textbf{C) 18 psi} --- Linear: $200 \to 6$, so $600 \to 18$ (tripled).
+\item \textbf{B) 320} --- $16/20 = 0.80$, $0.80 \times 400 = 320$.
+\item \textbf{360} --- $18/30 = 0.60$, $0.60 \times 600 = 360$.
+\item \textbf{D) 98} --- $1 - 0.48 - 0.24 = 0.28$, $0.28 \times 350 = 98$.
+\item \textbf{$1/2$ or 0.5} --- Non-red: $15/30 = 1/2$.
+\item \textbf{90} --- $0.45 \times 200 = 90$.
+\end{enumerate}
+
+\sectiontitle{Day 3: Word Problems \& Linear Models}
+
+\begin{enumerate}[leftmargin=0.4in, itemsep=3pt]
+\item $C = 0.05t + 18$
+\item $C = 30m + 50$
+\item $W = -15t + 1200$
+\item The cost per text message (\$0.05 per text) --- slope = rate of change
+\item The flat monthly fee / cost when 0 texts sent (\$18) --- $y$-intercept
+\item $-15$ = gallons drained per min (rate); $1200$ = starting gallons
+\item \textbf{B) 130} --- $90 + 10(4) = 130$.
+\item \textbf{\$4.51} --- Coefficient of $x$ IS the price.
+\item \textbf{6 weeks} --- $40 + 15w = 100 + 5w \Rightarrow 10w = 60 \Rightarrow w = 6$.
+\item \textbf{100 miles} --- $25 + 0.40m = 0.65m \Rightarrow 25 = 0.25m \Rightarrow m = 100$.
+\end{enumerate}
+
+\newpage
+\sectiontitle{Day 4: Functions, Quadratics \& Percents}
+
+\begin{enumerate}[leftmargin=0.4in, itemsep=3pt]
+\item \textbf{B) 37} --- $f(10) = 4(10)-3 = 37$.
+\item $\mathbf{-7}$ --- $g(-2) = 4 - 6 - 5 = -7$.
+\item $\mathbf{x = 4}$ --- $7x = 28$.
+\item $x = -5$ and $x = 2$ --- Set each factor $= 0$.
+\item Vertex $(3,\,8)$, maximum $= 8$ --- $a = -2 < 0$, opens down.
+\item $x = 8$ and $x = -2$ --- $(x-8)(x+2) = 0$.
+\item \textbf{B) 88} --- $0.20 \times 440 = 88$.
+\item \textbf{\$59.50} --- $85 \times 0.70 = 59.50$.
+\item \textbf{552} --- $480 \times 1.15 = 552$.
+\item \textbf{A) 12} --- $5x = 60$, $x = 12$.
+\end{enumerate}
+
+\sectiontitle{Day 5: Mini SAT Module}
+
+\begin{enumerate}[leftmargin=0.4in, itemsep=3pt]
+\item \textbf{6} --- $n=2$, $n+4=6$.
+\item \textbf{91} --- $0.35 \times 260 = 91$.
+\item \textbf{B) 37}
+\item \textbf{22} --- 4th value of 7.
+\item \textbf{D) $y = 4x + 6$}
+\item \textbf{B) 130}
+\item \textbf{B) $(3,\,6)$} --- $s + 21 = 27 \Rightarrow s = 6$.
+\item \textbf{D) 98}
+\item \textbf{C) $-6$}
+\item \textbf{D) $0.6 \leq s \leq 1.8$}
+\item \textbf{B) Increasing linear}
+\item \textbf{\$4.51}
+\item $C = 30m + 50$; $C(6) = \$230$.
+\item $x = 2$ and $x = -5$ --- $(x+5)(x-2) = 0$.
+\item \textbf{\$59.50}
+\item \textbf{20} --- Add eqs: $0 = 15x - 10$, $x = 2/3$, $30x = 20$.
+\item \textbf{8} --- Vertex $(5,8)$, $a < 0$, max $= 8$.
+\item \textbf{C) $726\pi$} --- $r = 11$, $V = \pi(121)(6) = 726\pi$.
+\item \textbf{B) $26x$}
+\item \textbf{D) $V(x) = 9x(x-7)$}
+\end{enumerate}
+
+
+% ============================================================
+%  TEACHER PACING GUIDE
+% ============================================================
+\newpage
+\begin{center}
+{\LARGE\bfseries\color{navy}TEACHER PACING GUIDE}\\[6pt]
+{\normalsize\itshape Suggested timing for $\sim$50 minute class periods}
+\end{center}
+\vspace{0.3cm}
+
+\sectiontitle{Day 1: Work Smarter (50 min)}
+
+\textbf{0--5 min:} Frame the day: ``You don't get extra credit for doing math the hard way. Today I'm teaching you how to get answers when you're stuck.'' This sells it to reluctant kids.
+
+\textbf{5--18 min:} Plug-In strategy. Walk through the example on the board. Do \#1 together. Release for \#2. Key moment: when a kid says ``I just picked a number and it worked!'' --- celebrate that.
+
+\textbf{18--30 min:} Back-Solve. Walk through example. \#3--4. Emphasize: START with the answer choices.
+
+\textbf{30--37 min:} Eliminate \& Skip. Teach the 30-second rule. Have them practice on \#5--6 --- but force them to eliminate 2 choices BEFORE solving.
+
+\textbf{37--50 min:} Literal Equations. Highest-payoff strategy. Walk through example slowly. Do \#7 together. \#8 independent.
+
+\sectiontitle{Day 2: Data Analysis (50 min)}
+
+\textbf{0--12 min:} Guided Notes fill-in. Teach mean/median/mode/range explicitly. Do the worked example together.
+
+\textbf{12--18 min:} Desmos demo. Show list entry and \texttt{mean()}/\texttt{median()}. Let them try on \#1--2.
+
+\textbf{18--28 min:} \#3 (sea turtles) is a real SAT problem. Walk through: adding a low value pulls the mean down.
+
+\textbf{28--38 min:} Scatterplot + proportional reasoning (\#4--7). The proportion setup is gold.
+
+\textbf{38--50 min:} Probability (\#8--10). All probabilities add to 1 --- that's the key for \#8.
+
+\sectiontitle{Day 3: Word Problems \& Linear Models (50 min)}
+
+\textbf{0--10 min:} Translation Guide table. Go through each row. Quiz verbally: ``What does \textit{per} mean?''
+
+\textbf{10--22 min:} Write equations (\#1--3). Very scaffolded. Walk the room.
+
+\textbf{22--32 min:} Interpret slope/intercept (\#4--6). ``Slope is the rate. Intercept is the start.''
+
+\textbf{32--50 min:} SAT-style word problems (\#7--10). Show Desmos intersection method for \#9--10.
+
+\sectiontitle{Day 4: Functions, Quadratics \& Percents (50 min)}
+
+\textbf{0--12 min:} Function notation (\#1--3). Many kids think $f(x)$ means multiplication. Make it concrete: ``$f$ is a machine, $x$ goes in, an answer comes out.''
+
+\textbf{12--28 min:} Quadratics (\#4--6). Reference the factoring packet. Desmos is huge here.
+
+\textbf{28--42 min:} Percents (\#7--10). Free points. ``Increase by 400\%'' is the trap --- extra minute.
+
+\textbf{42--50 min:} Buffer for struggles or Desmos review.
+
+\sectiontitle{Day 5: Mini SAT Module (50 min)}
+
+\textbf{0--2 min:} ``This is a practice test. 25 minutes. Use everything you've learned this week.''
+
+\textbf{2--27 min:} TIMED TEST. Walk the room silently. Do not help.
+
+\textbf{27--45 min:} Review. Don't do all 20. Ask ``Which were hardest?'' Pick top 5--6 most missed.
+
+\textbf{45--50 min:} ``You just did 20 SAT problems under time pressure. You're more ready than you think.''
+
+\vspace{0.5cm}
+\begin{tcolorbox}[exbox]
+\textbf{\color{teal}MONDAY/TUESDAY (FOLLOWING WEEK):} Revisit most-missed from Day 5. Let motivated kids do College Board practice on Bluebook. Hand out factoring packet to struggling kids. Or return to curriculum. You've given them a solid week --- trust the work.
+\end{tcolorbox}
+
+\end{document}

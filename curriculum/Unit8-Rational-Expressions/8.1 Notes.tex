@@ -1,0 +1,287 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.75in]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{array}
+\usepackage{colortbl}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{tcolorbox}
+\usepackage{multirow}
+\usepackage{ulem}
+
+% Define colors
+\definecolor{lightgreen}{RGB}{226,239,217}
+\definecolor{lightgray}{RGB}{217,217,217}
+\definecolor{lightyellow}{RGB}{255,242,204}
+\definecolor{lightblue}{RGB}{222,234,246}
+
+% Remove paragraph indent
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+
+\begin{document}
+
+% ===== HEADER =====
+{\Large \textbf{8.1.0 -- Fraction Foundations: Products \& Quotients}} \\
+On-Level Algebra 2
+
+\vspace{0.1in}
+
+\begin{tabular}{|p{4.2in}|p{2.5in}|}
+\hline
+\cellcolor{lightgreen} \textbf{I can} simplify, multiply, and divide rational expressions by factoring and canceling common factors. & 
+Name: \underline{\hspace{1.5in}} \\
+& Period: \underline{\hspace{0.5in}} \\
+\hline
+\end{tabular}
+
+\vspace{0.05in}
+
+\textbf{TEKS 2A.7F:} \textit{Determine the sum, difference, product, and quotient of rational expressions}
+
+\vspace{0.15in}
+
+% ===== PART 1: VOCABULARY =====
+\colorbox{lightgray}{\parbox{\textwidth}{\textbf{Part 1: Vocabulary}}}
+
+\vspace{0.1in}
+
+Before we work with rational expressions, let's review some important terms.
+
+\vspace{0.1in}
+
+\begin{tabular}{|p{1.5in}|p{2.6in}|p{2.1in}|}
+\hline
+\cellcolor{lightgray}\textbf{Term} & \cellcolor{lightgray}\textbf{Definition} & \cellcolor{lightgray}\textbf{Example} \\
+\hline
+\textbf{Rational Expression} & A fraction with polynomials in the numerator and/or denominator & $\dfrac{x+3}{x-2}$ \\
+\hline
+\textbf{Factor} & A number or expression that divides evenly into another & Factors of 12: 1, 2, 3, 4, 6, 12 \\
+\hline
+\textbf{Simplify} & Reduce to lowest terms by canceling common factors & $\dfrac{6}{8} = \dfrac{3}{4}$ \\
+\hline
+\textbf{Undefined} & When the denominator equals zero (division by zero is impossible) & $\dfrac{5}{0} = $ undefined \\
+\hline
+\textbf{Excluded Value} & A value that makes the denominator zero (must be excluded from the domain) & $\dfrac{x}{x-3}$: $x \neq 3$ \\
+\hline
+\textbf{Reciprocal} & The ``flipped'' fraction (swap numerator and denominator) & Reciprocal of $\dfrac{3}{4}$ is $\dfrac{4}{3}$ \\
+\hline
+\end{tabular}
+
+\vspace{0.2in}
+
+% ===== PART 2: NUMERICAL FRACTIONS =====
+\colorbox{lightgray}{\parbox{\textwidth}{\textbf{Part 2: Numerical Fraction Review}}}
+
+\vspace{0.1in}
+
+Let's review what you already know about fractions. This is the foundation for everything we do with rational expressions!
+
+\vspace{0.1in}
+
+\underline{\textbf{Simplifying Fractions}}
+
+\textbf{Key Idea:} We can cancel common factors because we are dividing by 1 (and anything divided by 1 is itself).
+
+\textbf{Example: Simplify} $\dfrac{6}{8}$
+
+\begin{tabular}{|p{3.2in}|p{3.2in}|}
+\hline
+\textbf{Step 1: Find common factors} & \textbf{Step 2: Divide (cancel) the common factor} \\
+$6 = 2 \times 3$ \quad and \quad $8 = 2 \times 4$ & $\dfrac{6}{8} = \dfrac{2 \times 3}{2 \times 4} = \dfrac{3}{4}$ \\
+Common factor: 2 & The 2's cancel because $\dfrac{2}{2} = 1$ \\
+\hline
+\end{tabular}
+
+\vspace{0.1in}
+
+\colorbox{lightyellow}{\parbox{\textwidth}{\textit{\textbf{You Try!}}}}
+
+Simplify: \quad a) $\dfrac{15}{25} = $ \underline{\hspace{0.7in}} \quad\quad b) $\dfrac{12}{18} = $ \underline{\hspace{0.7in}} \quad\quad c) $\dfrac{24}{36} = $ \underline{\hspace{0.7in}}
+
+\vspace{0.15in}
+
+\underline{\textbf{Multiplying Fractions}}
+
+\textbf{Key Idea:} Multiply straight across (numerator $\times$ numerator, denominator $\times$ denominator), then simplify.
+
+\textbf{Example: Multiply} $\dfrac{3}{4} \times \dfrac{2}{9}$
+
+\begin{tabular}{|p{3.2in}|p{3.2in}|}
+\hline
+\textbf{Method 1: Multiply then simplify} & \textbf{Method 2: Cancel first, then multiply} \\
+$\dfrac{3}{4} \times \dfrac{2}{9} = \dfrac{6}{36} = \dfrac{1}{6}$ & $\dfrac{3}{4} \times \dfrac{2}{9} \rightarrow$ cancel 3 and 9 ($\div 3$), cancel 2 and 4 ($\div 2$) \\
+& $= \dfrac{1}{2} \times \dfrac{1}{3} = \dfrac{1}{6}$ \checkmark\ Same answer! \\
+\hline
+\end{tabular}
+
+\vspace{0.1in}
+
+\colorbox{lightyellow}{\parbox{\textwidth}{\textit{\textbf{You Try!}}}}
+
+Multiply: \quad a) $\dfrac{2}{5} \times \dfrac{3}{4} = $ \underline{\hspace{0.7in}} \quad\quad b) $\dfrac{6}{7} \times \dfrac{14}{9} = $ \underline{\hspace{0.7in}}
+
+\vspace{0.15in}
+
+\underline{\textbf{Dividing Fractions}}
+
+\textbf{Key Idea:} ``Keep, Change, Flip'' -- Keep the first fraction, Change $\div$ to $\times$, Flip the second fraction.
+
+\textbf{Example: Divide} $\dfrac{3}{4} \div \dfrac{2}{5}$
+
+$$\dfrac{3}{4} \div \dfrac{2}{5} = \dfrac{3}{4} \times \dfrac{5}{2} = \dfrac{15}{8}$$
+
+\colorbox{lightyellow}{\parbox{\textwidth}{\textit{\textbf{You Try!}}}}
+
+Divide: \quad a) $\dfrac{4}{5} \div \dfrac{2}{3} = $ \underline{\hspace{0.7in}} \quad\quad b) $\dfrac{9}{10} \div \dfrac{3}{5} = $ \underline{\hspace{0.7in}}
+
+\vspace{0.2in}
+
+% ===== PART 3: BRIDGE TO VARIABLES =====
+\colorbox{lightgray}{\parbox{\textwidth}{\textbf{Part 3: Bridge to Variables (Monomials)}}}
+
+\vspace{0.1in}
+
+Now let's add variables! The rules are exactly the same -- we just cancel common factors.
+
+\vspace{0.1in}
+
+\underline{\textbf{Simplifying with Variables}}
+
+\begin{tabular}{|p{2.1in}|p{2.1in}|p{2.1in}|}
+\hline
+\cellcolor{lightgreen}\textbf{Example A} & \cellcolor{lightgreen}\textbf{Example B} & \cellcolor{lightgreen}\textbf{Example C} \\
+\hline
+$\dfrac{6x}{3} = 2x$ & $\dfrac{4x^2}{2x} = 2x$ & $\dfrac{15x^3}{5x^2} = 3x$ \\
+\textit{(divide 6 by 3)} & \textit{(divide 4 by 2, $x^2$ by $x$)} & \textit{(divide 15 by 5, $x^3$ by $x^2$)} \\
+\hline
+\end{tabular}
+
+\vspace{0.15in}
+
+\textbf{Finding Excluded Values:} Set the denominator equal to zero and solve.
+
+\textbf{Example:} $\dfrac{5}{x-3} \rightarrow x - 3 = 0 \rightarrow x = 3 \rightarrow$ Excluded value: $x \neq 3$
+
+\vspace{0.1in}
+
+\colorbox{lightyellow}{\parbox{\textwidth}{\textit{\textbf{You Try!}}}}
+
+Simplify and find excluded values:
+
+a) $\dfrac{8x}{4} = $ \underline{\hspace{0.7in}} \quad\quad b) $\dfrac{12x^3}{4x} = $ \underline{\hspace{0.7in}} \quad\quad c) $\dfrac{5}{x+2}$, $x \neq $ \underline{\hspace{0.5in}}
+
+\vspace{0.15in}
+
+\underline{\textbf{Multiplying with Variables}}
+
+\textbf{Example:} $\dfrac{2x}{3} \times \dfrac{6}{x^2} = \dfrac{12x}{3x^2} = \dfrac{4}{x}$
+
+\colorbox{lightyellow}{\parbox{\textwidth}{\textit{\textbf{You Try!}}}}
+
+Multiply: \quad a) $\dfrac{3x}{5} \times \dfrac{10}{x} = $ \underline{\hspace{0.7in}} \quad\quad b) $\dfrac{4x^2}{7} \times \dfrac{21}{2x} = $ \underline{\hspace{0.7in}}
+
+\vspace{0.15in}
+
+\underline{\textbf{Dividing with Variables}}
+
+\textbf{Example:} $\dfrac{4x^2}{5} \div \dfrac{2x}{15} = \dfrac{4x^2}{5} \times \dfrac{15}{2x} = \dfrac{60x^2}{10x} = 6x$
+
+\colorbox{lightyellow}{\parbox{\textwidth}{\textit{\textbf{You Try!}}}}
+
+Divide: \quad a) $\dfrac{6x}{7} \div \dfrac{3}{14} = $ \underline{\hspace{0.7in}} \quad\quad b) $\dfrac{8x^3}{9} \div \dfrac{4x}{3} = $ \underline{\hspace{0.7in}}
+
+\vspace{0.2in}
+
+% ===== PART 4: ALREADY-FACTORED POLYNOMIALS =====
+\colorbox{lightgray}{\parbox{\textwidth}{\textbf{Part 4: Already-Factored Rational Expressions}}}
+
+\vspace{0.1in}
+
+Now we're ready for polynomials! When expressions are already factored, we just look for matching factors to cancel.
+
+\vspace{0.1in}
+
+\underline{\textbf{Simplifying Factored Expressions}}
+
+\textbf{Example: Simplify} $\dfrac{(x+2)(x-3)}{(x+2)(x+5)}$
+
+\begin{tabular}{|p{3.2in}|p{3.2in}|}
+\hline
+\textbf{Step 1: Identify common factors} & \textbf{Step 2: Find excluded values FIRST} \\
+$(x+2)$ appears in both & $x + 2 = 0 \rightarrow x = -2$ \\
+& $x + 5 = 0 \rightarrow x = -5$ \\
+& So $x \neq -2, -5$ \\
+\hline
+\multicolumn{2}{|p{6.5in}|}{\textbf{Step 3: Cancel and write answer}} \\
+\multicolumn{2}{|p{6.5in}|}{$\dfrac{(x+2)(x-3)}{(x+2)(x+5)} = \dfrac{x-3}{x+5}$, \quad $x \neq -2, -5$} \\
+\hline
+\end{tabular}
+
+\vspace{0.1in}
+
+\colorbox{lightyellow}{\parbox{\textwidth}{\textit{\textbf{You Try!}}}}
+
+Simplify and state excluded values:
+
+a) $\dfrac{(x-4)(x+1)}{(x-4)(x+7)} = $ \underline{\hspace{1in}}, \quad $x \neq $ \underline{\hspace{0.7in}}
+
+b) $\dfrac{(x+3)(x-5)}{(x+3)(x+3)} = $ \underline{\hspace{1in}}, \quad $x \neq $ \underline{\hspace{0.7in}}
+
+\vspace{0.15in}
+
+\underline{\textbf{Multiplying Factored Expressions}}
+
+\textbf{Example:} $\dfrac{x+1}{x-2} \times \dfrac{x-2}{x+4}$
+
+$= \dfrac{(x+1)(x-2)}{(x-2)(x+4)}$ \quad $\leftarrow$ Multiply across
+
+$= \dfrac{x+1}{x+4}$ \quad $\leftarrow$ Cancel $(x-2)$
+
+Excluded values: $x \neq 2, -4$
+
+\colorbox{lightyellow}{\parbox{\textwidth}{\textit{\textbf{You Try!}}}}
+
+Multiply and state excluded values:
+
+$\dfrac{x+5}{x-1} \times \dfrac{x-1}{x+2} = $ \underline{\hspace{1in}}, \quad $x \neq $ \underline{\hspace{0.7in}}
+
+\vspace{0.15in}
+
+\underline{\textbf{Dividing Factored Expressions}}
+
+\textbf{Example:} $\dfrac{x+3}{x-4} \div \dfrac{x+3}{x+1}$
+
+$= \dfrac{x+3}{x-4} \times \dfrac{x+1}{x+3}$ \quad $\leftarrow$ Keep, Change, Flip
+
+$= \dfrac{(x+3)(x+1)}{(x-4)(x+3)}$ \quad $\leftarrow$ Multiply across
+
+$= \dfrac{x+1}{x-4}$ \quad $\leftarrow$ Cancel $(x+3)$
+
+Excluded values: $x \neq 4, -3, -1$
+
+\colorbox{lightyellow}{\parbox{\textwidth}{\textit{\textbf{You Try!}}}}
+
+Divide and state excluded values:
+
+$\dfrac{x-2}{x+6} \div \dfrac{x-2}{x+3} = $ \underline{\hspace{1in}}, \quad $x \neq $ \underline{\hspace{0.7in}}
+
+\vspace{0.2in}
+
+% ===== KEY TAKEAWAYS =====
+\colorbox{lightgray}{\parbox{\textwidth}{\textbf{Key Takeaways}}}
+
+\vspace{0.1in}
+
+\begin{tcolorbox}[colback=lightblue, colframe=black, boxrule=0.5pt]
+\begin{enumerate}[itemsep=2pt]
+\item Simplifying = canceling common FACTORS (not terms!)
+\item Multiplying = multiply across, then cancel
+\item Dividing = Keep, Change, Flip, then multiply
+\item ALWAYS find excluded values BEFORE canceling
+\item Tomorrow: We'll learn to FACTOR first, then apply these same steps!
+\end{enumerate}
+\end{tcolorbox}
+
+\end{document}

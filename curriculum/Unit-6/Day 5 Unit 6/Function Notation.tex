@@ -1,0 +1,227 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.5in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{array}
+\usepackage{multicol}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+
+\definecolor{keyconcept}{RGB}{226,239,218}
+\definecolor{tip}{RGB}{252,228,214}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+
+\setlength{\parindent}{0pt}
+
+\newcommand{\cuberoot}[1]{\sqrt[3]{#1}}
+
+\begin{document}
+
+\begin{flushleft}
+\textbf{Unit 6: Cubic \& Cube Root Functions} \hfill Name: \underline{\hspace{2in}}
+
+\textbf{Extension: Function Notation \& Graphs} \hfill Period: \underline{\hspace{0.8in}}
+\end{flushleft}
+
+\vspace{-0.1in}
+
+\begin{tcolorbox}[colback=keyconcept,colframe=green!50!black,boxsep=2pt,left=3pt,right=3pt,top=2pt,bottom=2pt]
+\textbf{Key Connection:} $f(3) = 27$ means the point $(3, 27)$ is on the graph.
+
+\hspace{0.3in} $f(\text{input}) = \text{output}$ \quad $\longleftrightarrow$ \quad $(\text{input}, \text{output})$
+\end{tcolorbox}
+
+\vspace{0.15in}
+
+\textbf{Part 1: Use the graph of $f(x)$ to answer the questions.} \textit{Estimate if the value is not a whole number.}
+
+\vspace{0.1in}
+
+\begin{minipage}{0.5\textwidth}
+\begin{center}
+\begin{tikzpicture}[scale=0.42]
+% Wide grid for cube root: x from -8 to 8, y from -4 to 6
+\draw[gray!50, thin] (-8,-4) grid (8,6);
+\draw[thick, ->] (-8,0) -- (8.7,0) node[right] {$x$};
+\draw[thick, ->] (0,-4) -- (0,6.7) node[above] {$y$};
+\foreach \x in {-8,-6,-4,-2,2,4,6,8}
+    \draw (\x,0.15) -- (\x,-0.15) node[below, font=\tiny] {\x};
+\foreach \y in {-4,-2,2,4,6}
+    \draw (0.15,\y) -- (-0.15,\y) node[left, font=\tiny] {\y};
+% Cube root function shifted: center at (1, 2)
+% f(x) = cuberoot(x-1) + 2
+% Key points: 
+% At x=-7: cbrt(-8)+2 = -2+2 = 0
+% At x=0: cbrt(-1)+2 = -1+2 = 1
+% At x=1: cbrt(0)+2 = 0+2 = 2
+% At x=2: cbrt(1)+2 = 1+2 = 3
+% At x=9: cbrt(8)+2 = 2+2 = 4 (off grid)
+% TikZ needs special handling for cube root of negative numbers
+% Split into two parts: negative and positive portions
+\draw[blue, very thick, domain=-8:1, samples=100] plot (\x, {-pow(abs(\x-1),1/3) + 2});
+\draw[blue, very thick, domain=1:8, samples=100] plot (\x, {pow(\x-1,1/3) + 2});
+% Mark key points with dots
+\fill[red] (-7,0) circle (5pt);
+\fill[red] (0,1) circle (5pt);
+\fill[red] (1,2) circle (5pt);
+\fill[red] (2,3) circle (5pt);
+\node[blue, font=\normalsize] at (5,5) {$f(x)$};
+\end{tikzpicture}
+\end{center}
+\end{minipage}
+\hfill
+\begin{minipage}{0.47\textwidth}
+\begin{enumerate}[itemsep=0.15in, start=5]
+\item Find $x$ when $f(x) = 3$: \quad $x = $ \underline{\hspace{0.6in}}
+
+\item Find $x$ when $f(x) = 0$: \quad $x = $ \underline{\hspace{0.6in}}
+
+\item The point $(1, 2)$ is on the graph. 
+
+Write this using function notation: \underline{\hspace{1in}}
+
+\item Is this a cubic or cube root function? \underline{\hspace{0.8in}}
+
+How do you know? \underline{\hspace{1.5in}}
+\end{enumerate}
+\end{minipage}
+
+\vspace{0.15in}
+
+\begin{multicols}{2}
+\begin{enumerate}[itemsep=0.1in]
+\item $f(1) = $ \underline{\hspace{0.8in}}
+
+\item $f(2) = $ \underline{\hspace{0.8in}}
+
+\item $f(0) = $ \underline{\hspace{0.8in}}
+
+\item $f(-7) = $ \underline{\hspace{0.8in}}
+\end{enumerate}
+\end{multicols}
+
+\vspace{0.2in}
+
+\textbf{Part 2: Use the graph of $g(x)$ to answer the questions.} \textit{Estimate if the value is not a whole number.}
+
+\vspace{0.1in}
+
+\begin{minipage}{0.5\textwidth}
+\begin{center}
+\begin{tikzpicture}[scale=0.42]
+% Tall grid for cubic: x from -5 to 5, y from -6 to 8
+\draw[gray!50, thin] (-5,-6) grid (5,8);
+\draw[thick, ->] (-5,0) -- (5.7,0) node[right] {$x$};
+\draw[thick, ->] (0,-6) -- (0,8.7) node[above] {$y$};
+\foreach \x in {-4,-2,2,4}
+    \draw (\x,0.15) -- (\x,-0.15) node[below, font=\tiny] {\x};
+\foreach \y in {-6,-4,-2,2,4,6,8}
+    \draw (0.15,\y) -- (-0.15,\y) node[left, font=\tiny] {\y};
+% Cubic function shifted: center at (-1, 1)
+% g(x) = (x+1)^3 + 1
+% Key points: 
+% x=-3: (-2)^3 + 1 = -8+1 = -7 (off grid)
+% x=-2: (-1)^3 + 1 = -1+1 = 0
+% x=-1: (0)^3 + 1 = 0+1 = 1
+% x=0: (1)^3 + 1 = 1+1 = 2
+% x=1: (2)^3 + 1 = 8+1 = 9 (off grid)
+\draw[green!50!black, very thick, domain=-2.91:0.913, samples=100] plot (\x, {(\x+1)^3 + 1});
+% Mark key points with dots
+\fill[red] (-2,0) circle (5pt);
+\fill[red] (-1,1) circle (5pt);
+\fill[red] (0,2) circle (5pt);
+\node[green!50!black, font=\normalsize] at (3,5) {$g(x)$};
+\end{tikzpicture}
+\end{center}
+\end{minipage}
+\hfill
+\begin{minipage}{0.47\textwidth}
+\begin{enumerate}[itemsep=0.15in, start=13]
+\item Find $x$ when $g(x) = 2$: \quad $x = $ \underline{\hspace{0.6in}}
+
+\item Find $x$ when $g(x) = 0$: \quad $x = $ \underline{\hspace{0.6in}}
+
+\item The point $(-1, 1)$ is on the graph. 
+
+Write this using function notation: \underline{\hspace{1in}}
+
+\item Is this a cubic or cube root function? \underline{\hspace{0.8in}}
+
+How do you know? \underline{\hspace{1.5in}}
+\end{enumerate}
+\end{minipage}
+
+\vspace{0.15in}
+
+\begin{multicols}{2}
+\begin{enumerate}[itemsep=0.1in, start=9]
+\item $g(0) = $ \underline{\hspace{0.8in}}
+
+\item $g(-1) = $ \underline{\hspace{0.8in}}
+
+\item $g(-2) = $ \underline{\hspace{0.8in}}
+
+\item $g(1) = $ \underline{\hspace{0.6in}} \textit{(estimate)}
+\end{enumerate}
+\end{multicols}
+
+\vspace{0.25in}
+
+\textbf{Part 3: Function Notation Without Graphs}
+
+\vspace{0.05in}
+
+\begin{tcolorbox}[colback=tip,colframe=orange!50!black,boxsep=2pt,left=3pt,right=3pt,top=2pt,bottom=2pt]
+\textbf{Remember:} To find $f(2)$, substitute 2 for $x$ in the function.
+\end{tcolorbox}
+
+\vspace{0.1in}
+
+Let $f(x) = x^3$ and $g(x) = \cuberoot{x}$. Evaluate:
+
+\vspace{0.05in}
+
+\begin{multicols}{4}
+\begin{enumerate}[itemsep=0.2in, start=17]
+\item $f(2) = $ \underline{\hspace{0.5in}}
+
+\item $f(-3) = $ \underline{\hspace{0.5in}}
+
+\item $g(8) = $ \underline{\hspace{0.5in}}
+
+\item $g(-27) = $ \underline{\hspace{0.5in}}
+\end{enumerate}
+\end{multicols}
+
+\vspace{0.05in}
+
+\begin{enumerate}[start=21]
+\item If $f(x) = x^3$ and $f(a) = 64$, what is $a$? \underline{\hspace{0.6in}} \quad What point is on the graph of $f$? \underline{\hspace{0.8in}}
+
+\item If $g(x) = \cuberoot{x}$ and $g(b) = -2$, what is $b$? \underline{\hspace{0.6in}} \quad What point is on the graph of $g$? \underline{\hspace{0.8in}}
+\end{enumerate}
+
+\vspace{0.15in}
+
+\textbf{Part 4: Spiral Review --- Factor Completely}
+
+\vspace{0.1in}
+
+\begin{multicols}{2}
+\begin{enumerate}[itemsep=0.35in, start=23]
+\item $x^2 + 5x + 6 = $ \underline{\hspace{1.2in}}
+
+\item $x^2 - 3x - 10 = $ \underline{\hspace{1.2in}}
+
+\item $x^2 - 16 = $ \underline{\hspace{1.2in}}
+
+\item $2x^2 + 7x + 3 = $ \underline{\hspace{1.2in}}
+\end{enumerate}
+\end{multicols}
+
+\end{document}

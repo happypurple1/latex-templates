@@ -1,0 +1,782 @@
+
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{bm}
+\usepackage{physics}
+\usepackage{enumitem}
+\usepackage{siunitx}
+\usepackage{titlesec}
+\usepackage{hyperref}
+\usepackage{tikz}
+\usepackage{graphicx}
+
+\setlist[itemize]{leftmargin=1.5em}
+\setlist[enumerate]{leftmargin=1.5em}
+\newcommand{\ind}{\hspace{1em}}
+\newcommand{\cmark}{$\square$} % empty checkbox
+\newcommand{\ccheck}{$\blacksquare$} % filled checkbox
+\newcommand{\R}{\mathbb{R}}
+
+\title{ME 5327 \; Advanced Heat Transfer \\
+Homework Set 1}
+\author{Cynthia Goforth}
+\date{Due: Sat, 2025-09-13}
+
+\begin{document}
+\maketitle
+
+\section*{1.}
+
+\subsection*{(a) Describe the defining properties of intensive and extensive quantities}
+
+\textbf{Extensive:} Extensive thermodynamic properties depend on the size of the system or the amount of material. Extensive properties change in proportion to the size of the system. For example, if half of a system is considered, then the extensive property will be half of the original system.\\
+\newline
+\textbf{Intensive:} Intensive thermodynamic properties do not change with the size of the system. An intensive property remains constant for all subsets of the system.
+
+
+\subsection*{(b) Classify as extensive or intensive: $V, M, T, U, p, S, \rho$}
+
+
+\begin{itemize}
+\item volume, $V$ \textbf{extensive} 
+\item mass, $M$ \textbf{extensive}
+\item temperature, $T$ \textbf{intensive} 
+\item internal energy, $U$ \textbf{extensive}
+\item pressure, $p$ \textbf{intensive}
+\item entropy, $S$ \textbf{extensive}
+\item density, $\rho$ \textbf{intensive} 
+\end{itemize}
+
+\subsection*{(c) Indicate whether the following combinations are intensive, extensive, and which do not fit this classification. Explain why.} 
+
+I will use the half-system approach from the notes, where $S_{hs}$ represents the half system and $S_s$ represents the whole system.\\
+
+If $S_{hs}=S_s$, then the combination is intensive. If $S_{hs}=\frac{1}{2}S_s$, then the combination is extensive.\\
+If neither applies, then the combination does not fit into the classifications.\\
+
+Let $S_{hs}=\frac{1}{2}S_s$, it follows that:
+
+\begin{itemize}
+\item $\frac{M}{V}=\frac{\frac{1}{2}M}{\frac{1}{2}V}=\frac{M}{V}$, (density), {\textbf{Intensive}}
+\item $\frac{S}{M}=\frac{\frac{1}{2}S}{\frac{1}{2}M}=\frac{S}{M}$, (specific entropy), {\textbf{Intensive}} 
+\item $\frac{p}{U}=\frac{p}{\frac{1}{2}U}=\frac{2p}{U}${\textbf{, Neither}}
+
+\item $\frac{pV}{U}=\frac{p\frac{1}{2}V}{\frac{1}{2}U}=\frac{pV}{U}$  {\textbf{, Intensive}}
+\item $U + pV=\frac{1}{2}U+p\frac{1}{2}V=\frac{1}{2}(U+pV)$, \text{(enthalpy),} {\textbf{Extensive}}  
+\item $\frac{MVT}{Up}=\frac{\frac{1}{2}M\frac{1}{2}VT}{\frac{1}{2}Up}=\frac{1}{2}\frac{MVT}{Up}$\textbf{, Extensive}
+\item $Up=\frac{1}{2}Up$\textbf{, Extensive}  
+\end{itemize}
+
+\bigskip
+
+\section*{2. Indicate whether the following statements are true or false and justify the answers}
+%A
+
+\noindent A.\; Amount of heat in an adiabatically isolated system is conserved.
+\newline
+\begin{center}
+\quad \cmark \thinspace correct\hspace{3cm} \quad \ccheck \thinspace incorrect \\
+\end{center}
+\textbf{Justification:} Heat is thermal flow, and in an adiabatically isolated system means there is no heat transfer $Q$ across the boundary. Heat is path-dependent, not a state function.
+$$ \Delta U=Q-W, \text{but it's adiabatic, so } Q=0 $$ 
+$$\Delta U=-W$$
+Internal energy can change because of work, but heat is not conserved since no heat will cross the boundary and it is not a "stored" thing.
+
+
+%B
+
+
+\bigskip
+\noindent B.\; $S$ Entropy of a system composed of two subsystems (1) and (2) is equal the sum of the entropies of the individual subsystems  $S=S^{(1)}+S^{(2)}$.
+\begin{center}
+  \quad \ccheck correct \hspace{3cm} \quad \cmark incorrect \\  
+\end{center}
+\textbf{}{Justification:} We know that entropy $S$ of a system is extensive, therefore it is additive.
+
+
+
+%C
+\newpage
+\noindent C.\;Entropy of a certain gas is given by the equation state\; $S = N R \ln\!\big[a\,T^{3/2}(V-Nb)\big]$.\\
+\begin{center}
+\quad \cmark correct\hspace{3cm} \quad \ccheck incorrect \\
+\end{center}
+\textbf{Justification:} Entropy must be extensive. I will use the half-system method to check. If $S_{hs}=\frac{1}{2}S_s$, then the formula will hold. If not, then this is not a valid formula.
+
+\begin{align*}
+S_{hs}=\frac{1}{2}S&= \frac{1}{2}NR \ln\!\big[a T^{3/2}(\frac{1}{2} V-\frac{1}{2} Nb)\big]\\
+&=\frac{1}{2}NR \ln\!\big[a T^{3/2}\frac{1}{2} (V- Nb)\big]\\
+&=\frac{1}{2}NR \ln\!\big[a T^{3/2} (V- Nb)+\ln \frac{1}{2}\big]\\
+&=\frac{1}{2}NR \ln\!a T^{3/2} (V- Nb)+\frac{1}{2}NR\ln \frac{1}{2}\\
+&=\underbrace{\frac{1}{2} NR \ln a T^{3/2} (V- Nb)}_\text{$\frac{1}{2}S $}+\underbrace{\frac{1}{2}NR\ln \frac{1}{2}}_\text{$<0$}
+\end{align*}
+Since the last term is less than $0$, $S_{hs}\neq\frac{1}{2}S_s$ and this is not extensive, so the formula is not valid.\\
+
+
+
+%D
+\bigskip
+\noindent D.\; $S$ of a thermodynamic system can increase or remain constant, but cannot decrease. 
+\begin{center}
+\quad \cmark correct\hspace{3cm} \quad \ccheck incorrect \\
+\end{center}
+\textbf{Justification:} If the thermodynamic system is not isolated, then the system can exchange heat and work allowing the entropy of the system to decrease. 
+
+
+
+%E
+\bigskip
+\noindent E.\; For an adiabatically isolated system, $S$ can increase or remain constant, but cannot decrease.
+\begin{center}
+\quad \ccheck correct\hspace{3cm} \quad  incorrect \\
+\end{center}
+
+\textbf{Justification:} Second Law for isolated systems. An adiabatically isolated thermodynamic system allows work to be done on the system, but no heat to be exchanged.
+$$dS\ge \frac{\partial Q}{T}, \space \text{but }\space \partial Q=0, \text{so }\space dS\ge0$$
+so entropy can only increase or remain constant in an adiabatically isolated thermodynamic system.
+
+
+
+%F
+\medskip
+\noindent F.\; An adiabatically isolated system undergoes a \emph{reversible} process. The entropy increases. 
+\begin{center}
+\quad correct\hspace{3cm} \quad \ccheck incorrect \\
+\end{center}
+\textbf{Justification:} If the process is reversible, then the entropy must remain constant, otherwise when the process is reversed, entropy would be destroyed, violating the second law.
+
+
+
+%G
+\medskip
+\noindent G.\; The fact that $S$ remains constant in a process implies the process is reversible. 
+\begin{center}
+\quad correct\hspace{3cm} \quad \ccheck incorrect \\
+\end{center}
+\textbf{Justification:} Isentropic does not always imply reversible. If $\Delta S=0 \text{ but } Q\ne 0$, then constant entropy can be maintained by work. An example of this would be a refrigerator. 
+
+\bigskip
+
+\section*{3.}
+Consider an isolated composite system that consists of two simple subsystems (1) and (2) separated by an adiabatic rigid wall. The wall is replaced by a $\textit{diathermal}$ rigid wall that allows heat to transfer between the two subsystems. Using the entropy increase principle and the relations 
+\[
+dS^{(i)}=\frac {1}{T^{(i)}}dU^{(i)},\qquad V^{i}, N^{i}=\text{const}
+\]
+Show that the heat is transferred from the subsystem of $\textbf{higher}$ temperature to the subsystem with $\textbf{lower}$ temperature. Here $S^{(i)},T^{(i)},U^{(i)},V^{(i)}, \text{and } N^{(i)}$ denote the entropy, absolute temperature, internal energy, volume and number os moles of subsystem $i=1,2$\\
+
+\vspace{1cm}
+\noindent
+The Entropy Increase Principle (Second Law):
+
+\noindent 
+For an isolated system:  the $dS \ge 0$ and for any change, at equilibrium  $dS=0$ and $S$ is at the maximum.
+\vspace{.5cm}
+\noindent The diathermal rigid wall allows heat to pass, but no work and no mass. So I start out with:
+\[
+V^{(i)},\,N^{(i)}=\text{const}, \qquad U^{(1)}+U^{(2)}=U_{\text{tot}}=\text{const},\qquad dU^{(2)}=-\,dU^{(1)}.
+\]
+Each subsystem is internally at equilibrium, so
+\[
+dS^{(i)}=\frac{1}{T^{(i)}}\,dU^{(i)}.
+\]
+
+\noindent Total entropy change for a heat exchange:
+\begin{align*}
+dS &= dS^{(1)}+dS^{(2)} \\
+   &= \frac{1}{T^{(1)}}\,dU^{(1)} + \frac{1}{T^{(2)}}\,dU^{(2)} \\
+   &= \Big(\frac{1}{T^{(1)}}-\frac{1}{T^{(2)}}\Big)\,dU^{(1)}
+   \quad\text{(since } dU^{(2)}=-dU^{(1)}\text{)}.
+\end{align*}
+
+\vspace{.25in}
+
+\noindent Equilibrium  of $S$ at fixed $U_{\text{tot}}$:
+\[
+\underbrace{dS=0}_{\text{equilibrium condition}}
+\;\Longrightarrow\;
+\,\frac{1}{T^{(1)}}-\frac{1}{T^{(2)}}=0\
+\;\Longrightarrow\;
+\,T^{(1)}=T^{(2)}\
+\]
+
+\vspace{.25in}
+
+\noindent At the Maximum I have:
+\[
+\frac{\partial S}{\partial U}=\frac{1}{T}
+\;\Rightarrow\;
+\frac{\partial^2 S}{\partial U^2}
+= \frac{d}{dU}\!\Big(\frac{1}{T}\Big)
+= -\,\frac{1}{T^{2}}\;\frac{dT}{dU}.
+\]
+At fixed $(V,N)$, $T$ increases with $U$, so $\dfrac{dT}{dU}>0$ and I get
+\[
+\frac{\partial^2 S}{\partial U^2}<0.
+\]
+For the composite:
+\[
+\frac{d^2 S}{d(U^{(1)})^{2}}
+= -\frac{1}{(T^{(1)})^{2}}\frac{dT^{(1)}}{dU^{(1)}}
+  -\frac{1}{(T^{(2)})^{2}}\frac{dT^{(2)}}{dU^{(2)}} \;<\;0,
+\]
+so the equilibrium is maximum $S$ (Entropy Increase Principle)
+
+\vspace{.25in}
+
+\noindent Direction of  heat flow for $dS\ge 0$
+\[
+dS= \Big(\frac{1}{T^{(1)}}-\frac{1}{T^{(2)}}\Big)\,dU^{(1)}
+\ge 0.
+\]
+If $T^{(1)}>T^{(2)}$, then $\dfrac{1}{T^{(1)}}-\dfrac{1}{T^{(2)}}<0$, so for $dS\ge 0$ it must be that
+\[
+\underbrace{dU^{(1)}<0}_{\text{energy leaves the hotter side}}.
+\]
+With a rigid wall ($dW=0$), $dQ^{(i)}=dU^{(i)}$, I have
+\[
+dQ^{(1)}<0,\qquad dQ^{(2)}>0.
+\]
+
+\noindent Heat is transferred from the subsystem of $\textbf{higher}$ temperature to the subsystem with $\textbf{lower}$ temperature. The flow stops when $T^{(1)}=T^{(2)}$.
+
+
+
+
+
+\bigskip
+%4
+
+
+\section*{4 Evaluate the derivatives using Cartesian coordinates}
+\text{(Where $ \vb r = x_i \hat e_i$, $r=\abs{ \vb r} $, and $\alpha$ is a constant) The answers I got are listed below, and the work is itemized after.}
+\begin{align*}
+\nabla r \; &= \; \frac{\vb r}{r}, 
+& \nabla r^\alpha \; &= \; \alpha r^{\alpha-2}\vb r, 
+& \nabla\!\cdot \vb r \; &= \; 3, \\
+\nabla\!\cdot (r^\alpha \vb r) \; &= \; (3+\alpha) r^\alpha, 
+& \nabla\!\cdot \frac{\vb r}{r^3} \; &= \; 0 \quad (r\neq 0),
+\end{align*}
+\vspace{.25in}
+\noindent\makebox[\linewidth]{\rule{\paperwidth}{0.4pt}}
+
+\noindent For $\nabla r$, I have\\
+
+\[
+|\vb r|= \sqrt{x^2+y^2+z^2}.
+\]
+
+\noindent 
+The gradient in Cartesian coordinates is
+\[
+\nabla r = 
+    \frac{\partial r}{\partial x_1}\,\hat{\mathbf{i}} \;+\;
+    \frac{\partial r}{\partial x_2}\,\hat{\mathbf{j}} \;+\;
+    \frac{\partial r}{\partial x_3}\,\hat{\mathbf{k}}.
+\]
+
+\noindent Calculate each partial derivative:
+\begin{align*}
+\frac{\partial r}{\partial x_1} 
+&= \frac{\partial}{\partial x_1} \left( (x_1^2+x_2^2+x_3^2)^{1/2} \right) \\
+&= \tfrac{1}{2}(x_1^2+_2^2+x_3^2)^{-1/2}\cdot 2x_1 \\
+&= \frac{x_1}{\sqrt{x_1^2+x_2^2+x_3^2}} \\
+&= \frac{x_1}{r}.
+\end{align*}
+
+\begin{align*}
+\frac{\partial r}{\partial x_2} 
+&= \frac{\partial}{\partial x_2} \left( (x_1^2+x_2^2+x_3^2)^{1/2} \right) \\
+&= \frac{x_2}{\sqrt{x_1^2+x_2^2+x_3^2}} \\
+&= \frac{x_2}{r}.
+\end{align*}
+
+\begin{align*}
+\frac{\partial r}{\partial x_3} 
+&= \frac{\partial}{\partial x_3} \left( (x_2^2+x_2^2+x_3^2)^{1/2} \right) \\
+&= \frac{x_3}{\sqrt{x_1^2+x_2^2+x_3^2}} \\
+&= \frac{x_3}{r}.
+\end{align*}
+
+\noindent Put it all together,
+\[
+\nabla r = \frac{x_1}{r}\,\hat{\mathbf{i}} 
+    + \frac{x_2}{r}\,\hat{\mathbf{j}} 
+    + \frac{x_3}{r}\,\hat{\mathbf{k}} \longrightarrow \frac{x_i\hat e_i}{r}, i=1,2,3
+\]
+
+\noindent $ \vb{r}={x_i\hat e_i}$, so this will be:
+\[
+\boxed{\nabla r = \frac{\mathbf{r}}{r}}
+\]
+
+%%%%%%
+
+
+% r to the alpha
+
+
+\vspace{.25in}
+\noindent\makebox[\linewidth]{\rule{\paperwidth}{0.4pt}}
+
+\vspace{.25in}
+
+\noindent For $\nabla r^\alpha$, I have\\
+\[
+|\vb r|^\alpha= \left(\sqrt{x^2+y^2+z^2}\right)^\alpha=(x^2+y^2+z^2)^\frac{\alpha}{2}, \text{since $\alpha$ is a scalar}
+\]
+\noindent 
+The gradient in Cartesian coordinates is
+\[
+\nabla r^\alpha = 
+\frac{\partial r^\alpha}{\partial x_1}\,\hat{\mathbf{i}} \;+\;
+\frac{\partial r^\alpha}{\partial x_2}\,\hat{\mathbf{j}} \;+\;
+\frac{\partial r^\alpha}{\partial x_3}\,\hat{\mathbf{k}}.
+\]
+
+\noindent Calculate each partial derivative:
+\begin{align*}
+\frac{\partial r}{\partial x_1} 
+&= \frac{\partial}{\partial x_1} \left( x_1^2+x_2^2+x_3^2\right )^{\frac{\alpha}{2}} \\
+&= \frac{\alpha}{2}(x_1^2+x_2^2+x_3^2)^{\frac{\alpha}{2}-1}\cdot 2x_1 \\
+&= \alpha x_1(x_1^2+x_2^2+x_3^2)^{\frac{\alpha}{2}-1} \\
+&= \alpha x_1(x_1^2+x_2^2+x_3^2)^{\frac{\alpha-2}{2}}\\
+\text{But since $x_1^2+x_2^2+x_3^2=r^2$,}\\
+\
+&=\alpha x_1(r^2)^{\frac{\alpha-2}{2}}\\
+&=\alpha x_1r^{\alpha-2}
+\end{align*}
+
+
+
+\begin{align*}
+\frac{\partial (r^\alpha)}{\partial x_2} 
+&= \frac{\partial}{\partial x_2} \left( x_1^2+x_2^2+x_3^2 \right )^{\frac{\alpha}{2}} \\
+&= \frac{\alpha}{2}(x_1^2+x_2^2+x_3^2)^{\frac{\alpha}{2}-1}\cdot 2x_2 \\
+&= \alpha x_2(x_1^2+x_2^2+x_3^2)^{\frac{\alpha}{2}-1} \\
+&= \alpha x_2(x_1^2+x_2^2+x_3^2)^{\frac{\alpha-2}{2}}\\
+\text{But since $x_1^2+x_2^2+x_3^2=r^2$,}\\
+\\
+&=\alpha x_2(r^2)^{\frac{\alpha-2}{2}}\\
+&=\alpha x_2 r^{\alpha-2}
+\end{align*}
+
+\begin{align*}
+\frac{\partial (r^\alpha)}{\partial x_3} 
+&= \frac{\partial}{\partial x_3} \left( x_1^2+x_2^2+x_3^2 \right )^{\frac{\alpha}{2}} \\
+&= \frac{\alpha}{2}(x_1^2+x_2^2+x_3^2)^{\frac{\alpha}{2}-1}\cdot 2x_3 \\
+&= \alpha x_3(x_1^2+x_2^2+x_3^2)^{\frac{\alpha}{2}-1} \\
+&= \alpha x_3(x_1^2+x_2^2+x_3^2)^{\frac{\alpha-2}{2}}\\
+\text{But since $x_1^2+x_2^2+x_3^2=r^2$,}\\
+\\
+&=\alpha x_3(r^2)^{\frac{\alpha-2}{2}}\\
+&=\alpha x_3 r^{\alpha-2}
+\end{align*}
+
+\noindent Put it all together,
+\[
+\nabla r^\alpha = \alpha x_1r^{\alpha-2}\hat{\mathbf{i}} 
+        + \alpha x_2 r^{\alpha-2}\hat{\mathbf{j}} 
+        + \alpha x_3 r^{\alpha-2}\hat{\mathbf{k}} \longrightarrow \alpha x_i r ^{\alpha-2}\hat e_i, i=1,2,3
+\]
+
+\noindent $ \vb{r}={x_i\hat e_i}$, so this will be:
+\[
+\boxed{\nabla r^\alpha = \alpha r^{\alpha-2}\mathbf{r}}
+\]
+
+
+
+%Gradient dot r
+
+
+
+\vspace{.25in}
+\noindent\makebox[\linewidth]{\rule{\paperwidth}{0.4pt}}
+
+\vspace{.25in}
+
+\noindent For $\nabla \cdot \vb r$, I have\\
+
+\[
+\nabla = \hat{\mathbf{i}}\frac{\partial}{\partial x_1}
+       + \hat{\mathbf{j}}\frac{\partial}{\partial x_2}
+       + \hat{\mathbf{k}}\frac{\partial}{\partial x_3}, 
+\quad 
+\mathbf{r} = x_1\hat{\mathbf{i}} + x_2\hat{\mathbf{j}} + x_3\hat{\mathbf{k}}.
+\]
+
+\noindent So the dot product is:
+\begin{align*}
+\nabla \cdot \mathbf{r} 
+&= \big(\hat{\mathbf{i}}\tfrac{\partial}{\partial x_1}
+      + \hat{\mathbf{j}}\tfrac{\partial}{\partial x_2}
+      + \hat{\mathbf{k}}\tfrac{\partial}{\partial x_3}\big)
+   \cdot (x_1\hat{\mathbf{i}} + x_2\hat{\mathbf{j}} + x_3\hat{\mathbf{k}}) \\
+&= \frac{\partial}{\partial x_1}(x_1)(\hat{\mathbf{i}}\cdot\hat{\mathbf{i}})
+  + \frac{\partial}{\partial x_2}(x_2)(\hat{\mathbf{j}}\cdot\hat{\mathbf{j}})
+  + \frac{\partial}{\partial x_3}(x_3)(\hat{\mathbf{k}}\cdot\hat{\mathbf{k}}).
+\end{align*}
+
+\noindent Since $\hat{\mathbf{i}}\cdot\hat{\mathbf{i}}=\hat{\mathbf{j}}\cdot\hat{\mathbf{j}}=\hat{\mathbf{k}}\cdot\hat{\mathbf{k}}=1$, and all the others are 0,
+\[
+\nabla \cdot \mathbf{r}
+= \frac{\partial}{\partial x_1}(x_1)
++ \frac{\partial}{\partial x_2}(x_2)
++ \frac{\partial}{\partial x_3}(x_3).
+\]
+
+\noindent 
+\[
+\nabla \cdot \mathbf{r} = 1+1+1 = 3.\\
+\]
+\[\boxed{\nabla \cdot \mathbf{r} =3}\]
+
+
+
+
+
+\vspace{.25in}
+\noindent\makebox[\linewidth]{\rule{\paperwidth}{0.4pt}}
+
+\vspace{.25in}
+\noindent For $\nabla \cdot (r^\alpha \vb r)$, I have\\ 
+
+\[
+r = \sqrt{x_1^2+x_2^2+x_3^2},\qquad r^\alpha = (x_1^2+x_2^2+x_3^2)^{\alpha/2},\qquad 
+\mathbf{r} = x_1\hat{\mathbf{i}}+x_2\hat{\mathbf{j}}+x_3\hat{\mathbf{k}}.
+\]
+
+
+\noindent So:
+\begin{align*}
+   \nabla \cdot (r^\alpha \vb r)
+   &=\hat{\mathbf{i}}\frac{\partial}{\partial x_1}
+       + \hat{\mathbf{j}}\frac{\partial}{\partial x_2}
+       + \hat{\mathbf{k}}\frac{\partial}{\partial x_3}
+       (x_1\hat{\mathbf{i}} + x_2\hat{\mathbf{j}} + x_3\hat{\mathbf{k}})\left( x_1^2 + x_2^2 + x_3^2 \right)^{\frac{\alpha}{2}}
+\end{align*}
+
+
+
+
+\noindent So
+\[
+r^\alpha \mathbf{r} 
+= (x_1 r^\alpha)\,\hat{\mathbf{i}} + (x_2 r^\alpha)\,\hat{\mathbf{j}} + (x_3 r^\alpha)\,\hat{\mathbf{k}}.
+\]
+
+\noindent \text{apply } $\nabla$ \textbf{}
+\[
+\nabla \cdot (r^\alpha \mathbf{r})
+= \frac{\partial}{\partial x_1}(x_1 r^\alpha)
++ \frac{\partial}{\partial x_2}(x_2 r^\alpha)
++ \frac{\partial}{\partial x_3}(x_3 r^\alpha)
+\]
+
+\noindent\text{but}
+$\displaystyle \frac{\partial(r^\alpha)}{\partial x_i} = \alpha x_i r^{\alpha-2}$.
+
+\begin{align*}
+\frac{\partial}{\partial x_1}(x_1 r^\alpha)
+&= \underbrace{\frac{\partial x_1}{\partial x_1}}_{1}\, r^\alpha 
+   + x_1\,\frac{\partial(r^\alpha)}{\partial x_1}
+ = r^\alpha + x_1\big(\alpha x_1 r^{\alpha-2}\big)
+ = r^\alpha + \alpha x_1^2 r^{\alpha-2}
+ \end{align*}
+ similary,
+ \begin{align*}
+\frac{\partial}{\partial x_2}(x_2 r^\alpha)
+&= r^\alpha + \alpha x_2^2 r^{\alpha-2},\\[6pt]
+\frac{\partial}{\partial x_3}(x_3 r^\alpha)
+&= r^\alpha + \alpha x_3^2 r^{\alpha-2}
+\end{align*}
+
+\noindent \text{Put it all together:}
+\begin{align*}
+\nabla \cdot (r^\alpha \mathbf{r})
+&= \big(r^\alpha + \alpha x_1^2 r^{\alpha-2}\big)
+ +  \big(r^\alpha + \alpha x_2^2 r^{\alpha-2}\big)
+ +  \big(r^\alpha + \alpha x_3^2 r^{\alpha-2}\big) \\[4pt]
+&= 3\,r^\alpha + \alpha (x_1^2 + x_2^2 + x_3^2)\,r^{\alpha-2} \\[4pt]
+&= 3\,r^\alpha + \alpha r^2\,r^{\alpha-2} \\[4pt]
+&= \boxed{(\alpha+3)\,r^\alpha}
+\end{align*}
+
+\noindent
+\newpage
+\textbf{5. Using Cartesian coordinates, derive the following expressions.}
+
+
+
+\[
+\nabla\cdot\big[f(r)\,
+\vb A(r)\big]=\vb A(r)\cdot\nabla f(r) + f(r)
+\nabla\cdot\vb A(r),
+\qquad
+\nabla g(r) = \frac{dg(r)}{dr}\,
+\frac{\vb r}{r},
+\qquad
+\nabla\cdot\Big(\frac{g(r)}{r}\frac{\vb r}{r^2}\Big)=\frac{1}{r^2}\frac{d g}{dr},
+\qquad
+\nabla^2 \phi(r)=\frac{1}{r^2}\frac{d}{dr}\!\left(r^2 \frac{d\phi}{dr}\right).
+\]
+
+\bigskip
+\noindent\makebox[\linewidth]{\rule{\paperwidth}{0.4pt}}
+\medskip
+
+% Divergence product rule 
+\noindent \textbf{5.1}
+$$
+\nabla\cdot\big(f(r)\,\vb A(r)\big)
+= \vb A(r)\cdot\nabla f(r) \;+\; f(r)\,\nabla\cdot\vb A(r)
+$$
+
+\begin{proof}
+\noindent
+I have:
+\[
+r=\sqrt{x_1^2+x_2^2+x_3^2}, \qquad 
+f=f(r), \qquad 
+\vb A(r)=(A_1(r),A_2(r),A_3(r)), \qquad 
+\frac{\partial r}{\partial x_i} = \frac{x_i}{r}.
+\]
+
+\noindent Now I apply the del operator: (I kept getting errors on this one because there were unclosed parentheses, so I took off the (r) and just left it $f$ and $A$. I hope it makes sense.)
+\[
+\nabla\cdot(f\vb A)
+= \frac{\partial}{\partial x_1}(fA_1)+ \frac{\partial}{\partial x_2}(fA_2)+ \frac{\partial}{\partial x_3}(fA_3)
+\]
+
+Product rule:
+\[
+\nabla\cdot(f\vb A)
+= \Big(\tfrac{\partial f}{\partial x_1}A_1+f\,\tfrac{\partial A_1}{\partial x_1}\Big)
++ \Big(\tfrac{\partial f}{\partial x_2}A_2+f\,\tfrac{\partial A_2}{\partial x_2}\Big)
++ \Big(\tfrac{\partial f}{\partial x_3}A_3+f\,\tfrac{\partial A_3}{\partial x_3}\Big).
+\]
+
+And
+\[
+\frac{\partial f}{\partial x_i} = \frac{df}{dr}\,\frac{x_i}{r},
+\qquad
+\frac{\partial A_i}{\partial x_i} = \frac{dA_i}{dr}\,\frac{x_i}{r},
+\]
+
+\[
+\nabla\cdot(f\mathbf A)
+= \underbrace{\frac{df}{dr}\,\frac{A_1x_1+A_2x_2+A_3x_3}{r}}_{\mathbf A(r)\cdot\nabla f(r)}
+\;+\; 
+\underbrace{f\left(\frac{dA_1}{dr}\frac{x_1}{r}
++ \frac{dA_2}{dr}\frac{x_2}{r}
++ \frac{dA_3}{dr}\frac{x_3}{r}\right)}_{f(r)\,\nabla\cdot\mathbf A(r)}.
+\]
+
+
+
+\[
+\nabla\cdot\big(f(r)\,\vb A(r)\big) 
+= \vb A(r)\cdot\nabla f(r) + f(r)\,\nabla\cdot\vb A(r).
+\]
+\end{proof}
+
+
+\medskip
+
+
+
+\noindent\makebox[\linewidth]{\rule{\paperwidth}{0.4pt}}
+\textbf{5.2}
+
+
+\[
+\nabla g(r) = \frac{dg(r)}{dr}\,\frac{\mathbf r}{r}.
+\]
+\noindent
+\begin{proof}
+I know:
+\[
+r = \sqrt{x_1^2+x_2^2+x_3^2}, 
+\qquad g = g(r), 
+\qquad \frac{\partial r}{\partial x_i} = \frac{x_i}{r}.
+\]noindent\
+
+The gradient is
+\[
+\nabla g(r) =
+\left(
+\frac{\partial g}{\partial x_1},\;
+\frac{\partial g}{\partial x_2},\;
+\frac{\partial g}{\partial x_3}
+\right).
+\]textbf
+
+Chain rule,
+\[
+\frac{\partial g}{\partial x_i}
+= \frac{dg}{dr}\,\frac{\partial r}{\partial x_i}
+\]
+
+
+
+\[
+\frac{\partial g}{\partial x_i} = \frac{dg(r)}{dr}\,\frac{x_i}{r}.
+\]
+
+So:
+\[
+\nabla g(r) =
+\left(
+\frac{dg(r)}{dr}\,\frac{x_1}{r},\;
+\frac{dg(r)}{dr}\,\frac{x_2}{r},\;
+\frac{dg(r)}{dr}\,\frac{x_3}{r}
+\right).
+\]
+
+
+\[
+\nabla g(r) = \frac{dg(r)}{dr}\,\frac{\mathbf r}{r}.
+\]
+\end{proof}
+
+
+\noindent\makebox[\linewidth]{\rule{\paperwidth}{0.4pt}}
+\medskip
+
+\textbf{5.3}
+
+\[
+\nabla\cdot\Big[{g(r)}\frac{\vb r}{r^3}\Big]=\frac{1}{r^2}\frac{d g}{dr}
+\]
+
+% number 3
+
+\begin{proof}
+
+From previous work I have:
+\[\nabla\cdot\left(\frac{\vb r}{r^3}\right) = 0  \text{   and    }
+\nabla g(r) = \frac{dg}{dr}\,\frac{\vb r}{r}, \text{ where } (r\neq 0)
+\]
+
+
+
+Apply the product rule from 5.1:
+
+\begin{align*}
+\nabla\cdot\left[g(r)\,\frac{\vb r}{r^3}\right]
+&= \nabla g(r)\cdot \frac{\vb r}{r^3}
++ \cancelto{0}{g(r)\,\nabla\cdot\left(\frac{\vb r}{r^3}\right)}\\
+&=\nabla g(r)\cdot \frac{\vb r}{r^3}\\
+&=\left[\frac{dg(r)}{dr}\frac{\vb r}{r}\right]\cdot\frac{\vb r}{r^3}\\
+&=\frac{dg(r)}{dr}\frac{\vb r \cdot \vb r}{r^4} \\
+&=\frac{dg(r)}{dr}\frac{r^2}{r^4} \\
+&=\frac{dg(r)}{dr}\frac{1}{r^2}, \qquad r\neq0\\
+\end{align*}
+
+\end{proof}
+
+
+\noindent\makebox[\linewidth]{\rule{\paperwidth}{0.4pt}}
+\textbf{5.4}
+\begin{proof}
+\[
+\nabla^2 \phi(r)
+= \frac{1}{r^2}\,\frac{d}{dr}\!\Big(r^2 \frac{d\phi}{dr}\Big).
+\]
+I have:
+\[
+ r = \sqrt{x_1^2+x_2^2+x_3^2}, \quad \phi = \phi(r), \quad \frac{\partial r}{\partial x_i} = \frac{x_i}{r}
+\]
+
+First derivatives:
+\[
+\frac{\partial \phi}{\partial x_i}
+= \frac{d\phi}{dr}\,\frac{\partial r}{\partial x_i}
+= \frac{d\phi}{dr}\,\frac{x_i}{r}.
+\]
+
+Second derivatives:
+\[
+\frac{\partial^2 \phi}{\partial x_i^2}
+= \frac{d}{dr}\!\Big(\frac{d\phi}{dr}\Big)\frac{x_i}{r}\frac{\partial r}{\partial x_i}
++ \frac{d\phi}{dr}\,\frac{\partial}{\partial x_i}\!\Big(\frac{x_i}{r}\Big).
+\]
+
+Substitute
+\[
+\frac{\partial r}{\partial x_i} = \frac{x_i}{r}, 
+\Rightarrow
+\frac{\partial}{\partial x_i}\!\Big(\frac{x_i}{r}\Big) = \frac{1}{r} - \frac{x_i^2}{r^3},
+\]
+
+\[
+\frac{\partial^2 \phi}{\partial x_i^2}
+= \frac{d}{dr}\!\Big(\frac{d\phi}{dr}\Big)\frac{x_i^2}{r^2}
++ \frac{d\phi}{dr}\left(\frac{1}{r} - \frac{x_i^2}{r^3}\right).
+\]
+
+\noindent I used the summation notation
+ for \(i=1,2,3\):
+\[
+\sum_{i=1}^3 \frac{\partial^2 \phi}{\partial x_i^2}
+= \frac{d}{dr}\!\Big(\frac{d\phi}{dr}\Big)\sum_{i=1}^3 \frac{x_i^2}{r^2}
++ \frac{d\phi}{dr}\sum_{i=1}^3 \left(\frac{1}{r} - \frac{x_i^2}{r^3}\right).
+\]
+
+Simplify each sum on the RHS:
+\[
+\sum_{i=1}^3 \frac{x_i^2}{r^2} = \frac{x_1^2+x_2^2+x_3^2}{r^2} = \frac{r^2}{r^2} = 1,
+\]
+\[
+\sum_{i=1}^3 \left(\frac{1}{r} - \frac{x_i^2}{r^3}\right)
+= \frac{3}{r} - \frac{x_1^2+x_2^2+x_3^2}{r^3}
+= \frac{3}{r} - \frac{r^2}{r^3} =\frac{3r^2-r^2}{r^3}
+= \frac{2}{r}.
+\]
+Rewriting for clarity:
+\[
+\sum_{i=1}^3 \frac{\partial^2 \phi}{\partial x_i^2}
+= \frac{d}{dr}\!\Big(\frac{d\phi}{dr}\underbrace{\Big)\sum_{i=1}^3 \frac{x_i^2}{r^2}}_{1}
++ \frac{d\phi}{dr}\underbrace{\sum_{i=1}^3 \left(\frac{1}{r} - \frac{x_i^2}{r^3}\right)}_{\frac{2}{r}}.
+\]
+
+\[
+\nabla^2 \phi(r)
+= \frac{d}{dr}\!\Big(\frac{d\phi}{dr}\Big) + \frac{2}{r}\,\frac{d\phi}{dr}.
+\]
+
+Get a common denomimator by multiplying by $\frac{r^2}{r^2}$
+
+\[
+\nabla^2 \phi(r)
+= \frac{d^2\phi}{dr^2} + \frac{2}{r}\frac{d\phi}{dr}
+= \frac{1}{r^2}\underbrace{\Big(r^2 \frac{d^2\phi}{dr^2} + 2r \frac{d\phi}{dr}\Big)}_{\displaystyle \frac{d}{dr}\!\big(r^2 \tfrac{d\phi}{dr}\big)}
+= \frac{1}{r^2}\,\frac{d}{dr}\!\Big(r^2 \frac{d\phi}{dr}\Big).
+\]
+
+\end{proof}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.5\linewidth]{Test.drawio.pdf}
+    \caption{Enter Caption}
+    \label{fig:placeholder}
+\end{figure}
+
+\end{document}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,115 @@
+% ============================================================
+% beamerthemeGoforth.sty
+% A custom Beamer theme for Ms. Goforth - Amarillo High School
+% 
+% Usage: \usetheme{Goforth}
+% ============================================================
+
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{beamerthemeGoforth}[2026/01/01 Goforth Beamer Theme]
+
+% ===== REQUIRED PACKAGES =====
+\RequirePackage{tikz}
+\RequirePackage{graphicx}
+
+% ===== BASE THEME =====
+\usetheme{Madrid}
+
+% ===== LOAD THEME COMPONENTS =====
+\usecolortheme{Goforth}
+\useinnertheme{Goforth}
+\useoutertheme{Goforth}
+\usefonttheme{Goforth}
+
+% ===== THEME OPTIONS =====
+% Option to disable watermark
+\newif\if@goforthwatermark
+\@goforthwatermarktrue  % Watermark ON by default
+
+\DeclareOption{nowatermark}{\@goforthwatermarkfalse}
+\DeclareOption{watermark}{\@goforthwatermarktrue}
+\ProcessOptions\relax
+
+% ===== WATERMARK BACKGROUND =====
+% Configurable watermark settings
+\newcommand{\goforthwatermarkfile}{Amarillo-Sandies-large.png}
+\newcommand{\goforthwatermarkopacity}{0.08}
+\newcommand{\goforthwatermarksize}{6cm}
+
+% Commands to customize watermark
+\newcommand{\setWatermarkFile}[1]{\renewcommand{\goforthwatermarkfile}{#1}}
+\newcommand{\setWatermarkOpacity}[1]{\renewcommand{\goforthwatermarkopacity}{#1}}
+\newcommand{\setWatermarkSize}[1]{\renewcommand{\goforthwatermarksize}{#1}}
+
+% Apply watermark to regular slides
+\if@goforthwatermark
+    \setbeamertemplate{background}{%
+        \begin{tikzpicture}[remember picture, overlay]
+            \node[opacity=\goforthwatermarkopacity] at (current page.center) {%
+                \includegraphics[height=\goforthwatermarksize]{\goforthwatermarkfile}%
+            };
+        \end{tikzpicture}%
+    }
+\fi
+
+% ===== CONVENIENCE COMMANDS =====
+% Command to disable watermark for a single frame
+\newcommand{\nowatermark}{%
+    \setbeamertemplate{background}{}%
+}
+
+% Command to re-enable watermark
+\newcommand{\yeswatermark}{%
+    \setbeamertemplate{background}{%
+        \begin{tikzpicture}[remember picture, overlay]
+            \node[opacity=\goforthwatermarkopacity] at (current page.center) {%
+                \includegraphics[height=\goforthwatermarksize]{\goforthwatermarkfile}%
+            };
+        \end{tikzpicture}%
+    }%
+}
+
+% ===== DEFAULT LOGO =====
+\logo{\includegraphics[height=0.8cm]{Amarillo-Sandies-large.png}}
+
+% Command to set a different logo
+\newcommand{\setGoforthLogo}[2][0.8cm]{%
+    \logo{\includegraphics[height=#1]{#2}}%
+}
+
+% ===== TITLE SLIDE ENVIRONMENT =====
+% Use: \begin{goforthTitle} ... \end{goforthTitle}
+\newenvironment{goforthTitle}{%
+    \setbeamercolor{background canvas}{bg=SandiesBlack}%
+    \setbeamertemplate{background}{}%
+    \logo{}%
+    \begin{frame}%
+        \begin{center}%
+            \begin{tikzpicture}%
+                \fill[white] (0,0) circle (1.4cm);%
+                \node at (0,0) {\includegraphics[height=2.5cm]{\goforthwatermarkfile}};%
+            \end{tikzpicture}%
+        \end{center}%
+        \vspace{-0.5em}%
+        \titlepage%
+}{%
+    \end{frame}%
+}
+
+% ===== CLOSING SLIDE ENVIRONMENT =====
+% Use: \begin{goforthClosing}{Main Text}{Subtitle}
+\newenvironment{goforthClosing}[2]{%
+    \setbeamercolor{background canvas}{bg=SandiesBlack}%
+    \setbeamertemplate{background}{}%
+    \logo{}%
+    \begin{frame}%
+        \centering%
+        \vspace{2cm}%
+        {\Huge \textcolor{SandiesGold}{\textbf{#1}}}%
+        \vspace{1cm}%
+        {\large \textcolor{SandiesWhite}{#2}}%
+}{%
+    \end{frame}%
+}
+
+\endinput

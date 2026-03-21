@@ -1,0 +1,880 @@
+\documentclass[11pt,letterpaper]{article}
+
+% ============================================================================
+% PACKAGES
+% ============================================================================
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{physics}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{cleveref}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{bm}
+
+% ============================================================================
+% CUSTOM COMMANDS
+% ============================================================================
+\newcommand{\rhohat}{\hat{\bm{\rho}}}
+\newcommand{\rhovec}{\bm{\rho}}
+\newcommand{\exhat}{\hat{\mathbf{e}}_x}
+\newcommand{\eyhat}{\hat{\mathbf{e}}_y}
+\newcommand{\pp}{\partial}
+
+% Box for final answers
+\newtcolorbox{answerbox}{
+  colback=blue!5!white,
+  colframe=blue!75!black,
+  fonttitle=\bfseries,
+  title=Result
+}
+
+% ============================================================================
+% DOCUMENT INFO
+% ============================================================================
+\title{\textbf{ME5327-2025F Problem Set Solutions}\\[0.5em]
+\large Detailed Derivations and Discussion}
+\author{}
+\date{}
+
+% ============================================================================
+% DOCUMENT
+% ============================================================================
+\begin{document}
+
+\maketitle
+\tableofcontents
+\newpage
+
+% ============================================================================
+% PROBLEM 1
+% ============================================================================
+\section{Problem 1: Vector Calculus Relations in Cylindrical Coordinates}
+
+\subsection{Setup and Definitions}
+
+In Cartesian coordinates, the radial cylindrical coordinate is defined as:
+\begin{equation}
+\rho = \sqrt{x^2 + y^2}
+\end{equation}
+
+The radial position vector in the $xy$-plane is:
+\begin{equation}
+\rhovec = x\exhat + y\eyhat
+\end{equation}
+
+The radial unit vector is:
+\begin{equation}
+\rhohat = \frac{\rhovec}{\rho} = \frac{x\exhat + y\eyhat}{\sqrt{x^2 + y^2}} = \frac{x}{\rho}\exhat + \frac{y}{\rho}\eyhat
+\end{equation}
+
+We will need the following partial derivatives:
+\begin{equation}
+\frac{\pp \rho}{\pp x} = \frac{x}{\sqrt{x^2+y^2}} = \frac{x}{\rho}, \qquad
+\frac{\pp \rho}{\pp y} = \frac{y}{\sqrt{x^2+y^2}} = \frac{y}{\rho}
+\end{equation}
+
+% ----------------------------------------------------------------------------
+\subsection{Part 1.1: Gradient of a Radial Function}
+
+\textbf{Prove:} $\displaystyle \grad{f(\rho)} = \frac{\dd f}{\dd \rho}\rhohat$
+
+\begin{proof}
+For a scalar function $f$ that depends only on $\rho$, the gradient in Cartesian coordinates is:
+\begin{equation}
+\grad{f(\rho)} = \frac{\pp f}{\pp x}\exhat + \frac{\pp f}{\pp y}\eyhat
+\end{equation}
+
+Using the chain rule:
+\begin{equation}
+\frac{\pp f}{\pp x} = \frac{\dd f}{\dd \rho}\frac{\pp \rho}{\pp x} = \frac{\dd f}{\dd \rho} \cdot \frac{x}{\rho}
+\end{equation}
+
+Similarly:
+\begin{equation}
+\frac{\pp f}{\pp y} = \frac{\dd f}{\dd \rho}\frac{\pp \rho}{\pp y} = \frac{\dd f}{\dd \rho} \cdot \frac{y}{\rho}
+\end{equation}
+
+Substituting these expressions:
+\begin{equation}
+\grad{f(\rho)} = \frac{\dd f}{\dd \rho}\left(\frac{x}{\rho}\exhat + \frac{y}{\rho}\eyhat\right) = \frac{\dd f}{\dd \rho}\rhohat
+\end{equation}
+\end{proof}
+
+\begin{answerbox}
+\begin{equation}
+\boxed{\grad{f(\rho)} = \frac{\dd f}{\dd \rho}\rhohat}
+\end{equation}
+\end{answerbox}
+
+% ----------------------------------------------------------------------------
+\subsection{Part 1.2: Divergence of a Radial Vector Field}
+
+\textbf{Prove:} $\displaystyle \div{[g(\rho)\rhohat]} = \frac{1}{\rho}\frac{\dd}{\dd \rho}[\rho g(\rho)]$
+
+\begin{proof}
+First, express the vector field in Cartesian components:
+\begin{equation}
+g(\rho)\rhohat = g(\rho)\frac{x}{\rho}\exhat + g(\rho)\frac{y}{\rho}\eyhat = \frac{xg(\rho)}{\rho}\exhat + \frac{yg(\rho)}{\rho}\eyhat
+\end{equation}
+
+The divergence is:
+\begin{equation}
+\div{[g(\rho)\rhohat]} = \frac{\pp}{\pp x}\left[\frac{xg}{\rho}\right] + \frac{\pp}{\pp y}\left[\frac{yg}{\rho}\right]
+\end{equation}
+
+For the $x$-component, using the product rule:
+\begin{equation}
+\frac{\pp}{\pp x}\left[\frac{xg}{\rho}\right] = \frac{g}{\rho} + x\frac{\pp}{\pp x}\left(\frac{g}{\rho}\right)
+\end{equation}
+
+We need to compute:
+\begin{align}
+\frac{\pp}{\pp x}\left(\frac{g}{\rho}\right) &= \frac{1}{\rho}\frac{\dd g}{\dd \rho}\frac{\pp \rho}{\pp x} - \frac{g}{\rho^2}\frac{\pp \rho}{\pp x} \\
+&= \frac{1}{\rho}\frac{\dd g}{\dd \rho} \cdot \frac{x}{\rho} - \frac{g}{\rho^2} \cdot \frac{x}{\rho} \\
+&= \frac{x}{\rho^2}\left(\frac{\dd g}{\dd \rho} - \frac{g}{\rho}\right)
+\end{align}
+
+Therefore:
+\begin{equation}
+\frac{\pp}{\pp x}\left[\frac{xg}{\rho}\right] = \frac{g}{\rho} + \frac{x^2}{\rho^2}\left(\frac{\dd g}{\dd \rho} - \frac{g}{\rho}\right)
+\end{equation}
+
+By symmetry, the $y$-component is:
+\begin{equation}
+\frac{\pp}{\pp y}\left[\frac{yg}{\rho}\right] = \frac{g}{\rho} + \frac{y^2}{\rho^2}\left(\frac{\dd g}{\dd \rho} - \frac{g}{\rho}\right)
+\end{equation}
+
+Adding both components and using $x^2 + y^2 = \rho^2$:
+\begin{align}
+\div{[g(\rho)\rhohat]} &= \frac{2g}{\rho} + \frac{x^2+y^2}{\rho^2}\left(\frac{\dd g}{\dd \rho} - \frac{g}{\rho}\right) \\
+&= \frac{2g}{\rho} + \frac{\dd g}{\dd \rho} - \frac{g}{\rho} \\
+&= \frac{g}{\rho} + \frac{\dd g}{\dd \rho}
+\end{align}
+
+This can be rewritten as:
+\begin{equation}
+\div{[g(\rho)\rhohat]} = \frac{1}{\rho}\left(\rho\frac{\dd g}{\dd \rho} + g\right) = \frac{1}{\rho}\frac{\dd}{\dd \rho}[\rho g(\rho)]
+\end{equation}
+\end{proof}
+
+\begin{answerbox}
+\begin{equation}
+\boxed{\div{[g(\rho)\rhohat]} = \frac{1}{\rho}\frac{\dd}{\dd \rho}[\rho g(\rho)]}
+\end{equation}
+\end{answerbox}
+
+% ----------------------------------------------------------------------------
+\subsection{Part 1.3: Laplacian of a Radial Function}
+
+\textbf{Prove:} $\displaystyle \laplacian{f(\rho)} = \frac{1}{\rho}\frac{\dd}{\dd \rho}\left(\rho\frac{\dd f}{\dd \rho}\right)$
+
+\begin{proof}
+The Laplacian is defined as the divergence of the gradient:
+\begin{equation}
+\laplacian{f} = \div{(\grad{f})}
+\end{equation}
+
+From Part 1.1, we have:
+\begin{equation}
+\grad{f(\rho)} = \frac{\dd f}{\dd \rho}\rhohat
+\end{equation}
+
+Applying the divergence formula from Part 1.2 with $g(\rho) = \dfrac{\dd f}{\dd \rho}$:
+\begin{equation}
+\laplacian{f(\rho)} = \div{\left[\frac{\dd f}{\dd \rho}\rhohat\right]} = \frac{1}{\rho}\frac{\dd}{\dd \rho}\left[\rho\frac{\dd f}{\dd \rho}\right]
+\end{equation}
+\end{proof}
+
+\begin{answerbox}
+\begin{equation}
+\boxed{\laplacian{f(\rho)} = \frac{1}{\rho}\frac{\dd}{\dd \rho}\left(\rho\frac{\dd f}{\dd \rho}\right)}
+\end{equation}
+\end{answerbox}
+
+% ----------------------------------------------------------------------------
+\subsection{Part 1.4: Evaluate the Divergence of rho-hat over rho}
+
+Using equation (1.2) with $g(\rho) = 1/\rho$:
+\begin{equation}
+\div{\left(\frac{\rhohat}{\rho}\right)} = \frac{1}{\rho}\frac{\dd}{\dd \rho}\left[\rho \cdot \frac{1}{\rho}\right] = \frac{1}{\rho}\frac{\dd}{\dd \rho}(1) = 0
+\end{equation}
+
+\begin{answerbox}
+\begin{equation}
+\boxed{\div{\left(\frac{\rhohat}{\rho}\right)} = 0 \quad \text{for } \rho \neq 0}
+\end{equation}
+\end{answerbox}
+
+\textbf{Physical interpretation:} The vector field $\rhohat/\rho$ is solenoidal (divergence-free) everywhere except at the origin. This is the 2D analog of the inverse-square field in 3D.
+
+% ----------------------------------------------------------------------------
+\subsection{Part 1.5: Evaluate the Laplacian of ln(rho)}
+
+Using equation (1.3) with $f(\rho) = \ln\rho$:
+\begin{equation}
+\frac{\dd f}{\dd \rho} = \frac{1}{\rho}
+\end{equation}
+
+\begin{equation}
+\laplacian{\ln\rho} = \frac{1}{\rho}\frac{\dd}{\dd \rho}\left[\rho \cdot \frac{1}{\rho}\right] = \frac{1}{\rho}\frac{\dd}{\dd \rho}(1) = 0
+\end{equation}
+
+\begin{answerbox}
+\begin{equation}
+\boxed{\laplacian{\ln\rho} = 0 \quad \text{for } \rho \neq 0}
+\end{equation}
+\end{answerbox}
+
+\textbf{Physical interpretation:} The function $\ln\rho$ is harmonic (satisfies Laplace's equation) in 2D for $\rho \neq 0$. This is the fundamental solution of the 2D Laplace equation, analogous to $1/r$ in 3D. It represents the potential field of a line source/sink.
+
+\newpage
+% ============================================================================
+% PROBLEM 2
+% ============================================================================
+\section{Problem 2: Similarity Solution for Heat Diffusion}
+
+\subsection{Problem Statement}
+
+A temperature distribution satisfies the similarity assumption:
+\begin{equation}
+T(\rho, t) = f(\eta), \qquad \text{where } \eta = \frac{\rho^2}{4\alpha t}
+\end{equation}
+with the boundary condition $\lim_{\rho\to\infty} T = 0$.
+
+\subsection{Part (a): Derivation of the Temperature Field and Gradient}
+
+\subsubsection{Heat Equation in Cylindrical Coordinates}
+
+The heat equation with azimuthal symmetry is:
+\begin{equation}
+\frac{\pp T}{\pp t} = \alpha \laplacian{T} = \alpha \cdot \frac{1}{\rho}\frac{\pp}{\pp \rho}\left(\rho\frac{\pp T}{\pp \rho}\right)
+\label{eq:heat_eq}
+\end{equation}
+
+\subsubsection{Transformation to Similarity Variables}
+
+First, we compute the necessary derivatives of $\eta = \rho^2/(4\alpha t)$:
+\begin{equation}
+\frac{\pp \eta}{\pp t} = -\frac{\rho^2}{4\alpha t^2} = -\frac{\eta}{t}
+\end{equation}
+\begin{equation}
+\frac{\pp \eta}{\pp \rho} = \frac{2\rho}{4\alpha t} = \frac{\rho}{2\alpha t}
+\end{equation}
+
+\subsubsection{Time Derivative}
+
+\begin{equation}
+\frac{\pp T}{\pp t} = f'(\eta)\frac{\pp \eta}{\pp t} = -\frac{\eta}{t}f'(\eta)
+\end{equation}
+
+\subsubsection{Spatial Derivatives}
+
+\begin{equation}
+\frac{\pp T}{\pp \rho} = f'(\eta)\frac{\pp \eta}{\pp \rho} = f'(\eta)\frac{\rho}{2\alpha t}
+\end{equation}
+
+\begin{equation}
+\rho\frac{\pp T}{\pp \rho} = f'(\eta)\frac{\rho^2}{2\alpha t} = 2\eta f'(\eta)
+\end{equation}
+
+\begin{align}
+\frac{\pp}{\pp \rho}\left(\rho\frac{\pp T}{\pp \rho}\right) &= \frac{\pp}{\pp \rho}\left[2\eta f'(\eta)\right] \\
+&= 2\frac{\pp \eta}{\pp \rho}\left[f'(\eta) + \eta f''(\eta)\right] \\
+&= \frac{\rho}{\alpha t}\left[f'(\eta) + \eta f''(\eta)\right]
+\end{align}
+
+\begin{equation}
+\frac{1}{\rho}\frac{\pp}{\pp \rho}\left(\rho\frac{\pp T}{\pp \rho}\right) = \frac{1}{\alpha t}\left[f'(\eta) + \eta f''(\eta)\right]
+\end{equation}
+
+\subsubsection{Substitution into Heat Equation}
+
+Substituting into \cref{eq:heat_eq}:
+\begin{equation}
+-\frac{\eta}{t}f'(\eta) = \alpha \cdot \frac{1}{\alpha t}\left[f'(\eta) + \eta f''(\eta)\right]
+\end{equation}
+
+Simplifying:
+\begin{equation}
+-\eta f' = f' + \eta f''
+\end{equation}
+
+\begin{equation}
+\boxed{\eta f'' + (1+\eta)f' = 0}
+\label{eq:ode}
+\end{equation}
+
+\subsubsection{Solution of the ODE}
+
+Let $g = f'$. Then \cref{eq:ode} becomes:
+\begin{equation}
+\eta g' + (1+\eta)g = 0
+\end{equation}
+
+Separating variables:
+\begin{equation}
+\frac{\dd g}{g} = -\frac{1+\eta}{\eta}\dd\eta = -\left(\frac{1}{\eta} + 1\right)\dd\eta
+\end{equation}
+
+Integrating:
+\begin{equation}
+\ln|g| = -\ln\eta - \eta + C_1
+\end{equation}
+
+\begin{equation}
+g = f'(\eta) = \frac{A}{\eta}e^{-\eta}
+\end{equation}
+
+where $A$ is a constant.
+
+\subsubsection{Integration to Find the Temperature Profile}
+
+Integrating from $\eta$ to $\infty$:
+\begin{equation}
+\int_\eta^\infty f'(s)\,\dd s = A\int_\eta^\infty \frac{e^{-s}}{s}\,\dd s
+\end{equation}
+
+Using the boundary condition $f(\infty) = 0$ (since $T \to 0$ as $\rho \to \infty$):
+\begin{equation}
+0 - f(\eta) = A\int_\eta^\infty s^{-1}e^{-s}\,\dd s = A\,\Gamma(0,\eta)
+\end{equation}
+
+Therefore:
+\begin{equation}
+f(\eta) = -A\,\Gamma(0,\eta)
+\end{equation}
+
+Absorbing the negative sign into the constant (let $A_0 = -A > 0$ for a heat source):
+
+\begin{answerbox}
+\begin{equation}
+\boxed{T(\rho,t) = A_0\,\Gamma\left(0, \frac{\rho^2}{4\alpha t}\right)}
+\end{equation}
+where $\Gamma(0,x) = \displaystyle\int_x^\infty s^{-1}e^{-s}\,\dd s$ is the incomplete Gamma function.
+\end{answerbox}
+
+\subsubsection{Temperature Gradient}
+
+Using the result from Problem 1:
+\begin{equation}
+\grad{T} = \frac{\dd T}{\dd \rho}\rhohat = f'(\eta)\frac{\pp \eta}{\pp \rho}\rhohat
+\end{equation}
+
+Since $f(\eta) = A_0\,\Gamma(0,\eta)$:
+\begin{equation}
+f'(\eta) = A_0 \frac{\dd}{\dd\eta}\Gamma(0,\eta) = -A_0 \frac{e^{-\eta}}{\eta}
+\end{equation}
+
+Substituting:
+\begin{align}
+\grad{T} &= -A_0 \frac{e^{-\eta}}{\eta} \cdot \frac{\rho}{2\alpha t} \cdot \rhohat \\
+&= -A_0 \frac{e^{-\rho^2/(4\alpha t)}}{\rho^2/(4\alpha t)} \cdot \frac{\rho}{2\alpha t} \cdot \rhohat \\
+&= -A_0 \cdot \frac{4\alpha t}{\rho^2} \cdot e^{-\rho^2/(4\alpha t)} \cdot \frac{\rho}{2\alpha t} \cdot \rhohat
+\end{align}
+
+\begin{answerbox}
+\begin{equation}
+\boxed{\grad{T} = -\frac{2A_0}{\rho}\exp\left(-\frac{\rho^2}{4\alpha t}\right)\rhohat}
+\end{equation}
+\end{answerbox}
+
+\subsection{Part (b): Discussion}
+
+\subsubsection{Physical System}
+
+This solution represents \textbf{heat diffusion from an instantaneous line source} in an infinite medium. Physically, this corresponds to:
+
+\begin{itemize}
+\item An infinitely long, thin heated wire (line source) that releases a fixed amount of heat instantaneously at $t = 0$
+\item Heat conduction in an infinite medium with no convection
+\item The 2D cylindrical analog of the point-source solution in 3D spherical coordinates
+\end{itemize}
+
+\subsubsection{Key Physical Features}
+
+\begin{enumerate}
+\item \textbf{Initial condition ($t \to 0^+$):} The temperature is concentrated at $\rho = 0$ as a Dirac delta function in 2D. The total heat content is finite and conserved.
+
+\item \textbf{Temporal evolution:} As time increases, heat diffuses radially outward. The thermal penetration depth grows as $\sqrt{\alpha t}$.
+
+\item \textbf{Self-similarity:} The temperature profile maintains the same shape when plotted against the similarity variable $\eta = \rho^2/(4\alpha t)$. This is a hallmark of diffusion problems.
+
+\item \textbf{Peak temperature:} At any fixed $\rho > 0$, the temperature first increases (as the heat arrives), reaches a maximum, then decreases (as heat continues to spread).
+
+\item \textbf{Conservation of energy:} The total thermal energy $\int_0^\infty T \cdot 2\pi\rho\,\dd\rho$ remains constant over time.
+\end{enumerate}
+
+\subsubsection{Behavior of the Incomplete Gamma Function}
+
+The function $\Gamma(0,\eta)$ has the following asymptotic behavior:
+\begin{itemize}
+\item As $\eta \to 0$: $\Gamma(0,\eta) \sim -\ln\eta - \gamma$ (where $\gamma$ is Euler's constant)
+\item As $\eta \to \infty$: $\Gamma(0,\eta) \sim \dfrac{e^{-\eta}}{\eta}$ (exponential decay)
+\end{itemize}
+
+\subsubsection{Graphical Analysis}
+
+Figure~\ref{fig:problem2} shows:
+\begin{itemize}
+\item[(a)] Temperature profiles at different times, showing the spreading of heat
+\item[(b)] The self-similar profile $f(\eta) = \Gamma(0,\eta)$
+\item[(c)] The temperature gradient magnitude, showing where heat flux is greatest
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\fbox{\parbox{0.9\textwidth}{\centering\textit{[Insert problem2\_heat\_diffusion.pdf here]}}}
+\caption{Problem 2: (a) Temperature profiles $T(\rho,t)$ at various times; (b) Self-similar profile $f(\eta) = \Gamma(0,\eta)$; (c) Temperature gradient magnitude $|\nabla T|$.}
+\label{fig:problem2}
+\end{figure}
+
+\newpage
+% ============================================================================
+% PROBLEM 3
+% ============================================================================
+\section{Problem 3: Planck's Formula and Wien's Displacement Law}
+
+\subsection{Part (a): Rescaled Form of Planck's Formula}
+
+\subsubsection{Starting Point}
+
+Planck's formula for monochromatic emissive power:
+\begin{equation}
+e_{b\lambda}(T,\lambda) = \frac{2hc^2}{\lambda^5\left[\exp\left(\dfrac{hc}{\lambda k_B T}\right) - 1\right]}
+\label{eq:planck}
+\end{equation}
+
+\subsubsection{Dimensional Analysis}
+
+We seek a representation of the form:
+\begin{equation}
+e_{b\lambda}(T,\lambda) = AT^C f(\tau), \qquad \tau = \frac{B}{\lambda T}
+\end{equation}
+
+For the argument of the exponential to be dimensionless:
+\begin{equation}
+\frac{hc}{\lambda k_B T} = \frac{hc/k_B}{\lambda T}
+\end{equation}
+
+This suggests:
+\begin{equation}
+\boxed{B = \frac{hc}{k_B}}
+\end{equation}
+
+with $\tau = \dfrac{hc}{\lambda k_B T}$.
+
+\subsubsection{Expressing Wavelength in Terms of the Dimensionless Variable}
+
+From the definition of $\tau$:
+\begin{equation}
+\lambda = \frac{B}{\tau T} = \frac{hc}{\tau k_B T}
+\end{equation}
+
+\subsubsection{Substitution into Planck's Formula}
+
+Substituting into \cref{eq:planck}:
+\begin{align}
+e_{b\lambda} &= \frac{2hc^2}{\left(\dfrac{hc}{\tau k_B T}\right)^5 (e^\tau - 1)} \\[1em]
+&= \frac{2hc^2 \cdot \tau^5 k_B^5 T^5}{h^5 c^5 (e^\tau - 1)} \\[1em]
+&= \frac{2k_B^5}{h^4 c^3} \cdot T^5 \cdot \frac{\tau^5}{e^\tau - 1}
+\end{align}
+
+\begin{answerbox}
+\begin{equation}
+\boxed{e_{b\lambda}(T,\lambda) = AT^C f(\tau)}
+\end{equation}
+where:
+\begin{align}
+A &= \frac{2k_B^5}{h^4 c^3} \\[0.5em]
+B &= \frac{hc}{k_B} \\[0.5em]
+C &= 5 \\[0.5em]
+\tau &= \frac{B}{\lambda T} = \frac{hc}{\lambda k_B T} \\[0.5em]
+f(\tau) &= \frac{\tau^5}{e^\tau - 1}
+\end{align}
+\end{answerbox}
+
+\subsection{Part (b): Wien's Displacement Law}
+
+\subsubsection{Finding the Maximum of the Dimensionless Function}
+
+To find the maximum of $e_{b\lambda}$ with respect to $\lambda$ at fixed $T$, we find the maximum of $f(\tau)$:
+\begin{equation}
+f(\tau) = \frac{\tau^5}{e^\tau - 1}
+\end{equation}
+
+Taking the derivative:
+\begin{equation}
+f'(\tau) = \frac{5\tau^4(e^\tau - 1) - \tau^5 e^\tau}{(e^\tau - 1)^2}
+\end{equation}
+
+Setting $f'(\tau) = 0$ (the numerator must vanish):
+\begin{equation}
+5\tau^4(e^\tau - 1) - \tau^5 e^\tau = 0
+\end{equation}
+
+Dividing by $\tau^4$ (assuming $\tau \neq 0$):
+\begin{equation}
+5(e^\tau - 1) - \tau e^\tau = 0
+\end{equation}
+
+\begin{equation}
+5e^\tau - 5 - \tau e^\tau = 0
+\end{equation}
+
+\begin{equation}
+\boxed{(5 - \tau)e^\tau = 5}
+\label{eq:wien_transcendental}
+\end{equation}
+
+This transcendental equation must be solved numerically.
+
+\subsubsection{Wien's Displacement Law}
+
+At the maximum, $\tau = \tau_{\max}$, and:
+\begin{equation}
+\tau_{\max} = \frac{hc}{\lambda_{\max} k_B T}
+\end{equation}
+
+Solving for $\lambda_{\max}$:
+\begin{equation}
+\lambda_{\max} = \frac{hc}{\tau_{\max} k_B T} = \frac{hc}{\tau_{\max} k_B} \cdot \frac{1}{T} = \frac{b}{T}
+\end{equation}
+
+\begin{answerbox}
+\textbf{Wien's Displacement Law:}
+\begin{equation}
+\boxed{\lambda_{\max} = \frac{b}{T}}
+\end{equation}
+where Wien's displacement constant is:
+\begin{equation}
+\boxed{b = \frac{hc}{\tau_{\max} k_B}}
+\end{equation}
+and $\tau_{\max}$ is the solution to $(5-\tau)e^\tau = 5$.
+\end{answerbox}
+
+\subsection{Part (c): Numerical Evaluation}
+
+\subsubsection{Solving for the Maximum Position}
+
+The transcendental equation $(5-\tau)e^\tau = 5$ can be rewritten as:
+\begin{equation}
+(5-\tau) = 5e^{-\tau}
+\end{equation}
+
+This can be solved numerically (e.g., using Newton-Raphson or bisection) or graphically. The solution is:
+\begin{equation}
+\boxed{\tau_{\max} = 4.965114...}
+\end{equation}
+
+\subsubsection{Calculating Wien's Constant}
+
+Using the fundamental constants:
+\begin{align}
+h &= 6.62607 \times 10^{-34} \text{ J·s} \\
+c &= 2.99792 \times 10^{8} \text{ m/s} \\
+k_B &= 1.38065 \times 10^{-23} \text{ J/K}
+\end{align}
+
+\begin{equation}
+b = \frac{hc}{\tau_{\max} k_B} = \frac{(6.62607 \times 10^{-34})(2.99792 \times 10^{8})}{(4.965114)(1.38065 \times 10^{-23})}
+\end{equation}
+
+\begin{answerbox}
+\textbf{Calculated value:}
+\begin{equation}
+\boxed{b = 2.8978 \times 10^{-3} \text{ m·K} = 2.8978 \text{ mm·K}}
+\end{equation}
+
+\textbf{Literature value:}
+\begin{equation}
+b_{\text{lit}} = 2.8977719 \times 10^{-3} \text{ m·K}
+\end{equation}
+
+\textbf{Relative error:} $< 0.001\%$
+\end{answerbox}
+
+The excellent agreement confirms the validity of our derivation.
+
+\subsubsection{Graphical Analysis}
+
+Figure~\ref{fig:problem3} shows:
+\begin{itemize}
+\item[(a)] The dimensionless Planck function $f(\tau)$ and its derivative, with $\tau_{\max}$ indicated
+\item[(b)] Planck's distribution at different temperatures, with peak positions marked
+\item[(c)] Verification of Wien's displacement law: $\lambda_{\max}$ vs.\ $T$
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\fbox{\parbox{0.9\textwidth}{\centering\textit{[Insert problem3\_planck\_wien.pdf here]}}}
+\caption{Problem 3: (a) Dimensionless Planck function $f(\tau) = \tau^5/(e^\tau-1)$; (b) Planck's distribution at various temperatures; (c) Wien's displacement law verification.}
+\label{fig:problem3}
+\end{figure}
+
+\newpage
+% ============================================================================
+% PROBLEM 4
+% ============================================================================
+\section{Problem 4: Radiation Shielding}
+
+\subsection{Preliminary Relations}
+
+For gray, opaque (non-transparent) surfaces:
+\begin{itemize}
+\item Absorptance + Reflectance = 1: $\alpha + \rho = 1$
+\item Kirchhoff's law: Emissivity $\varepsilon = \alpha$
+\item Emissive power: $E = \varepsilon\sigma T^4 = \alpha\sigma T^4$
+\end{itemize}
+
+For two infinite parallel gray surfaces with emissivities $\varepsilon_1 = \varepsilon_2 = \alpha$, the net radiative heat flux is:
+\begin{equation}
+q = \frac{\sigma(T_1^4 - T_2^4)}{\dfrac{1}{\varepsilon_1} + \dfrac{1}{\varepsilon_2} - 1} = \frac{\sigma(T_1^4 - T_2^4)}{\dfrac{2}{\alpha} - 1} = \frac{\alpha\sigma(T_1^4 - T_2^4)}{2 - \alpha}
+\label{eq:parallel_plates}
+\end{equation}
+
+\subsection{Part (a): One Shielding Layer}
+
+\subsubsection{Setup}
+
+\begin{itemize}
+\item Layer 0: Maintained at temperature $T_0$, absorptance $\alpha$
+\item Layer 1: Unknown temperature $T_1$, absorptance $\alpha$
+\item Above Layer 1: Space at $T = 0$ (or effectively a blackbody sink)
+\end{itemize}
+
+\subsubsection{Energy Balance on Layer 1}
+
+At steady state, the heat absorbed by Layer 1 from below equals the heat emitted to space above.
+
+\textbf{Heat flux from Layer 0 to Layer 1} (using \cref{eq:parallel_plates}):
+\begin{equation}
+q_{0\to1} = \frac{\alpha\sigma(T_0^4 - T_1^4)}{2 - \alpha}
+\end{equation}
+
+\textbf{Heat flux from Layer 1 to space} (Layer 1 radiates to a blackbody at 0 K):
+\begin{equation}
+q_{1\to\infty} = \alpha\sigma T_1^4
+\end{equation}
+
+\textbf{Steady-state condition:}
+\begin{equation}
+q_{0\to1} = q_{1\to\infty}
+\end{equation}
+
+\begin{equation}
+\frac{\alpha\sigma(T_0^4 - T_1^4)}{2 - \alpha} = \alpha\sigma T_1^4
+\end{equation}
+
+Simplifying:
+\begin{equation}
+\frac{T_0^4 - T_1^4}{2 - \alpha} = T_1^4
+\end{equation}
+
+\begin{equation}
+T_0^4 - T_1^4 = (2-\alpha)T_1^4
+\end{equation}
+
+\begin{equation}
+T_0^4 = (3-\alpha)T_1^4
+\end{equation}
+
+\begin{answerbox}
+\textbf{Temperature of the shielding layer:}
+\begin{equation}
+\boxed{T_1 = \left(\frac{1}{3-\alpha}\right)^{1/4} T_0}
+\end{equation}
+\end{answerbox}
+
+\subsubsection{Heat Flux Reduction}
+
+\textbf{Without shield:} Layer 0 radiates directly to space:
+\begin{equation}
+q_0 = \alpha\sigma T_0^4
+\end{equation}
+
+\textbf{With one shield:} The heat flux to space is:
+\begin{equation}
+q_1 = \alpha\sigma T_1^4 = \alpha\sigma \cdot \frac{T_0^4}{3-\alpha} = \frac{\alpha\sigma T_0^4}{3-\alpha}
+\end{equation}
+
+\begin{answerbox}
+\textbf{Heat flux reduction factor:}
+\begin{equation}
+\boxed{\frac{q_1}{q_0} = \frac{1}{3-\alpha}}
+\end{equation}
+
+For a \textbf{black body} ($\alpha = 1$):
+\begin{equation}
+\frac{q_1}{q_0} = \frac{1}{2}, \qquad T_1 = \left(\frac{1}{2}\right)^{1/4} T_0 \approx 0.841\, T_0
+\end{equation}
+\end{answerbox}
+
+\subsection{Part (b): Two Shielding Layers}
+
+\subsubsection{Setup}
+
+\begin{itemize}
+\item Layer 0: Maintained at temperature $T_0$
+\item Layer 1: Temperature $T_1$ (inner shield)
+\item Layer 2: Temperature $T_2$ (outer shield)
+\item Above Layer 2: Space at $T = 0$
+\end{itemize}
+
+\subsubsection{Energy Balances}
+
+At steady state, the heat flux is the same through all layers: $q_{0\to1} = q_{1\to2} = q_{2\to\infty} = q$.
+
+\textbf{Between Layers 0 and 1:}
+\begin{equation}
+q_{0\to1} = \frac{\alpha\sigma(T_0^4 - T_1^4)}{2-\alpha}
+\end{equation}
+
+\textbf{Between Layers 1 and 2:}
+\begin{equation}
+q_{1\to2} = \frac{\alpha\sigma(T_1^4 - T_2^4)}{2-\alpha}
+\end{equation}
+
+\textbf{From Layer 2 to space:}
+\begin{equation}
+q_{2\to\infty} = \alpha\sigma T_2^4
+\end{equation}
+
+\subsubsection{Solution}
+
+From $q_{1\to2} = q_{2\to\infty}$:
+\begin{equation}
+\frac{T_1^4 - T_2^4}{2-\alpha} = T_2^4 \quad \Rightarrow \quad T_1^4 = (3-\alpha)T_2^4
+\label{eq:T1_T2}
+\end{equation}
+
+From $q_{0\to1} = q_{2\to\infty}$:
+\begin{equation}
+\frac{T_0^4 - T_1^4}{2-\alpha} = T_2^4 \quad \Rightarrow \quad T_0^4 - T_1^4 = (2-\alpha)T_2^4
+\label{eq:T0_T2}
+\end{equation}
+
+Substituting \cref{eq:T1_T2} into \cref{eq:T0_T2}:
+\begin{equation}
+T_0^4 - (3-\alpha)T_2^4 = (2-\alpha)T_2^4
+\end{equation}
+
+\begin{equation}
+T_0^4 = (3-\alpha)T_2^4 + (2-\alpha)T_2^4 = (5-2\alpha)T_2^4
+\end{equation}
+
+\begin{answerbox}
+\textbf{Temperatures of the shielding layers:}
+\begin{equation}
+\boxed{T_2 = \left(\frac{1}{5-2\alpha}\right)^{1/4} T_0}
+\end{equation}
+\begin{equation}
+\boxed{T_1 = \left(\frac{3-\alpha}{5-2\alpha}\right)^{1/4} T_0}
+\end{equation}
+
+\textbf{Heat flux reduction factor:}
+\begin{equation}
+\boxed{\frac{q_2}{q_0} = \frac{1}{5-2\alpha}}
+\end{equation}
+
+For a \textbf{black body} ($\alpha = 1$):
+\begin{equation}
+\frac{q_2}{q_0} = \frac{1}{3}, \qquad T_2 = \left(\frac{1}{3}\right)^{1/4} T_0 \approx 0.760\, T_0, \qquad T_1 = \left(\frac{2}{3}\right)^{1/4} T_0 \approx 0.904\, T_0
+\end{equation}
+\end{answerbox}
+
+\subsection{General Pattern for n Shields}
+
+For black-body shields ($\alpha = 1$), the pattern generalizes to:
+
+\begin{answerbox}
+\textbf{Heat flux with $n$ black-body shields:}
+\begin{equation}
+\boxed{\frac{q_n}{q_0} = \frac{1}{n+1}}
+\end{equation}
+
+\textbf{Temperature of the $k$-th shield} (counting from the bottom, $k = 1, 2, \ldots, n$):
+\begin{equation}
+\boxed{T_k = \left(\frac{n+1-k}{n+1}\right)^{1/4} T_0}
+\end{equation}
+\end{answerbox}
+
+\subsection{Summary Table}
+
+\begin{table}[H]
+\centering
+\caption{Radiation Shielding Results for Black Bodies ($\alpha = 1$)}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+Number of Shields & $q_n/q_0$ & Outer Shield $T/T_0$ & Flux Reduction \\
+\midrule
+0 & 1 & --- & None \\
+1 & 1/2 & 0.841 & 50\% \\
+2 & 1/3 & 0.760 & 67\% \\
+3 & 1/4 & 0.707 & 75\% \\
+4 & 1/5 & 0.669 & 80\% \\
+5 & 1/6 & 0.639 & 83\% \\
+10 & 1/11 & 0.564 & 91\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Physical Interpretation}
+
+\begin{enumerate}
+\item Each shield acts as a thermal resistance in the radiation network, reducing the overall heat transfer.
+
+\item The temperature distribution across multiple shields is not linear in $T$, but follows a $T^4$ relationship due to the Stefan-Boltzmann law.
+
+\item For black-body shields, adding $n$ shields reduces the heat flux to $1/(n+1)$ of the unshielded value.
+
+\item The effect of absorptance $\alpha$: Lower absorptance (higher reflectance) provides less shielding per layer, requiring more shields for the same reduction.
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\fbox{\parbox{0.9\textwidth}{\centering\textit{[Insert problem4\_radiation\_shielding.pdf here]}}}
+\caption{Problem 4: (a) Temperature and flux ratios vs.\ absorptance; (b) Heat flux reduction with number of black-body shields; (c) Temperature distribution across shields.}
+\label{fig:problem4}
+\end{figure}
+
+\newpage
+% ============================================================================
+% APPENDIX
+% ============================================================================
+\appendix
+\section{Summary of Key Results}
+
+\subsection{Problem 1}
+\begin{align}
+\grad{f(\rho)} &= \frac{\dd f}{\dd \rho}\rhohat \\
+\div{[g(\rho)\rhohat]} &= \frac{1}{\rho}\frac{\dd}{\dd \rho}[\rho g(\rho)] \\
+\laplacian{f(\rho)} &= \frac{1}{\rho}\frac{\dd}{\dd \rho}\left(\rho\frac{\dd f}{\dd \rho}\right) \\
+\div{\left(\frac{\rhohat}{\rho}\right)} &= 0 \\
+\laplacian{\ln\rho} &= 0
+\end{align}
+
+\subsection{Problem 2}
+\begin{align}
+T(\rho,t) &= A_0\,\Gamma\left(0, \frac{\rho^2}{4\alpha t}\right) \\
+\grad{T} &= -\frac{2A_0}{\rho}\exp\left(-\frac{\rho^2}{4\alpha t}\right)\rhohat
+\end{align}
+
+\subsection{Problem 3}
+\begin{align}
+e_{b\lambda}(T,\lambda) &= AT^5 f(\tau), \quad f(\tau) = \frac{\tau^5}{e^\tau - 1}, \quad \tau = \frac{hc}{\lambda k_B T} \\
+\lambda_{\max} &= \frac{b}{T}, \quad b = \frac{hc}{\tau_{\max} k_B} = 2.898 \times 10^{-3} \text{ m·K}
+\end{align}
+
+\subsection{Problem 4}
+\begin{align}
+\text{One shield:} \quad T_1 &= \left(\frac{1}{3-\alpha}\right)^{1/4} T_0, \quad \frac{q_1}{q_0} = \frac{1}{3-\alpha} \\
+\text{Two shields:} \quad T_2 &= \left(\frac{1}{5-2\alpha}\right)^{1/4} T_0, \quad \frac{q_2}{q_0} = \frac{1}{5-2\alpha} \\
+\text{$n$ black shields:} \quad \frac{q_n}{q_0} &= \frac{1}{n+1}
+\end{align}
+
+\end{document}

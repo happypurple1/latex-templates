@@ -1,0 +1,110 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{siunitx}
+\usepackage{graphicx}
+\usepackage{physics}
+\usepackage{fancyhdr}
+\usepackage{setspace}
+\usepackage{titlesec}
+\usepackage{tikz}
+
+%--------------------------------------
+% Page setup
+%--------------------------------------
+\setstretch{1.15}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{ME 5327 -- Advanced Heat Transfer}
+
+\cfoot{\thepage}
+
+\begin{document}
+
+\begin{center}
+    {\Large \textbf{ME 5327 -- Advanced Heat Transfer}} \\
+    \\
+    \vspace{1em}
+    \textbf{Name:} \underline{\hspace{4cm}} \quad \textbf{R\#:} \underline{\hspace{3cm}}
+\end{center}
+
+
+
+%--------------------------------------
+% Problem 1
+%--------------------------------------
+\section*{Problem 1: Spherical Fuel Pellet with Insulating Shell}
+A spherical pellet of nuclear fuel of heat conductivity $\kappa_1$ and heat-source density $\dot{q}$ is enveloped by an insulating shell of heat conductivity $\kappa_2$, and embedded in an infinite medium of heat conductivity $\kappa_3$. The radius of the pellet is $R_1$ and the insulating shell occupies the region $R_1 < r < R_2$. The heat conductivities $\kappa_i$ ($i = 1, 2, 3$) and the heat-source density $\dot{q}$ are constant.
+
+\begin{enumerate}
+  \item[(a)] Assuming the boundary condition $T = T_\infty$ for $r \to \infty$ (where $T_\infty$ is a constant), find the stationary temperature distribution in the system.
+  \item[(b)] Discuss your results. Can the temperature at the outer surface of the shell, $r = R_2$, be reduced by adjusting the heat conductivities of the fuel and insulating material, $\kappa_1$ and $\kappa_2$? Explain why/why not.
+\end{enumerate}
+
+\newpage
+%--------------------------------------
+% Problem 2
+%--------------------------------------
+\section*{Problem 2: Periodic Surface Heating of a Semi-Infinite Solid}
+An isotropic material of a constant thermal diffusivity $\alpha$ occupies the half-space $x \ge 0$. The temperature of the surface $x = 0$ undergoes periodic oscillations
+\begin{equation}
+T(x,t) = T_0 \sin(\omega t), \quad x=0,
+\end{equation}
+where $\omega$ is the angular frequency and $T_0$ is the amplitude of the temperature oscillations. For $x \to \infty$, the temperature gradient vanishes:
+\begin{equation}
+\nabla T(x,t) = 0, \quad x \to \infty.
+\end{equation}
+
+\begin{enumerate}
+  \item[(a)] Find the time-periodic solution for the temperature field $T(x,t)$. Seek the solution in the separable form
+  \begin{equation}
+  T(x,t) = T_0 \sin(\omega t - kx)f(x),
+  \end{equation}
+  and determine the constant $k$ and function $f(x)$.
+  \item[(b)] Find the time-periodic solution of a similar problem, but with the boundary condition
+  \begin{equation}
+  T(x,t) = T_0 \sin^3(\omega t), \quad x=0.
+  \end{equation}
+  Discuss your results.
+\end{enumerate}
+
+\newpage
+%--------------------------------------
+% Problem 3
+%--------------------------------------
+\section*{Problem 3: Shear Flow Boundary-Layer Heat Transport}
+An incompressible fluid of thermal diffusivity $\alpha$ undergoes shear flow
+\begin{equation}
+\vb{v} = \dot{\gamma}y\,\hat{\vb{e}}_x,
+\end{equation}
+(where $\dot{\gamma}$ is the shear rate) in the half-space $y>0$. The upstream half $x<0$ of the plane $y=0$ is maintained at the temperature $T=0$, and the downstream half $x>0$ is maintained at the temperature $T=T_B$; at infinity the temperature satisfies the boundary condition $T \to 0$ for $x \to -\infty$ and for $y \to \infty$.
+
+\begin{enumerate}
+  \item[(a)] Assuming that
+  \begin{equation}
+  \frac{\partial^2 T}{\partial x^2} \ll \frac{\partial^2 T}{\partial y^2},
+  \end{equation}
+  for sufficiently large $x$, show that the stationary heat transport equation
+  \begin{equation}
+  \alpha \nabla^2 T = \nabla \cdot (\vb{v} T)
+  \end{equation}
+  can be reduced to the boundary-layer equation
+  \begin{equation}
+  \alpha \frac{\partial^2 T}{\partial y^2} = \dot{\gamma}y \frac{\partial T}{\partial x}.
+  \end{equation}
+
+  \item[(b)] By inserting the similarity assumption
+  \begin{equation}
+  T(x,y) = T_B f(\eta),
+  \end{equation}
+  where
+  \begin{equation}
+  \eta = \frac{y}{L_B}, \quad L_B = (\dot{\gamma}^{-1} \alpha x)^{1/3},
+  \end{equation}
+  into the boundary-layer equation, derive the ordinary differential equation for the function $f(\eta)$. What boundary conditions does the function $f(\eta)$ satisfy?
+
+  \item[(c)] Using the similarity equation derived in Item (b), find the function $f(\eta)$ and the stationary temperature distribution $T(x,y)$.\\
+  \textit{Hint:} Express your solution $f(\eta)$ as an integral of an appropriate exponential function.
+\end{enumerate}
+
+\end{document}

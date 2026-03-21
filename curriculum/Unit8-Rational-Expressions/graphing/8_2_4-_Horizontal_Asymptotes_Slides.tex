@@ -1,0 +1,303 @@
+\documentclass[handout]{beamer}
+\usetheme{Madrid}
+\usecolortheme{seahorse}
+\usepackage{amsmath, amssymb}
+\usepackage{array}
+\usepackage{tikz}
+
+% Remove navigation symbols
+\setbeamertemplate{navigation symbols}{}
+
+% Custom colors
+\definecolor{lightgreen}{RGB}{226,239,217}
+\definecolor{lightyellow}{RGB}{255,242,204}
+\definecolor{lightblue}{RGB}{222,234,246}
+\definecolor{lightorange}{RGB}{255,230,204}
+\definecolor{lightred}{RGB}{255,199,206}
+
+\title{8.2.4 -- Horizontal Asymptotes}
+\subtitle{On-Level Algebra 2}
+\author{}
+\date{}
+
+\begin{document}
+
+% ===== SLIDE 1: TITLE =====
+\begin{frame}
+\titlepage
+\end{frame}
+
+% ===== SLIDE 2: OBJECTIVE =====
+\begin{frame}{Today's Objective}
+
+\begin{alertblock}{I Can Statement}
+\textbf{I can} find horizontal asymptotes by comparing the degrees of the numerator and denominator.
+\end{alertblock}
+
+\vspace{0.3in}
+
+\textbf{TEKS 2A.6K:} Determine the asymptotic restrictions on the domain of a rational function
+
+\end{frame}
+
+% ===== SLIDE 3: THE QUESTION =====
+\begin{frame}{Today's Question}
+
+\begin{center}
+\Huge Where does this function GO?
+\end{center}
+
+\vspace{0.3in}
+
+\begin{block}{Answer}
+The \textbf{Horizontal Asymptote} tells us what happens to the OUTPUT as $x$ gets very large!
+
+It's where the function \textbf{levels off}.
+\end{block}
+
+\end{frame}
+
+% ===== SLIDE 4: VA vs HA =====
+\begin{frame}{VA vs. HA}
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+& \textbf{Vertical Asymptote} & \textbf{Horizontal Asymptote} \\
+\hline
+\textbf{Question} & What BREAKS this? & Where does it GO? \\
+\hline
+\textbf{Format} & $x = $ (vertical line) & $y = $ (horizontal line) \\
+\hline
+\textbf{About} & Forbidden INPUT & Long-term OUTPUT \\
+\hline
+\end{tabular}
+\end{center}
+
+\vspace{0.3in}
+
+\begin{alertblock}{Key Difference}
+VA = $x$ = ... (input) \quad vs. \quad HA = $y$ = ... (output)
+\end{alertblock}
+
+\end{frame}
+
+% ===== SLIDE 5: WHO WINS =====
+\begin{frame}{The ``Who Wins?'' Framework}
+
+Compare the \textbf{degree} (highest power) of top and bottom:
+
+\vspace{0.2in}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Compare} & \textbf{Who Wins?} & \textbf{HA} \\
+\hline
+Bottom degree bigger & \textbf{Bottom wins} & $y = 0$ \\
+\hline
+Same degree & \textbf{Tie!} & $y = \dfrac{\text{leading coeff top}}{\text{leading coeff bottom}}$ \\
+\hline
+Top degree bigger & \textbf{Top wins} & No HA \\
+\hline
+\end{tabular}
+\end{center}
+
+\end{frame}
+
+% ===== SLIDE 6: BOTTOM WINS =====
+\begin{frame}{Case 1: Bottom Wins}
+
+\textbf{Find the HA of} $f(x) = \dfrac{3x + 1}{x^2 + 5}$
+
+\vspace{0.15in}
+
+\textbf{Step 1:} Find degrees
+\begin{itemize}
+\item Top: $3x + 1$ has degree \textbf{1}
+\item Bottom: $x^2 + 5$ has degree \textbf{2}
+\end{itemize}
+
+\vspace{0.1in}
+
+\textbf{Step 2:} Compare: $2 > 1$, so \textbf{bottom wins}
+
+\vspace{0.1in}
+
+\textbf{Step 3:} Bottom wins $\Rightarrow$ HA is $y = 0$
+
+\vspace{0.15in}
+
+\begin{block}{Answer}
+\textbf{HA: $y = 0$}
+\end{block}
+
+\end{frame}
+
+% ===== SLIDE 7: TIE =====
+\begin{frame}{Case 2: Tie!}
+
+\textbf{Find the HA of} $f(x) = \dfrac{4x^2 + x}{2x^2 - 3}$
+
+\vspace{0.15in}
+
+\textbf{Step 1:} Find degrees
+\begin{itemize}
+\item Top: $4x^2 + x$ has degree \textbf{2}
+\item Bottom: $2x^2 - 3$ has degree \textbf{2}
+\end{itemize}
+
+\vspace{0.1in}
+
+\textbf{Step 2:} Compare: Same! It's a \textbf{tie}
+
+\vspace{0.1in}
+
+\textbf{Step 3:} Tie $\Rightarrow$ HA $= \dfrac{\text{leading coeff top}}{\text{leading coeff bottom}} = \dfrac{4}{2} = 2$
+
+\vspace{0.15in}
+
+\begin{block}{Answer}
+\textbf{HA: $y = 2$}
+\end{block}
+
+\end{frame}
+
+% ===== SLIDE 8: TOP WINS =====
+\begin{frame}{Case 3: Top Wins}
+
+\textbf{Find the HA of} $f(x) = \dfrac{x^3 + 2}{x + 1}$
+
+\vspace{0.15in}
+
+\textbf{Step 1:} Find degrees
+\begin{itemize}
+\item Top: $x^3 + 2$ has degree \textbf{3}
+\item Bottom: $x + 1$ has degree \textbf{1}
+\end{itemize}
+
+\vspace{0.1in}
+
+\textbf{Step 2:} Compare: $3 > 1$, so \textbf{top wins}
+
+\vspace{0.1in}
+
+\textbf{Step 3:} Top wins $\Rightarrow$ \textbf{No HA}
+
+\vspace{0.15in}
+
+\begin{alertblock}{Answer}
+\textbf{No Horizontal Asymptote}
+
+(The function grows without bound!)
+\end{alertblock}
+
+\end{frame}
+
+% ===== SLIDE 9: VISUAL =====
+\begin{frame}{What Does an HA Look Like?}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.65]
+\draw[gray!30, very thin] (-5,-3) grid (5,5);
+\draw[thick, ->] (-5,0) -- (5,0) node[right] {$x$};
+\draw[thick, ->] (0,-3) -- (0,5) node[above] {$y$};
+
+% VA at x = -1
+\draw[red, dashed, thick] (-1,-3) -- (-1,5);
+
+% HA at y = 2
+\draw[blue, dashed, thick] (-5,2) -- (5,2);
+
+% Graph of (2x)/(x+1)
+\draw[very thick, black, domain=-0.5:5, samples=50] plot (\x, {(2*\x)/(\x+1)});
+\draw[very thick, black, domain=-5:-1.5, samples=30] plot (\x, {(2*\x)/(\x+1)});
+
+\node[red] at (-1, -3.5) {VA: $x = -1$};
+\node[blue] at (3.5, 2.5) {HA: $y = 2$};
+
+% Tick marks
+\foreach \x in {-4,-3,-2,-1,1,2,3,4} \draw (\x,0.1) -- (\x,-0.1);
+\foreach \y in {-2,-1,1,2,3,4} \draw (0.1,\y) -- (-0.1,\y);
+\end{tikzpicture}
+\end{center}
+
+$f(x) = \dfrac{2x}{x+1}$: Same degree, so HA $= \dfrac{2}{1} = 2$
+
+\end{frame}
+
+% ===== SLIDE 10: MEMORY TRICK =====
+\begin{frame}{Memory Trick: BOBO BOTN EATS DC}
+
+\begin{block}{The Acronym}
+\begin{itemize}
+\item \textbf{BO}ttom \textbf{B}igger: $y = $ \textbf{O} (zero)
+\item \textbf{BO}ttom \textbf{T}op same: $y = $ \textbf{N}umbers (ratio of leading coefficients)
+\item \textbf{E}xponent on top is bigger: \textbf{A}symptote? \textbf{T}here i\textbf{S}n't one!
+\end{itemize}
+\end{block}
+
+\vspace{0.2in}
+
+Or just remember: \textbf{``Who Wins?''}
+
+\end{frame}
+
+% ===== SLIDE 11: KEY TAKEAWAYS =====
+\begin{frame}{Key Takeaways}
+
+\begin{block}{Remember These!}
+\begin{enumerate}
+\item HA = where function \textbf{levels off}
+\item \textbf{Compare degrees} of top and bottom
+\item Bottom wins $\Rightarrow$ $y = 0$
+\item Tie $\Rightarrow$ $y = \dfrac{\text{leading coefficients}}{}$
+\item Top wins $\Rightarrow$ No HA
+\item HA is always $y = $ (number)
+\end{enumerate}
+\end{block}
+
+\end{frame}
+
+% ===== SLIDE 12: PRACTICE =====
+\begin{frame}{Practice}
+
+\textbf{Find the horizontal asymptote:}
+
+\vspace{0.2in}
+
+1. $f(x) = \dfrac{5}{x^2 + 1}$
+
+\vspace{0.25in}
+
+2. $f(x) = \dfrac{6x - 1}{3x + 5}$
+
+\vspace{0.25in}
+
+3. $f(x) = \dfrac{x^2 + 4}{x - 2}$
+
+\end{frame}
+
+% ===== SLIDE 13: ANSWERS =====
+\begin{frame}{Answers}
+
+1. $f(x) = \dfrac{5}{x^2 + 1}$
+
+Top: 0, Bottom: 2. Bottom wins! \textbf{HA: $y = 0$}
+
+\vspace{0.2in}
+
+2. $f(x) = \dfrac{6x - 1}{3x + 5}$
+
+Top: 1, Bottom: 1. Tie! \textbf{HA: $y = \dfrac{6}{3} = 2$}
+
+\vspace{0.2in}
+
+3. $f(x) = \dfrac{x^2 + 4}{x - 2}$
+
+Top: 2, Bottom: 1. Top wins! \textbf{No HA}
+
+\end{frame}
+
+\end{document}

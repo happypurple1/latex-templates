@@ -1,0 +1,243 @@
+\documentclass[12pt]{article}
+\usepackage[margin=0.4in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usepackage{array}
+\usepackage{multicol}
+\usepackage{tcolorbox}
+\usepackage{enumitem}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\pagestyle{empty}
+
+\begin{document}
+
+\begin{minipage}[t]{0.6\textwidth}
+\textbf{\large 6.7 Verifying Inverses \& Writing Inverses Using Transformations}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.38\textwidth}
+\raggedleft
+Name: \underline{\hspace{1.1in}} Period: \underline{\hspace{0.4in}}
+\end{minipage}
+
+\vspace{0.03in}
+\hrule
+\vspace{0.08in}
+
+\begin{tcolorbox}[colback=blue!8,colframe=blue!60!black,title=\textbf{\small Part 1: Verifying Inverses by Composition},boxsep=2pt,left=3pt,right=3pt,top=2pt,bottom=2pt]
+\small
+Two functions $f$ and $g$ are inverses if and only if \textbf{both}:
+
+\vspace{0.05in}
+\hfill $f(g(x)) = x$ \hfill \textbf{AND} \hfill $g(f(x)) = x$ \hfill\mbox{}
+
+\vspace{0.05in}
+\textbf{What this means:} If you compose a function with its inverse (in either order), you get back $x$.
+\end{tcolorbox}
+
+\vspace{0.08in}
+
+\textbf{Example 1:} Verify that $f(x) = 2x + 6$ and $g(x) = \dfrac{x - 6}{2}$ are inverses.
+
+\vspace{0.03in}
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{Check $f(g(x))$:}
+
+\vspace{0.7in}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{Check $g(f(x))$:}
+
+\vspace{0.5in}
+\end{minipage}
+
+Since $f(g(x)) = $ \underline{\hspace{0.5in}} and $g(f(x)) = $ \underline{\hspace{0.5in}}, they \underline{\hspace{0.8in}} inverses.
+
+\vspace{0.08in}
+
+\textbf{Example 2:} Verify that $f(x) = x^3 - 4$ and $g(x) = \sqrt[3]{x + 4}$ are inverses.
+
+\vspace{0.03in}
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{Check $f(g(x))$:}
+
+\vspace{0.7in}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{Check $g(f(x))$:}
+
+\vspace{0.5in}
+\end{minipage}
+
+Since $f(g(x)) = $ \underline{\hspace{0.5in}} and $g(f(x)) = $ \underline{\hspace{0.5in}}, they \underline{\hspace{0.8in}} inverses.
+
+\vspace{0.08in}
+\hrule
+\vspace{0.08in}
+
+\begin{tcolorbox}[colback=green!8,colframe=green!50!black,title=\textbf{\small Part 2: Writing Inverses Using Transformations},boxsep=2pt,left=3pt,right=3pt,top=2pt,bottom=2pt]
+\small
+Write the inverse by \textbf{reversing operations}: Vertical $\leftrightarrow$ Horizontal swap!
+
+\vspace{0.03in}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|l|l||l|l|}
+\hline
+\textbf{Original} & \textbf{Inverse} & \textbf{Original} & \textbf{Inverse} \\
+\hline
+Up $k$ & Right $k$ & Right $h$ & Up $h$ \\
+\hline
+Down $k$ & Left $k$ & Left $h$ & Down $h$ \\
+\hline
+Vert.\ stretch $a$ & Vert.\ comp.\ $\frac{1}{a}$ & Reflect $x$-axis & Reflect $x$-axis \\
+\hline
+\end{tabular}
+\end{tcolorbox}
+
+\vspace{0.06in}
+
+\textbf{Example 3:} Write the inverse of $f(x) = (x - 3)^3 + 5$ using transformations.
+
+\vspace{0.03in}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|l|l|l|}
+\hline
+\textbf{Parameter} & \textbf{Original Transformation} & \textbf{Inverse Transformation} \\
+\hline
+$h = 3$ & Right 3 & \\
+\hline
+$k = 5$ & Up 5 & \\
+\hline
+\end{tabular}
+\hspace{.2in} $f^{-1}(x) = $ \underline{\hspace{2in}}
+
+\vspace{0.5in}
+
+\textbf{Example 4:} Write the inverse of $f(x) = 2\sqrt[3]{x + 4} - 1$ using transformations.
+
+\vspace{0.03in}
+\begin{tabular}{|l|l|l|}
+\hline
+\textbf{Parameter} & \textbf{Original Transformation} & \textbf{Inverse Transformation} \\
+\hline
+$a = 2$ & Vertical stretch by 2 & \\
+\hline
+$h = -4$ & Left 4 & \\
+\hline
+$k = -1$ & Down 1 & \\
+\hline
+\end{tabular}
+\hspace{.2in} $f^{-1}(x) = $ \underline{\hspace{2in}}
+
+\vspace{.75 in}
+\newpage
+\textbf{Example 5:} Write the inverse of $f(x) = -(x + 2)^3 + 7$ using transformations.
+
+\vspace{0.03in}
+\begin{tabular}{|l|l|l|}
+\hline
+\textbf{Parameter} & \textbf{Original Transformation} & \textbf{Inverse Transformation} \\
+\hline
+$a = -1$ & Reflect over $x$-axis & \\
+\hline
+$h = -2$ & Left 2 & \\
+\hline
+$k = 7$ & Up 7 & \\
+\hline
+\end{tabular}
+\hspace{.2in} $f^{-1}(x) = $ \underline{\hspace{2in}}
+
+
+\vspace{.5in}
+\begin{minipage}[t]{0.6\textwidth}
+%\textbf{\large Verifying Inverses (continued)}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.38\textwidth}
+\raggedleft
+%Name: \underline{\hspace{1.1in}}
+\end{minipage}
+
+
+\begin{tcolorbox}[colback=yellow!10,colframe=orange!70!black,title=\textbf{\small Part 3: Inverses with Horizontal Stretch/Compression ($b$ parameter)},boxsep=2pt,left=3pt,right=3pt,top=2pt,bottom=2pt]
+\small
+When the function includes a horizontal stretch/compression ($b$ value), remember:
+
+\vspace{0.05in}
+\hfill Cubic: $f(x) = a(b(x - h))^3 + k$ \hfill Cube Root: $f(x) = a\sqrt[3]{b(x - h)} + k$ \hfill\mbox{}
+
+\vspace{0.08in}
+The $b$ parameter affects the inverse: horizontal transformations become vertical in the inverse.
+\end{tcolorbox}
+
+\vspace{0.1in}
+
+\textbf{Example 6:} Write the inverse of $f(x) = 3\sqrt[3]{2(x - 1)} + 4$ using transformations.
+
+\vspace{0.03in}
+\begin{tabular}{|l|l|l|}
+\hline
+\textbf{Parameter} & \textbf{Original Transformation} & \textbf{Inverse Transformation} \\
+\hline
+$a = 3$ & Vertical stretch by 3 & \\
+\hline
+$b = 2$ & Horizontal compression by $\frac{1}{2}$ & \\
+\hline
+$h = 1$ & Right 1 & \\
+\hline
+$k = 4$ & Up 4 & \\
+\hline
+\end{tabular}
+\hspace{.2in} $f^{-1}(x) = $ \underline{\hspace{2in}}
+
+\vspace{0.2in}
+
+\textbf{Example 7:} Write the inverse of $f(x) = -2\left(\frac{1}{2}(x + 3)\right)^3 - 5$ using transformations.
+
+\vspace{0.03in}
+\begin{tabular}{|l|l|l|}
+\hline
+\textbf{Parameter} & \textbf{Original Transformation} & \textbf{Inverse Transformation} \\
+\hline
+$a = -2$ & Vertical stretch by 2, reflect over $x$-axis & \\
+\hline
+$b = \frac{1}{2}$ & Horizontal stretch by 2 & \\
+\hline
+$h = -3$ & Left 3 & \\
+\hline
+$k = -5$ & Down 5 & \\
+\hline
+\end{tabular}
+\hspace{.2in} $f^{-1}(x) = $ \underline{\hspace{2in}}
+
+\vspace{0.15in}
+\hrule
+\vspace{0.1in}
+
+\begin{tcolorbox}[colback=gray!10,colframe=gray!60!black,title=\textbf{\small Algebraic Verification },boxsep=2pt,left=3pt,right=3pt,top=2pt,bottom=2pt]
+\small
+To verify your inverse is correct, check that $f(f^{-1}(x)) = x$ and $f^{-1}(f(x)) = x$.
+\end{tcolorbox}
+
+\vspace{0.1in}
+
+\textbf{Verify Example 6:} Show that your inverse from Example 6 is correct.
+
+\vspace{0.05in}
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{Check $f(f^{-1}(x))$:}
+
+\vspace{1in}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{Check $f^{-1}(f(x))$:}
+
+\vspace{1in}
+\end{minipage}
+
+\end{document}

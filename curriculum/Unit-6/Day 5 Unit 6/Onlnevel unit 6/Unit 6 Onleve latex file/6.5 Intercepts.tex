@@ -1,0 +1,205 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.5in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{fancyhdr}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\setlength{\parindent}{0pt}
+
+% Shortcut for cube root
+\newcommand{\cuberoot}[1]{\sqrt[3]{#1}}
+
+\begin{document}
+
+% ==================== PAGE 1: NOTES & EXAMPLES ====================
+
+% --- HEADER ---
+\begin{flushleft}
+\textbf{Intervention: Finding Intercepts} \hfill Name: \underline{\hspace{2in}}
+\end{flushleft}
+
+% --- THE GOLDEN RULES ---
+\begin{tcolorbox}[colback=white,colframe=black]
+\textbf{\large The Golden Rules of Intercepts}
+
+\vspace{0.1in}
+
+\begin{minipage}{0.48\textwidth}
+    \textbf{1. The $y$-intercept (Start Value)}
+    \begin{itemize}
+        \item Where the graph crosses the vertical line.
+        \item \textbf{Rule:} Set $\mathbf{x=0}$ and simplify.
+    \end{itemize}
+\end{minipage}
+\hfill
+\begin{minipage}{0.48\textwidth}
+    \textbf{2. The $x$-intercept (Solution)}
+    \begin{itemize}
+        \item Where the graph hits the ground (height is 0).
+        \item \textbf{Rule:} Set $\mathbf{y=0}$ and solve for $x$.
+    \end{itemize}
+\end{minipage}
+\end{tcolorbox}
+
+\vspace{0.1in}
+
+% --- SIDE BY SIDE NOTES ---
+\noindent
+\begin{minipage}[t]{0.48\textwidth}
+    % CUBIC COLUMN
+    \begin{tcolorbox}[colback=white, colframe=black]
+    \textbf{Type A: Cubic} $( \dots )^3$
+    
+    \vspace{0.05in}
+    To solve for $x$, isolate the parenthesis and take the \textbf{Cube Root}.
+    
+    \vspace{0.1in}
+    \textbf{Example:} $y = 2(x-1)^3 + 16$
+    
+    \textbf{1. Find $y$-int (Set $x=0$):}
+    \begin{align*}
+        y &= 2(\mathbf{0}-1)^3 + 16 \\
+        y &= 2(-1)^3 + 16 \\
+        y &= -2 + 16 \quad \to \quad \mathbf{y = 14}
+    \end{align*}
+    
+    \textbf{2. Find $x$-int (Set $y=0$):}
+    \begin{align*}
+        0 &= 2(x-1)^3 + 16 \\
+        -16 &= 2(x-1)^3 \\
+        -8 &= (x-1)^3 \\
+        \sqrt[3]{-8} &= x-1 \quad \leftarrow \textbf{ROOT IT!} \\
+        -2 &= x - 1 \\
+        \mathbf{-1} &= \mathbf{x}
+    \end{align*}
+    \end{tcolorbox}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+    % CUBE ROOT COLUMN
+    \begin{tcolorbox}[colback=white, colframe=black]
+    \textbf{Type B: Cube Root} $\cuberoot{\dots}$
+    
+    \vspace{0.05in}
+    To solve for $x$, isolate the root and raise to the \textbf{Power of 3}.
+    
+    \vspace{0.1in}
+    \textbf{Example:} $y = \cuberoot{x-5} + 2$
+    
+    \textbf{1. Find $y$-int (Set $x=0$):}
+    \begin{align*}
+        y &= \cuberoot{\mathbf{0}-5} + 2 \\
+        y &\approx -1.7 + 2 \\
+        \mathbf{y} &\approx \mathbf{0.3} \quad (\text{decimals are ok})
+    \end{align*}
+    
+    \textbf{2. Find $x$-int (Set $y=0$):}
+    \begin{align*}
+        0 &= \cuberoot{x-5} + 2 \\
+        -2 &= \cuberoot{x-5} \\
+        (-2)^3 &= (\cuberoot{x-5})^3 \quad \leftarrow \textbf{CUBE IT!} \\
+        -8 &= x - 5 \\
+        +5 & \quad \quad +5 \\
+        \mathbf{-3} &= \mathbf{x}
+    \end{align*}
+    \end{tcolorbox}
+\end{minipage}
+
+\vspace{0.2in}
+
+% --- CHEAT SHEET AT BOTTOM ---
+\begin{tcolorbox}[colback=white,colframe=black]
+\textbf{The "Un-doing" Chart:}
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{l c l}
+If you see a \textbf{Cubic} $(\dots)^3$ & $\xrightarrow{\text{undo it with}}$ & \textbf{Cube Root} $\sqrt[3]{\dots}$ \\
+If you see a \textbf{Cube Root} $\sqrt[3]{\dots}$ & $\xrightarrow{\text{undo it with}}$ & \textbf{Power of 3} $(\dots)^3$
+\end{tabular}
+\end{center}
+\end{tcolorbox}
+
+% ==================== PAGE 2: PRACTICE ====================
+\newpage
+
+\begin{center}
+\textbf{\large Practice: Finding Intercepts}
+\end{center}
+
+\textbf{Directions:} Determine if the function is Cubic or Cube Root, then find the $x$ and $y$ intercepts.
+
+\vspace{0.1in}
+
+% --- PROBLEM 1 (CUBIC) ---
+\begin{tcolorbox}[colback=white, colframe=black]
+\textbf{1. Cubic Function:} $f(x) = (x - 4)^3 - 8$
+
+\vspace{0.1in}
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{A) Find $y$-intercept (Set $x=0$)}
+\vspace{1.8in} % Adjusted space
+
+\hfill Answer: $( \quad, \quad )$
+\end{minipage}
+\vline
+\hspace{0.1in}
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{B) Find $x$-intercept (Set $y=0$)}
+\vspace{1.8in} % Adjusted space
+
+\hfill Answer: $( \quad, \quad )$
+\end{minipage}
+\end{tcolorbox}
+
+\vspace{0.15in}
+
+% --- PROBLEM 2 (CUBE ROOT) ---
+\begin{tcolorbox}[colback=white, colframe=black]
+\textbf{2. Cube Root Function:} $f(x) = \cuberoot{x + 4} - 2$
+
+\vspace{0.1in}
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{A) Find $y$-intercept (Set $x=0$)}
+\vspace{1.8in} % Adjusted space
+
+\hfill Answer: $( \quad, \quad )$
+\end{minipage}
+\vline
+\hspace{0.1in}
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{B) Find $x$-intercept (Set $y=0$)}
+\vspace{1.8in} % Adjusted space
+
+\hfill Answer: $( \quad, \quad )$
+\end{minipage}
+\end{tcolorbox}
+
+\vspace{0.15in}
+
+% --- PROBLEM 3 (CHALLENGE) ---
+\begin{tcolorbox}[colback=white, colframe=black]
+\textbf{3. Challenge:} $f(x) = -2(x+1)^3 + 54$
+
+\vspace{0.1in}
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{A) Find $y$-intercept ($x=0$)}
+\vspace{1.8in} % Adjusted space
+
+\hfill Answer: $( \quad, \quad )$
+\end{minipage}
+\vline
+\hspace{0.1in}
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{B) Find $x$-intercept ($y=0$)}
+\vspace{1.8in} % Adjusted space
+
+\hfill Answer: $( \quad, \quad )$
+\end{minipage}
+\end{tcolorbox}
+
+\end{document}

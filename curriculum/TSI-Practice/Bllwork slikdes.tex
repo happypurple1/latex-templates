@@ -1,0 +1,131 @@
+% Percent Reference Slide — GoforthSteampunk Theme
+% Bellwork companion slide for TSI Prep
+% Fixes: protip merged into Small Percents box, 2.2% population example added
+\documentclass[aspectratio=169,14pt]{beamer}
+
+\usepackage{xcolor}
+\definecolor{SteampunkBG}{HTML}{1A1A2E}
+\definecolor{SteampunkCopper}{HTML}{B87333}
+\definecolor{SteampunkBrass}{HTML}{C9A84C}
+\definecolor{SteampunkGear}{HTML}{3D3D5C}
+\definecolor{SteampunkText}{HTML}{E8D5B7}
+\definecolor{SteampunkHighlight}{HTML}{FFD700}
+\definecolor{SandiesGold}{HTML}{C8A951}
+\definecolor{SandiesGoldDark}{HTML}{8B7335}
+\definecolor{PanelBG}{HTML}{2A2A4A}
+\definecolor{FormulaBoxBG}{HTML}{252545}
+\definecolor{ExampleGreen}{HTML}{4CAF50}
+
+\setbeamercolor{background canvas}{bg=SteampunkBG}
+\setbeamercolor{normal text}{fg=SteampunkText}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}{}
+
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{calc,positioning}
+
+\newcommand{\tinygear}{\raisebox{-0.5pt}{\tikz[scale=0.1]{\draw[SteampunkCopper,thick] (0,0) circle (0.6); \foreach \a in {0,45,...,315}{\draw[SteampunkCopper,thick] (\a:0.6)--(\a:0.85);}}}}
+
+\setbeamersize{text margin left=6mm, text margin right=6mm}
+
+\begin{document}
+\begin{frame}
+
+% ── Title ───────────────────────────────────────────────────────────
+\vspace{-8pt}
+\begin{center}
+{\normalsize\bfseries\color{SteampunkHighlight}\tinygear\; PERCENT REFERENCE \;\tinygear}%
+\quad{\scriptsize\color{SteampunkCopper}\textit{Increase \& Decrease}}
+\end{center}
+\vspace{-8pt}
+
+\begin{columns}[T]
+
+% ════════════════ LEFT COLUMN ════════════════
+\begin{column}{0.47\textwidth}
+
+% --- INCREASE ---
+\begin{tikzpicture}
+\node[draw=SteampunkCopper, line width=0.8pt, rounded corners=3pt,
+      fill=PanelBG, inner sep=3pt, text width=\columnwidth-12pt] {
+  {\color{SteampunkHighlight}\footnotesize\bfseries\tinygear\; Percent Increase}\\[2pt]
+  {\color{SteampunkText}\scriptsize
+  $\text{New} = \text{Original} \times (1 + r)$\quad where $r = \frac{\%}{100}$\\[3pt]
+  \textbf{Ex:} \$200 marked up 15\%: $200 \times 1.15 = \$230$}
+};
+\end{tikzpicture}
+
+\vspace{2pt}
+
+% --- DECREASE ---
+\begin{tikzpicture}
+\node[draw=SteampunkCopper, line width=0.8pt, rounded corners=3pt,
+      fill=PanelBG, inner sep=3pt, text width=\columnwidth-12pt] {
+  {\color{SteampunkHighlight}\footnotesize\bfseries\tinygear\; Percent Decrease}\\[2pt]
+  {\color{SteampunkText}\scriptsize
+  $\text{New} = \text{Original} \times (1 - r)$\quad where $r = \frac{\%}{100}$\\[3pt]
+  \textbf{Ex:} \$80 jacket, 30\% off: $80 \times 0.70 = \$56$}
+};
+\end{tikzpicture}
+
+\vspace{2pt}
+
+% --- PATTERN ---
+\begin{tikzpicture}
+\node[draw=SteampunkBrass, line width=0.8pt, rounded corners=3pt,
+      fill=FormulaBoxBG, inner sep=3pt, text width=\columnwidth-12pt] {
+  {\color{SteampunkBrass}\footnotesize\bfseries The Pattern}\\[2pt]
+  {\color{SteampunkText}\scriptsize
+  Increase $\rightarrow$ multiply by \textbf{more than 1}\quad
+  Decrease $\rightarrow$ multiply by \textbf{less than 1}\\[3pt]
+  \begin{tabular}{@{}l@{\;$\rightarrow$\;}l@{\qquad}l@{\;$\rightarrow$\;}l@{}}
+  {\color{SteampunkCopper}5\% up} & $\times 1.05$ & {\color{SteampunkCopper}5\% down} & $\times 0.95$\\
+  {\color{SteampunkCopper}12\% up} & $\times 1.12$ & {\color{SteampunkCopper}12\% down} & $\times 0.88$\\
+  {\color{SteampunkCopper}2.2\% up} & $\times 1.022$ & {\color{SteampunkCopper}2.2\% down} & $\times 0.978$\\
+  \end{tabular}}
+};
+\end{tikzpicture}
+
+\end{column}
+
+% ════════════════ RIGHT COLUMN ════════════════
+\begin{column}{0.50\textwidth}
+
+% --- SMALL PERCENTS WARNING (protip merged in) ---
+\begin{tikzpicture}
+\node[draw=red!60!SteampunkCopper, line width=1pt, rounded corners=3pt,
+      fill=PanelBG, inner sep=3pt, text width=\columnwidth-12pt] {
+  {\color{red!70!white}\footnotesize\bfseries $\triangle$ Small Percents!}\\[1pt]
+  {\color{SteampunkText}\scriptsize
+  {\color{red!60!white}WRONG:}\; $2.2\% = 0.22$ \;{\color{red!60!white}$\boldsymbol{\times}$}\quad
+  {\color{ExampleGreen}RIGHT:}\; $2.2\% = 0.022$ \;{\color{ExampleGreen}$\boldsymbol{\checkmark}$}\\[2pt]
+  Move decimal \textbf{two places left}: $2.2 \to 0.22 \to 0.022$\\[1pt]
+  {\color{SteampunkBrass}\textit{If your multiplier is $1.22$, that's 22\%, not 2.2\%!}}}
+};
+\end{tikzpicture}
+
+\vspace{2pt}
+
+% --- TSI EXAMPLE: 2.2% population ---
+\begin{tikzpicture}
+\node[draw=SteampunkHighlight, line width=1pt, rounded corners=3pt,
+      fill=FormulaBoxBG, inner sep=4pt, text width=\columnwidth-14pt] (exbox) {
+  {\color{SteampunkHighlight}\footnotesize\bfseries\tinygear\; TSI-Style Example}\\[3pt]
+  {\color{SteampunkText}\scriptsize
+  \textit{The population of a city increases by 2.2\% per year.}
+  \textit{If this year's population is 137,000, what will next}
+  \textit{year's population be, to the nearest individual?}\\[4pt]
+  {\color{SteampunkCopper}\textbf{Step 1:}} Convert: $2.2\% = 0.022$\\[1pt]
+  {\color{SteampunkCopper}\textbf{Step 2:}} Multiplier: $1 + 0.022 = 1.022$\\[1pt]
+  {\color{SteampunkCopper}\textbf{Step 3:}} $137{,}000 \times 1.022 = 140{,}014$\\[3pt]
+  \hfill\fcolorbox{SandiesGoldDark}{SandiesGold}{\color{black}\bfseries\scriptsize Answer: 140,014 people}\hfill\mbox{}\\[3pt]
+  {\color{SteampunkBrass}\textbf{Why 1.022?}} Keep 100\% + add 2.2\% $= 102.2\% = 1.022$}
+};
+\end{tikzpicture}
+
+\end{column}
+\end{columns}
+
+\end{frame}
+\end{document}
